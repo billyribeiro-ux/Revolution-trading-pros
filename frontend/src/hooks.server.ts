@@ -6,6 +6,7 @@ import { crmAccessFailure } from '#lib/server/crm-context.js';
 import { SvelteDate } from 'svelte/reactivity';
 import { isAdminRole } from '#lib/config/role-policy.js';
 import { isAuthenticatedPath } from '#lib/config/private-routes.js';
+import { maintenanceResponse } from '#lib/server/maintenance-response.js';
 import {
 	authenticatedUser,
 	privateAuthRedirect,
@@ -82,7 +83,7 @@ async function isMaintenanceModeEnabled(): Promise<boolean> {
 
 /**
  * Maintenance Mode Handler
- * Redirects all requests to /maintenance except API and static assets
+ * Redirects page requests to /maintenance and rejects unavailable API calls and mutations.
  */
 const maintenanceHandler: Handle = async ({ event, resolve }) => {
 	const { pathname } = event.url;
@@ -137,14 +138,7 @@ const maintenanceHandler: Handle = async ({ event, resolve }) => {
 				}
 			}
 
-			// Redirect everyone else to maintenance page
-			return new Response(null, {
-				status: 307, // Temporary Redirect
-				headers: {
-					Location: '/maintenance',
-					'Cache-Control': 'no-store'
-				}
-			});
+			return maintenanceResponse(pathname, event.request.method);
 		}
 	}
 
