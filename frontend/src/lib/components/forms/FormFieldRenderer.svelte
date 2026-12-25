@@ -322,10 +322,12 @@
 				oninput={handleChange}
 				min={props.field.validation?.min}
 				max={props.field.validation?.max}
-				step={typeof props.field.validation?.step === 'number' ||
-				typeof props.field.validation?.step === 'string'
-					? props.field.validation.step
-					: 'any'}
+				step={
+					typeof props.field.validation?.step === 'number' ||
+					typeof props.field.validation?.step === 'string'
+						? props.field.validation.step
+						: 'any'
+				}
 				{...(props.field.attributes as Record<string, unknown>) || {}}
 			/>
 
@@ -367,14 +369,17 @@
 				required={props.field.required}
 				class={getInputClasses()}
 				oninput={handleChange}
-				rows={typeof props.field.attributes?.['rows'] === 'number'
-					? props.field.attributes['rows']
-					: typeof props.field.attributes?.['rows'] === 'string'
-						? parseInt(props.field.attributes['rows'], 10)
-						: 5}
+				rows={
+					typeof props.field.attributes?.['rows'] === 'number'
+						? props.field.attributes['rows']
+						: typeof props.field.attributes?.['rows'] === 'string'
+							? parseInt(props.field.attributes['rows'], 10)
+							: 5
+				}
 				minlength={props.field.validation?.min_length}
 				maxlength={props.field.validation?.max_length}
-				{...(props.field.attributes as Record<string, unknown>) || {}}></textarea>
+				{...(props.field.attributes as Record<string, unknown>) || {}}
+			></textarea>
 
 			<!-- Select Dropdown -->
 		{:else if props.field.field_type === 'select'}
@@ -389,8 +394,10 @@
 			>
 				<option value="">-- Select --</option>
 				{#each narrowedOptions as option, i (i)}
-					{@const optionValue = typeof option === 'string' ? option : (option.value ?? '')}
-					{@const optionLabel = typeof option === 'string' ? option : (option.label ?? optionValue)}
+					{const optionValue = $derived(typeof option === 'string' ? option : (option.value ?? ''))}
+					{const optionLabel = $derived(
+						typeof option === 'string' ? option : (option.label ?? optionValue)
+					)}
 					<option value={optionValue}>{optionLabel}</option>
 				{/each}
 			</select>
@@ -399,8 +406,10 @@
 		{:else if props.field.field_type === 'radio'}
 			<div class="radio-group">
 				{#each narrowedOptions as option, i (i)}
-					{@const optionValue = typeof option === 'string' ? option : (option.value ?? '')}
-					{@const optionLabel = typeof option === 'string' ? option : (option.label ?? optionValue)}
+					{const optionValue = $derived(typeof option === 'string' ? option : (option.value ?? ''))}
+					{const optionLabel = $derived(
+						typeof option === 'string' ? option : (option.label ?? optionValue)
+					)}
 					<label class="radio-label">
 						<input
 							type="radio"
@@ -420,15 +429,18 @@
 		{:else if props.field.field_type === 'checkbox'}
 			<div class="checkbox-group">
 				{#each narrowedOptions as option, i (i)}
-					{@const optionValue = typeof option === 'string' ? option : (option.value ?? '')}
-					{@const optionLabel = typeof option === 'string' ? option : (option.label ?? optionValue)}
+					{const optionValue = $derived(typeof option === 'string' ? option : (option.value ?? ''))}
+					{const optionLabel = $derived(
+						typeof option === 'string' ? option : (option.label ?? optionValue)
+					)}
 					<label class="checkbox-label">
 						<input
 							type="checkbox"
 							value={optionValue}
 							checked={isChecked(optionValue)}
 							onchange={(e: Event) =>
-								handleCheckboxChange(optionValue, (e.currentTarget as HTMLInputElement).checked)}
+								handleCheckboxChange(optionValue, (e.currentTarget as HTMLInputElement).checked)
+							}
 							{...(props.field.attributes as Record<string, unknown>) || {}}
 						/>
 						<span>{optionLabel}</span>
@@ -445,9 +457,11 @@
 				required={props.field.required}
 				class={getInputClasses()}
 				onchange={handleChange}
-				accept={typeof props.field.validation?.accept === 'string'
-					? props.field.validation.accept
-					: undefined}
+				accept={
+					typeof props.field.validation?.accept === 'string'
+						? props.field.validation.accept
+						: undefined
+				}
 				{...(props.field.attributes as Record<string, unknown>) || {}}
 			/>
 			{#if props.field.validation?.max_size}
@@ -497,10 +511,11 @@
 
 			<!-- Range Slider -->
 		{:else if props.field.field_type === 'range'}
-			{@const rangeValue =
+			{const rangeValue = $derived(
 				typeof props.value === 'number' || typeof props.value === 'string'
 					? props.value
-					: (props.field.validation?.min ?? 0)}
+					: (props.field.validation?.min ?? 0)
+			)}
 			<div class="range-wrapper">
 				<input
 					type="range"
@@ -512,10 +527,12 @@
 					oninput={handleChange}
 					min={props.field.validation?.min || 0}
 					max={props.field.validation?.max || 100}
-					step={typeof props.field.validation?.step === 'number' ||
-					typeof props.field.validation?.step === 'string'
-						? props.field.validation.step
-						: 1}
+					step={
+						typeof props.field.validation?.step === 'number' ||
+						typeof props.field.validation?.step === 'string'
+							? props.field.validation.step
+							: 1
+					}
 					{...(props.field.attributes as Record<string, unknown>) || {}}
 				/>
 				<output class="range-value">{rangeValue}</output>
@@ -545,7 +562,7 @@
 
 			<!-- Rating (Stars) -->
 		{:else if props.field.field_type === 'rating'}
-			{@const ratingValue = typeof props.value === 'number' ? props.value : 0}
+			{const ratingValue = $derived(typeof props.value === 'number' ? props.value : 0)}
 			<div class="rating-wrapper">
 				{#each Array(props.field.validation?.max || 5) as _, i (i)}
 					<button
@@ -581,11 +598,11 @@
 
 			<!-- ICT 7 Fix: Address Field - Complete multi-part address input -->
 		{:else if props.field.field_type === 'address'}
-			{@const addressValue =
+			{const addressValue = $derived(
 				typeof props.value === 'object' &&
-				props.value !== null &&
-				!Array.isArray(props.value) &&
-				!(props.value instanceof File)
+					props.value !== null &&
+					!Array.isArray(props.value) &&
+					!(props.value instanceof File)
 					? (props.value as {
 							address_line_1?: string;
 							address_line_2?: string;
@@ -601,13 +618,14 @@
 							state?: string;
 							zip?: string;
 							country?: string;
-						})}
+						})
+			)}
 			<div class="address-wrapper">
 				<div class="address-fields">
 					<div class="address-row full-width">
-						<label class="address-sub-label" for={`${props.field.name}-address1`}
-							>Address Line 1</label
-						>
+						<label class="address-sub-label" for={`${props.field.name}-address1`}>
+							Address Line 1
+						</label>
 						<input
 							type="text"
 							id={`${props.field.name}-address1`}
@@ -627,9 +645,9 @@
 					</div>
 					{#if props.field.attributes?.show_address_2 !== false}
 						<div class="address-row full-width">
-							<label class="address-sub-label" for={`${props.field.name}-address2`}
-								>Address Line 2</label
-							>
+							<label class="address-sub-label" for={`${props.field.name}-address2`}>
+								Address Line 2
+							</label>
 							<input
 								type="text"
 								id={`${props.field.name}-address2`}
@@ -665,9 +683,9 @@
 							/>
 						</div>
 						<div class="address-row state">
-							<label class="address-sub-label" for={`${props.field.name}-state`}
-								>State/Province</label
-							>
+							<label class="address-sub-label" for={`${props.field.name}-state`}>
+								State/Province
+							</label>
 							<input
 								type="text"
 								id={`${props.field.name}-state`}
@@ -683,9 +701,9 @@
 							/>
 						</div>
 						<div class="address-row zip">
-							<label class="address-sub-label" for={`${props.field.name}-zip`}
-								>ZIP/Postal Code</label
-							>
+							<label class="address-sub-label" for={`${props.field.name}-zip`}>
+								ZIP/Postal Code
+							</label>
 							<input
 								type="text"
 								id={`${props.field.name}-zip`}
@@ -767,10 +785,12 @@
 						type="checkbox"
 						id={`field-${props.field.name}`}
 						name={props.field.name}
-						checked={props.value === true ||
+						checked={
+							props.value === true ||
 							props.value === '1' ||
 							props.value === 'yes' ||
-							props.value === 'on'}
+							props.value === 'on'
+						}
 						onchange={(e: Event) => props.onchange?.((e.currentTarget as HTMLInputElement).checked)}
 						{...(props.field.attributes as Record<string, unknown>) || {}}
 					/>
@@ -794,18 +814,23 @@
 		{:else if props.field.field_type === 'newsletter_categories'}
 			<div class="newsletter-categories-wrapper">
 				{#each narrowedOptions as option, i (i)}
-					{@const optionValue = typeof option === 'string' ? option : (option.value ?? '')}
-					{@const optionLabel = typeof option === 'string' ? option : (option.label ?? optionValue)}
-					{@const optionDescription = typeof option === 'object' ? option.description : undefined}
-					{@const optionIcon = typeof option === 'object' ? option.icon : undefined}
-					{@const optionColor = typeof option === 'object' ? option.color : undefined}
+					{const optionValue = $derived(typeof option === 'string' ? option : (option.value ?? ''))}
+					{const optionLabel = $derived(
+						typeof option === 'string' ? option : (option.label ?? optionValue)
+					)}
+					{const optionDescription = $derived(
+						typeof option === 'object' ? option.description : undefined
+					)}
+					{const optionIcon = $derived(typeof option === 'object' ? option.icon : undefined)}
+					{const optionColor = $derived(typeof option === 'object' ? option.color : undefined)}
 					<label class="category-card" style:border-left-color={optionColor ?? undefined}>
 						<input
 							type="checkbox"
 							value={optionValue}
 							checked={isChecked(optionValue)}
 							onchange={(e: Event) =>
-								handleCheckboxChange(optionValue, (e.currentTarget as HTMLInputElement).checked)}
+								handleCheckboxChange(optionValue, (e.currentTarget as HTMLInputElement).checked)
+							}
 						/>
 						<div class="category-content">
 							{#if optionIcon}
@@ -820,12 +845,15 @@
 						</div>
 					</label>
 				{/each}
-				{#if props.field.attributes?.['min_selections'] || props.field.attributes?.['max_selections']}
+				{#if
+					props.field.attributes?.['min_selections'] || props.field.attributes?.['max_selections']
+				}
 					<small class="category-hint">
-						{#if props.field.attributes['min_selections'] && props.field.attributes['max_selections']}
-							Select between {props.field.attributes['min_selections']} and {props.field.attributes[
-								'max_selections'
-							]} topics
+						{#if
+							props.field.attributes['min_selections'] && props.field.attributes['max_selections']
+						}
+							Select between {props.field.attributes['min_selections']} and
+							{props.field.attributes['max_selections']} topics
 						{:else if props.field.attributes['min_selections']}
 							Select at least {props.field.attributes['min_selections']} topic(s)
 						{:else if props.field.attributes['max_selections']}
@@ -848,9 +876,12 @@
 			>
 				{#if narrowedOptions.length > 0}
 					{#each narrowedOptions as option, i (i)}
-						{@const optionValue = typeof option === 'string' ? option : (option.value ?? '')}
-						{@const optionLabel =
-							typeof option === 'string' ? option : (option.label ?? optionValue)}
+						{const optionValue = $derived(
+							typeof option === 'string' ? option : (option.value ?? '')
+						)}
+						{const optionLabel = $derived(
+							typeof option === 'string' ? option : (option.label ?? optionValue)
+						)}
 						<option value={optionValue}>{optionLabel}</option>
 					{/each}
 				{:else}

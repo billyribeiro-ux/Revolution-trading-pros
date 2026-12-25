@@ -100,7 +100,6 @@
 	// timer is cleared on destroy so a navigate-away mid-typing can't fire a
 	// store update on a destroyed component.
 	onMount(() => {
-
 		const init = async () => {
 			initError = '';
 			const query = page.url.searchParams;
@@ -188,15 +187,44 @@
 
 	function syncDirectoryUrl() {
 		const url = new URL(page.url.href);
-		for (const key of ['segment','tag','search','status','product_id','plan_id','date_from','date_to','spending_tier','sort_by','sort_dir','page','per_page'] as const) {
+		for (const key of [
+			'segment',
+			'tag',
+			'search',
+			'status',
+			'product_id',
+			'plan_id',
+			'date_from',
+			'date_to',
+			'spending_tier',
+			'sort_by',
+			'sort_dir',
+			'page',
+			'per_page'
+		] as const) {
 			const value = membersStore.state.filters[key];
-			if (value === undefined || value === '') url.searchParams.delete(key); else url.searchParams.set(key, String(value));
+			if (value === undefined || value === '') url.searchParams.delete(key);
+			else url.searchParams.set(key, String(value));
 		}
 		void goto(url, { shallow: true, replace: true, state: page.state });
 	}
-	async function setDirectoryFilters(filters: Partial<MemberFilters>) { selectedMembers.clear(); await membersStore.setFilters(filters); syncDirectoryUrl(); }
-	async function directoryPage(pageNumber: number) { selectedMembers.clear(); await membersStore.goToPage(pageNumber); syncDirectoryUrl(); }
-	async function loadPlanCatalog(pageNumber = 1) { await membersStore.loadServices({ search: planSearch, page: pageNumber, selected_id: serviceFilter || undefined }); }
+	async function setDirectoryFilters(filters: Partial<MemberFilters>) {
+		selectedMembers.clear();
+		await membersStore.setFilters(filters);
+		syncDirectoryUrl();
+	}
+	async function directoryPage(pageNumber: number) {
+		selectedMembers.clear();
+		await membersStore.goToPage(pageNumber);
+		syncDirectoryUrl();
+	}
+	async function loadPlanCatalog(pageNumber = 1) {
+		await membersStore.loadServices({
+			search: planSearch,
+			page: pageNumber,
+			selected_id: serviceFilter || undefined
+		});
+	}
 
 	// Handlers
 	async function handleSearch() {
@@ -219,7 +247,11 @@
 	}
 
 	async function handleRefresh() {
-		await Promise.all([membersStore.loadMembers(), membersStore.loadStats(), membersStore.loadServices({ selected_id: serviceFilter || undefined })]);
+		await Promise.all([
+			membersStore.loadMembers(),
+			membersStore.loadStats(),
+			membersStore.loadServices({ selected_id: serviceFilter || undefined })
+		]);
 	}
 
 	function toggleMemberSelection(id: number) {
@@ -267,7 +299,10 @@
 		if (exporting) return;
 		exporting = true;
 		try {
-			const blob = await membersApi.exportMembers({ ...membersStore.state.filters, status: statusFilter ? statusFilter as MemberFilters['status'] : undefined });
+			const blob = await membersApi.exportMembers({
+				...membersStore.state.filters,
+				status: statusFilter ? (statusFilter as MemberFilters['status']) : undefined
+			});
 			const url = URL.createObjectURL(blob);
 			const a = document.createElement('a');
 			a.href = url;
@@ -400,7 +435,7 @@
 			const blob = await membersApi.exportMembersAdvanced({
 				...membersStore.state.filters,
 				format,
-				status: statusFilter ? statusFilter as MemberFilters['status'] : undefined
+				status: statusFilter ? (statusFilter as MemberFilters['status']) : undefined
 			});
 			const url = URL.createObjectURL(blob);
 			const a = document.createElement('a');
@@ -542,11 +577,27 @@
 
 		<!-- Statistics failures are independent of member-list and catalog failures. -->
 		<div class="stats-slot" aria-busy={membersStore.state.statsLoading}>
-			{#if membersStore.state.statsLoading}<p role="status">Loading member statistics…</p>
-			{:else if membersStore.state.statsError}<div role="alert"><p>{membersStore.state.statsError}</p><button onclick={() => void membersStore.loadStats()}>Retry member statistics</button></div>
-			{:else if stats}<StatsGrid {stats} {formatCurrency} onRecoverChurned={() => goto('/admin/members/churned')} />{/if}
+			{#if membersStore.state.statsLoading}
+				<p role="status">Loading member statistics…</p>
+			{:else if membersStore.state.statsError}
+				<div role="alert">
+					<p>{membersStore.state.statsError}</p>
+					<button onclick={() => void membersStore.loadStats()}>Retry member statistics</button>
+				</div>
+			{:else if stats}
+				<StatsGrid
+					{stats}
+					{formatCurrency}
+					onRecoverChurned={() => goto('/admin/members/churned')}
+				/>
+			{/if}
 		</div>
-		{#if stats}<TopServicesSection services={stats.top_services} onSelectService={(id) => goto(`/admin/members/service/${id}`)} />{/if}
+		{#if stats}
+			<TopServicesSection
+				services={stats.top_services}
+				onSelectService={(id) => goto(`/admin/members/service/${id}`)}
+			/>
+		{/if}
 
 		<!-- Toolbar -->
 		<div class="toolbar">
@@ -609,8 +660,17 @@
 
 				<div class="filter-group">
 					<label for="service-filter">Service (membership plan)</label>
-					<input aria-label="Search membership plans" type="search" bind:value={planSearch} placeholder="Search plans" onchange={() => void loadPlanCatalog()} />
-					{#if servicesError}<p role="alert">{servicesError}</p><button onclick={() => void loadPlanCatalog()}>Retry membership plans</button>{/if}
+					<input
+						aria-label="Search membership plans"
+						type="search"
+						bind:value={planSearch}
+						placeholder="Search plans"
+						onchange={() => void loadPlanCatalog()}
+					/>
+					{#if servicesError}
+						<p role="alert">{servicesError}</p>
+						<button onclick={() => void loadPlanCatalog()}>Retry membership plans</button>
+					{/if}
 					{#if servicesLoading}<p role="status">Loading membership plans…</p>{/if}
 					<select
 						id="service-filter"
@@ -619,10 +679,30 @@
 					>
 						<option value="">All Services</option>
 						{#each services as service (service.id)}
-							<option value={service.id}>{service.name}{service.is_active === false ? ' (inactive)' : ''}</option>
+							<option value={service.id}>
+								{service.name}{service.is_active === false ? ' (inactive)' : ''}
+							</option>
 						{/each}
 					</select>
-					{#if servicesPagination}<div><button disabled={servicesLoading || servicesPagination.current_page <= 1} onclick={() => void loadPlanCatalog(servicesPagination.current_page - 1)}>Previous plans</button><span> Plan page {servicesPagination.current_page} of {servicesPagination.last_page} </span><button disabled={servicesLoading || servicesPagination.current_page >= servicesPagination.last_page} onclick={() => void loadPlanCatalog(servicesPagination.current_page + 1)}>Next plans</button></div>{/if}
+					{#if servicesPagination}
+						<div>
+							<button
+								disabled={servicesLoading || servicesPagination.current_page <= 1}
+								onclick={() => void loadPlanCatalog(servicesPagination.current_page - 1)}
+							>
+								Previous plans
+							</button><span>
+								Plan page {servicesPagination.current_page} of {servicesPagination.last_page}
+							</span><button
+								disabled={
+									servicesLoading || servicesPagination.current_page >= servicesPagination.last_page
+								}
+								onclick={() => void loadPlanCatalog(servicesPagination.current_page + 1)}
+							>
+								Next plans
+							</button>
+						</div>
+					{/if}
 				</div>
 
 				<div class="filter-group">
@@ -803,7 +883,12 @@
 		onEdit={openEditMember}
 		onEmail={(member) => {
 			let id: number;
-			try { id = memberNumericIdentity(member.id); } catch (cause) { toastStore.error(cause instanceof Error ? cause.message : 'Unsupported member identity'); return; }
+			try {
+				id = memberNumericIdentity(member.id);
+			} catch (cause) {
+				toastStore.error(cause instanceof Error ? cause.message : 'Unsupported member identity');
+				return;
+			}
 			selectedMembers.clear();
 			selectedMembers.add(id);
 			showDetailDrawer = false;
@@ -840,7 +925,7 @@
 		isOpen={showDeleteModal}
 		title="Delete Member"
 		message="Are you sure you want to delete {selectedMemberForDelete.name ||
-			selectedMemberForDelete.email}? This action cannot be undone and will remove all associated data including subscriptions, orders, and activity history."
+		selectedMemberForDelete.email}? This action cannot be undone and will remove all associated data including subscriptions, orders, and activity history."
 		confirmLabel="Delete Member"
 		variant="danger"
 		isLoading={isDeleting}
@@ -890,7 +975,9 @@
 	}
 
 	/* Toolbar */
-	.stats-slot { min-height: 10rem; }
+	.stats-slot {
+		min-height: 10rem;
+	}
 
 	.toolbar {
 		display: flex;

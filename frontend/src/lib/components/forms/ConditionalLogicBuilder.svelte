@@ -263,7 +263,8 @@
 								updateRule(index, {
 									field: (e.currentTarget as HTMLSelectElement).value,
 									value: ''
-								})}
+								})
+							}
 							class="rule-select field-select"
 						>
 							{#each getAvailableFields() as field (field.name)}
@@ -278,7 +279,8 @@
 								updateRule(index, {
 									operator: (e.currentTarget as HTMLSelectElement)
 										.value as ConditionalRule['operator']
-								})}
+								})
+							}
 							class="rule-select operator-select"
 						>
 							{#each getOperatorsForField(rule.field) as op (op.value)}
@@ -288,12 +290,13 @@
 
 						<!-- Value Input -->
 						{#if operatorNeedsValue(rule.operator)}
-							{@const fieldOptions = getFieldOptions(rule.field)}
+							{const fieldOptions = $derived(getFieldOptions(rule.field))}
 							{#if fieldOptions.length > 0}
 								<select
 									value={rule.value}
 									onchange={(e: Event) =>
-										updateRule(index, { value: (e.currentTarget as HTMLSelectElement).value })}
+										updateRule(index, { value: (e.currentTarget as HTMLSelectElement).value })
+									}
 									class="rule-select value-select"
 								>
 									<option value="">Select value...</option>
@@ -306,7 +309,8 @@
 									type="text"
 									value={rule.value}
 									oninput={(e: Event) =>
-										updateRule(index, { value: (e.currentTarget as HTMLInputElement).value })}
+										updateRule(index, { value: (e.currentTarget as HTMLInputElement).value })
+									}
 									placeholder="Enter value..."
 									class="rule-input value-input"
 								/>

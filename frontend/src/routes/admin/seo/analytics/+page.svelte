@@ -156,7 +156,8 @@
 	{:else}
 		<div class="date-range-picker">
 			<IconCalendar size={20} />
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="date-start"
 				name="date-start"
 				type="date"
@@ -164,7 +165,8 @@
 				onchange={loadData}
 			/>
 			<span>to</span>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="date-end"
 				name="date-end"
 				type="date"
@@ -179,7 +181,9 @@
 					<div class="metric-label">Total Impressions</div>
 					<div class="metric-value">{formatNumber(stats.total_impressions || 0)}</div>
 					{#if comparison?.change?.impressions}
-						{const ImpressionsIcon = getTrendIcon(comparison.change.impressions.direction)}
+						{const ImpressionsIcon = $derived(
+							getTrendIcon(comparison.change.impressions.direction)
+						)}
 						<div class={['metric-change', getTrendClass(comparison.change.impressions.direction)]}>
 							<ImpressionsIcon size={16} />
 							{Math.abs(comparison.change.impressions.percentage)}%
@@ -191,7 +195,7 @@
 					<div class="metric-label">Total Clicks</div>
 					<div class="metric-value">{formatNumber(stats.total_clicks || 0)}</div>
 					{#if comparison?.change?.clicks}
-						{const ClicksIcon = getTrendIcon(comparison.change.clicks.direction)}
+						{const ClicksIcon = $derived(getTrendIcon(comparison.change.clicks.direction))}
 						<div class={['metric-change', getTrendClass(comparison.change.clicks.direction)]}>
 							<ClicksIcon size={16} />
 							{Math.abs(comparison.change.clicks.percentage)}%
@@ -203,7 +207,7 @@
 					<div class="metric-label">Average CTR</div>
 					<div class="metric-value">{((stats.avg_ctr ?? 0) * 100).toFixed(2)}%</div>
 					{#if comparison?.change?.ctr}
-						{const CtrIcon = getTrendIcon(comparison.change.ctr.direction)}
+						{const CtrIcon = $derived(getTrendIcon(comparison.change.ctr.direction))}
 						<div class={['metric-change', getTrendClass(comparison.change.ctr.direction)]}>
 							<CtrIcon size={16} />
 							{Math.abs(comparison.change.ctr.percentage)}%
@@ -215,7 +219,7 @@
 					<div class="metric-label">Average Position</div>
 					<div class="metric-value">{stats.avg_position ? stats.avg_position.toFixed(1) : '—'}</div>
 					{#if comparison?.change?.position}
-						{const PositionIcon = getTrendIcon(comparison.change.position.direction)}
+						{const PositionIcon = $derived(getTrendIcon(comparison.change.position.direction))}
 						<div class={['metric-change', getTrendClass(comparison.change.position.direction)]}>
 							<PositionIcon size={16} />
 							{Math.abs(comparison.change.position.percentage)}%

@@ -67,8 +67,8 @@
 {:else}
 	<div class={['pricing-selector', { compact }]}>
 		{#each sortedPlans as plan (plan.id)}
-			{const isSelected = selectedPlanId === plan.id}
-			{const monthlyEquiv = getMonthlyEquivalent(plan)}
+			{const isSelected = $derived(selectedPlanId === plan.id)}
+			{const monthlyEquiv = $derived(getMonthlyEquivalent(plan))}
 
 			<button
 				type="button"
@@ -98,9 +98,7 @@
 					</div>
 
 					{#if plan.billing_cycle !== 'monthly' && !compact}
-						<div class="monthly-equivalent">
-							{formatPlanPrice(monthlyEquiv)}/mo equivalent
-						</div>
+						<div class="monthly-equivalent">{formatPlanPrice(monthlyEquiv)}/mo equivalent</div>
 					{/if}
 
 					{#if plan.description && !compact}

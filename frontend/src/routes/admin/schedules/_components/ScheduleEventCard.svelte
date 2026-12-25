@@ -39,7 +39,7 @@
 </script>
 
 {#if props.variant === 'weekly'}
-	{const { event, selected, conflict, formatTime } = props}
+	{const { event, selected, conflict, formatTime } = $derived(props)}
 	<div class={['event-card', { inactive: !event.is_active, selected, conflict }]}>
 		<div class="event-checkbox">
 			<!-- FIX-2026-04-26 (P3-1): unique id+name per event so a11y label
@@ -108,7 +108,7 @@
 		</div>
 	</div>
 {:else}
-	{const { event, formatTime } = props}
+	{const { event, formatTime } = $derived(props)}
 	<div class={['event-card', { inactive: !event.is_active }]}>
 		<div class="event-content">
 			<div class="event-time">

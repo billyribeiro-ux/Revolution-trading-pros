@@ -32,7 +32,8 @@
 	<h2>SEO Settings</h2>
 	<div class="form-group full-width">
 		<label for="meta_title">Meta Title</label>
-		<input autocomplete="off"
+		<input
+			autocomplete="off"
 			type="text"
 			id="meta_title"
 			name="meta_title"
@@ -46,7 +47,8 @@
 			id="meta_description"
 			rows="3"
 			bind:value={indicator.meta_description}
-			placeholder="Description for search engines"></textarea>
+			placeholder="Description for search engines"
+		></textarea>
 	</div>
 </div>
 

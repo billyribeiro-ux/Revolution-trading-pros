@@ -138,7 +138,8 @@ ${'</'}script>`);
 		<div class="usage-instructions">
 			{#if embedType === 'iframe'}
 				<p>
-					<strong>How to use:</strong> Paste this code into your HTML where you want the form to appear.
+					<strong>How to use:</strong> Paste this code into your HTML where you want the form to
+					appear.
 				</p>
 				<ul>
 					<li>Responsive and works on all devices</li>
@@ -147,8 +148,8 @@ ${'</'}script>`);
 				</ul>
 			{:else if embedType === 'script'}
 				<p>
-					<strong>How to use:</strong> Paste this code into your HTML. The script will automatically create
-					an iframe.
+					<strong>How to use:</strong> Paste this code into your HTML. The script will automatically
+					create an iframe.
 				</p>
 				<ul>
 					<li>More control over placement</li>
@@ -184,23 +185,29 @@ ${'</'}script>`);
 		<div class="url-row">
 			<span class="url-label">Embed URL:</span>
 			<code class="url-value">{embedUrl}</code>
-			<button class="copy-btn-small" onclick={() => copyToClipboard(embedUrl, 'URL')}
-				aria-label="Copy embed URL"><IconCopy size={14} aria-hidden="true" /></button
+			<button
+				class="copy-btn-small"
+				onclick={() => copyToClipboard(embedUrl, 'URL')}
+				aria-label="Copy embed URL"
 			>
+				<IconCopy size={14} aria-hidden="true" />
+			</button>
 		</div>
 		<div class="url-row">
 			<span class="url-label">Direct URL:</span>
 			<code class="url-value">{directUrl}</code>
-			<button class="copy-btn-small" onclick={() => copyToClipboard(directUrl, 'URL')}
-				aria-label="Copy direct URL"><IconCopy size={14} aria-hidden="true" /></button
+			<button
+				class="copy-btn-small"
+				onclick={() => copyToClipboard(directUrl, 'URL')}
+				aria-label="Copy direct URL"
 			>
+				<IconCopy size={14} aria-hidden="true" />
+			</button>
 		</div>
 	</div>
 
 	{#if copiedMessage}
-		<div class="copy-notification">
-			<IconCheck size={16} aria-hidden="true" /> {copiedMessage}
-		</div>
+		<div class="copy-notification"><IconCheck size={16} aria-hidden="true" /> {copiedMessage}</div>
 	{/if}
 </div>
 

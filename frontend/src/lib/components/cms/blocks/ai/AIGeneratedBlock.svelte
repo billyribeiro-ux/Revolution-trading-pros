@@ -94,18 +94,23 @@
 		<div class="ai-input-section">
 			<label class="prompt-label">
 				<span>Prompt</span>
-				<textarea name="prompt" id="aigeneratedblock-prompt"
+				<textarea
+					name="prompt"
+					id="aigeneratedblock-prompt"
 					placeholder="Describe what content you want the AI to generate..."
 					value={prompt}
 					oninput={(e) => updateContent({ aiPrompt: (e.target as HTMLTextAreaElement).value })}
 					aria-label="AI prompt"
-					rows="3"></textarea>
+					rows="3"
+				></textarea>
 			</label>
 
 			<div class="ai-controls">
 				<label class="model-select">
 					<span>Model:</span>
-					<select name="model" id="aigeneratedblock-model"
+					<select
+						name="model"
+						id="aigeneratedblock-model"
 						value={model}
 						onchange={(e) => updateContent({ aiModel: (e.target as HTMLSelectElement).value })}
 					>

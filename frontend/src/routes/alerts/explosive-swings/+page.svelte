@@ -152,11 +152,10 @@
 				</h1>
 
 				<p data-gsap class="hero__lede">
-					Stop staring at the 1-minute chart. Get high-precision <strong
-						>multi-day swing alerts</strong
-					>
-					backed by Dark Pool data. Designed for traders who want financial freedom, not another 9-to-5
-					job.
+					Stop staring at the 1-minute chart. Get high-precision
+					<strong>multi-day swing alerts</strong>
+					backed by Dark Pool data. Designed for traders who want financial freedom, not another
+					9-to-5 job.
 				</p>
 
 				<div data-gsap class="hero__cta-row">
@@ -168,13 +167,14 @@
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
-							><path
+						>
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M13 7l5 5m0 0l-5 5m5-5H6"
-							/></svg
-						>
+							/>
+						</svg>
 					</a>
 					<a href="#methodology" class="hero__cta-secondary">See The Strategy</a>
 				</div>
@@ -187,13 +187,14 @@
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
-							><path
+						>
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-							/></svg
-						>
+							/>
+						</svg>
 						<span>Precise Entries &amp; Exits</span>
 					</div>
 					<div class="hero__trust-item">
@@ -203,13 +204,14 @@
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
-							><path
+						>
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-							/></svg
-						>
+							/>
+						</svg>
 						<span>3-7 Day Hold Time</span>
 					</div>
 					<div class="hero__trust-item">
@@ -245,13 +247,14 @@
 									fill="none"
 									stroke="currentColor"
 									viewBox="0 0 24 24"
-									><path
+								>
+									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										stroke-width="2"
 										d="M13 10V3L4 14h7v7l9-11h-7z"
-									/></svg
-								>
+									/>
+								</svg>
 							</div>
 							<div>
 								<div class="hero__preview-name">Explosive Swings</div>
@@ -308,9 +311,7 @@
 				</div>
 				<div class="stat-strip__item">
 					<dt class="stat-strip__label">Avg Hold Time</dt>
-					<dd class="stat-strip__value">
-						3-7<span class="stat-strip__unit">days</span>
-					</dd>
+					<dd class="stat-strip__value">3-7<span class="stat-strip__unit">days</span></dd>
 				</div>
 				<div class="stat-strip__item">
 					<dt class="stat-strip__label">Risk/Reward</dt>
@@ -366,13 +367,14 @@
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
-								><path
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M5 13l4 4L19 7"
-								/></svg
-							>
+								/>
+							</svg>
 							Check charts once or twice a day
 						</li>
 						<li>
@@ -382,13 +384,14 @@
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
-								><path
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M5 13l4 4L19 7"
-								/></svg
-							>
+								/>
+							</svg>
 							Calm, calculated decisions based on data
 						</li>
 						<li>
@@ -398,13 +401,14 @@
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
-								><path
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M5 13l4 4L19 7"
-								/></svg
-							>
+								/>
+							</svg>
 							Catch the meat of the move (20% to 100%+)
 						</li>
 						<li>
@@ -414,13 +418,14 @@
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
-								><path
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M5 13l4 4L19 7"
-								/></svg
-							>
+								/>
+							</svg>
 							Keep your day job and compounding wealth
 						</li>
 						<li>
@@ -430,13 +435,14 @@
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
-								><path
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M5 13l4 4L19 7"
-								/></svg
-							>
+								/>
+							</svg>
 							Generous entry windows (no rush)
 						</li>
 					</ul>
@@ -464,37 +470,38 @@
 					<article data-gsap class={['method-card', `method-card--${step.variant}`]}>
 						<div class="method-card__icon">
 							{#if step.variant === 'emerald'}
-								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-									><path
+								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										stroke-width="2"
 										d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-									/></svg
-								>
+									/>
+								</svg>
 							{:else if step.variant === 'blue'}
-								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-									><path
+								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										stroke-width="2"
 										d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-									/><path
+									/>
+									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										stroke-width="2"
 										d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-									/></svg
-								>
+									/>
+								</svg>
 							{:else}
-								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-									><path
+								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										stroke-width="2"
 										d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-									/></svg
-								>
+									/>
+								</svg>
 							{/if}
 						</div>
 						<h3 class="method-card__title">{step.title}</h3>
@@ -675,13 +682,14 @@
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
-								><path
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M19 9l-7 7-7-7"
-								/></svg
-							>
+								/>
+							</svg>
 						</button>
 						{#if openFaq === i}
 							<div

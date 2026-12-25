@@ -420,21 +420,27 @@
 									</button>
 								</div>
 								<div class="gallery-item-meta">
-									<input name="alt" id="galleryblock-alt"
+									<input
+										name="alt"
+										id="galleryblock-alt"
 										type="text"
 										class="gallery-alt-input"
 										placeholder="Alt text (accessibility)"
 										value={image.alt}
 										oninput={(e) => updateImageAlt(index, (e.target as HTMLInputElement).value)}
 									/>
-									<input name="caption" id="galleryblock-caption"
+									<input
+										name="caption"
+										id="galleryblock-caption"
 										type="text"
 										class="gallery-caption-input"
 										placeholder="Caption (visible)"
 										value={image.caption}
 										oninput={(e) => updateImageCaption(index, (e.target as HTMLInputElement).value)}
 									/>
-									<input name="url" id="galleryblock-url"
+									<input
+										name="url"
+										id="galleryblock-url"
 										type="url"
 										class="gallery-url-input"
 										placeholder="Image URL"
@@ -528,9 +534,7 @@
 						{/each}
 					</div>
 				{/if}
-				<div class="carousel-counter" aria-live="polite">
-					{carouselIndex + 1} / {images.length}
-				</div>
+				<div class="carousel-counter" aria-live="polite">{carouselIndex + 1} / {images.length}</div>
 			</div>
 		{/if}
 	{:else}
@@ -576,19 +580,25 @@
 							<IconX size={16} />
 						</button>
 					</div>
-					<input name="newImageUrl" id="galleryblock-newImageUrl"
+					<input
+						name="newImageUrl"
+						id="galleryblock-newImageUrl"
 						type="url"
 						class="add-form-input"
 						placeholder="Image URL (https://...)"
 						bind:value={newImageUrl}
 					/>
-					<input name="newImageAlt" id="galleryblock-newImageAlt"
+					<input
+						name="newImageAlt"
+						id="galleryblock-newImageAlt"
 						type="text"
 						class="add-form-input"
 						placeholder="Alt text for accessibility"
 						bind:value={newImageAlt}
 					/>
-					<input name="newImageCaption" id="galleryblock-newImageCaption"
+					<input
+						name="newImageCaption"
+						id="galleryblock-newImageCaption"
 						type="text"
 						class="add-form-input"
 						placeholder="Caption (optional, visible below image)"
@@ -615,7 +625,8 @@
 			<div class="gallery-settings">
 				<div class="setting-group">
 					<label class="setting-label" for="layout-{props.blockId}">Layout</label>
-					<select name="layout"
+					<select
+						name="layout"
 						id="layout-{props.blockId}"
 						class="setting-select"
 						value={layout}
@@ -629,7 +640,8 @@
 				{#if layout !== 'carousel'}
 					<div class="setting-group">
 						<label class="setting-label" for="columns-{props.blockId}">Columns</label>
-						<select name="columns"
+						<select
+							name="columns"
 							id="columns-{props.blockId}"
 							class="setting-select"
 							value={columns}
@@ -642,7 +654,8 @@
 					</div>
 					<div class="setting-group">
 						<label class="setting-label" for="gap-{props.blockId}">Gap</label>
-						<select name="gap"
+						<select
+							name="gap"
 							id="gap-{props.blockId}"
 							class="setting-select"
 							value={gap}

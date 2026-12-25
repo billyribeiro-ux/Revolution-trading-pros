@@ -407,8 +407,8 @@
 						All
 					</button>
 					{#each allCategories as cat (cat)}
-						{@const config = CATEGORY_CONFIG[cat] || CATEGORY_CONFIG.custom}
-						{@const Icon = config.icon}
+						{const config = $derived(CATEGORY_CONFIG[cat] || CATEGORY_CONFIG.custom)}
+						{const Icon = $derived(config.icon)}
 						<button
 							type="button"
 							class={['category-tab', { active: selectedCategory === cat }]}
@@ -454,8 +454,8 @@
 
 					<!-- Presets by Category -->
 					{#each filteredCategories as category (category.category)}
-						{@const config = CATEGORY_CONFIG[category.category] || CATEGORY_CONFIG.custom}
-						{@const Icon = config.icon}
+						{const config = $derived(CATEGORY_CONFIG[category.category] || CATEGORY_CONFIG.custom)}
+						{const Icon = $derived(config.icon)}
 						<div class="category-section" transition:fly={{ y: -10, duration: 200 }}>
 							<div class="category-header" style:--cat-color={config.color}>
 								<span class="category-dot"></span>
@@ -621,7 +621,8 @@
 						name="preset_description"
 						bind:value={savePresetDescription}
 						placeholder="Describe what this preset is for..."
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 
 				<div class="form-field">
@@ -673,7 +674,8 @@
 		max-height: 80vh;
 		background: var(--bg-elevated, #161b22);
 		border-radius: 16px;
-		box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25),
+		box-shadow:
+			0 25px 50px -12px rgba(0, 0, 0, 0.25),
 			0 0 0 1px rgba(0, 0, 0, 0.05);
 		display: flex;
 		flex-direction: column;
@@ -788,7 +790,6 @@
 
 	.save-preset-btn:hover {
 		background: var(--primary-500, #e6b800);
-		
 	}
 
 	/* Category Tabs */
@@ -977,7 +978,6 @@
 
 	.preset-card:hover {
 		border-color: var(--primary-500, #e6b800);
-		
 	}
 
 	.preset-card.is-default {

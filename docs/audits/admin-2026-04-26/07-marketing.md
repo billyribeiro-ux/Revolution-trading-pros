@@ -183,11 +183,8 @@ Same pattern in [`admin/popups/[id]/edit/+page.svelte:46`](../../../frontend/src
 [`admin/popups/new/+page.svelte:578-583`](../../../frontend/src/routes/admin/popups/new/+page.svelte#L578)
 
 ```svelte
-<div
-    class="preview-popup-content"
-    style="color: {formData.design?.textColor || '#4b5563'}"
->
-    {@html formData.content}
+<div class="preview-popup-content" style="color: {formData.design?.textColor || '#4b5563'}">
+	{@html formData.content}
 </div>
 ```
 
@@ -444,9 +441,7 @@ Cloudflare Pages preview domain hardcoded in what looks to be sample/seed data. 
 [`admin/forms/entries/+page.svelte:154-156`](../../../frontend/src/routes/admin/forms/entries/+page.svelte#L154)
 
 ```svelte
-<td class="max-w-xs truncate text-gray-600">
-    {JSON.stringify(entry.data).substring(0, 100)}...
-</td>
+<td class="max-w-xs truncate text-gray-600">{JSON.stringify(entry.data).substring(0, 100)}...</td>
 ```
 
 If the form collects PII (`email`, `phone`), this puts it in plain view of anyone with admin access. Acceptable for an admin tool, but two hygiene fixes:

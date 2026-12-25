@@ -121,7 +121,8 @@
 				contenteditable="true"
 				class="cta-description"
 				oninput={(e) =>
-					updateContent({ ctaDescription: (e.target as HTMLElement).textContent || '' })}
+					updateContent({ ctaDescription: (e.target as HTMLElement).textContent || '' })
+				}
 				onpaste={handlePaste}
 			>
 				{ctaDescription}
@@ -174,7 +175,9 @@
 				<div class="settings-row">
 					<label class="setting-field">
 						<span>Text:</span>
-						<input name="text" id="ctablock-text"
+						<input
+							name="text"
+							id="ctablock-text"
 							type="text"
 							placeholder="Button text"
 							value={ctaPrimaryButton.text}
@@ -183,7 +186,9 @@
 					</label>
 					<label class="setting-field">
 						<span>URL:</span>
-						<input name="url" id="ctablock-url"
+						<input
+							name="url"
+							id="ctablock-url"
 							type="url"
 							placeholder="https://..."
 							value={ctaPrimaryButton.url}
@@ -198,7 +203,9 @@
 				<div class="settings-row">
 					<label class="setting-field">
 						<span>Text:</span>
-						<input name="leave_empty_to_hide" id="ctablock-leave_empty_to_hide"
+						<input
+							name="leave_empty_to_hide"
+							id="ctablock-leave_empty_to_hide"
 							type="text"
 							placeholder="Leave empty to hide"
 							value={ctaSecondaryButton?.text || ''}
@@ -207,7 +214,9 @@
 					</label>
 					<label class="setting-field">
 						<span>URL:</span>
-						<input name="https_" id="ctablock-https_"
+						<input
+							name="https_"
+							id="ctablock-https_"
 							type="url"
 							placeholder="https://..."
 							value={ctaSecondaryButton?.url || ''}
@@ -222,10 +231,13 @@
 				<div class="settings-row">
 					<label class="setting-field">
 						<span>Alignment:</span>
-						<select name="alignment" id="ctablock-alignment"
+						<select
+							name="alignment"
+							id="ctablock-alignment"
 							value={alignment}
 							onchange={(e) =>
-								updateSettings({ alignment: (e.target as HTMLSelectElement).value as Alignment })}
+								updateSettings({ alignment: (e.target as HTMLSelectElement).value as Alignment })
+							}
 						>
 							<option value="left">Left</option>
 							<option value="center">Center</option>
@@ -235,19 +247,25 @@
 
 					<label class="setting-field">
 						<span>Background:</span>
-						<input name="backgroundColor" id="ctablock-backgroundColor"
+						<input
+							name="backgroundColor"
+							id="ctablock-backgroundColor"
 							type="color"
 							value={backgroundColor}
 							oninput={(e) =>
-								updateSettings({ backgroundColor: (e.target as HTMLInputElement).value })}
+								updateSettings({ backgroundColor: (e.target as HTMLInputElement).value })
+							}
 							class="color-picker"
 						/>
-						<input name="backgroundColor" id="ctablock-backgroundColor"
+						<input
+							name="backgroundColor"
+							id="ctablock-backgroundColor"
 							type="text"
 							value={backgroundColor}
 							placeholder="#3b82f6"
 							oninput={(e) =>
-								updateSettings({ backgroundColor: (e.target as HTMLInputElement).value })}
+								updateSettings({ backgroundColor: (e.target as HTMLInputElement).value })
+							}
 							class="color-input"
 						/>
 					</label>

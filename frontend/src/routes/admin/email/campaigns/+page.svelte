@@ -642,12 +642,13 @@
 		<p role="status">
 			{deliveryConfigured === false
 				? 'Broadcast delivery is not configured.'
-				: 'Broadcast configuration status is unavailable.'} Saved drafts remain available. {deliveryConfigurationError}
+				: 'Broadcast configuration status is unavailable.'}
+			Saved drafts remain available. {deliveryConfigurationError}
 			<a href="/admin/email/smtp">SMTP settings</a> ·
 			<a href="/admin/connections">Provider connections</a>
-			<button class="btn-secondary" onclick={loadDeliveryStatus}
-				>Refresh delivery configuration</button
-			>
+			<button class="btn-secondary" onclick={loadDeliveryStatus}>
+				Refresh delivery configuration
+			</button>
 		</p>
 	{/if}
 	<!-- Connection Check -->
@@ -664,9 +665,11 @@
 			<button class="btn-primary" onclick={loadCampaigns}>Try Again</button>
 		</div>
 	{:else}
-		{#if statsError}<p role="alert">
+		{#if statsError}
+			<p role="alert">
 				{statsError} <button class="btn-secondary" onclick={loadStats}>Retry statistics</button>
-			</p>{/if}
+			</p>
+		{/if}
 		<!-- Stats Overview -->
 		<div class="stats-grid">
 			<div class="stat-card">
@@ -769,15 +772,15 @@
 						<div class="meta-item">
 							<IconUsers size={16} />
 							<span>{getSegmentName(campaign.segment_id)}</span>
-							<span class="meta-count"
-								>({formatNumber(campaign.total_recipients)} submitted recipients)</span
-							>
+							<span class="meta-count">
+								({formatNumber(campaign.total_recipients)} submitted recipients)
+							</span>
 						</div>
 						{#if campaign.status === 'draft' && campaign.planned_at}
 							<div class="meta-item">
-								<IconCalendar size={16} /><span
-									>Requested: {formatDate(campaign.planned_at)} · Draft not submitted</span
-								>
+								<IconCalendar size={16} /><span>
+									Requested: {formatDate(campaign.planned_at)} · Draft not submitted
+								</span>
 							</div>
 						{/if}
 						{#if campaign.scheduled_at}
@@ -827,45 +830,50 @@
 									<div class={['ab-variant', { winner: campaign.ab_test_config.winner === 'a' }]}>
 										<span class="variant-label">A:</span>
 										<span class="variant-subject">{campaign.subject}</span>
-										<span class="variant-rate"
-											>{formatCampaignRate(
-												campaign.ab_test_config.variant_a?.open_rate ?? null
-											)}</span
-										>
+										<span class="variant-rate">
+											{formatCampaignRate(campaign.ab_test_config.variant_a?.open_rate ?? null)}
+										</span>
 									</div>
 									<div class={['ab-variant', { winner: campaign.ab_test_config.winner === 'b' }]}>
 										<span class="variant-label">B:</span>
 										<span class="variant-subject">{campaign.ab_test_config.subject_b}</span>
-										<span class="variant-rate"
-											>{formatCampaignRate(
-												campaign.ab_test_config.variant_b?.open_rate ?? null
-											)}</span
-										>
+										<span class="variant-rate">
+											{formatCampaignRate(campaign.ab_test_config.variant_b?.open_rate ?? null)}
+										</span>
 									</div>
 								</div>
 							</div>
 						{/if}
 					{/if}
 
-					{#if campaign.last_error}<p role="status" class="campaign-error">
+					{#if campaign.last_error}
+						<p role="status" class="campaign-error">
 							{campaign.last_error}
-						</p>{/if}
+						</p>
+					{/if}
 					<div class="campaign-actions">
-						<button class="btn-secondary small" onclick={() => (testingCampaignId = campaign.id)}
-							>Test message</button
-						>
-						{#if ['draft', 'paused', 'failed'].includes(campaign.status)}<button
+						<button class="btn-secondary small" onclick={() => (testingCampaignId = campaign.id)}>
+							Test message
+						</button>
+						{#if ['draft', 'paused', 'failed'].includes(campaign.status)}
+							<button
 								class="btn-secondary small"
 								disabled={actionPending !== null}
-								onclick={() => openEdit(campaign)}><IconEdit size={16} />Edit</button
-							>{/if}
+								onclick={() => openEdit(campaign)}
+							>
+								<IconEdit size={16} />Edit
+							</button>
+						{/if}
 						{#if campaign.status === 'draft'}
-							{#if campaign.planned_at}<button
+							{#if campaign.planned_at}
+								<button
 									class="btn-secondary small"
 									disabled={actionPending !== null}
 									onclick={() => scheduleSaved(campaign)}
-									><IconCalendar size={16} />Schedule requested time</button
-								>{/if}
+								>
+									<IconCalendar size={16} />Schedule requested time
+								</button>
+							{/if}
 							<button class="btn-primary small" onclick={() => handleSendCampaign(campaign.id)}>
 								<IconSend size={16} />
 								Send Now
@@ -886,8 +894,9 @@
 								class="btn-secondary small"
 								disabled={actionPending !== null}
 								onclick={() => campaignAction(campaign.id, pauseCampaign, 'Future sends paused')}
-								>Pause future sends</button
 							>
+								Pause future sends
+							</button>
 							<button class="btn-secondary small" onclick={() => handleCancelCampaign(campaign.id)}>
 								<IconX size={16} />
 								Cancel
@@ -902,16 +911,19 @@
 									class="btn-primary small"
 									disabled={actionPending !== null}
 									onclick={() => campaignAction(campaign.id, resumeCampaign, 'Campaign submitted')}
-									>Resume</button
 								>
+									Resume
+								</button>
 								<button
 									class="btn-secondary small"
-									onclick={() => handleCancelCampaign(campaign.id)}>Cancel</button
+									onclick={() => handleCancelCampaign(campaign.id)}
 								>
+									Cancel
+								</button>
 							{/if}
-							<a class="btn-secondary small" href={`/admin/email/campaigns/${campaign.id}/report`}
-								><IconChartBar size={16} />View Report</a
-							>
+							<a class="btn-secondary small" href={`/admin/email/campaigns/${campaign.id}/report`}>
+								<IconChartBar size={16} />View Report
+							</a>
 							<button class="btn-secondary small" onclick={() => handleDuplicateCampaign(campaign)}>
 								<IconCopy size={16} />
 								Duplicate
@@ -941,8 +953,10 @@
 					onclick={() => {
 						currentPage--;
 						void loadCampaigns();
-					}}>Previous</button
+					}}
 				>
+					Previous
+				</button>
 				<span>Page {currentPage} of {totalPages} · {total} campaigns</span>
 				<button
 					class="btn-secondary"
@@ -950,8 +964,10 @@
 					onclick={() => {
 						currentPage++;
 						void loadCampaigns();
-					}}>Next</button
+					}}
 				>
+					Next
+				</button>
 			</nav>
 		{/if}
 	{/if}
@@ -959,10 +975,9 @@
 
 <!-- Create Campaign Modal -->
 {#if testingCampaignId !== null}
-	{#key testingCampaignId}<CampaignTestDialog
-			campaignId={testingCampaignId}
-			onclose={() => (testingCampaignId = null)}
-		/>{/key}
+	{#key testingCampaignId}
+		<CampaignTestDialog campaignId={testingCampaignId} onclose={() => (testingCampaignId = null)} />
+	{/key}
 {/if}
 
 {#if showCreateModal}
@@ -986,18 +1001,24 @@
 
 			<div class="modal-body">
 				{#if referenceIntentLoading}<p role="status">Loading requested campaign references…</p>{/if}
-				{#if referenceIntentError}<p role="alert">{referenceIntentError}</p>
-					<button class="btn-secondary" onclick={() => openNewFromReferences(referenceIntentQuery)}
-						>Retry selected references</button
-					>{/if}
-				{#if templatesError}<p role="alert">
+				{#if referenceIntentError}
+					<p role="alert">{referenceIntentError}</p>
+					<button class="btn-secondary" onclick={() => openNewFromReferences(referenceIntentQuery)}>
+						Retry selected references
+					</button>
+				{/if}
+				{#if templatesError}
+					<p role="alert">
 						{templatesError}
 						<button class="btn-secondary" onclick={loadTemplates}>Retry templates</button>
-					</p>{/if}
-				{#if segmentsError}<p role="alert">
+					</p>
+				{/if}
+				{#if segmentsError}
+					<p role="alert">
 						{segmentsError}
 						<button class="btn-secondary" onclick={loadSegments}>Retry segments</button>
-					</p>{/if}
+					</p>
+				{/if}
 				<div class="form-grid" inert={referenceIntentLoading || Boolean(referenceIntentError)}>
 					<div class="form-group full-width">
 						<label for="campaign-name">Campaign Name</label>
@@ -1057,9 +1078,9 @@
 								max="90"
 								bind:value={newCampaign.abTestSplit}
 							/>
-							<span class="split-label"
-								>{newCampaign.abTestSplit}% / {100 - newCampaign.abTestSplit}%</span
-							>
+							<span class="split-label">
+								{newCampaign.abTestSplit}% / {100 - newCampaign.abTestSplit}%
+							</span>
 						</div>
 					{/if}
 
@@ -1072,8 +1093,10 @@
 								onclick={() => {
 									segmentPage = 1;
 									void loadSegments();
-								}}>Search segments</button
+								}}
 							>
+								Search segments
+							</button>
 						</div>
 						<nav aria-label="Segment options pages">
 							<button
@@ -1082,15 +1105,19 @@
 								onclick={() => {
 									segmentPage--;
 									void loadSegments();
-								}}>Previous segments</button
-							><span>Page {segmentPage} of {segmentLastPage}</span><button
+								}}
+							>
+								Previous segments
+							</button><span>Page {segmentPage} of {segmentLastPage}</span><button
 								class="btn-secondary"
 								disabled={segmentsLoading || segmentPage >= segmentLastPage}
 								onclick={() => {
 									segmentPage++;
 									void loadSegments();
-								}}>Next segments</button
+								}}
 							>
+								Next segments
+							</button>
 						</nav>
 						<label for="campaign-segment">Target Segment</label>
 						<select
@@ -1103,9 +1130,9 @@
 						>
 							<option value="">All members with newsletter confirmation</option>
 							{#each segmentOptions as segment (segment.id)}
-								<option value={String(segment.id)}
-									>{segment.name} ({formatNumber(segment.count)})</option
-								>
+								<option value={String(segment.id)}>
+									{segment.name} ({formatNumber(segment.count)})
+								</option>
 							{/each}
 						</select>
 					</div>
@@ -1119,8 +1146,10 @@
 								onclick={() => {
 									templatePage = 1;
 									void loadTemplates();
-								}}>Search templates</button
+								}}
 							>
+								Search templates
+							</button>
 						</div>
 						<nav aria-label="Template options pages">
 							<button
@@ -1129,15 +1158,19 @@
 								onclick={() => {
 									templatePage--;
 									void loadTemplates();
-								}}>Previous templates</button
-							><span>Page {templatePage} of {templateLastPage}</span><button
+								}}
+							>
+								Previous templates
+							</button><span>Page {templatePage} of {templateLastPage}</span><button
 								class="btn-secondary"
 								disabled={templatesLoading || templatePage >= templateLastPage}
 								onclick={() => {
 									templatePage++;
 									void loadTemplates();
-								}}>Next templates</button
+								}}
 							>
+								Next templates
+							</button>
 						</nav>
 						<label for="campaign-template">Email Template</label>
 						<select
@@ -1165,11 +1198,11 @@
 							step="any"
 							bind:value={newCampaign.scheduledFor}
 						/>
-						<small
-							>{editingCampaign
+						<small>
+							{editingCampaign
 								? 'Saving changes does not submit. A paused campaign uses this time when resumed; clearing it allows Resume to submit for now.'
-								: 'Leave empty to save as draft'}</small
-						>
+								: 'Leave empty to save as draft'}
+						</small>
 					</div>
 				</div>
 			</div>
@@ -1179,11 +1212,13 @@
 				<button
 					class="btn-primary"
 					onclick={handleCreateCampaign}
-					disabled={creating ||
+					disabled={
+						creating ||
 						templatesLoading ||
 						segmentsLoading ||
 						referenceIntentLoading ||
-						Boolean(referenceIntentError)}
+						Boolean(referenceIntentError)
+					}
 				>
 					{#if editingCampaign}
 						<IconEdit size={18} />Save Changes

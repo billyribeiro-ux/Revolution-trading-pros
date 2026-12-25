@@ -18,7 +18,8 @@
 <div class="toolbar">
 	<div class="search-group">
 		<IconSearch size={18} />
-		<input autocomplete="off"
+		<input
+			autocomplete="off"
 			id="page-categorysearch"
 			name="page-categorysearch"
 			type="text"

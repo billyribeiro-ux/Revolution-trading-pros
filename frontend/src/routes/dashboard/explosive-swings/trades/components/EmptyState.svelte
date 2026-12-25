@@ -54,7 +54,7 @@
 	<h3 class="empty-title">{messages[filter].title}</h3>
 	<p class="empty-description">{messages[filter].description}</p>
 	{#if filter !== 'all' && onReset}
-		<button type="button" class="reset-btn" onclick={onReset}> View All Trades </button>
+		<button type="button" class="reset-btn" onclick={onReset}>View All Trades</button>
 	{/if}
 </div>
 

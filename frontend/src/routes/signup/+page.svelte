@@ -105,7 +105,7 @@
 			<form onsubmit={handleSignup} class="signup-form">
 				<!-- Name -->
 				<div class="form-field">
-					<label for="name" class="field-label"> Full Name </label>
+					<label for="name" class="field-label">Full Name</label>
 					<input
 						type="text"
 						id="name"
@@ -123,7 +123,7 @@
 
 				<!-- Email -->
 				<div class="form-field">
-					<label for="email" class="field-label"> Email Address </label>
+					<label for="email" class="field-label">Email Address</label>
 					<input
 						type="email"
 						id="email"
@@ -142,7 +142,7 @@
 
 				<!-- Password -->
 				<div class="form-field">
-					<label for="password" class="field-label"> Password </label>
+					<label for="password" class="field-label">Password</label>
 					<input
 						type="password"
 						id="password"
@@ -163,7 +163,7 @@
 
 				<!-- Confirm Password -->
 				<div class="form-field">
-					<label for="password_confirmation" class="field-label"> Confirm Password </label>
+					<label for="password_confirmation" class="field-label">Confirm Password</label>
 					<input
 						type="password"
 						id="password_confirmation"
@@ -238,7 +238,7 @@
 			<div class="signin-footer">
 				<p>
 					Already have an account?
-					<a href="/login" class="text-link text-link--strong"> Sign in </a>
+					<a href="/login" class="text-link text-link--strong">Sign in</a>
 				</p>
 			</div>
 		</div>

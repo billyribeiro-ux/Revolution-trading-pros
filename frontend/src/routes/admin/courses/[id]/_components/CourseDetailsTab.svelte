@@ -59,7 +59,8 @@
 		</div>
 		<div class="form-group full">
 			<label for="card_description">Card Description (short)</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="card_description"
 				name="card_description"
 				type="text"
@@ -77,7 +78,13 @@
 		</div>
 		<div class="form-group">
 			<label for="price">Price (cents)</label>
-			<input autocomplete="off" id="price" name="price" type="number" bind:value={course.price_cents} />
+			<input
+				autocomplete="off"
+				id="price"
+				name="price"
+				type="number"
+				bind:value={course.price_cents}
+			/>
 		</div>
 		<div class="form-group">
 			<label class="checkbox-label">
@@ -98,7 +105,8 @@
 	<div class="form-grid">
 		<div class="form-group">
 			<label for="instructor_name">Name</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="instructor_name"
 				name="instructor_name"
 				type="text"
@@ -107,7 +115,8 @@
 		</div>
 		<div class="form-group">
 			<label for="instructor_title">Title</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="instructor_title"
 				name="instructor_title"
 				type="text"
@@ -126,11 +135,18 @@
 	<div class="form-grid">
 		<div class="form-group full">
 			<label for="card_image">Card Image URL</label>
-			<input autocomplete="off" id="card_image" name="card_image" type="text" bind:value={course.card_image_url} />
+			<input
+				autocomplete="off"
+				id="card_image"
+				name="card_image"
+				type="text"
+				bind:value={course.card_image_url}
+			/>
 		</div>
 		<div class="form-group">
 			<label for="badge">Badge Text</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="badge"
 				name="badge"
 				type="text"

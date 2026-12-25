@@ -1101,9 +1101,6 @@ class EnterpriseApiClient {
 	// Real-time features
 	// ═══════════════════════════════════════════════════════════════════════════
 
-	// ICT 11+ Performance: WebSocket reconnection state (reserved for future use)
-	private _wsReconnectAttempts = 0;
-
 	private setupWebSocket(): void {
 		if (!this.token || this.wsConnection) return;
 
@@ -1129,7 +1126,6 @@ class EnterpriseApiClient {
 
 			this.wsConnection.onopen = () => {
 				// audit 2026-05-20: removed WS-onopen noise (auth-path; pattern from R5-E)
-				this._wsReconnectAttempts = 0;
 				this.authenticateWebSocket();
 			};
 

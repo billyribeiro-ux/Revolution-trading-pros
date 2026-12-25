@@ -942,7 +942,7 @@
 </script>
 
 {#snippet fileIcon(type: string, size: number)}
-	{@const Icon = getFileIcon(type)}
+	{const Icon = $derived(getFileIcon(type))}
 	<Icon {size} aria-hidden="true" />
 {/snippet}
 
@@ -1080,9 +1080,9 @@
 						<h3>No media files</h3>
 						<p>Upload files to get started</p>
 
-						<button class="btn-primary" onclick={() => (showUploadPanel = true)}
-							>Upload Files</button
-						>
+						<button class="btn-primary" onclick={() => (showUploadPanel = true)}>
+							Upload Files
+						</button>
 					</div>
 				{:else}
 					<div class={`media-${viewMode}`}>
@@ -1283,9 +1283,9 @@
 						{#if detailItem.dimensions}
 							<div class="detail-row">
 								<span class="detail-label">Dimensions</span>
-								<span class="detail-value"
-									>{detailItem.dimensions.width} × {detailItem.dimensions.height}</span
-								>
+								<span class="detail-value">
+									{detailItem.dimensions.width} × {detailItem.dimensions.height}
+								</span>
 							</div>
 						{/if}
 						<div class="detail-row">
@@ -1297,9 +1297,9 @@
 							<span class="detail-value">{formatDate(detailItem.created_at)}</span>
 						</div>
 						<div class="detail-row">
-							<span class="detail-label">Malware scan</span><span class="detail-value"
-								>{detailItem.scan_status ?? 'Unknown'}</span
-							>
+							<span class="detail-label">Malware scan</span><span class="detail-value">
+								{detailItem.scan_status ?? 'Unknown'}
+							</span>
 						</div>
 						<div class="detail-row">
 							<span class="detail-label">Status</span>
@@ -1343,7 +1343,8 @@
 							class="alt-input"
 							placeholder="Enter alt text for accessibility..."
 							value={detailItem.alt_text || ''}
-							onblur={(event) => void handleAltTextBlur(event)}></textarea>
+							onblur={(event) => void handleAltTextBlur(event)}
+						></textarea>
 					</div>
 
 					<!-- AI Analysis -->
@@ -1366,7 +1367,10 @@
 								</button>
 							</div>
 
-							{#if detailItem.custom_properties?.['ai_tags'] && Array.isArray(detailItem.custom_properties['ai_tags'])}
+							{#if
+								detailItem.custom_properties?.['ai_tags'] &&
+								Array.isArray(detailItem.custom_properties['ai_tags'])
+							}
 								<div class="ai-tags">
 									{#each detailItem.custom_properties['ai_tags'] as tag, ti (ti)}
 										<span class="tag">{String(tag)}</span>
@@ -1460,9 +1464,9 @@
 <ConfirmationModal
 	isOpen={showDeleteModal}
 	title="Delete File"
-	message={pendingDeleteItem
-		? `Delete "${pendingDeleteItem.filename}"? This cannot be undone.`
-		: ''}
+	message={
+		pendingDeleteItem ? `Delete "${pendingDeleteItem.filename}"? This cannot be undone.` : ''
+	}
 	confirmText="Delete"
 	variant="danger"
 	onConfirm={() => void confirmDelete()}

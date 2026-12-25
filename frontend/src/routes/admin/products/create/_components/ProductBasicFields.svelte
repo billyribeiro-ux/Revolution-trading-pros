@@ -19,7 +19,8 @@
 <!-- Name -->
 <div class={['form-group', { 'has-error': getFieldError('name') }]}>
 	<label for="name">Product Name *</label>
-	<input autocomplete="off"
+	<input
+		autocomplete="off"
 		id="name"
 		name="name"
 		type="text"
@@ -37,7 +38,8 @@
 	<label for="slug">URL Slug *</label>
 	<div class="slug-input">
 		<span class="slug-prefix">/products/</span>
-		<input autocomplete="off"
+		<input
+			autocomplete="off"
 			id="slug"
 			name="slug"
 			type="text"
@@ -57,7 +59,8 @@
 		id="description"
 		bind:value={formData.description}
 		placeholder="Brief description of the product..."
-		rows="3"></textarea>
+		rows="3"
+	></textarea>
 </div>
 
 <!-- Long Description -->
@@ -67,7 +70,8 @@
 		id="long_description"
 		bind:value={formData.long_description}
 		placeholder="Detailed description with features and benefits..."
-		rows="6"></textarea>
+		rows="6"
+	></textarea>
 </div>
 
 <!-- Thumbnail -->
@@ -76,7 +80,8 @@
 		<IconPhoto size={16} />
 		Thumbnail URL
 	</label>
-	<input autocomplete="off"
+	<input
+		autocomplete="off"
 		id="thumbnail"
 		name="thumbnail"
 		type="url"

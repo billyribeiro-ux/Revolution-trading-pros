@@ -43,9 +43,7 @@
 			<button class="modal-close" onclick={onClose}>&times;</button>
 		</div>
 		<div class="modal-body">
-			<p class="bulk-info">
-				Apply action to <strong>{selectedCount}</strong> selected resources:
-			</p>
+			<p class="bulk-info">Apply action to <strong>{selectedCount}</strong> selected resources:</p>
 
 			<div class="form-group">
 				<label for="bulk-action">Action</label>
@@ -230,7 +228,6 @@
 		transition: all 0.2s;
 	}
 
-
 	.btn-primary:disabled {
 		opacity: 0.6;
 		cursor: not-allowed;
@@ -239,7 +236,6 @@
 	.btn-primary.btn-danger {
 		background: var(--error-base, #da3633);
 	}
-
 
 	.btn-secondary {
 		display: flex;

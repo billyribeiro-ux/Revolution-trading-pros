@@ -219,11 +219,9 @@
 			<!-- Actions -->
 			<div class="toolbar-group toolbar-group--right">
 				{#if selectedComponent}
-					<button class="action-btn" onclick={copyPermalink} title="Copy permalink"> 🔗 </button>
+					<button class="action-btn" onclick={copyPermalink} title="Copy permalink">🔗</button>
 				{/if}
-				<span class="component-count">
-					{data.totalCount} components
-				</span>
+				<span class="component-count">{data.totalCount} components</span>
 			</div>
 		</header>
 

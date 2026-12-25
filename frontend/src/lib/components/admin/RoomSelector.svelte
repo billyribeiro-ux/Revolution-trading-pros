@@ -161,10 +161,11 @@
 						{/if}
 					</div>
 					<span class="group-title">Live Trading Rooms</span>
-					<span class="group-count"
-						>{liveTradingRooms.filter((r) => selectedRooms.includes(r.id))
-							.length}/{liveTradingRooms.length}</span
-					>
+					<span class="group-count">
+						{liveTradingRooms.filter((r) => selectedRooms.includes(r.id)).length}/{
+							liveTradingRooms.length
+						}
+					</span>
 				</button>
 				<div class="room-list">
 					{#each liveTradingRooms as room (room.id)}
@@ -183,8 +184,10 @@
 							<span
 								class="room-badge"
 								style:background-color={`${room.color}20`}
-								style:color={room.color}>{room.shortName}</span
+								style:color={room.color}
 							>
+								{room.shortName}
+							</span>
 						</button>
 					{/each}
 				</div>
@@ -209,10 +212,11 @@
 						{/if}
 					</div>
 					<span class="group-title">Alerts Only Services</span>
-					<span class="group-count"
-						>{alertsOnlyServices.filter((r) => selectedRooms.includes(r.id))
-							.length}/{alertsOnlyServices.length}</span
-					>
+					<span class="group-count">
+						{alertsOnlyServices.filter((r) => selectedRooms.includes(r.id)).length}/{
+							alertsOnlyServices.length
+						}
+					</span>
 				</button>
 				<div class="room-list">
 					{#each alertsOnlyServices as room (room.id)}
@@ -231,8 +235,10 @@
 							<span
 								class="room-badge"
 								style:background-color={`${room.color}20`}
-								style:color={room.color}>{room.shortName}</span
+								style:color={room.color}
 							>
+								{room.shortName}
+							</span>
 						</button>
 					{/each}
 				</div>
@@ -240,7 +246,7 @@
 
 			<!-- Done Button -->
 			<div class="dropdown-footer">
-				<button type="button" class="done-btn" onclick={closeDropdown}> Done </button>
+				<button type="button" class="done-btn" onclick={closeDropdown}>Done</button>
 			</div>
 		</div>
 	{/if}

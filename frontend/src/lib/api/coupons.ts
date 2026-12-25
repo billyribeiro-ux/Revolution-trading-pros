@@ -85,7 +85,6 @@ const ANALYTICS_INTERVAL = 60000; // 1 minute
 // WebSocket Feature Flag - Set VITE_WS_ENABLED=true in .env to enable real-time updates
 // Backend: Rust WebSocket server with coupon channels implemented
 // WebSocket disabled by default - enable via VITE_WS_ENABLED=true
-const WS_RECONNECT_DELAY = 1000; // Start with 1 second
 const WS_HEARTBEAT_INTERVAL = 30000; // 30 seconds
 const WS_HEARTBEAT_TIMEOUT = 5000; // 5 seconds
 const WS_MESSAGE_QUEUE_SIZE = 100; // Maximum queued messages
@@ -457,8 +456,6 @@ class CouponManagementService {
 	private fraudCheckCache = new Map<string, FraudCheckResult>();
 
 	// WebSocket State Management - Apple ICT 11 Principal Engineer Standards
-	private _wsReconnectAttempts = 0;
-	private _wsReconnectDelay = WS_RECONNECT_DELAY;
 	private wsHeartbeatTimer?: number;
 	private wsHeartbeatTimeout?: number;
 	private wsMessageQueue: unknown[] = [];
@@ -635,8 +632,6 @@ class CouponManagementService {
 
 			this.wsConnection.onopen = () => {
 				this.wsConnectionState.set('connected');
-				this._wsReconnectAttempts = 0;
-				this._wsReconnectDelay = WS_RECONNECT_DELAY;
 				this.startHeartbeat();
 				this.subscribeToUpdates();
 				this.flushMessageQueue();

@@ -385,8 +385,7 @@ Used. (Disregard.)
 ### P3-4 — `admin/products/+page.svelte:26`
 
 ```svelte
-// @ts-ignore write-only state
-let selectedType = $state('all');
+// @ts-ignore write-only state let selectedType = $state('all');
 ```
 
 The `@ts-ignore` is stale — the variable is read in `loadProducts`, `productCountByType`, etc.

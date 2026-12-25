@@ -266,10 +266,10 @@
 	{#if !haveAutomation}
 		<div class="warning-banner">
 			<IconShoppingCart size={20} />
-			<span
-				>No active abandoned cart automation found. Create an automation to start recovering lost
-				revenue.</span
-			>
+			<span>
+				No active abandoned cart automation found. Create an automation to start recovering lost
+				revenue.
+			</span>
 			<a href="/admin/crm/automations/new?trigger=fc_ab_cart_simulation_woo" class="btn-link">
 				Create Automation
 			</a>
@@ -280,7 +280,8 @@
 	<div class="filters-bar">
 		<div class="search-box">
 			<IconSearch size={18} />
-			<input autocomplete="email"
+			<input
+				autocomplete="email"
 				type="text"
 				id="search-abandoned-carts"
 				name="search"
@@ -289,7 +290,13 @@
 				oninput={handleSearchInput}
 			/>
 		</div>
-		<select id="abandoned-carts-statusfilter" name="abandoned_carts_statusfilter" value={statusFilter} class="filter-select" onchange={handleStatusFilterChange}>
+		<select
+			id="abandoned-carts-statusfilter"
+			name="abandoned_carts_statusfilter"
+			value={statusFilter}
+			class="filter-select"
+			onchange={handleStatusFilterChange}
+		>
 			<option value="">All Statuses</option>
 			<option value="draft">Draft</option>
 			<option value="processing">Processing</option>
@@ -382,9 +389,7 @@
 								<span class="cart-total">{formatCurrency(cart.total, cart.currency)}</span>
 							</td>
 							<td>
-								<span class="items-count">
-									{cart.cart?.cart_contents?.length || 0} items
-								</span>
+								<span class="items-count">{cart.cart?.cart_contents?.length || 0} items</span>
 							</td>
 							<td>
 								<span class={getStatusBadgeClasses(cart.status)}>

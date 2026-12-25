@@ -52,12 +52,15 @@
 		</div>
 		<div class="alert-title">
 			{#if props.isEditing}
-				<input name="symbol" id="pricealertblock-symbol"
+				<input
+					name="symbol"
+					id="pricealertblock-symbol"
 					type="text"
 					class="symbol-input"
 					value={symbol}
 					oninput={(e) =>
-						updateContent({ alertSymbol: (e.target as HTMLInputElement).value.toUpperCase() })}
+						updateContent({ alertSymbol: (e.target as HTMLInputElement).value.toUpperCase() })
+					}
 					aria-label="Symbol"
 				/>
 			{:else}
@@ -81,12 +84,15 @@
 			<div class="level target">
 				<span class="level-label"><IconTarget size={14} /> Target</span>
 				{#if props.isEditing}
-					<input name="targetPrice" id="pricealertblock-targetPrice"
+					<input
+						name="targetPrice"
+						id="pricealertblock-targetPrice"
 						type="number"
 						step="0.01"
 						value={targetPrice}
 						oninput={(e) =>
-							updateContent({ alertTarget: parseFloat((e.target as HTMLInputElement).value) })}
+							updateContent({ alertTarget: parseFloat((e.target as HTMLInputElement).value) })
+						}
 					/>
 				{:else}
 					<span class="level-value">${targetPrice.toFixed(2)}</span>
@@ -95,12 +101,15 @@
 			<div class="level entry">
 				<span class="level-label">Entry</span>
 				{#if props.isEditing}
-					<input name="entryPrice" id="pricealertblock-entryPrice"
+					<input
+						name="entryPrice"
+						id="pricealertblock-entryPrice"
 						type="number"
 						step="0.01"
 						value={entryPrice}
 						oninput={(e) =>
-							updateContent({ alertEntry: parseFloat((e.target as HTMLInputElement).value) })}
+							updateContent({ alertEntry: parseFloat((e.target as HTMLInputElement).value) })
+						}
 					/>
 				{:else}
 					<span class="level-value">${entryPrice.toFixed(2)}</span>
@@ -109,12 +118,15 @@
 			<div class="level stop">
 				<span class="level-label">Stop Loss</span>
 				{#if props.isEditing}
-					<input name="stopLoss" id="pricealertblock-stopLoss"
+					<input
+						name="stopLoss"
+						id="pricealertblock-stopLoss"
 						type="number"
 						step="0.01"
 						value={stopLoss}
 						oninput={(e) =>
-							updateContent({ alertStop: parseFloat((e.target as HTMLInputElement).value) })}
+							updateContent({ alertStop: parseFloat((e.target as HTMLInputElement).value) })
+						}
 					/>
 				{:else}
 					<span class="level-value">${stopLoss.toFixed(2)}</span>
@@ -130,7 +142,8 @@
 		{#if props.isEditing}
 			<div class="direction-selector">
 				<label>
-					<input id="pricealertblock-radio_input"
+					<input
+						id="pricealertblock-radio_input"
 						type="radio"
 						name="direction-{props.blockId}"
 						value="above"
@@ -140,7 +153,8 @@
 					<span>Bullish (Above)</span>
 				</label>
 				<label>
-					<input id="pricealertblock-radio_input"
+					<input
+						id="pricealertblock-radio_input"
 						type="radio"
 						name="direction-{props.blockId}"
 						value="below"
@@ -155,11 +169,14 @@
 		{#if note || props.isEditing}
 			<div class="alert-note">
 				{#if props.isEditing}
-					<textarea name="note" id="pricealertblock-note"
+					<textarea
+						name="note"
+						id="pricealertblock-note"
 						placeholder="Add notes about this alert..."
 						value={note}
 						oninput={(e) => updateContent({ alertNote: (e.target as HTMLTextAreaElement).value })}
-						aria-label="Alert notes"></textarea>
+						aria-label="Alert notes"
+					></textarea>
 				{:else}
 					<p>{note}</p>
 				{/if}

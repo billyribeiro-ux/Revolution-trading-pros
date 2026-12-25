@@ -58,18 +58,16 @@
 			<form
 				class="woocommerce-EditAccountForm edit-account"
 				method="post"
-				use:enhance={() => {
+				{@attach enhance(() => {
 					isSubmitting = true;
 					return async ({ update }) => {
 						await update();
 						isSubmitting = false;
 					};
-				}}
+				})}
 			>
 				<p class="woocommerce-form-row woocommerce-form-row--first form-row form-row-first">
-					<label for="account_first_name">
-						First name&nbsp;<span class="required">*</span>
-					</label>
+					<label for="account_first_name">First name&nbsp;<span class="required">*</span></label>
 					<input
 						type="text"
 						class="woocommerce-Input woocommerce-Input--text input-text"
@@ -82,9 +80,7 @@
 				</p>
 
 				<p class="woocommerce-form-row woocommerce-form-row--last form-row form-row-last">
-					<label for="account_last_name">
-						Last name&nbsp;<span class="required">*</span>
-					</label>
+					<label for="account_last_name">Last name&nbsp;<span class="required">*</span></label>
 					<input
 						type="text"
 						class="woocommerce-Input woocommerce-Input--text input-text"
@@ -109,18 +105,16 @@
 						value={profile.displayName}
 						required
 					/>
-					<span
-						><em
-							>This will be how your name will be displayed in the account section and in reviews</em
-						></span
-					>
+					<span>
+						<em>
+							This will be how your name will be displayed in the account section and in reviews
+						</em>
+					</span>
 				</p>
 				<div class="clear"></div>
 
 				<p class="woocommerce-form-row woocommerce-form-row--wide form-row form-row-wide">
-					<label for="account_email">
-						Email address&nbsp;<span class="required">*</span>
-					</label>
+					<label for="account_email">Email address&nbsp;<span class="required">*</span></label>
 					<input
 						type="email"
 						class="woocommerce-Input woocommerce-Input--email input-text"

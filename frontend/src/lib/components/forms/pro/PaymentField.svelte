@@ -122,7 +122,8 @@
 						type="checkbox"
 						checked={isSelected(item.id)}
 						onchange={(e: Event) =>
-							handleMultiSelect(item, (e.currentTarget as HTMLInputElement).checked)}
+							handleMultiSelect(item, (e.currentTarget as HTMLInputElement).checked)
+						}
 					/>
 				{:else}
 					<input
@@ -176,7 +177,8 @@
 								handleQuantityChange(
 									item.id,
 									parseInt((e.currentTarget as HTMLInputElement).value) || 1
-								)}
+								)
+							}
 						/>
 						<button
 							type="button"

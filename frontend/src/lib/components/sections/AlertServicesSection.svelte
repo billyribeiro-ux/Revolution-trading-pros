@@ -162,7 +162,7 @@
 			style:--y={`${mouse.y}px`}
 		>
 			{#each signals as item, i (item.id)}
-				{const IconComponent = item.icon}
+				{const IconComponent = $derived(item.icon)}
 				{#if isVisible}
 					<div
 						in:heavySlide={{ delay: 300 + i * 150 }}
@@ -203,7 +203,11 @@
 										></path>
 
 										<circle cx="300" cy="10" r="3" fill={item.chartColor} class="animate-pulse">
-											<animate attributeName="r" values="3;6;3" dur="2s" repeatCount="indefinite"
+											<animate
+												attributeName="r"
+												values="3;6;3"
+												dur="2s"
+												repeatCount="indefinite"
 											></animate>
 
 											<animate
@@ -230,8 +234,10 @@
 											font-family="monospace"
 											font-size="8"
 											fill={item.chartColor}
-											opacity="0.8">ENTRY ZONE</text
+											opacity="0.8"
 										>
+											ENTRY ZONE
+										</text>
 									</svg>
 								{:else}
 									<svg
@@ -270,8 +276,10 @@
 											font-family="monospace"
 											font-size="8"
 											fill="white"
-											opacity="0.5">BREAKOUT LEVEL</text
+											opacity="0.5"
 										>
+											BREAKOUT LEVEL
+										</text>
 									</svg>
 								{/if}
 							</div>
@@ -301,8 +309,10 @@
 												class={[
 													'text-[10px] font-mono uppercase tracking-wider',
 													item.accent === 'amber' ? 'text-amber-500/80' : 'text-orange-500/80'
-												]}>{item.badge}</span
+												]}
 											>
+												{item.badge}
+											</span>
 										</div>
 									</div>
 								</div>

@@ -497,7 +497,8 @@
 						id="message"
 						bind:value={message}
 						rows="3"
-						placeholder="Detailed alert message for subscribers..."></textarea>
+						placeholder="Detailed alert message for subscribers..."
+					></textarea>
 				</div>
 
 				<!-- Notes -->
@@ -507,7 +508,8 @@
 						id="notes"
 						bind:value={notes}
 						rows="2"
-						placeholder="Notes visible to admins only..."></textarea>
+						placeholder="Notes visible to admins only..."
+					></textarea>
 				</div>
 			</form>
 

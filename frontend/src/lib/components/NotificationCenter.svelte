@@ -219,7 +219,7 @@
 						>
 							<div class="group-label">{group}</div>
 							{#each items as notification (notification.id)}
-								{const Icon = getIcon(notification.type)}
+								{const Icon = $derived(getIcon(notification.type))}
 								<button
 									class={['notification-item', { unread: !notification.read }]}
 									onclick={() => handleNotificationClick(notification)}

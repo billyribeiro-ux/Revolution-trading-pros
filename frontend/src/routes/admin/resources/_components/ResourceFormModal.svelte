@@ -74,7 +74,8 @@
 			<!-- Title -->
 			<div class="form-group">
 				<label for="title">Title *</label>
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="text"
 					id="title"
 					name="title"
@@ -91,7 +92,8 @@
 					id="description"
 					bind:value={formData.description}
 					placeholder="Brief description..."
-					rows="3"></textarea>
+					rows="3"
+				></textarea>
 			</div>
 
 			<!-- Type Selection -->
@@ -144,7 +146,8 @@
 			<!-- File URL -->
 			<div class="form-group">
 				<label for="file-url">File/Video URL *</label>
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="url"
 					id="file-url"
 					name="file-url"
@@ -154,9 +157,9 @@
 					required
 				/>
 				{#if formData.resource_type === 'video' && formData.video_platform}
-					<small class="form-hint"
-						>Detected platform: <strong>{formData.video_platform}</strong></small
-					>
+					<small class="form-hint">
+						Detected platform: <strong>{formData.video_platform}</strong>
+					</small>
 				{/if}
 			</div>
 
@@ -187,7 +190,8 @@
 			<div class="form-row">
 				<div class="form-group">
 					<label for="thumbnail-url">Thumbnail URL</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="url"
 						id="thumbnail-url"
 						name="thumbnail-url"
@@ -197,7 +201,8 @@
 				</div>
 				<div class="form-group">
 					<label for="resource-date">Date</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="date"
 						id="resource-date"
 						name="resource-date"
@@ -467,7 +472,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.6;

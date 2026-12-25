@@ -107,11 +107,11 @@
 
 <!-- Candlesticks -->
 {#each candles as candle, i (i)}
-	{@const bodyHeight = Math.abs(candle.close - candle.open)}
-	{@const bodyCenter = (candle.open + candle.close) / 2 - 50}
-	{@const wickHeight = candle.high - candle.low}
-	{@const wickCenter = (candle.high + candle.low) / 2 - 50}
-	{@const color = candle.bullish ? bullColor : bearColor}
+	{const bodyHeight = $derived(Math.abs(candle.close - candle.open))}
+	{const bodyCenter = $derived((candle.open + candle.close) / 2 - 50)}
+	{const wickHeight = $derived(candle.high - candle.low)}
+	{const wickCenter = $derived((candle.high + candle.low) / 2 - 50)}
+	{const color = $derived(candle.bullish ? bullColor : bearColor)}
 
 	<Float floatIntensity={0.5} rotationIntensity={0.1} speed={2}>
 		<T.Group position.x={candle.x} position.z={i * 0.5 - 3}>
@@ -150,9 +150,9 @@
 
 <!-- Floating Particles -->
 {#each { length: 30 } as _, i (i)}
-	{@const x = (Math.random() - 0.5) * 80}
-	{@const y = Math.random() * 40 - 10}
-	{@const z = (Math.random() - 0.5) * 80}
+	{const x = $derived((Math.random() - 0.5) * 80)}
+	{const y = $derived(Math.random() * 40 - 10)}
+	{const z = $derived((Math.random() - 0.5) * 80)}
 
 	<Float floatIntensity={1} speed={1 + Math.random()}>
 		<T.Mesh position={[x, y, z]}>
@@ -165,18 +165,20 @@
 <!-- Moving Average Line -->
 <T.Line>
 	<T.BufferGeometry>
-		{@const positions = new Float32Array(
-			candles.flatMap((c, i) => {
-				const maWindow = 3;
-				let sum = 0;
-				let count = 0;
-				for (let j = Math.max(0, i - maWindow + 1); j <= i; j++) {
-					sum += (candles[j].open + candles[j].close) / 2;
-					count++;
-				}
-				const ma = sum / count - 50;
-				return [c.x, ma, 0];
-			})
+		{const positions = $derived(
+			new Float32Array(
+				candles.flatMap((c, i) => {
+					const maWindow = 3;
+					let sum = 0;
+					let count = 0;
+					for (let j = Math.max(0, i - maWindow + 1); j <= i; j++) {
+						sum += (candles[j].open + candles[j].close) / 2;
+						count++;
+					}
+					const ma = sum / count - 50;
+					return [c.x, ma, 0];
+				})
+			)
 		)}
 		<T.BufferAttribute
 			args={[positions, 3]}

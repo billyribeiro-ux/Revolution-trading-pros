@@ -102,8 +102,10 @@
 		<p>Check out the courses and resources available in the Trader Store.</p>
 		<a
 			href="/dashboard/day-trading-room/meet-the-traders/{trader.slug}/trader-store"
-			class="btn btn-orange">Visit Trader Store</a
+			class="btn btn-orange"
 		>
+			Visit Trader Store
+		</a>
 	</div>
 {/if}
 

@@ -166,9 +166,7 @@
 				{prevButtonText}
 			</button>
 
-			<div class="step-counter">
-				Step {activeStep + 1} of {totalSteps}
-			</div>
+			<div class="step-counter">Step {activeStep + 1} of {totalSteps}</div>
 
 			<button type="button" class="nav-btn next-btn" onclick={handleNext} {disabled}>
 				{isLastStep ? submitButtonText : nextButtonText}

@@ -290,9 +290,7 @@
 							<IconAlertTriangle size={24} />
 						</div>
 						<div class="error-info">
-							<h4 class="error-title">
-								{blockDefinition?.name || block.type} Block Error
-							</h4>
+							<h4 class="error-title">{blockDefinition?.name || block.type} Block Error</h4>
 							<p class="error-message">{errorMessage}</p>
 						</div>
 					</div>
@@ -426,8 +424,8 @@
 	.block-error-boundary {
 		position: relative;
 		padding: 1.25rem;
-		background: var(--error-soft, rgba(248,81,73,0.15));
-		border: 1px solid var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
+		border: 1px solid var(--error-soft, rgba(248, 81, 73, 0.15));
 		border-left: 4px solid var(--error-emphasis, #f85149);
 		border-radius: 8px;
 		overflow: hidden;
@@ -441,7 +439,7 @@
 	/* Severity-based styling */
 	.block-error-boundary--severity-critical {
 		border-left-color: #dc2626;
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 	}
 
 	.block-error-boundary--severity-high {
@@ -474,14 +472,14 @@
 		justify-content: center;
 		width: 40px;
 		height: 40px;
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 		border-radius: 8px;
 		color: var(--error-emphasis, #f85149);
 		flex-shrink: 0;
 	}
 
 	.block-error-boundary--severity-medium .error-icon {
-		background: var(--warning-soft, rgba(210,153,34,0.15));
+		background: var(--warning-soft, rgba(210, 153, 34, 0.15));
 		color: var(--warning-emphasis, #d29922);
 	}
 
@@ -586,7 +584,7 @@
 	}
 
 	.severity-badge--critical {
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 		color: var(--error-emphasis, #f85149);
 	}
 
@@ -645,35 +643,35 @@
 	}
 
 	.btn-retry {
-		background: var(--info-soft, rgba(88,166,255,0.15));
+		background: var(--info-soft, rgba(88, 166, 255, 0.15));
 		border-color: #bfdbfe;
 		color: var(--primary-500, #e6b800);
 	}
 
 	.btn-retry:hover:not(:disabled) {
-		background: var(--primary-soft, rgba(230,184,0,0.15));
+		background: var(--primary-soft, rgba(230, 184, 0, 0.15));
 		border-color: #93c5fd;
 	}
 
 	.btn-reset {
-		background: var(--success-soft, rgba(63,185,80,0.15));
+		background: var(--success-soft, rgba(63, 185, 80, 0.15));
 		border-color: #a7f3d0;
 		color: #047857;
 	}
 
 	.btn-reset:hover:not(:disabled) {
-		background: var(--success-soft, rgba(63,185,80,0.15));
+		background: var(--success-soft, rgba(63, 185, 80, 0.15));
 		border-color: #6ee7b7;
 	}
 
 	.btn-delete {
-		background: var(--error-soft, rgba(248,81,73,0.15));
-		border-color: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
+		border-color: var(--error-soft, rgba(248, 81, 73, 0.15));
 		color: var(--error-emphasis, #f85149);
 	}
 
 	.btn-delete:hover:not(:disabled) {
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 		border-color: var(--error-base, #f85149);
 	}
 
@@ -688,8 +686,8 @@
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.75rem 1rem;
-		background: var(--error-soft, rgba(248,81,73,0.15));
-		border: 1px solid var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
+		border: 1px solid var(--error-soft, rgba(248, 81, 73, 0.15));
 		border-radius: 8px;
 	}
 

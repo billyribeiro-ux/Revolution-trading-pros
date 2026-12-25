@@ -294,7 +294,9 @@
 
 {#if shouldShow}
 	<!-- Backdrop for center/fullscreen -->
-	{#if getEffectivePosition(template) === 'center' || getEffectivePosition(template) === 'fullscreen'}
+	{#if
+		getEffectivePosition(template) === 'center' || getEffectivePosition(template) === 'fullscreen'
+	}
 		<div
 			class="consent-backdrop"
 			style:background={template.colors.backdrop || 'rgba(0,0,0,0.5)'}
@@ -308,8 +310,9 @@
 		style={getBannerStyles(template)}
 		role="dialog"
 		aria-label="Cookie consent"
-		aria-modal={getEffectivePosition(template) === 'center' ||
-			getEffectivePosition(template) === 'fullscreen'}
+		aria-modal={
+			getEffectivePosition(template) === 'center' || getEffectivePosition(template) === 'fullscreen'
+		}
 	>
 		<!-- Close button -->
 		{#if template.showCloseButton}

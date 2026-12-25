@@ -14,13 +14,13 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: '26.13.0'
+  NODE_VERSION: '26.15.1'
   GIT_CONFIG_COUNT: '1'
   GIT_CONFIG_KEY_0: init.defaultBranch
   GIT_CONFIG_VALUE_0: main
   # Pinned (NOT "stable") for a reproducible backend gate — see the
   # rust-toolchain step note + rust-toolchain.toml.
-  RUST_VERSION: '1.99.1'
+  RUST_VERSION: '1.101.0'
 
 jobs:
   # ───────────────────────────────────────────────────────────────────────
@@ -42,13 +42,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
 
       - name: Activate pnpm (from package.json#packageManager)
         run: |
-          npm install -g corepack@0.36.0
+          npm install -g corepack@0.37.0
           corepack enable
           corepack prepare --activate
           pnpm --version

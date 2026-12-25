@@ -620,7 +620,7 @@ async fn authority_edges(
     let secret = std::env::var("JWT_SECRET").unwrap();
     let access = token(pool, id).await;
     let now = chrono::Utc::now().timestamp();
-    let expired=jsonwebtoken::encode(&jsonwebtoken::Header::default(),&json!({"sub":id,"iat":now-60,"exp":now-30,"token_type":"access","tv":0,"av":1,"jti":Uuid::new_v4()}),&jsonwebtoken::EncodingKey::from_secret(secret.as_bytes())).unwrap();
+    let expired=jsonwebtoken::encode(&jsonwebtoken::Header::default(),&json!({"sub":id,"iat":now-60,"exp":now-30,"token_type":"access","tv":0,"av":1,"jti":Uuid::new_v4()}),&jsonwebtoken::EncodingKey::from_secret(secret.as_bytes()).unwrap()).unwrap();
     assert_eq!(
         request(api, "GET", "/api/auth/me", Some(&expired), Value::Null)
             .await
@@ -628,7 +628,7 @@ async fn authority_edges(
         StatusCode::UNAUTHORIZED,
         "JWT library clock leeway cannot resurrect a token after durable revocation cleanup"
     );
-    let legacy=jsonwebtoken::encode(&jsonwebtoken::Header::default(),&json!({"sub":id,"iat":now,"exp":now+3600,"token_type":"access","tv":0,"jti":Uuid::new_v4()}),&jsonwebtoken::EncodingKey::from_secret(secret.as_bytes())).unwrap();
+    let legacy=jsonwebtoken::encode(&jsonwebtoken::Header::default(),&json!({"sub":id,"iat":now,"exp":now+3600,"token_type":"access","tv":0,"jti":Uuid::new_v4()}),&jsonwebtoken::EncodingKey::from_secret(secret.as_bytes()).unwrap()).unwrap();
     assert_eq!(
         request(api, "GET", "/api/auth/me", Some(&legacy), Value::Null)
             .await

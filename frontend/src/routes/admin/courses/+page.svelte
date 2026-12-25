@@ -299,8 +299,6 @@
 </svelte:head>
 
 <div class="admin-courses">
-	
-
 	<div class="admin-page-container">
 		<header class="page-header">
 			<h1>Courses</h1>
@@ -311,7 +309,8 @@
 			<div class="search-box">
 				<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: search -->
 				<IconSearch size={20} aria-hidden="true" />
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					id="courses-searchquery"
 					name="courses-searchquery"
 					type="text"
@@ -320,7 +319,13 @@
 					onkeydown={(e) => e.key === 'Enter' && handleSearch()}
 				/>
 			</div>
-			<select id="courses-statusfilter" name="courses_statusfilter" bind:value={statusFilter} onchange={handleSearch} class="filter-select">
+			<select
+				id="courses-statusfilter"
+				name="courses_statusfilter"
+				bind:value={statusFilter}
+				onchange={handleSearch}
+				class="filter-select"
+			>
 				<option value="all">All Status</option>
 				<option value="draft">Draft</option>
 				<option value="published">Published</option>
@@ -476,7 +481,8 @@
 			<div class="modal-form">
 				<div class="form-group">
 					<label for="course-title">Course Title <span class="required">*</span></label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="course-title"
 						name="course-title"
 						type="text"
@@ -491,7 +497,8 @@
 					<label for="course-slug">URL Slug</label>
 					<div class="slug-preview">
 						<span class="slug-prefix">/classes/</span>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="course-slug"
 							name="course-slug"
 							type="text"
@@ -503,21 +510,23 @@
 				</div>
 
 				<div class="form-group">
-					<label for="course-desc">Short Description <span class="optional">(optional)</span></label
-					>
+					<label for="course-desc">
+						Short Description <span class="optional">(optional)</span>
+					</label>
 					<textarea
 						id="course-desc"
 						placeholder="What will students learn?"
 						rows="2"
 						bind:value={quickCreateDescription}
-						disabled={quickCreateLoading}></textarea>
+						disabled={quickCreateLoading}
+					></textarea>
 				</div>
 			</div>
 
 			<div class="modal-actions">
-				<button class="btn-cancel" onclick={closeQuickCreate} disabled={quickCreateLoading}
-					>Cancel</button
-				>
+				<button class="btn-cancel" onclick={closeQuickCreate} disabled={quickCreateLoading}>
+					Cancel
+				</button>
 
 				<button
 					class="btn-create-course"
@@ -643,8 +652,6 @@
 		-moz-osx-font-smoothing: grayscale;
 		text-rendering: optimizeLegibility;
 	}
-
-	
 
 	/* Centered Header */
 	.page-header {
@@ -1259,7 +1266,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-create-course:disabled {
 		opacity: 0.6;

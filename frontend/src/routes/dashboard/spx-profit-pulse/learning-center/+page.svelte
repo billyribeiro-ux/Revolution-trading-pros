@@ -212,7 +212,7 @@
 		<!-- Section Title - matches WordPress exactly -->
 		<section class="dashboard__content-section">
 			<h2 class="section-title">
-				SPX Profit Pulse Learning Center<span> | </span><span>Overview</span>
+				SPX Profit Pulse Learning Center<span>|</span><span>Overview</span>
 			</h2>
 			<p></p>
 		</section>
@@ -262,9 +262,9 @@
 									</div>
 								{/if}
 								<h4 class="h5 article-card__title">
-									<a href="/dashboard/spx-profit-pulse/learning-center/{video.slug}"
-										>{video.title}</a
-									>
+									<a href="/dashboard/spx-profit-pulse/learning-center/{video.slug}">
+										{video.title}
+									</a>
 								</h4>
 								{#if video.trader}
 									<div class="u--margin-top-0">
@@ -276,8 +276,10 @@
 								</div>
 								<a
 									href="/dashboard/spx-profit-pulse/learning-center/{video.slug}"
-									class="btn btn-tiny btn-default">Watch Now</a
+									class="btn btn-tiny btn-default"
 								>
+									Watch Now
+								</a>
 							</article>
 						</div>
 					{/each}

@@ -32,10 +32,10 @@ concurrency:
   cancel-in-progress: true
 
 # pnpm version is activated by Corepack from package.json#packageManager
-# (pnpm@12.16.1), so this workflow, ci.yml, and local always use the exact
+# (pnpm@12.30.1), so this workflow, ci.yml, and local always use the exact
 # same pnpm. One source of truth, no drift.
 env:
-  NODE_VERSION: '26.13.0'
+  NODE_VERSION: '26.15.1'
   GIT_CONFIG_COUNT: '1'
   GIT_CONFIG_KEY_0: init.defaultBranch
   GIT_CONFIG_VALUE_0: main
@@ -57,13 +57,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
 
       - name: Activate pnpm (from package.json#packageManager)
         run: |
-          npm install -g corepack@0.36.0
+          npm install -g corepack@0.37.0
           corepack enable
           corepack prepare --activate
           pnpm --version

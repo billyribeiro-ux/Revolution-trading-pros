@@ -572,20 +572,28 @@
 				<div class="filter-pills">
 					<button
 						class={['pill', { active: selectedFilter === 'all' }]}
-						onclick={() => (selectedFilter = 'all')}>All</button
+						onclick={() => (selectedFilter = 'all')}
 					>
+						All
+					</button>
 					<button
 						class={['pill', { active: selectedFilter === 'entry' }]}
-						onclick={() => (selectedFilter = 'entry')}>Entries</button
+						onclick={() => (selectedFilter = 'entry')}
 					>
+						Entries
+					</button>
 					<button
 						class={['pill', { active: selectedFilter === 'exit' }]}
-						onclick={() => (selectedFilter = 'exit')}>Exits</button
+						onclick={() => (selectedFilter = 'exit')}
 					>
+						Exits
+					</button>
 					<button
 						class={['pill', { active: selectedFilter === 'update' }]}
-						onclick={() => (selectedFilter = 'update')}>Updates</button
+						onclick={() => (selectedFilter = 'update')}
 					>
+						Updates
+					</button>
 				</div>
 			</div>
 
@@ -652,7 +660,7 @@
 				{/each}
 			</div>
 
-			<a href="/dashboard/high-octane-scanner/alerts" class="view-all-link"> View All Alerts → </a>
+			<a href="/dashboard/high-octane-scanner/alerts" class="view-all-link">View All Alerts →</a>
 		</section>
 
 		<!-- SIDEBAR -->

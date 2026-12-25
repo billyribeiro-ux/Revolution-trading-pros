@@ -898,7 +898,9 @@
 	- Weekly Video (featured video with auto-archive)
 	
 -->
-<svelte:head><title>{room?.name || 'Trading Room'} Content | Admin</title></svelte:head>
+<svelte:head>
+	<title>{room?.name || 'Trading Room'} Content | Admin</title>
+</svelte:head>
 
 <div class="admin-page">
 	<!-- Header -->
@@ -969,9 +971,9 @@
 								<tr>
 									<td class="ticker-cell"><strong>{entry.ticker}</strong></td>
 									<td>
-										<span class="bias-badge" style:background={getBiasColor(entry.bias)}
-											>{entry.bias}</span
-										>
+										<span class="bias-badge" style:background={getBiasColor(entry.bias)}>
+											{entry.bias}
+										</span>
 									</td>
 									<td>{entry.entry || '-'}</td>
 									<td class="target-cell">{entry.target1 || '-'}</td>
@@ -982,9 +984,9 @@
 									<td>{entry.options_strike || '-'}</td>
 									<td>{entry.options_exp || '-'}</td>
 									<td class="actions-cell">
-										<button class="icon-btn" onclick={() => openEditTradePlan(entry)} title="Edit"
-											><IconEdit size={16} /></button
-										>
+										<button class="icon-btn" onclick={() => openEditTradePlan(entry)} title="Edit">
+											<IconEdit size={16} />
+										</button>
 
 										<button
 											class="icon-btn danger"
@@ -1020,23 +1022,31 @@
 					<div class="filter-pills">
 						<button
 							class={getPillClass(alertTypeFilter === 'all')}
-							onclick={() => (alertTypeFilter = 'all')}>All</button
+							onclick={() => (alertTypeFilter = 'all')}
 						>
+							All
+						</button>
 
 						<button
 							class={getPillClass(alertTypeFilter === 'ENTRY')}
-							onclick={() => (alertTypeFilter = 'ENTRY')}>Entry</button
+							onclick={() => (alertTypeFilter = 'ENTRY')}
 						>
+							Entry
+						</button>
 
 						<button
 							class={getPillClass(alertTypeFilter === 'EXIT')}
-							onclick={() => (alertTypeFilter = 'EXIT')}>Exit</button
+							onclick={() => (alertTypeFilter = 'EXIT')}
 						>
+							Exit
+						</button>
 
 						<button
 							class={getPillClass(alertTypeFilter === 'UPDATE')}
-							onclick={() => (alertTypeFilter = 'UPDATE')}>Update</button
+							onclick={() => (alertTypeFilter = 'UPDATE')}
 						>
+							Update
+						</button>
 					</div>
 					<button class="btn-primary" onclick={openAddAlert}>
 						<IconPlus size={18} />
@@ -1069,9 +1079,9 @@
 						<div class={getAlertCardClass(alert)}>
 							<div class="alert-header">
 								<div class="alert-meta">
-									<span class="alert-type" style:background={getAlertTypeColor(alert.alert_type)}
-										>{alert.alert_type}</span
-									>
+									<span class="alert-type" style:background={getAlertTypeColor(alert.alert_type)}>
+										{alert.alert_type}
+									</span>
 									<span class="alert-ticker">{alert.ticker}</span>
 									{#if alert.is_pinned}
 										<span class="pinned-badge">PINNED</span>
@@ -1152,20 +1162,23 @@
 			<div class="section-header">
 				<h2>Trade Tracker</h2>
 				<div class="filter-pills">
-					<button class={getPillClass(tradeFilter === 'all')} onclick={() => (tradeFilter = 'all')}
-						>All ({tradesCount})</button
-					>
+					<button class={getPillClass(tradeFilter === 'all')} onclick={() => (tradeFilter = 'all')}>
+						All ({tradesCount})
+					</button>
 
 					<button
 						class={getPillClass(tradeFilter === 'open')}
-						onclick={() => (tradeFilter = 'open')}>Active ({activeTradesCount})</button
+						onclick={() => (tradeFilter = 'open')}
 					>
+						Active ({activeTradesCount})
+					</button>
 
 					<button
 						class={getPillClass(tradeFilter === 'closed')}
 						onclick={() => (tradeFilter = 'closed')}
-						>Closed ({tradesCount - activeTradesCount})</button
 					>
+						Closed ({tradesCount - activeTradesCount})
+					</button>
 				</div>
 			</div>
 
@@ -1275,29 +1288,37 @@
 			<div class="section-header">
 				<h2>Video Library</h2>
 				<div class="filter-pills">
-					<button class={getPillClass(videoFilter === 'all')} onclick={() => (videoFilter = 'all')}
-						>All</button
-					>
+					<button class={getPillClass(videoFilter === 'all')} onclick={() => (videoFilter = 'all')}>
+						All
+					</button>
 
 					<button
 						class={getPillClass(videoFilter === 'weekly')}
-						onclick={() => (videoFilter = 'weekly')}>Weekly</button
+						onclick={() => (videoFilter = 'weekly')}
 					>
+						Weekly
+					</button>
 
 					<button
 						class={getPillClass(videoFilter === 'entry')}
-						onclick={() => (videoFilter = 'entry')}>Entry</button
+						onclick={() => (videoFilter = 'entry')}
 					>
+						Entry
+					</button>
 
 					<button
 						class={getPillClass(videoFilter === 'exit')}
-						onclick={() => (videoFilter = 'exit')}>Exit</button
+						onclick={() => (videoFilter = 'exit')}
 					>
+						Exit
+					</button>
 
 					<button
 						class={getPillClass(videoFilter === 'education')}
-						onclick={() => (videoFilter = 'education')}>Education</button
+						onclick={() => (videoFilter = 'education')}
 					>
+						Education
+					</button>
 				</div>
 			</div>
 
@@ -1308,7 +1329,7 @@
 					<IconPlayerPlay size={48} />
 					<h3>No Videos Found</h3>
 					<p>Videos will appear here when uploaded through the Resources page</p>
-					<a href="/admin/resources" class="btn-primary"> Go to Resources </a>
+					<a href="/admin/resources" class="btn-primary">Go to Resources</a>
 				</div>
 			{:else}
 				<div class="video-grid">
@@ -1439,9 +1460,9 @@
 <ConfirmationModal
 	isOpen={showDeleteTradeModal}
 	title="Delete Trade"
-	message={pendingDeleteTrade
-		? `Delete trade ${pendingDeleteTrade.ticker}? This cannot be undone.`
-		: ''}
+	message={
+		pendingDeleteTrade ? `Delete trade ${pendingDeleteTrade.ticker}? This cannot be undone.` : ''
+	}
 	confirmText="Delete"
 	variant="danger"
 	onConfirm={confirmDeleteTrade}

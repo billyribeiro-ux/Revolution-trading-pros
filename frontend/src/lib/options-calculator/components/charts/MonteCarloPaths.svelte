@@ -129,12 +129,12 @@
 		class="flex flex-col gap-0.5 rounded-lg px-3 py-2"
 		style="background: var(--calc-surface); border: 1px solid var(--calc-border);"
 	>
-		<span class="text-[10px] uppercase tracking-wider" style="color: var(--calc-text-muted);"
-			>{label}</span
-		>
-		<span class="text-sm font-semibold" style:color style:font-family="var(--calc-font-mono)"
-			>{value}</span
-		>
+		<span class="text-[10px] uppercase tracking-wider" style="color: var(--calc-text-muted);">
+			{label}
+		</span>
+		<span class="text-sm font-semibold" style:color style:font-family="var(--calc-font-mono)">
+			{value}
+		</span>
 		{#if note}
 			<span class="text-[9px]" style="color: var(--calc-text-muted);">{note}</span>
 		{/if}
@@ -164,8 +164,10 @@
 			<label
 				for="{uid}-paths"
 				class="text-[10px]"
-				style="color: var(--calc-text-muted); font-family: var(--calc-font-body);">Paths:</label
+				style="color: var(--calc-text-muted); font-family: var(--calc-font-body);"
 			>
+				Paths:
+			</label>
 			<!-- The path count is the next run's config; `calc.runMC()` reads it when it starts. -->
 			<input
 				id="{uid}-paths"
@@ -179,8 +181,9 @@
 			<span
 				class="text-xs"
 				style="color: var(--calc-text-secondary); font-family: var(--calc-font-mono);"
-				>{calc.monteCarloConfig.numPaths.toLocaleString()}</span
 			>
+				{calc.monteCarloConfig.numPaths.toLocaleString()}
+			</span>
 		</div>
 
 		{#if calc.monteCarloResult}
@@ -235,8 +238,9 @@
 								font-size="9px"
 								font-family="var(--calc-font-mono)"
 								dominant-baseline="middle"
-								>{highlight.label} ${highlight.finalPrice.toFixed(1)}</text
 							>
+								{highlight.label} ${highlight.finalPrice.toFixed(1)}
+							</text>
 						{/each}
 
 						<!-- Strike price line -->
@@ -256,8 +260,10 @@
 							fill="var(--calc-warning)"
 							font-size="9px"
 							font-family="var(--calc-font-mono)"
-							dominant-baseline="middle">K=${calc.strikePrice.toFixed(0)}</text
+							dominant-baseline="middle"
 						>
+							K=${calc.strikePrice.toFixed(0)}
+						</text>
 
 						<!-- Spot price starting dot -->
 						<circle cx={chart.x(0)} cy={chart.y(calc.spotPrice)} r="4" fill="var(--calc-text)" />

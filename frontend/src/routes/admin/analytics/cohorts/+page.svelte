@@ -225,9 +225,9 @@
 						</select>
 					</label>
 
-					<button type="button" onclick={() => (showCreateModal = true)} class="primary-action"
-						>Create Cohort</button
-					>
+					<button type="button" onclick={() => (showCreateModal = true)} class="primary-action">
+						Create Cohort
+					</button>
 				</div>
 			{/if}
 		</header>
@@ -284,8 +284,10 @@
 						class={{
 							'cohort-tab': true,
 							'is-active': selectedCohort?.key === cohort.key
-						}}>{cohort.name}</button
+						}}
 					>
+						{cohort.name}
+					</button>
 				{/each}
 			</div>
 
@@ -372,7 +374,8 @@
 			<div class="cohort-modal__body">
 				<div class="form-field">
 					<label for="cohort-name">Name</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="cohort-name"
 						name="cohort-name"
 						type="text"
@@ -389,7 +392,8 @@
 						bind:value={newCohort.description}
 						placeholder="Describe this cohort..."
 						rows={2}
-						class="form-control form-control--textarea"></textarea>
+						class="form-control form-control--textarea"
+					></textarea>
 				</div>
 
 				<div class="form-grid">
@@ -415,7 +419,8 @@
 					<div class="form-grid">
 						<div class="form-field">
 							<label for="cohort-start-event">Start Event</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="cohort-start-event"
 								name="cohort-start-event"
 								type="text"
@@ -426,7 +431,8 @@
 						</div>
 						<div class="form-field">
 							<label for="cohort-return-event">Return Event</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="cohort-return-event"
 								name="cohort-return-event"
 								type="text"
@@ -440,9 +446,9 @@
 			</div>
 
 			<div class="cohort-modal__footer">
-				<button type="button" onclick={() => (showCreateModal = false)} class="secondary-action"
-					>Cancel</button
-				>
+				<button type="button" onclick={() => (showCreateModal = false)} class="secondary-action">
+					Cancel
+				</button>
 
 				<button
 					type="button"
@@ -499,7 +505,6 @@
 		place-items: center;
 		border-radius: 1rem;
 		background: var(--primary-500, #e6b800);
-		
 	}
 
 	.cohorts-header h1 {
@@ -551,9 +556,7 @@
 	.primary-action {
 		background: var(--primary-500, #e6b800);
 		color: var(--bg-base, #0d1117);
-		
 	}
-
 
 	.primary-action:disabled {
 		cursor: not-allowed;
@@ -643,7 +646,6 @@
 	.cohort-modal {
 		border: 1px solid rgb(255 255 255 / 0.1);
 		background: rgb(255 255 255 / 0.05);
-		
 	}
 
 	.state-card {
@@ -693,12 +695,10 @@
 
 	.state-card__button--primary {
 		background: var(--primary-500, #e6b800);
-		
 	}
 
 	.state-card__button--error {
 		background: var(--error-base, #da3633);
-		
 	}
 
 	.cohort-selector {
@@ -721,7 +721,6 @@
 		border-color: transparent;
 		background: var(--primary-500, #e6b800);
 		color: var(--bg-base, #0d1117);
-		
 	}
 
 	.retention-grid {

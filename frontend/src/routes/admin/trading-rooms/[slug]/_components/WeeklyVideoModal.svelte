@@ -60,11 +60,18 @@
 				<div class="form-row">
 					<div class="form-group">
 						<label for="week_of">Week Of *</label>
-						<input autocomplete="off" id="week_of" name="week_of" type="date" bind:value={form.week_of} />
+						<input
+							autocomplete="off"
+							id="week_of"
+							name="week_of"
+							type="date"
+							bind:value={form.week_of}
+						/>
 					</div>
 					<div class="form-group">
 						<label for="week_title">Week Title *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="week_title"
 							name="week_title"
 							type="text"
@@ -76,7 +83,8 @@
 
 				<div class="form-group full-width">
 					<label for="video_title">Video Title *</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="video_title"
 						name="video_title"
 						type="text"
@@ -88,7 +96,8 @@
 				<div class="form-row">
 					<div class="form-group flex-2">
 						<label for="video_url">Video URL *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="video_url"
 							name="video_url"
 							type="url"
@@ -98,7 +107,8 @@
 					</div>
 					<div class="form-group">
 						<label for="duration">Duration</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="duration"
 							name="duration"
 							type="text"
@@ -110,7 +120,8 @@
 
 				<div class="form-group full-width">
 					<label for="thumbnail_url">Thumbnail URL</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="thumbnail_url"
 						name="thumbnail_url"
 						type="url"
@@ -125,11 +136,13 @@
 						id="description"
 						bind:value={form.description}
 						placeholder="This week's breakdown covers..."
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 
 				<div class="info-box">
-					<strong>Note:</strong> Publishing a new video will automatically archive the current video.
+					<strong>Note:</strong> Publishing a new video will automatically archive the current
+					video.
 				</div>
 
 				<div class="modal-actions">

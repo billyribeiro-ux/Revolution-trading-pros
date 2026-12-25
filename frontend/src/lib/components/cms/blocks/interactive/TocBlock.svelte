@@ -261,7 +261,9 @@
 		<div class="toc-settings">
 			<label class="setting-field">
 				<span>Max heading level:</span>
-				<select name="maxLevel" id="tocblock-maxLevel"
+				<select
+					name="maxLevel"
+					id="tocblock-maxLevel"
 					value={maxLevel}
 					onchange={(e) =>
 						props.onUpdate({
@@ -269,7 +271,8 @@
 								...props.block.settings,
 								tocMaxLevel: parseInt((e.target as HTMLSelectElement).value)
 							}
-						})}
+						})
+					}
 					aria-label="Maximum heading level"
 				>
 					<option value="2">H2</option>

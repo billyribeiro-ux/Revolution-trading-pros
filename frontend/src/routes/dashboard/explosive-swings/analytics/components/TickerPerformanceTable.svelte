@@ -145,9 +145,7 @@
 							>
 								{formatPercent(ticker.avg_pnl_percent)}
 							</td>
-							<td class="numeric-cell">
-								{ticker.avg_holding_days.toFixed(1)}d
-							</td>
+							<td class="numeric-cell">{ticker.avg_holding_days.toFixed(1)}d</td>
 							<td class="numeric-cell profit">
 								{formatPercent(ticker.largest_win_percent)}
 							</td>

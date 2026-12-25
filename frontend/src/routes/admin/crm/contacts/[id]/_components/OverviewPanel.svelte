@@ -15,7 +15,12 @@
 		tagsLoading,
 		listsLoading,
 		busy,
-		canReadTags, canReadLists, canAddTag, canRemoveTag, canAddList, canRemoveList,
+		canReadTags,
+		canReadLists,
+		canAddTag,
+		canRemoveTag,
+		canAddList,
+		canRemoveList,
 		onAddTag,
 		onRemoveTag,
 		onAddList,
@@ -32,7 +37,12 @@
 		tagsLoading: boolean;
 		listsLoading: boolean;
 		busy: boolean;
-		canReadTags: boolean; canReadLists: boolean; canAddTag: boolean; canRemoveTag: boolean; canAddList: boolean; canRemoveList: boolean;
+		canReadTags: boolean;
+		canReadLists: boolean;
+		canAddTag: boolean;
+		canRemoveTag: boolean;
+		canAddList: boolean;
+		canRemoveList: boolean;
 		onAddTag: () => void;
 		onRemoveTag: (id: string) => void;
 		onAddList: () => void;
@@ -76,66 +86,107 @@
 			<h2>Tags</h2>
 			<button onclick={onAddTag} disabled={busy || !canAddTag}>Add tag</button>
 		</header>
-		{#if !canReadTags}<p>Tag assignments are not permitted by your current CRM access.</p>{:else if tagsLoading}<p role="status">Loading tags…</p>{:else if tagsError}<p role="alert">
+		{#if !canReadTags}
+			<p>Tag assignments are not permitted by your current CRM access.</p>
+		{:else if tagsLoading}
+			<p role="status">Loading tags…</p>
+		{:else if tagsError}
+			<p role="alert">
 				{tagsError}
 			</p>
-			<button onclick={onRefreshTags}>Retry tags</button>{:else if tags.length === 0}<p>
-				No tags assigned.
-			</p>{:else}<ul>
-				{#each tags as tag (`${tag.id ?? 'legacy'}:${tag.name}`)}<li>
-						<span style:color={tag.color ?? undefined}>{tag.name}</span>{#if tag.id}<button
+			<button onclick={onRefreshTags}>Retry tags</button>
+		{:else if tags.length === 0}
+			<p>No tags assigned.</p>
+		{:else}
+			<ul>
+				{#each tags as tag (`${tag.id ?? 'legacy'}:${tag.name}`)}
+					<li>
+						<span style:color={tag.color ?? undefined}>{tag.name}</span>{#if tag.id}
+							<button
 								aria-label={`Remove tag ${tag.name}`}
 								onclick={() => tag.id && onRemoveTag(tag.id)}
-								disabled={busy || !canRemoveTag}>Remove</button
-							>{:else}<span>Unregistered label; register a matching tag to manage it.</span>{/if}
-					</li>{/each}
-			</ul>{/if}
+								disabled={busy || !canRemoveTag}
+							>
+								Remove
+							</button>
+						{:else}
+							<span>Unregistered label; register a matching tag to manage it.</span>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		{/if}
 	</section>
 	<section>
 		<header>
 			<h2>Lists</h2>
 			<button onclick={onAddList} disabled={busy || !canAddList}>Add to list</button>
 		</header>
-		{#if !canReadLists}<p>List memberships are not permitted by your current CRM access.</p>{:else if listsLoading}<p role="status">Loading lists…</p>{:else if listsError}<p role="alert">
+		{#if !canReadLists}
+			<p>List memberships are not permitted by your current CRM access.</p>
+		{:else if listsLoading}
+			<p role="status">Loading lists…</p>
+		{:else if listsError}
+			<p role="alert">
 				{listsError}
 			</p>
-			<button onclick={onRefreshLists}>Retry lists</button>{:else if lists}<p>
-				{lists.meta.total} recorded list memberships.
-			</p>
-			{#if lists.data.length === 0}<p>No list memberships on this page.</p>{:else}<ul>
-					{#each lists.data as list (list.id)}<li>
-							<span>{list.name}<small>Added {formatDateTime(list.subscribed_at)}</small></span
-							><button
+			<button onclick={onRefreshLists}>Retry lists</button>
+		{:else if lists}
+			<p>{lists.meta.total} recorded list memberships.</p>
+			{#if lists.data.length === 0}
+				<p>No list memberships on this page.</p>
+			{:else}
+				<ul>
+					{#each lists.data as list (list.id)}
+						<li>
+							<span>
+								{list.name}<small>Added {formatDateTime(list.subscribed_at)}</small>
+							</span><button
 								aria-label={`Remove from list ${list.name}`}
 								onclick={() => onRemoveFromList(list.id)}
-								disabled={busy || !canRemoveList}>Remove</button
+								disabled={busy || !canRemoveList}
 							>
-						</li>{/each}
-				</ul>{/if}
+								Remove
+							</button>
+						</li>
+					{/each}
+				</ul>
+			{/if}
 			<nav aria-label="List membership pages">
 				<button
 					disabled={lists.meta.current_page <= 1 || busy}
-					onclick={() => onListsPage(lists.meta.current_page - 1)}>Previous</button
-				><span>Page {lists.meta.current_page} of {lists.meta.total_pages}</span><button
-					disabled={lists.meta.current_page >= lists.meta.total_pages || busy}
-					onclick={() => onListsPage(lists.meta.current_page + 1)}>Next</button
+					onclick={() => onListsPage(lists.meta.current_page - 1)}
 				>
-			</nav>{/if}
+					Previous
+				</button><span>Page {lists.meta.current_page} of {lists.meta.total_pages}</span><button
+					disabled={lists.meta.current_page >= lists.meta.total_pages || busy}
+					onclick={() => onListsPage(lists.meta.current_page + 1)}
+				>
+					Next
+				</button>
+			</nav>
+		{/if}
 	</section>
 	<section>
 		<h2>Recorded linked facts</h2>
-		{#if contact.facts}<p>
-				Deals: {contact.facts.deals.total} total, {contact.facts.deals.open} open, {contact.facts
-					.deals.won} won. Recorded deal activities: {contact.facts.deals.activities}; deal notes: {contact
-					.facts.deals.notes}.
+		{#if contact.facts}
+			<p>
+				Deals: {contact.facts.deals.total} total, {contact.facts.deals.open} open,
+				{contact.facts.deals.won} won. Recorded deal activities: {contact.facts.deals.activities};
+				deal notes: {contact.facts.deals.notes}.
 			</p>
 			<p>CRM outbox provider acceptances: {contact.facts.email.accepted}.</p>
-			{#if contact.facts.orders}<p>
-					Linked member orders: {contact.facts.orders.total} total, {contact.facts.orders.completed} completed,
-					{contact.facts.orders.refunded} refunded.
-				</p>{:else}<p>Member orders: no recorded contact-to-member link.</p>{/if}{:else}<p>
-				Linked facts unavailable.
-			</p>{/if}
+			{#if contact.facts.orders}
+				<p>
+					Linked member orders: {contact.facts.orders.total} total,
+					{contact.facts.orders.completed} completed, {contact.facts.orders.refunded} refunded.
+				</p>
+			{:else}
+				<p>Member orders: no recorded contact-to-member link.</p>
+			{/if}
+		{:else}
+			<p>Linked facts unavailable.</p>
+		{/if}
 		<p>
 			Behavior sessions, intent, friction, subscription MRR and lifetime value are not measured by
 			this contact profile.
@@ -143,9 +194,11 @@
 	</section>
 	<section>
 		<h2>Custom fields</h2>
-		{#if contact.custom_fields}<pre>{JSON.stringify(contact.custom_fields, null, 2)}</pre>{:else}<p>
-				No custom fields recorded.
-			</p>{/if}
+		{#if contact.custom_fields}
+			<pre>{JSON.stringify(contact.custom_fields, null, 2)}</pre>
+		{:else}
+			<p>No custom fields recorded.</p>
+		{/if}
 	</section>
 </div>
 

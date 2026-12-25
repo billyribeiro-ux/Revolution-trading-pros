@@ -217,7 +217,7 @@
 
 				<!-- X-axis labels -->
 				{#each xLabels as item (item.date)}
-					{const index = data.indexOf(item)}
+					{const index = $derived(data.indexOf(item))}
 					<text x={scaleX(index)} y={height - 8} text-anchor="middle" class="axis-label">
 						{formatDate(item.date)}
 					</text>
@@ -265,7 +265,7 @@
 
 			<!-- Tooltip -->
 			{#if hoveredIndex !== null}
-				{const point = data[hoveredIndex]}
+				{const point = $derived(data[hoveredIndex])}
 				<div class="tooltip" style:left={`${tooltipX}px`} style:top={`${tooltipY - 60}px`}>
 					<div
 						class={[

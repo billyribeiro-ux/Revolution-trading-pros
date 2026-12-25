@@ -395,7 +395,7 @@
 			{#if saveSuccess}
 				<span class="save-success">{saveSuccess}</span>
 			{/if}
-			<button class="btn-secondary" onclick={() => goto('/admin/blog')}> Cancel </button>
+			<button class="btn-secondary" onclick={() => goto('/admin/blog')}>Cancel</button>
 			<button class="btn-secondary" onclick={() => savePost('draft')} disabled={saving}>
 				<IconDeviceFloppy size={18} />
 				{saving ? 'Saving...' : 'Save Draft'}
@@ -457,7 +457,8 @@
 					name="excerpt"
 					bind:value={post.excerpt}
 					placeholder="Brief description of the post..."
-					rows="3"></textarea>
+					rows="3"
+				></textarea>
 			</div>
 
 			<!-- Advanced Block Editor -->
@@ -527,7 +528,8 @@
 						<IconCalendar size={16} />
 						Publish Date
 					</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="publish-date"
 						name="published_at"
 						type="datetime-local"
@@ -574,7 +576,8 @@
 
 					<div class="form-group">
 						<label for="img-title">Image Title</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="img-title"
 							name="featured_image_title"
 							type="text"
@@ -585,7 +588,8 @@
 
 					<div class="form-group">
 						<label for="img-alt">Alt Text</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="img-alt"
 							name="featured_image_alt"
 							type="text"
@@ -596,7 +600,8 @@
 
 					<div class="form-group">
 						<label for="img-caption">Caption</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="img-caption"
 							name="featured_image_caption"
 							type="text"
@@ -612,7 +617,8 @@
 							name="featured_image_description"
 							bind:value={post.featured_image_description}
 							placeholder="Detailed description of the image"
-							rows="3"></textarea>
+							rows="3"
+						></textarea>
 					</div>
 				{:else}
 					<label class={['upload-box', { disabled: uploadingImage }]}>
@@ -660,7 +666,7 @@
 					<div class="selected-categories">
 						<span class="selected-count">{post.categories.length} selected:</span>
 						{#each post.categories as categoryId (categoryId)}
-							{@const category = getPredefinedCategoryById(categoryId)}
+							{const category = $derived(getPredefinedCategoryById(categoryId))}
 							{#if category}
 								<span class="selected-tag" style:--tag-color={category.color}>
 									{category.name}
@@ -684,7 +690,7 @@
 
 				<div class="tags-selected">
 					{#each post.tags as tagId (tagId)}
-						{@const tag = availableTags.find((t) => t.id === tagId)}
+						{const tag = $derived(availableTags.find((t) => t.id === tagId))}
 						{#if tag}
 							<span class="tag-badge" style:--tag-color={tag.color ?? '#64748b'}>
 								{tag.name}

@@ -261,7 +261,8 @@
 						bind:value={formData.description}
 						placeholder="Optional form description"
 						class="form-input"
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 			</div>
 
@@ -417,7 +418,7 @@
 		{/if}
 
 		<div class="builder-actions">
-			<button class="btn btn-secondary" onclick={handleCancel}> Cancel </button>
+			<button class="btn btn-secondary" onclick={handleCancel}>Cancel</button>
 			<button class="btn btn-primary" onclick={handleSaveForm} disabled={isSaving}>
 				{isSaving ? 'Saving...' : props.isEditing ? 'Update Form' : 'Create Form'}
 			</button>

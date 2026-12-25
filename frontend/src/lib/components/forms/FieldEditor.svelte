@@ -323,7 +323,8 @@
 					placeholder="Option 1&#10;Option 2&#10;Option 3"
 					class="form-input"
 					rows="5"
-					required></textarea>
+					required
+				></textarea>
 			</div>
 		{/if}
 

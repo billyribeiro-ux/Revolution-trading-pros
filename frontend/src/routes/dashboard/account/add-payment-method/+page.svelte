@@ -205,9 +205,7 @@
 						>
 							<fieldset id="wc-stripe-cc-form" class="wc-credit-card-form wc-payment-form">
 								<div class="form-row form-row-wide">
-									<label for="card-element">
-										Card Number <span class="required">*</span>
-									</label>
+									<label for="card-element">Card Number <span class="required">*</span></label>
 									<div id="card-element" class="wc-stripe-elements-field"></div>
 								</div>
 

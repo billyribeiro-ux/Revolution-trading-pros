@@ -75,9 +75,9 @@
 		<section class="dashboard__content-section">
 			<!-- Welcome Heading -->
 			<h2 class="page-heading">
-				<span class="page-heading__text"
-					>Welcome to your Revolution Trading Pros Small Account Mentorship membership</span
-				>
+				<span class="page-heading__text">
+					Welcome to your Revolution Trading Pros Small Account Mentorship membership
+				</span>
 			</h2>
 
 			<!-- Intro Text -->
@@ -88,9 +88,9 @@
 					and "check all of the boxes" to ensure you're set-up for success.
 				</p>
 				<p>
-					The <strong>Getting Started Checklist</strong> below is essential. Regardless of if you're new
-					to trading or are a seasoned veteran, we want to help you navigate your way through the Revolution
-					Trading environment in the most efficient way possible.
+					The <strong>Getting Started Checklist</strong> below is essential. Regardless of if you're
+					new to trading or are a seasoned veteran, we want to help you navigate your way through
+					the Revolution Trading environment in the most efficient way possible.
 				</p>
 			</div>
 
@@ -148,15 +148,16 @@
 				</div>
 				<p class="support-copy">
 					As always, should you have questions or need assistance, please contact our dedicated
-					support team at <a href="mailto:support@revolutiontradingpros.com"
-						>support@revolutiontradingpros.com</a
-					> or call 512-266-8659.
+					support team at
+					<a href="mailto:support@revolutiontradingpros.com">support@revolutiontradingpros.com</a>
+					or call 512-266-8659.
 				</p>
 			</div>
 
 			<!-- Click + Intro -->
 			<div class="intro-container">
-				Click <svg
+				Click
+				<svg
 					aria-hidden="true"
 					xmlns="http://www.w3.org/2000/svg"
 					width="40"
@@ -188,12 +189,12 @@
 					>
 						<span class="accordion__label">
 							Trading Plan
-							<span class="accordion__subtitle"
-								><em
-									>As you prepare to dive into this service and trade with us, one of the most
-									crucial steps to getting started is taking time to look at your trading plan.</em
-								></span
-							>
+							<span class="accordion__subtitle">
+								<em>
+									As you prepare to dive into this service and trade with us, one of the most
+									crucial steps to getting started is taking time to look at your trading plan.
+								</em>
+							</span>
 						</span>
 						<span class="accordion__icon accordion__icon--right">
 							{#if isOpen(0)}
@@ -218,31 +219,37 @@
 							</p>
 							<p><strong>Below is an example of one of our Trader's Plans:</strong></p>
 							<hr />
-							<p><em><strong>Why am I trading?</strong></em></p>
+							<p>
+								<em><strong>Why am I trading?</strong></em>
+							</p>
 							<ul>
 								<li>To generate long term wealth</li>
 								<li>To gain technical competence in the market</li>
 								<li>To have a better understanding of how financial markets work</li>
 								<li>To create a consistent source of income through trading</li>
 							</ul>
-							<p><em><strong>What is my approach?</strong></em></p>
+							<p>
+								<em><strong>What is my approach?</strong></em>
+							</p>
 							<ul>
 								<li>
-									<strong>Basic Swing Trades</strong> - I'll have a technical approach, establishing bullish
-									positions in symbols with a daily Squeeze near the mean (21 EMA Daily) attempting to
-									maintain a theta positive portfolio.
+									<strong>Basic Swing Trades</strong> - I'll have a technical approach, establishing
+									bullish positions in symbols with a daily Squeeze near the mean (21 EMA Daily)
+									attempting to maintain a theta positive portfolio.
 								</li>
 							</ul>
-							<p><em><strong>What are my goals?</strong></em></p>
+							<p>
+								<em><strong>What are my goals?</strong></em>
+							</p>
 							<ul>
 								<li>Weekly, static wire of $987 ($51,324 annually)</li>
 								<li>Continued compound growth</li>
 								<li>Withdraw 1/2 my remaining trading profits on DEC 31</li>
 							</ul>
 							<p>
-								<a class="download-link" href="/trading-plan-template.docx" target="_blank"
-									>CLICK HERE to Download a blank trading plan to fill out for yourself</a
-								>
+								<a class="download-link" href="/trading-plan-template.docx" target="_blank">
+									CLICK HERE to Download a blank trading plan to fill out for yourself
+								</a>
 							</p>
 						</div>
 					{/if}
@@ -257,12 +264,12 @@
 					>
 						<span class="accordion__label">
 							Charts, Brokers, & Tools
-							<span class="accordion__subtitle"
-								><em
-									>Part of being set-up for success with trading is having the right tools for the
-									job. This section has some helpful tips to get started.</em
-								></span
-							>
+							<span class="accordion__subtitle">
+								<em>
+									Part of being set-up for success with trading is having the right tools for the
+									job. This section has some helpful tips to get started.
+								</em>
+							</span>
 						</span>
 						<span class="accordion__icon accordion__icon--right">
 							{#if isOpen(1)}
@@ -296,10 +303,10 @@
 								</div>
 								<div class="copy-column">
 									<strong>ThinkorSwim by TD Ameritrade/Schwab</strong><br />
-									The majority of our team uses TOS and of all the charting softwares/platforms that you'll
-									see here, you'll likely see this used the most. TOS provides a charting software and
-									brokerage platform in one. It's very robust, sophisticated, and considered one of the
-									best solutions for traders of all kinds.
+									The majority of our team uses TOS and of all the charting softwares/platforms that
+									you'll see here, you'll likely see this used the most. TOS provides a charting
+									software and brokerage platform in one. It's very robust, sophisticated, and
+									considered one of the best solutions for traders of all kinds.
 								</div>
 							</div>
 							<hr />
@@ -314,9 +321,9 @@
 								</div>
 								<div class="copy-column">
 									<strong>tastytrade</strong><br />
-									From the creators of TOS and the popular Financial Network. Provides users with the
-									best when it comes to pricing, technology, and inspiration. It's fast, it's reliable,
-									and they pioneered the zero commissions and low fees movement.
+									From the creators of TOS and the popular Financial Network. Provides users with
+									the best when it comes to pricing, technology, and inspiration. It's fast, it's
+									reliable, and they pioneered the zero commissions and low fees movement.
 								</div>
 							</div>
 							<hr />
@@ -331,8 +338,8 @@
 								</div>
 								<div class="copy-column">
 									<strong>TradeStation</strong><br />
-									This platform offers some of, if not the best solution when it comes to its charting
-									features. You're also able to execute trades here.
+									This platform offers some of, if not the best solution when it comes to its
+									charting features. You're also able to execute trades here.
 								</div>
 							</div>
 						</div>
@@ -348,12 +355,12 @@
 					>
 						<span class="accordion__label">
 							Get to Know Revolution Trading & Our Trading Team
-							<span class="accordion__subtitle"
-								><em
-									>Here you'll find everything from the Traders' trading plans, favorite strategies
-									& setups, what's on their charts, their recommended courses and videos, and more.</em
-								></span
-							>
+							<span class="accordion__subtitle">
+								<em>
+									Here you'll find everything from the Traders' trading plans, favorite strategies &
+									setups, what's on their charts, their recommended courses and videos, and more.
+								</em>
+							</span>
 						</span>
 						<span class="accordion__icon accordion__icon--right">
 							{#if isOpen(2)}
@@ -412,13 +419,12 @@
 					>
 						<span class="accordion__label">
 							Make Sure You're Signed Up for Trade Alerts
-							<span class="accordion__subtitle"
-								><em
-									>Trade Alerts are sent out by various members of the Trading Team during their
-									Live Trading Sessions. You'll want to be sure to sign up for these powerful
-									alerts.</em
-								></span
-							>
+							<span class="accordion__subtitle">
+								<em>
+									Trade Alerts are sent out by various members of the Trading Team during their Live
+									Trading Sessions. You'll want to be sure to sign up for these powerful alerts.
+								</em>
+							</span>
 						</span>
 						<span class="accordion__icon accordion__icon--right">
 							{#if isOpen(3)}
@@ -434,11 +440,15 @@
 								<div class="alerts-copy">
 									<p>
 										The trades are posted in the room and simultaneously delivered through our App
-										via push notifications. Our <a
+										via push notifications. Our
+										<a
 											href="https://intercom.help/simpler-trading/en/?q=mobile+app"
 											target="_blank"
-											rel="noopener">Support Section</a
-										> has some great articles about the app.
+											rel="noopener"
+										>
+											Support Section
+										</a>
+										has some great articles about the app.
 									</p>
 									<p><strong>Follow these steps to download our app:</strong></p>
 									<ol class="app-steps">
@@ -446,14 +456,18 @@
 											Navigate to your App Store (<a
 												href="https://apps.apple.com/us/developer/simpler-options/id663042245"
 												target="_blank"
-												rel="noopener">Apple</a
+												rel="noopener"
 											>
+												Apple
+											</a>
 											or
 											<a
 												href="https://play.google.com/store/apps/details?id=com.bellesoft.stprotradingroom&hl=en"
 												target="_blank"
-												rel="noopener">Android</a
-											>) Search for "Simpler Trading Mobile" and then download the app.
+												rel="noopener"
+											>
+												Android
+											</a>) Search for "Simpler Trading Mobile" and then download the app.
 											<div class="mobile-app-buttons">
 												<a
 													href="https://apps.apple.com/us/developer/simpler-options/id663042245"
@@ -527,13 +541,16 @@
 								</div>
 							</div>
 							<p class="alerts-note">
-								If you need help interpreting the trade alerts, please check out this <a
+								If you need help interpreting the trade alerts, please check out this
+								<a
 									href="https://www.simplertrading.com/entering-trades-using-trade-alerts-henry-gambell/"
 									target="_blank"
-									rel="noopener">blog post</a
-								>. Keep in mind our traders take trades appropriate for their personal accounts. It
-								is not intended for you to blindly copy trades. You must decide for yourself which
-								trades are appropriate for your trading plan and risk appetite.
+									rel="noopener"
+								>
+									blog post
+								</a>. Keep in mind our traders take trades appropriate for their personal accounts.
+								It is not intended for you to blindly copy trades. You must decide for yourself
+								which trades are appropriate for your trading plan and risk appetite.
 							</p>
 						</div>
 					{/if}
@@ -548,12 +565,12 @@
 					>
 						<span class="accordion__label">
 							Explore the Live Trading Room
-							<span class="accordion__subtitle"
-								><em
-									>The Live Trading Room provides an excellent platform to connect, collaborate, and
-									build consistency in a live trading environment.</em
-								></span
-							>
+							<span class="accordion__subtitle">
+								<em>
+									The Live Trading Room provides an excellent platform to connect, collaborate, and
+									build consistency in a live trading environment.
+								</em>
+							</span>
 						</span>
 						<span class="accordion__icon accordion__icon--right">
 							{#if isOpen(4)}
@@ -590,10 +607,10 @@
 							<p>
 								And, if you aren't able to be in the room throughout the day or happen to miss a
 								session that you really wanted to see, we've got you covered. You can find a
-								complete recording of the trading room each day in our <a
-									href="/dashboard/small-account-mentorship/trading-room-archive"
-									>Trading Room Archive section HERE</a
-								>.
+								complete recording of the trading room each day in our
+								<a href="/dashboard/small-account-mentorship/trading-room-archive">
+									Trading Room Archive section HERE
+								</a>.
 							</p>
 						</div>
 					{/if}
@@ -608,12 +625,12 @@
 					>
 						<span class="accordion__label">
 							Additional Member Resources
-							<span class="accordion__subtitle"
-								><em
-									>These links are helpful when trying to learn some of the internal Simpler
-									Language as well as find articles on a wide array of technical information.</em
-								></span
-							>
+							<span class="accordion__subtitle">
+								<em>
+									These links are helpful when trying to learn some of the internal Simpler Language
+									as well as find articles on a wide array of technical information.
+								</em>
+							</span>
 						</span>
 						<span class="accordion__icon accordion__icon--right">
 							{#if isOpen(5)}
@@ -627,30 +644,35 @@
 						<div class="accordion__content">
 							<p>
 								<strong>Simpler Terms</strong><br />
-								A big part of learning how to trade or acclimating to any new service is understanding
-								the jargon used. This page will help you understand the terminology used by our Traders.
+								A big part of learning how to trade or acclimating to any new service is
+								understanding the jargon used. This page will help you understand the terminology
+								used by our Traders.
 							</p>
 							<p>
 								<a
 									class="resource-link"
 									href="https://www.simplertrading.com/simpler-terms/"
 									target="_blank"
-									rel="noopener"><strong>Check out the Simpler Terms here</strong></a
+									rel="noopener"
 								>
+									<strong>Check out the Simpler Terms here</strong>
+								</a>
 							</p>
 
 							<p>
 								<strong>Support Knowledge Base</strong><br />
-								For questions and definitions on everything from Indicators to Chart Patterns, Studies
-								and more, please make sure to check out the Support Knowledge Base.
+								For questions and definitions on everything from Indicators to Chart Patterns,
+								Studies and more, please make sure to check out the Support Knowledge Base.
 							</p>
 							<p>
 								<a
 									class="resource-link"
 									href="https://intercom.help/simpler-trading/en/"
 									target="_blank"
-									rel="noopener"><strong>Visit the Support Knowledge base</strong></a
+									rel="noopener"
 								>
+									<strong>Visit the Support Knowledge base</strong>
+								</a>
 							</p>
 						</div>
 					{/if}
@@ -663,8 +685,10 @@
 <!-- Weekly Watchlist Section - SSR pre-fetched for 0ms loading -->
 <div class="dashboard__content-section u--background-color-white">
 	<WeeklyWatchlist
-		data={(data as { watchlist?: import('svelte').ComponentProps<typeof WeeklyWatchlist>['data'] })
-			.watchlist}
+		data={
+			(data as { watchlist?: import('svelte').ComponentProps<typeof WeeklyWatchlist>['data'] })
+				.watchlist
+		}
 	/>
 </div>
 

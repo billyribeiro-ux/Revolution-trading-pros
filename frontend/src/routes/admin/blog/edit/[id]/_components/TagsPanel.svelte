@@ -25,7 +25,7 @@
 
 	<div class="tags-selected">
 		{#each post.tags as tagId (tagId)}
-			{const tag = availableTags.find((t) => t.id === tagId)}
+			{const tag = $derived(availableTags.find((t) => t.id === tagId))}
 			{#if tag}
 				<span class="tag-badge" style:background={`${tag.color}20`} style:color={tag.color}>
 					{tag.name}
@@ -41,7 +41,8 @@
 	</div>
 
 	<div class="tag-input-group">
-		<input autocomplete="off"
+		<input
+			autocomplete="off"
 			id="page-newtag"
 			name="page-newtag"
 			type="text"

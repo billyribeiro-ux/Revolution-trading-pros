@@ -155,9 +155,9 @@
 
 <div class="accordion-block" role="region" aria-label="Accordion">
 	{#each items as item, index (item.id)}
-		{const isOpen = openItems.has(item.id)}
-		{const titleKey = `title-${item.id}`}
-		{const contentKey = `content-${item.id}`}
+		{const isOpen = $derived(openItems.has(item.id))}
+		{const titleKey = $derived(`title-${item.id}`)}
+		{const contentKey = $derived(`content-${item.id}`)}
 		<div class={['accordion-item', { open: isOpen }]}>
 			<div class="accordion-header-wrapper">
 				<button
@@ -180,8 +180,10 @@
 							onclick={(e) => e.stopPropagation()}
 							onkeydown={(e) => e.stopPropagation()}
 							oninput={(e) => handleEditableInput(e, index, 'title')}
-							onpaste={(e) => handlePaste(e, e.currentTarget)}>{item.title}</span
+							onpaste={(e) => handlePaste(e, e.currentTarget)}
 						>
+							{item.title}
+						</span>
 					{:else}
 						<span class="accordion-title">{item.title}</span>
 					{/if}
@@ -249,7 +251,9 @@
 		{#if isSelected}
 			<div class="accordion-settings" role="group" aria-label="Accordion settings">
 				<label class="setting-checkbox">
-					<input name="allowMultiple" id="accordionblock-allowMultiple"
+					<input
+						name="allowMultiple"
+						id="accordionblock-allowMultiple"
 						type="checkbox"
 						checked={allowMultiple}
 						onchange={(e) =>
@@ -258,7 +262,8 @@
 									...block.settings,
 									allowMultiple: (e.target as HTMLInputElement).checked
 								}
-							})}
+							})
+						}
 					/>
 					<span>Allow multiple sections open</span>
 				</label>
@@ -266,7 +271,8 @@
 				<fieldset class="setting-radio">
 					<legend class="setting-label">Icon style:</legend>
 					<label>
-						<input id="accordionblock-radio_input"
+						<input
+							id="accordionblock-radio_input"
 							type="radio"
 							name="icon-style-{blockId}"
 							value="chevron"
@@ -274,12 +280,14 @@
 							onchange={() =>
 								onUpdate({
 									settings: { ...block.settings, iconStyle: 'chevron' }
-								})}
+								})
+							}
 						/>
 						<span>Chevron</span>
 					</label>
 					<label>
-						<input id="accordionblock-radio_input"
+						<input
+							id="accordionblock-radio_input"
 							type="radio"
 							name="icon-style-{blockId}"
 							value="plusminus"
@@ -287,7 +295,8 @@
 							onchange={() =>
 								onUpdate({
 									settings: { ...block.settings, iconStyle: 'plusminus' }
-								})}
+								})
+							}
 						/>
 						<span>Plus/Minus</span>
 					</label>

@@ -87,16 +87,18 @@
 			</div>
 		</section>
 
-		{#if authStore.isAuthenticated}<ClassDownloadsSection
-				courseSlug="tax-loss-harvest-c"
-			/>{:else}<section class="class-section">
+		{#if authStore.isAuthenticated}
+			<ClassDownloadsSection courseSlug="tax-loss-harvest-c" />
+		{:else}
+			<section class="class-section">
 				<h2 class="downloads-heading">Class Downloads</h2>
 				<p class="downloads-access">
-					<a href="/login?redirect=/classes/tax-loss-harvest-c"
-						>Sign in to access your class downloads</a
-					>.
+					<a href="/login?redirect=/classes/tax-loss-harvest-c">
+						Sign in to access your class downloads
+					</a>.
 				</p>
-			</section>{/if}
+			</section>
+		{/if}
 	</div>
 </div>
 

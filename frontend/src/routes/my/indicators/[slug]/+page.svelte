@@ -186,9 +186,8 @@
 							stroke="currentColor"
 							stroke-width="2"
 						>
-							<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline
-								points="22 4 12 14.01 9 11.01"
-							/>
+							<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+							<polyline points="22 4 12 14.01 9 11.01" />
 						</svg>
 						{ownership.is_lifetime_access ? 'Lifetime Access' : 'Owned'}
 					</span>
@@ -210,9 +209,9 @@
 					stroke="currentColor"
 					stroke-width="2"
 				>
-					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline
-						points="7 10 12 15 17 10"
-					/><line x1="12" x2="12" y1="15" y2="3" />
+					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+					<polyline points="7 10 12 15 17 10" />
+					<line x1="12" x2="12" y1="15" y2="3" />
 				</svg>
 				Platform Downloads
 			</h2>
@@ -253,9 +252,9 @@
 												stroke="currentColor"
 												stroke-width="2"
 											>
-												<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline
-													points="7 10 12 15 17 10"
-												/><line x1="12" x2="12" y1="15" y2="3" />
+												<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+												<polyline points="7 10 12 15 17 10" />
+												<line x1="12" x2="12" y1="15" y2="3" />
 											</svg>
 											<span>{file.display_name || file.file_name}</span>
 										{/if}
@@ -299,7 +298,14 @@
 								<iframe
 									src={video.embed_url}
 									title={video.title}
-									allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+									allow="
+										accelerometer;
+										autoplay;
+										clipboard-write;
+										encrypted-media;
+										gyroscope;
+										picture-in-picture;
+									"
 									allowfullscreen
 								></iframe>
 							{:else if video.thumbnail_url}
@@ -335,9 +341,9 @@
 						stroke="currentColor"
 						stroke-width="2"
 					>
-						<circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path
-							d="M12 17h.01"
-						/>
+						<circle cx="12" cy="12" r="10" />
+						<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+						<path d="M12 17h.01" />
 					</svg>
 					Get Support
 				</a>

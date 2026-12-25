@@ -121,9 +121,9 @@
 			<label for="company-industry">Industry</label>
 			<select id="company-industry" bind:value={industry}>
 				<option value="">Not specified</option>
-				{#each industries as option (option)}<option value={option}
-						>{option.replaceAll('_', ' ')}</option
-					>{/each}
+				{#each industries as option (option)}
+					<option value={option}>{option.replaceAll('_', ' ')}</option>
+				{/each}
 			</select>
 			<label for="company-size">Company size</label>
 			<select id="company-size" bind:value={size}>
@@ -133,7 +133,11 @@
 			<label for="company-logo">Logo URL</label>
 			<input id="company-logo" type="url" autocomplete="off" bind:value={logoUrl} maxlength={500} />
 			<label for="company-description">Description</label>
-			<textarea id="company-description" bind:value={description} maxlength={50000} rows={6}
+			<textarea
+				id="company-description"
+				bind:value={description}
+				maxlength={50000}
+				rows={6}
 			></textarea>
 			<div class="actions">
 				<button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save Company'}</button>

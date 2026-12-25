@@ -241,7 +241,7 @@
 					onkeydown={(e) => e.key === 'Enter' && handleTickerSubmit()}
 					maxlength="5"
 				/>
-				<button class="ticker-submit-btn" onclick={handleTickerSubmit}> Add </button>
+				<button class="ticker-submit-btn" onclick={handleTickerSubmit}>Add</button>
 				<button
 					class="filter-clear-btn"
 					onclick={() => {
@@ -268,7 +268,7 @@
 
 	<!-- Clear All Filters -->
 	{#if hasActiveFilters}
-		<button class="clear-all-btn" onclick={onClearFilters}> Clear Filters </button>
+		<button class="clear-all-btn" onclick={onClearFilters}>Clear Filters</button>
 	{/if}
 </div>
 

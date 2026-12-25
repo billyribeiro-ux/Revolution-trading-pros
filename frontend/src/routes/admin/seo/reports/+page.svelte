@@ -295,9 +295,9 @@
 						<div class="template-details">
 							<div class="detail">
 								<IconCalendar size={16} />
-								<span
-									>{template.frequency.charAt(0).toUpperCase() + template.frequency.slice(1)}</span
-								>
+								<span>
+									{template.frequency.charAt(0).toUpperCase() + template.frequency.slice(1)}
+								</span>
 							</div>
 							<div class="detail">
 								<IconClock size={16} />
@@ -399,7 +399,8 @@
 
 			<div class="form-group">
 				<label for="name">Report Name *</label>
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="text"
 					id="name"
 					name="name"
@@ -431,7 +432,8 @@
 			{#if formData.frequency === 'monthly' || formData.frequency === 'quarterly'}
 				<div class="form-group">
 					<label for="dayOfMonth">Day of Month</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="number"
 						id="dayOfMonth"
 						name="dayOfMonth"
@@ -445,11 +447,20 @@
 			<div class="form-row">
 				<div class="form-group">
 					<label for="hour">Hour</label>
-					<input autocomplete="off" type="number" id="hour" name="hour" bind:value={formData.hour} min="0" max="23" />
+					<input
+						autocomplete="off"
+						type="number"
+						id="hour"
+						name="hour"
+						bind:value={formData.hour}
+						min="0"
+						max="23"
+					/>
 				</div>
 				<div class="form-group">
 					<label for="minute">Minute</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="number"
 						id="minute"
 						name="minute"
@@ -462,7 +473,8 @@
 
 			<div class="form-group">
 				<label for="recipients">Recipients (comma-separated emails) *</label>
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="text"
 					id="recipients"
 					name="recipients"

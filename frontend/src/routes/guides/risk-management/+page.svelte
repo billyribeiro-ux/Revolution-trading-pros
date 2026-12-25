@@ -105,14 +105,18 @@
 				<a
 					href="https://www.sec.gov/investor/pubs/daytips.htm"
 					target="_blank"
-					rel="noopener noreferrer">U.S. Securities and Exchange Commission (SEC)</a
+					rel="noopener noreferrer"
 				>
+					U.S. Securities and Exchange Commission (SEC)
+				</a>
 				and
 				<a
 					href="https://www.finra.org/investors/investing/investing-basics/risk"
 					target="_blank"
-					rel="noopener noreferrer">FINRA Investment Risk Guidance</a
-				>.
+					rel="noopener noreferrer"
+				>
+					FINRA Investment Risk Guidance
+				</a>.
 			</p>
 		</section>
 	</div>

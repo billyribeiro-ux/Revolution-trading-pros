@@ -21,7 +21,7 @@
 		</select>
 	</div>
 
-	<button class="clear-filters" onclick={onclear}> Clear All </button>
+	<button class="clear-filters" onclick={onclear}>Clear All</button>
 </div>
 
 <style>

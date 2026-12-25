@@ -34,10 +34,14 @@
 </script>
 
 <div class="edit-template-page">
-	{#if loading}<p class="text-muted" role="status">Loading...</p>
-	{:else if error}<p class="alert alert-error" role="alert">{error}</p>
+	{#if loading}
+		<p class="text-muted" role="status">Loading...</p>
+	{:else if error}
+		<p class="alert alert-error" role="alert">{error}</p>
 		<button onclick={() => void load()}>Retry loading template</button>
-	{:else if template}{#key template.id}<TemplateForm {template} isEdit={true} />{/key}{/if}
+	{:else if template}
+		{#key template.id}<TemplateForm {template} isEdit={true} />{/key}
+	{/if}
 </div>
 
 <style>

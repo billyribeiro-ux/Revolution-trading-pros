@@ -39,7 +39,7 @@
 
 <div class="stat-card">
 	{#if props.icon}
-		{const IconComponent = props.icon}
+		{const IconComponent = $derived(props.icon)}
 		<div class={['stat-icon', iconColors[iconColor]]}>
 			<IconComponent size={24} />
 		</div>

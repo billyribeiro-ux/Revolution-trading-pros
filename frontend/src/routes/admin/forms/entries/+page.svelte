@@ -151,9 +151,7 @@
 							</Badge>
 						</td>
 						<td>{new Date(entry.created_at).toLocaleString()}</td>
-						<td class="entry-preview">
-							{JSON.stringify(entry.data).substring(0, 100)}...
-						</td>
+						<td class="entry-preview">{JSON.stringify(entry.data).substring(0, 100)}...</td>
 						<td>
 							<a
 								class="entry-action"

@@ -333,7 +333,8 @@
 								bind:value={formData['content']}
 								class={{ 'native-control': true, 'has-error': Boolean(errors['content']) }}
 								rows="4"
-								placeholder="Enter your message (HTML allowed)"></textarea>
+								placeholder="Enter your message (HTML allowed)"
+							></textarea>
 							{#if errors['content']}
 								<p class="field-error">{errors['content']}</p>
 							{/if}
@@ -368,7 +369,7 @@
 								bind:checked={formData.cta_new_tab}
 								class="checkbox-control"
 							/>
-							<label for="cta_new_tab" class="checkbox-label"> Open CTA link in new tab </label>
+							<label for="cta_new_tab" class="checkbox-label">Open CTA link in new tab</label>
 						</div>
 					</div>
 				</Card>
@@ -388,9 +389,7 @@
 									min="0"
 									step="1000"
 								/>
-								<p class="field-help">
-									Show popup after {(timedDelay / 1000).toFixed(0)} seconds
-								</p>
+								<p class="field-help">Show popup after {(timedDelay / 1000).toFixed(0)} seconds</p>
 							</div>
 						{:else if formData.type === 'scroll'}
 							<div>
@@ -402,9 +401,7 @@
 									min="0"
 									max="100"
 								/>
-								<p class="field-help">
-									Show popup when user scrolls {scrollDepth}% down the page
-								</p>
+								<p class="field-help">Show popup when user scrolls {scrollDepth}% down the page</p>
 							</div>
 						{:else if formData.type === 'click_trigger'}
 							<div>
@@ -490,9 +487,7 @@
 									bind:checked={formData.show_close_button}
 									class="checkbox-control"
 								/>
-								<label for="show_close_button" class="checkbox-label">
-									Show close button (X)
-								</label>
+								<label for="show_close_button" class="checkbox-label">Show close button (X)</label>
 							</div>
 
 							<div class="checkbox-row">
@@ -645,7 +640,7 @@
 							<h3 class="subsection-heading">Button Effects</h3>
 							<div class="field-stack field-stack--compact">
 								<div>
-									<label for="button-shadow-edit" class="field-label"> Button Shadow </label>
+									<label for="button-shadow-edit" class="field-label">Button Shadow</label>
 									<select
 										id="button-shadow-edit"
 										bind:value={formData.design.buttonShadow}
@@ -655,23 +650,26 @@
 										<option value="0 1px 2px 0 rgba(0, 0, 0, 0.05)">Subtle</option>
 										<option
 											value="0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)"
-											>Default</option
 										>
+											Default
+										</option>
 										<option
 											value="0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)"
-											>Medium</option
 										>
+											Medium
+										</option>
 										<option
 											value="0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)"
-											>Large</option
 										>
+											Large
+										</option>
 										<option value="0 25px 50px -12px rgba(0, 0, 0, 0.25)">Extra Large</option>
 									</select>
 									<p class="field-help">Shadow adds depth to the button</p>
 								</div>
 
 								<div>
-									<label for="button-padding-edit" class="field-label"> Button Padding </label>
+									<label for="button-padding-edit" class="field-label">Button Padding</label>
 									<select
 										id="button-padding-edit"
 										bind:value={formData.design.buttonPadding}
@@ -724,8 +722,8 @@
 							<h4>Schedule Preview</h4>
 							<p>
 								{#if formData.start_date && formData.end_date}
-									Active from <strong>{new Date(formData.start_date).toLocaleString()}</strong>
-									to <strong>{new Date(formData.end_date).toLocaleString()}</strong>
+									Active from <strong>{new Date(formData.start_date).toLocaleString()}</strong> to
+									<strong>{new Date(formData.end_date).toLocaleString()}</strong>
 								{:else if formData.start_date}
 									Starts <strong>{new Date(formData.start_date).toLocaleString()}</strong>
 									(no end date)

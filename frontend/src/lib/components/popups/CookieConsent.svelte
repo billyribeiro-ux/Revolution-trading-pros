@@ -367,9 +367,9 @@
 			<!-- Actions -->
 			<div class="cookie-actions">
 				{#if isPreferencesOpen}
-					<button type="button" class="cookie-btn cookie-btn-secondary" onclick={togglePreferences}
-						>Back</button
-					>
+					<button type="button" class="cookie-btn cookie-btn-secondary" onclick={togglePreferences}>
+						Back
+					</button>
 
 					<button
 						type="button"

@@ -201,9 +201,7 @@
 					<div class="progress-section">
 						<div class="progress-header">
 							<span>Processing...</span>
-							<span>
-								{importJob.processed_items} / {importJob.total_items}
-							</span>
+							<span>{importJob.processed_items} / {importJob.total_items}</span>
 						</div>
 						<div class="progress-track">
 							<div
@@ -227,7 +225,7 @@
 							{/if}
 						</p>
 						<div class="result-actions">
-							<a href="/admin/boards" class="primary-action"> View Boards </a>
+							<a href="/admin/boards" class="primary-action">View Boards</a>
 							<button type="button" onclick={resetImport} class="secondary-action">
 								Import Another
 							</button>
@@ -244,15 +242,13 @@
 						<p>
 							{importJob.errors?.[0]?.message || 'An error occurred during import'}
 						</p>
-						<button type="button" onclick={resetImport} class="primary-action"> Try Again </button>
+						<button type="button" onclick={resetImport} class="primary-action">Try Again</button>
 					</div>
 				{/if}
 
 				{#if importJob.errors && importJob.errors.length > 0 && importJob.status === 'completed'}
 					<div class="warning-callout">
-						<h4>
-							{importJob.errors.length} items could not be imported:
-						</h4>
+						<h4>{importJob.errors.length} items could not be imported:</h4>
 						<ul>
 							{#each importJob.errors.slice(0, 5) as err, i (i)}
 								<li>• {err.message}</li>
@@ -313,7 +309,9 @@
 						<span>
 							{file ? 'Choose Different File' : 'Browse Files'}
 						</span>
-						<input id="import-file" name="import_file"
+						<input
+							id="import-file"
+							name="import_file"
 							type="file"
 							accept={sources.find((s) => s.id === selectedSource)?.accept}
 							onchange={handleFileSelect}
@@ -380,7 +378,8 @@
 					</li>
 					<li><strong>Asana:</strong> Open project → ••• menu → Export/Print → CSV</li>
 					<li>
-						<strong>CSV:</strong> Create a CSV with columns: title, description, status, due_date, priority
+						<strong>CSV:</strong> Create a CSV with columns: title, description, status, due_date,
+						priority
 					</li>
 				</ul>
 			</div>
@@ -841,7 +840,6 @@
 
 	.source-card:hover {
 		border-color: var(--border-default, #30363d);
-		
 	}
 
 	.source-icon {
@@ -902,24 +900,24 @@
 		.import-page {
 			background: var(--bg-base, #0d1117);
 			color: var(--text-primary, #f0f6fc);
-	}
+		}
 
 		.page-header,
 		.panel,
 		.source-card {
 			border-color: var(--border-default, #30363d);
 			background: var(--bg-elevated, #161b22);
-	}
+		}
 
 		.back-link {
 			color: var(--text-secondary, #8b949e);
-	}
+		}
 
 		.back-link:hover,
 		.secondary-action:hover {
 			background: var(--bg-hover, #252b33);
 			color: var(--text-primary, #f0f6fc);
-	}
+		}
 
 		h1,
 		.panel-header h2,
@@ -939,11 +937,11 @@
 		.source-card p,
 		.progress-header {
 			color: var(--text-secondary, #8b949e);
-	}
+		}
 
 		.progress-track {
 			background: var(--bg-hover, #252b33);
-	}
+		}
 
 		.status-pill--success,
 		.result-icon--success {
@@ -954,22 +952,22 @@
 		.result-icon--danger,
 		.error-callout {
 			background: rgba(248, 81, 73, 0.16);
-	}
+		}
 
 		.status-pill--info,
 		.title-icon,
 		.drop-zone--active {
 			background: rgba(230, 184, 0, 0.24);
-	}
+		}
 
 		.status-pill--neutral {
 			background: var(--bg-hover, #252b33);
 			color: var(--text-secondary, #8b949e);
-	}
+		}
 
 		.secondary-action {
 			color: var(--text-secondary, #8b949e);
-	}
+		}
 
 		.warning-callout {
 			border-color: #854d0e;
@@ -983,12 +981,12 @@
 
 		.drop-zone {
 			border-color: var(--border-default, #30363d);
-	}
+		}
 
 		.help-panel {
 			border-color: var(--primary-500, #e6b800);
 			background: rgba(30, 58, 138, 0.22);
-	}
+		}
 
 		.help-panel h3,
 		.help-panel ul {

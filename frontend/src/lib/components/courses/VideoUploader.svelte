@@ -253,9 +253,9 @@
 				<div class="progress-fill" style:width="{progress}%"></div>
 			</div>
 			<div class="progress-footer">
-				<span
-					>{formatSize(((file?.size || 0) * progress) / 100)} / {formatSize(file?.size || 0)}</span
-				>
+				<span>
+					{formatSize(((file?.size || 0) * progress) / 100)} / {formatSize(file?.size || 0)}
+				</span>
 				<button class="btn-cancel" onclick={cancelUpload}>Cancel</button>
 			</div>
 		</div>
@@ -274,8 +274,10 @@
 				onclick={() => {
 					file = null;
 					status = 'idle';
-				}}>Upload Another</button
+				}}
 			>
+				Upload Another
+			</button>
 		</div>
 	{/if}
 </div>

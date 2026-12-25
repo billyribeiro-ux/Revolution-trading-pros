@@ -196,8 +196,10 @@
 									font-family: var(--calc-font-mono);
 									min-width: 28px;
 									text-align: center;
-								">{shortcut.display}</kbd
+								"
 							>
+								{shortcut.display}
+							</kbd>
 						</div>
 					{/each}
 				</div>

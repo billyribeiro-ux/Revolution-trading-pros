@@ -185,7 +185,6 @@
 		color: var(--bg-base, #0d1117);
 		background: var(--primary-500, #e6b800);
 		font-weight: 600;
-		
 	}
 
 	.tab-btn.disabled {

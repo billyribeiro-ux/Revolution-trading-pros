@@ -132,7 +132,7 @@ secret = btoa(String.fromCharCode(...bytes))
 [`leads/+page.svelte:701`](../../../frontend/src/routes/admin/crm/leads/+page.svelte):
 
 ```svelte
-<button class="btn-bulk danger" onclick={bulkDelete}> Delete </button>
+<button class="btn-bulk danger" onclick={bulkDelete}>Delete</button>
 ```
 
 `bulkDelete` ([line 423](../../../frontend/src/routes/admin/crm/leads/+page.svelte)) immediately POSTs `/api/admin/crm/leads/bulk-delete` with the entire `selectedLeads` set. No `ConfirmationModal`, no `confirm()`. One mis-click after a "Select all" and the user wipes out an arbitrary number of leads from production. Every other page in the cluster wraps deletes in `<ConfirmationModal>`; this is the outlier.

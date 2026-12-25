@@ -67,19 +67,13 @@
 
 	<div class="coupon-meta">
 		{#if coupon.usage_limit}
-			<span class="meta-item">
-				Uses: {coupon.usage_count}/{coupon.usage_limit}
-			</span>
+			<span class="meta-item">Uses: {coupon.usage_count}/{coupon.usage_limit}</span>
 		{/if}
 		{#if expiresAt}
-			<span class={{ 'meta-item': true, expired }}>
-				Expires: {formatDate(expiresAt)}
-			</span>
+			<span class={{ 'meta-item': true, expired }}>Expires: {formatDate(expiresAt)}</span>
 		{/if}
 		{#if minPurchase}
-			<span class="meta-item">
-				Min: ${minPurchase}
-			</span>
+			<span class="meta-item">Min: ${minPurchase}</span>
 		{/if}
 	</div>
 

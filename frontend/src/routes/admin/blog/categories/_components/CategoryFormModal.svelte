@@ -69,7 +69,8 @@
 
 				<div class="form-group">
 					<label for="cat-name">Name *</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="cat-name"
 						name="cat-name"
 						type="text"
@@ -84,7 +85,8 @@
 					<label for="cat-slug">Slug *</label>
 					<!-- FIX-2026-04-26 (P0-4): mark as user-edited on input so the
 					     auto-generator stops clobbering manual slug edits. -->
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="cat-slug"
 						name="cat-slug"
 						type="text"
@@ -102,7 +104,8 @@
 						id="cat-desc"
 						bind:value={form.description}
 						placeholder="Brief description"
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 
 				<div class="form-row">
@@ -293,7 +296,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	button:disabled {
 		opacity: 0.6;

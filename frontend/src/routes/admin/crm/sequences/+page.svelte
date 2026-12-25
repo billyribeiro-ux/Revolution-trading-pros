@@ -304,13 +304,12 @@
 				<button class="btn-refresh" onclick={() => loadSequences()} disabled={isLoading}>
 					<IconRefresh size={18} class={isLoading ? 'spinning' : ''} />
 				</button>
-				{#if access.page('/admin/crm/sequences/new')}<a
-						href="/admin/crm/sequences/new"
-						class="btn-primary"
-					>
+				{#if access.page('/admin/crm/sequences/new')}
+					<a href="/admin/crm/sequences/new" class="btn-primary">
 						<IconPlus size={18} />
 						New Sequence
-					</a>{/if}
+					</a>
+				{/if}
 			</div>
 		</header>
 
@@ -380,7 +379,8 @@
 				class="filter-select"
 				bind:value={selectedStatus}
 				onchange={(event) =>
-					handleStatusChange(event.currentTarget.value as SequenceStatus | 'all')}
+					handleStatusChange(event.currentTarget.value as SequenceStatus | 'all')
+				}
 				aria-label="Filter by status"
 			>
 				{#each statusOptions as option (option.value)}
@@ -410,13 +410,12 @@
 				<IconMail size={48} />
 				<h3>No sequences found</h3>
 				<p>Create your first email sequence to start automating your campaigns</p>
-				{#if access.page('/admin/crm/sequences/new')}<a
-						href="/admin/crm/sequences/new"
-						class="btn-primary"
-					>
+				{#if access.page('/admin/crm/sequences/new')}
+					<a href="/admin/crm/sequences/new" class="btn-primary">
 						<IconPlus size={18} />
 						Create Sequence
-					</a>{/if}
+					</a>
+				{/if}
 			</div>
 		{:else}
 			<div class={['table-container', { loading: isLoading }]}>
@@ -434,7 +433,7 @@
 					</thead>
 					<tbody>
 						{#each sequences as sequence (sequence.id)}
-							{@const StatusIcon = getStatusIcon(sequence.status)}
+							{const StatusIcon = $derived(getStatusIcon(sequence.status))}
 							<tr class={{ 'action-in-progress': actionInProgress === sequence.id }}>
 								<td>
 									<div class="sequence-cell">
@@ -449,12 +448,16 @@
 													? 'Emails need review'
 													: `${sequence.emails_count} emails`}
 											</span>
-											{#if sequence.trigger_error}<span class="sequence-meta"
-													>Trigger needs review. {#if access.page(`/admin/crm/sequences/${sequence.id}/edit`)}<a
-															href="/admin/crm/sequences/{sequence.id}/edit"
-															>Review trigger settings</a
-														>{/if}</span
-												>{/if}
+											{#if sequence.trigger_error}
+												<span class="sequence-meta">
+													Trigger needs review.
+													{#if access.page(`/admin/crm/sequences/${sequence.id}/edit`)}
+														<a href="/admin/crm/sequences/{sequence.id}/edit">
+															Review trigger settings
+														</a>
+													{/if}
+												</span>
+											{/if}
 										</div>
 									</div>
 								</td>
@@ -466,31 +469,37 @@
 								</td>
 								<td>{sequence.emails_count ?? 'Needs review'}</td>
 								<td>{formatNumber(sequence.subscribers_count)}</td>
-								<td
-									><span class="rate-value"
-										>{formatRate(sequence.total_sent, sequence.total_opened)}</span
-									></td
-								>
-								<td
-									><span class="rate-value"
-										>{formatRate(sequence.total_sent, sequence.total_clicked)}</span
-									></td
-								>
+								<td>
+									<span class="rate-value">
+										{formatRate(sequence.total_sent, sequence.total_opened)}
+									</span>
+								</td>
+								<td>
+									<span class="rate-value">
+										{formatRate(sequence.total_sent, sequence.total_clicked)}
+									</span>
+								</td>
 
 								<td>
 									<div class="action-buttons">
-										{#if sequence.status === 'draft' || sequence.status === 'active' || sequence.status === 'paused'}
+										{#if
+											sequence.status === 'draft' ||
+											sequence.status === 'active' ||
+											sequence.status === 'paused'
+										}
 											<button
 												class="btn-icon"
 												title={sequence.status === 'active' ? 'Pause' : 'Activate'}
 												onclick={() => toggleSequenceStatus(sequence)}
-												disabled={actionInProgress !== null ||
+												disabled={
+													actionInProgress !== null ||
 													!access.can(
 														'POST',
 														sequence.status === 'active'
 															? '/sequences/{id}/pause'
 															: '/sequences/{id}/activate'
-													)}
+													)
+												}
 											>
 												{#if sequence.status === 'active'}
 													<IconPlayerPause size={16} />
@@ -506,37 +515,45 @@
 										>
 											<IconChartBar size={16} />
 										</a>
-										{#if access.page(`/admin/crm/sequences/${sequence.id}/subscribers`)}<a
+										{#if access.page(`/admin/crm/sequences/${sequence.id}/subscribers`)}
+											<a
 												href="/admin/crm/sequences/{sequence.id}/subscribers"
 												class="btn-icon"
 												title="View Subscribers"
 											>
 												<IconUsers size={16} />
-											</a>{/if}
+											</a>
+										{/if}
 										<button
 											class="btn-icon"
 											title="Send Test Email"
-											disabled={!access.can('POST', '/sequences/{id}/test') ||
-												!access.can('GET', '/sequences/{id}/tests')}
+											disabled={
+												!access.can('POST', '/sequences/{id}/test') ||
+												!access.can('GET', '/sequences/{id}/tests')
+											}
 											onclick={() => {
 												testSequenceId = sequence.id;
 											}}
 										>
 											<IconSend size={16} />
 										</button>
-										{#if access.page(`/admin/crm/sequences/${sequence.id}/edit`)}<a
+										{#if access.page(`/admin/crm/sequences/${sequence.id}/edit`)}
+											<a
 												href="/admin/crm/sequences/{sequence.id}/edit"
 												class="btn-icon"
 												title="Edit"
 											>
 												<IconEdit size={16} />
-											</a>{/if}
+											</a>
+										{/if}
 										<button
 											class="btn-icon"
 											title="Duplicate"
 											onclick={() => duplicateSequence(sequence.id)}
-											disabled={actionInProgress !== null ||
-												!access.can('POST', '/sequences/{id}/duplicate')}
+											disabled={
+												actionInProgress !== null ||
+												!access.can('POST', '/sequences/{id}/duplicate')
+											}
 										>
 											<IconCopy size={16} />
 										</button>
@@ -544,8 +561,9 @@
 											class="btn-icon danger"
 											title="Delete"
 											onclick={() => deleteSequence(sequence.id)}
-											disabled={actionInProgress !== null ||
-												!access.can('DELETE', '/sequences/{id}')}
+											disabled={
+												actionInProgress !== null || !access.can('DELETE', '/sequences/{id}')
+											}
 										>
 											<IconTrash size={16} />
 										</button>
@@ -558,23 +576,29 @@
 			</div>
 		{/if}
 		<nav aria-label="Sequence pages">
-			<button onclick={() => changePage(-1)} disabled={currentPage <= 1 || isLoading}
-				>Previous page</button
-			><span> Page {currentPage} of {totalPages} </span><button
+			<button onclick={() => changePage(-1)} disabled={currentPage <= 1 || isLoading}>
+				Previous page
+			</button><span>Page {currentPage} of {totalPages}</span><button
 				onclick={() => changePage(1)}
-				disabled={currentPage >= totalPages || isLoading}>Next page</button
+				disabled={currentPage >= totalPages || isLoading}
 			>
+				Next page
+			</button>
 		</nav>
 	</div>
 	<!-- End admin-page-container -->
 </div>
 
-{#if testSequenceId}{#key testSequenceId}<SequenceTestDialog
+{#if testSequenceId}
+	{#key testSequenceId}
+		<SequenceTestDialog
 			sequenceId={testSequenceId}
 			onclose={() => {
 				testSequenceId = null;
 			}}
-		/>{/key}{/if}
+		/>
+	{/key}
+{/if}
 
 <ConfirmationModal
 	isOpen={showDeleteModal}

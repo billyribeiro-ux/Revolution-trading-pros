@@ -177,8 +177,9 @@
 					<span
 						class="text-[9px] px-1.5 py-0.5 rounded"
 						style="background: var(--calc-surface); color: var(--calc-text-muted);"
-						>{configs.length}</span
 					>
+						{configs.length}
+					</span>
 				</div>
 				<button
 					type="button"
@@ -221,8 +222,9 @@
 								<kbd
 									class="px-1 py-0.5 rounded text-[9px]"
 									style="background: var(--calc-surface); border: 1px solid var(--calc-border);"
-									>⌘S</kbd
 								>
+									⌘S
+								</kbd>
 								to save your first one.
 							</p>
 						{/if}

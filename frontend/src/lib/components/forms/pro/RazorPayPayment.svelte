@@ -161,9 +161,7 @@
 		</div>
 	{/if}
 
-	<div class="amount-display">
-		Total: <strong>{formatAmount(amount, currency)}</strong>
-	</div>
+	<div class="amount-display">Total: <strong>{formatAmount(amount, currency)}</strong></div>
 
 	{#if paymentError}
 		<p class="payment-error">{paymentError}</p>

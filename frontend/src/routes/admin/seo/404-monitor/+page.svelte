@@ -134,7 +134,8 @@
 		<div class="search-box">
 			<IconSearch size={20} />
 			<label for="search-urls" class="sr-only">Search URLs</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				type="text"
 				id="search-urls"
 				name="search"
@@ -143,7 +144,12 @@
 			/>
 		</div>
 
-		<select id="404-monitor-sortby" name="404_monitor_sortby" class="sort-select" bind:value={sortBy}>
+		<select
+			id="404-monitor-sortby"
+			name="404_monitor_sortby"
+			class="sort-select"
+			bind:value={sortBy}
+		>
 			{#each sortOptions as option (option.value)}
 				<option value={option.value}>{option.label}</option>
 			{/each}
@@ -169,9 +175,9 @@
 			<table>
 				<thead>
 					<tr>
-						<th style="width: 40px"
-							><input id="select-all-404" name="select-all" type="checkbox" /></th
-						>
+						<th style="width: 40px">
+							<input id="select-all-404" name="select-all" type="checkbox" />
+						</th>
 						<th>URL</th>
 						<th>Hits</th>
 						<th>Last Hit</th>

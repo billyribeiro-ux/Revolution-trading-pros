@@ -44,7 +44,8 @@
 		<div class="modal-body">
 			<div class="form-group">
 				<label for="video-title">Title *</label>
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="text"
 					id="video-title"
 					bind:value={newVideo.title}
@@ -57,11 +58,13 @@
 					id="video-description"
 					rows="3"
 					bind:value={newVideo.description}
-					placeholder="Brief description of the video"></textarea>
+					placeholder="Brief description of the video"
+				></textarea>
 			</div>
 			<div class="form-group">
 				<label for="video-url">Video URL (Direct)</label>
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="url"
 					id="video-url"
 					bind:value={newVideo.video_url}
@@ -70,7 +73,8 @@
 			</div>
 			<div class="form-group">
 				<label for="embed-url">Embed URL (YouTube/Vimeo)</label>
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="url"
 					id="embed-url"
 					bind:value={newVideo.embed_url}
@@ -79,7 +83,8 @@
 			</div>
 			<div class="form-group">
 				<label for="thumbnail-url">Thumbnail URL</label>
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="url"
 					id="thumbnail-url"
 					bind:value={newVideo.thumbnail_url}

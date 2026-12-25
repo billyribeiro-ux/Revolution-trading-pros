@@ -97,15 +97,16 @@
 >
 	<header>
 		<h2 id="{uid}-title">Campaign test message</h2>
-		<button type="button" disabled={busy} onclick={onclose} aria-label="Close test message"
-			>×</button
-		>
+		<button type="button" disabled={busy} onclick={onclose} aria-label="Close test message">
+			×
+		</button>
 	</header>
 	<p>
 		Send saved campaign content to an explicit test recipient. Provider acceptance does not confirm
 		inbox delivery. Campaign audiences and production metrics stay unchanged.
 	</p>
-	{#if loading}<p role="status">Loading saved campaign and test receipts…</p>
+	{#if loading}
+		<p role="status">Loading saved campaign and test receipts…</p>
 	{:else if campaign}
 		<h3>{campaign.name}</h3>
 		<form
@@ -125,16 +126,19 @@
 			/>
 			{#if campaign.ab_test_config?.enabled}
 				<label for="{uid}-variant">Subject variant</label>
-				<select id="{uid}-variant" bind:value={variant} disabled={busy || requestId !== null}
-					><option value="a">A — {campaign.subject}</option><option value="b"
-						>B — {campaign.ab_test_config.subject_b}</option
-					></select
-				>
-			{:else}<p>Subject: {campaign.subject}</p>{/if}
-			{#if !requestId}<button type="submit" disabled={busy}
-					>{busy ? 'Submitting test…' : 'Send test message'}</button
-				>
-			{:else}<p>
+				<select id="{uid}-variant" bind:value={variant} disabled={busy || requestId !== null}>
+					<option value="a">A — {campaign.subject}</option>
+					<option value="b">B — {campaign.ab_test_config.subject_b}</option>
+				</select>
+			{:else}
+				<p>Subject: {campaign.subject}</p>
+			{/if}
+			{#if !requestId}
+				<button type="submit" disabled={busy}>
+					{busy ? 'Submitting test…' : 'Send test message'}
+				</button>
+			{:else}
+				<p>
 					Request: <code>{requestId}</code>. Repeating this request reads its existing outcome
 					without sending again.
 				</p>
@@ -142,22 +146,30 @@
 					<button type="submit" disabled={busy}>Retry same request</button><button
 						type="button"
 						disabled={busy}
-						onclick={another}>Prepare another test</button
+						onclick={another}
 					>
+						Prepare another test
+					</button>
 				</div>
 			{/if}
 		</form>
 	{/if}
-	{#if error}<p role="alert">{error}</p>
-		{#if !campaign}<button type="button" onclick={load}>Retry loading campaign</button>{/if}{/if}
+	{#if error}
+		<p role="alert">{error}</p>
+		{#if !campaign}<button type="button" onclick={load}>Retry loading campaign</button>{/if}
+	{/if}
 	<section aria-label="Saved test receipts">
 		<div class="actions">
 			<h3>Saved test receipts</h3>
 			<button type="button" disabled={busy || loading} onclick={check}>Check receipts</button>
 		</div>
-		{#if historyError}<p role="alert">
+		{#if historyError}
+			<p role="alert">
 				{historyError}
-			</p>{:else if !loading && requests.length === 0}<p>No recorded campaign tests.</p>{/if}
+			</p>
+		{:else if !loading && requests.length === 0}
+			<p>No recorded campaign tests.</p>
+		{/if}
 		{#each requests as request (request.request_id)}
 			<article>
 				<p>
@@ -166,9 +178,9 @@
 				</p>
 				{#each request.submissions as receipt (receipt.id)}
 					<p>{receipt.recipient}: <strong>{labels[receipt.status]}</strong> ({receipt.provider})</p>
-					{#if receipt.provider_message_id}<p>
-							Provider receipt: <code>{receipt.provider_message_id}</code>
-						</p>{/if}
+					{#if receipt.provider_message_id}
+						<p>Provider receipt: <code>{receipt.provider_message_id}</code></p>
+					{/if}
 					{#if receipt.error}<p>{receipt.error}</p>{/if}
 				{/each}
 			</article>

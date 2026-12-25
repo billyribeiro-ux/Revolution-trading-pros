@@ -121,7 +121,7 @@
 			</div>
 
 			<div class="modal-footer">
-				<button type="button" class="btn-secondary" onclick={cancel}> Cancel </button>
+				<button type="button" class="btn-secondary" onclick={cancel}>Cancel</button>
 				<button type="submit" class="btn-primary" disabled={saving}>
 					<IconDeviceFloppy size={18} />
 					{saving ? 'Creating...' : 'Create Redirect'}

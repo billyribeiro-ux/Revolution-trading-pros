@@ -238,42 +238,49 @@
 		Upload CSV or a JSON array, map fields, then apply the saved file. Up to1000contacts and2MiB per
 		upload.
 	</p>
-	{#if kind !== 'contacts'}<p role="status">
+	{#if kind !== 'contacts'}
+		<p role="status">
 			The {kind} transfer workflow remains unfinished. Contact transfers are currently implemented.
-		</p>{/if}
-	{#if error}<div role="alert">
+		</p>
+	{/if}
+	{#if error}
+		<div role="alert">
 			{error}<button type="button" onclick={load} disabled={busy}>Refresh saved status</button>
-		</div>{/if}
+		</div>
+	{/if}
 	{#if notice}<p role="status">{notice}</p>{/if}
-	{#if loading}<p>Loading saved import…</p>
+	{#if loading}
+		<p>Loading saved import…</p>
 	{:else if !job}
 		<form onsubmit={upload}>
-			<label
-				>CSV or JSON file<input
+			<label>
+				CSV or JSON file<input
 					name="file"
 					type="file"
 					accept=".csv,.json,text/csv,application/json"
 					bind:files
 					disabled={busy}
 					required
-				/></label
-			>
+				/>
+			</label>
 			<p>
 				Recognized fields: {contactTransferFields.join(', ')}. Tags use a JSON array and
 				custom_fields uses a JSON object.
 			</p>
-			<button type="submit" disabled={busy || !files?.length || !access.can('POST', '/imports')}
-				>{busy ? 'Uploading…' : 'Upload and preview'}</button
-			>
+			<button type="submit" disabled={busy || !files?.length || !access.can('POST', '/imports')}>
+				{busy ? 'Uploading…' : 'Upload and preview'}
+			</button>
 		</form>
 	{:else}
 		<section aria-label="Saved import summary">
 			<h2>{job.file_name}</h2>
 			<p>
-				Status: <strong>{job.status}</strong> · {job.processed_rows} / {job.total_rows} rows processed
+				Status: <strong>{job.status}</strong> · {job.processed_rows} / {job.total_rows} rows
+				processed
 			</p>
 			<p>
-				{job.created_count} created · {job.updated_count} updated · {job.skipped_count} skipped · {job.error_count}
+				{job.created_count} created · {job.updated_count} updated · {job.skipped_count} skipped ·
+				{job.error_count}
 				errors
 			</p>
 			<button type="button" onclick={load} disabled={busy}>Refresh saved status</button>
@@ -281,66 +288,88 @@
 		{#if preview && access.can('GET', '/imports/{id}/preview')}
 			<form onsubmit={start}>
 				<h2>Field mapping</h2>
-				{#each preview.headers as header (header)}<label
-						>{header}<select
+				{#each preview.headers as header (header)}
+					<label>
+						{header}<select
 							aria-label={`Map ${header}`}
 							bind:value={mapping[header]}
 							disabled={busy || !pending}
-							><option value="">Skip this field</option
-							>{#each contactTransferFields as field (field)}<option value={field}
-									>{field.replaceAll('_', ' ')}</option
-								>{/each}</select
-						></label
-					>{/each}
+						>
+							<option value="">Skip this field</option>
+							{#each contactTransferFields as field (field)}
+								<option value={field}>{field.replaceAll('_', ' ')}</option>
+							{/each}
+						</select>
+					</label>
+				{/each}
 				<h2>Import settings</h2>
-				<label
-					>Existing or repeated email<select bind:value={mode} disabled={busy || !pending}
-						><option value="skip">Skip duplicate emails</option><option value="update"
-							>Update one existing contact; reject repeated file emails</option
-						><option value="fail">Reject duplicate emails</option></select
-					></label
-				>
-				<label
-					>Contact status override<select bind:value={status} disabled={busy || !pending}
-						><option value="">Keep file or saved status</option
-						>{#each ['lead', 'prospect', 'customer', 'churned', 'unqualified', 'new', 'contacted', 'qualified', 'proposal', 'negotiation', 'won', 'lost'] as value (value)}<option
-								{value}>{value}</option
-							>{/each}</select
-					></label
-				>
+				<label>
+					Existing or repeated email<select bind:value={mode} disabled={busy || !pending}>
+						<option value="skip">Skip duplicate emails</option>
+						<option value="update">Update one existing contact; reject repeated file emails</option>
+						<option value="fail">Reject duplicate emails</option>
+					</select>
+				</label>
+				<label>
+					Contact status override<select bind:value={status} disabled={busy || !pending}>
+						<option value="">Keep file or saved status</option>
+						{#each
+							[
+								'lead',
+								'prospect',
+								'customer',
+								'churned',
+								'unqualified',
+								'new',
+								'contacted',
+								'qualified',
+								'proposal',
+								'negotiation',
+								'won',
+								'lost'
+							] as value (value)
+						}
+							<option {value}>{value}</option>
+						{/each}
+					</select>
+				</label>
 				{#each referenceKinds as refKind (refKind)}
 					<fieldset
 						disabled={busy || !pending || !access.can('GET', '/imports/options', { kind: refKind })}
 					>
 						<legend>Add contacts to saved {refKind}</legend>
-						<label
-							>Search saved {refKind}<input
-								bind:value={referenceSearch[refKind]}
-								maxlength="500"
-							/></label
-						>
+						<label>
+							Search saved {refKind}<input bind:value={referenceSearch[refKind]} maxlength="500" />
+						</label>
 						<button
 							type="button"
 							onclick={() => loadReferences(refKind, 1)}
-							disabled={catalogs[refKind].loading}>Search {refKind}</button
+							disabled={catalogs[refKind].loading}
 						>
-						{#if referenceErrors[refKind]}<p role="alert">{referenceErrors[refKind]}</p>
-							<button type="button" onclick={() => loadReferences(refKind, catalogs[refKind].page)}
-								>Retry {refKind}</button
-							>{/if}
-						<label
-							>Selected {refKind}<select
+							Search {refKind}
+						</button>
+						{#if referenceErrors[refKind]}
+							<p role="alert">{referenceErrors[refKind]}</p>
+							<button type="button" onclick={() => loadReferences(refKind, catalogs[refKind].page)}>
+								Retry {refKind}
+							</button>
+						{/if}
+						<label>
+							Selected {refKind}<select
 								multiple
 								bind:value={selections[refKind]}
 								disabled={catalogs[refKind].loading}
-								>{#each catalogs[refKind].options as option (option.id)}<option value={option.id}
-										>{option.title}</option
-									>{/each}{#each catalogs[refKind].missing as id (id)}<option value={id}
-										>Unavailable saved selection ({id})</option
-									>{/each}</select
-							></label
-						>
-						{#if catalogs[refKind].missing.length}<p>
+							>
+								{#each catalogs[refKind].options as option (option.id)}
+									<option value={option.id}>{option.title}</option>
+								{/each}
+								{#each catalogs[refKind].missing as id (id)}
+									<option value={id}>Unavailable saved selection ({id})</option>
+								{/each}
+							</select>
+						</label>
+						{#if catalogs[refKind].missing.length}
+							<p>
 								Some saved references no longer exist. Remove unavailable selections before
 								applying.
 							</p>
@@ -349,23 +378,31 @@
 								onclick={() =>
 									(selections[refKind] = selections[refKind].filter(
 										(id) => !catalogs[refKind].missing.includes(id)
-									))}>Remove unavailable {refKind}</button
-							>{/if}
+									))
+								}
+							>
+								Remove unavailable {refKind}
+							</button>
+						{/if}
 						<div class="actions">
 							<button
 								type="button"
 								onclick={() => loadReferences(refKind, catalogs[refKind].page - 1)}
 								disabled={catalogs[refKind].loading || catalogs[refKind].page <= 1}
-								>Previous {refKind}</button
-							><span
-								>Page{catalogs[refKind].page} of{catalogs[refKind].pages} · {catalogs[refKind]
-									.total ?? '—'} matches</span
-							><button
+							>
+								Previous {refKind}
+							</button><span>
+								Page{catalogs[refKind].page} of{catalogs[refKind].pages} ·
+								{catalogs[refKind].total ?? '—'} matches
+							</span><button
 								type="button"
 								onclick={() => loadReferences(refKind, catalogs[refKind].page + 1)}
-								disabled={catalogs[refKind].loading ||
-									catalogs[refKind].page >= catalogs[refKind].pages}>Next {refKind}</button
+								disabled={
+									catalogs[refKind].loading || catalogs[refKind].page >= catalogs[refKind].pages
+								}
 							>
+								Next {refKind}
+							</button>
 						</div>
 					</fieldset>
 				{/each}
@@ -373,47 +410,57 @@
 					All rows are validated before changes are committed. Contact imports do not confirm
 					newsletter subscriptions.
 				</p>
-				{#if pending}<div class="actions">
-						<button type="submit" disabled={busy || !access.can('POST', '/imports/{id}/start')}
-							>{busy ? 'Applying…' : 'Apply import'}</button
-						><button
+				{#if pending}
+					<div class="actions">
+						<button type="submit" disabled={busy || !access.can('POST', '/imports/{id}/start')}>
+							{busy ? 'Applying…' : 'Apply import'}
+						</button><button
 							type="button"
 							onclick={cancel}
 							disabled={busy || !access.can('POST', '/imports/{id}/cancel')}
-							>Cancel pending import</button
 						>
-					</div>{/if}
+							Cancel pending import
+						</button>
+					</div>
+				{/if}
 			</form>
 			<details>
 				<summary>Preview ({Math.min(20, preview.total_rows)} of {preview.total_rows} rows)</summary>
 				<div class="preview-table">
 					<table>
-						<thead
-							><tr
-								>{#each preview.headers as header (header)}<th>{header}</th>{/each}</tr
-							></thead
-						><tbody
-							>{#each preview.rows as row (row)}<tr
-									>{#each preview.headers as header (header)}<td
-											>{typeof row[header] === 'string'
+						<thead>
+							<tr>
+								{#each preview.headers as header (header)}<th>{header}</th>{/each}
+							</tr>
+						</thead>
+						<tbody>
+							{#each preview.rows as row (row)}
+								<tr>
+									{#each preview.headers as header (header)}
+										<td>
+											{typeof row[header] === 'string'
 												? row[header]
-												: JSON.stringify(row[header] ?? null)}</td
-										>{/each}</tr
-								>{/each}</tbody
-						>
+												: JSON.stringify(row[header] ?? null)}
+										</td>
+									{/each}
+								</tr>
+							{/each}
+						</tbody>
 					</table>
 				</div>
 			</details>
 		{/if}
-		{#if job.errors?.length}<h2>Validation errors</h2>
+		{#if job.errors?.length}
+			<h2>Validation errors</h2>
 			<ul>
-				{#each job.errors as item (item.row)}<li>
-						Row{item.row}{item.field ? ` (${item.field})` : ''}: {item.message}
-					</li>{/each}
-			</ul>{/if}
-		{#if !pending && access.page('/admin/crm/import-export/new')}<a
-				href="/admin/crm/import-export/new">Upload another file</a
-			>{/if}
+				{#each job.errors as item (item.row)}
+					<li>Row{item.row}{item.field ? ` (${item.field})` : ''}: {item.message}</li>
+				{/each}
+			</ul>
+		{/if}
+		{#if !pending && access.page('/admin/crm/import-export/new')}
+			<a href="/admin/crm/import-export/new">Upload another file</a>
+		{/if}
 	{/if}
 </div>
 

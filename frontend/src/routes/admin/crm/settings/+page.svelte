@@ -159,7 +159,7 @@
 		<!-- Tabs -->
 		<div class="settings-tabs">
 			{#each tabs as tab (tab.id)}
-				{@const TabIcon = tab.icon}
+				{const TabIcon = $derived(tab.icon)}
 				{#if tab.href}
 					<a href={tab.href} class="tab">
 						<TabIcon size={18} />
@@ -228,9 +228,11 @@
 								id="doi-body"
 								bind:value={doubleOptIn.email_body}
 								rows={8}
-								placeholder="HTML email content..."></textarea>
+								placeholder="HTML email content..."
+							></textarea>
 							<p class="form-help">
-								Available smart tags: {'{{first_name}}'}, {'{{last_name}}'}, {'{{email}}'}, {'{{confirmation_link}}'}
+								Available smart tags: {'{{first_name}}'}, {'{{last_name}}'}, {'{{email}}'},
+								{'{{confirmation_link}}'}
 							</p>
 						</div>
 
@@ -313,7 +315,8 @@
 								id="ep-intro"
 								bind:value={emailPreferences.intro_text}
 								rows={3}
-								placeholder="Manage your email subscription preferences..."></textarea>
+								placeholder="Manage your email subscription preferences..."
+							></textarea>
 						</div>
 
 						<div class="form-group">
@@ -366,7 +369,8 @@
 								id="ep-css"
 								bind:value={emailPreferences.custom_css}
 								rows={5}
-								placeholder="/* Custom styles */"></textarea>
+								placeholder="/* Custom styles */"
+							></textarea>
 						</div>
 
 						<div class="form-group">

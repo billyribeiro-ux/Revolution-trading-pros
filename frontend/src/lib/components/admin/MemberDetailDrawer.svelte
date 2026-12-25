@@ -54,8 +54,10 @@
 			<a href={`/admin/members/${memberId}`}>Open full profile</a><button
 				type="button"
 				aria-label="Close member details"
-				onclick={onClose}>×</button
+				onclick={onClose}
 			>
+				×
+			</button>
 		</header>
 		<div class="drawer-content">
 			<MemberProfileView {memberId} compact {onEdit} {onEmail} {onRefresh} />

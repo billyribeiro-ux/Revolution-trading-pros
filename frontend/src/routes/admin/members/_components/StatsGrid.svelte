@@ -101,7 +101,9 @@
 		</div>
 		<div class="stat-content">
 			<div class="stat-label">Recorded net USD order value</div>
-			<div class="stat-value">{formatCurrency(stats.revenue.recorded_net_usd_order_value.net_cents / 100)}</div>
+			<div class="stat-value">
+				{formatCurrency(stats.revenue.recorded_net_usd_order_value.net_cents / 100)}
+			</div>
 			<div class="stat-change neutral">
 				<IconCurrencyDollar size={14} />
 				{stats.revenue.recorded_net_usd_order_value.order_count} qualifying USD orders
@@ -131,20 +133,56 @@
 <details class="measurement-details">
 	<summary>Measurement coverage and catalogue estimate</summary>
 	<p>{stats.revenue.recorded_net_usd_order_value.limitations}</p>
-	<p>{stats.revenue.recorded_net_usd_order_value.excluded_non_usd_orders} non-USD and {stats.revenue.recorded_net_usd_order_value.excluded_unknown_currency_orders} unknown-currency qualifying orders excluded.</p>
+	<p>
+		{stats.revenue.recorded_net_usd_order_value.excluded_non_usd_orders} non-USD and
+		{stats.revenue.recorded_net_usd_order_value.excluded_unknown_currency_orders} unknown-currency
+		qualifying orders excluded.
+	</p>
 	<p>Monthly recurring revenue: unmeasured. {stats.revenue.mrr_reason}</p>
 	<p>Average lifetime value: unmeasured. {stats.revenue.avg_ltv_reason}</p>
 	<p>Historical churn rate: unmeasured. {stats.subscriptions.churn_rate_reason}</p>
-	<p>Monthly catalogue estimate: {stats.revenue.catalog_monthly_estimate.value === null ? 'Unavailable' : stats.revenue.catalog_monthly_estimate.value.toLocaleString('en-US', { maximumFractionDigits: 2 })} catalogue price units; currency unrecorded. {stats.revenue.catalog_monthly_estimate.included_membership_records} active membership records included, {stats.revenue.catalog_monthly_estimate.excluded_membership_records} excluded. {stats.revenue.catalog_monthly_estimate.reason}</p>
-	<p>Registration growth: {stats.overview.growth_rate === null ? stats.overview.growth_rate_reason : `${stats.overview.growth_rate}% month to date versus the previous full month`}. {stats.growth_scope}</p>
-	<p>Registration trend excludes {stats.growth_timestamp_coverage.unknown_members} members with missing recorded dates and {stats.growth_timestamp_coverage.future_members} with future recorded dates.</p>
-	<p>{stats.recorded_timestamp_basis} Evaluation uses {stats.period.timezone}; evaluated {stats.evaluated_at}.</p>
+	<p>
+		Monthly catalogue estimate:
+		{stats.revenue.catalog_monthly_estimate.value === null
+			? 'Unavailable'
+			: stats.revenue.catalog_monthly_estimate.value.toLocaleString('en-US', {
+					maximumFractionDigits: 2
+				})}
+		catalogue price units; currency unrecorded.
+		{stats.revenue.catalog_monthly_estimate.included_membership_records} active membership records
+		included, {stats.revenue.catalog_monthly_estimate.excluded_membership_records} excluded.
+		{stats.revenue.catalog_monthly_estimate.reason}
+	</p>
+	<p>
+		Registration growth:
+		{stats.overview.growth_rate === null
+			? stats.overview.growth_rate_reason
+			: `${stats.overview.growth_rate}% month to date versus the previous full month`}.
+		{stats.growth_scope}
+	</p>
+	<p>
+		Registration trend excludes {stats.growth_timestamp_coverage.unknown_members} members with
+		missing recorded dates and {stats.growth_timestamp_coverage.future_members} with future recorded
+		dates.
+	</p>
+	<p>
+		{stats.recorded_timestamp_basis} Evaluation uses {stats.period.timezone}; evaluated
+		{stats.evaluated_at}.
+	</p>
 </details>
 
 <style>
-	.measurement-details { margin: -1rem 0 2rem; color: var(--text-secondary); font-size: .875rem; }
-	.measurement-details p { margin: .6rem 0; }
-	.stat-value { overflow-wrap: anywhere; }
+	.measurement-details {
+		margin: -1rem 0 2rem;
+		color: var(--text-secondary);
+		font-size: 0.875rem;
+	}
+	.measurement-details p {
+		margin: 0.6rem 0;
+	}
+	.stat-value {
+		overflow-wrap: anywhere;
+	}
 	.stats-grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
@@ -173,7 +211,9 @@
 	.stat-card.gradient-gold {
 		border-color: rgba(210, 153, 34, 0.3);
 	}
-	.gradient-red .stat-content { padding-bottom: 2.5rem; }
+	.gradient-red .stat-content {
+		padding-bottom: 2.5rem;
+	}
 
 	.stat-card.gradient-red {
 		border-color: rgba(248, 81, 73, 0.3);
@@ -376,6 +416,6 @@
 			break-inside: avoid;
 			box-shadow: none;
 			border: 1px solid var(--border-default, #30363d);
-	}
+		}
 	}
 </style>

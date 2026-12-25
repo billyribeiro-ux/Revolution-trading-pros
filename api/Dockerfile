@@ -4,7 +4,7 @@
 # Canonical author/media JSON is shared with the frontend; keep one source.
 
 FROM scratch AS sources
-COPY api/Cargo.toml api/Cargo.lock /api/
+COPY api/Cargo.toml api/Cargo.lock api/sqlx.toml /api/
 COPY api/src /api/src
 COPY api/migrations /api/migrations
 COPY api/.sqlx /api/.sqlx
@@ -19,8 +19,10 @@ COPY frontend/src/lib/seo/public-media.json /frontend/src/lib/seo/public-media.j
 # 2026-10-09: Rust 1.99, and both stages moved to Debian 13 "trixie" — the
 # current Debian stable (bookworm is now oldstable). Builder and runtime must
 # stay on the same Debian release so the binary's glibc/OpenSSL ABI matches.
-# 2026-10-28: Rust 1.99.1-trixie.
-FROM rust:1.99.1-trixie AS builder
+# Bootstrap from the latest published trixie image until 1.101.0 is available.
+FROM rust:1.100.1-trixie AS builder
+RUN rustup toolchain install 1.101.0 --profile minimal --no-self-update
+ENV RUSTUP_TOOLCHAIN=1.101.0
 
 # Install build dependencies (Debian-based image)
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -30,7 +32,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /app/api
 
 # Copy manifests
-COPY --from=sources /api/Cargo.toml /api/Cargo.lock ./
+COPY --from=sources /api/Cargo.toml /api/Cargo.lock /api/sqlx.toml ./
 
 # Create dummy main.rs to cache dependencies
 RUN mkdir -p src && echo "fn main() {}" > src/main.rs

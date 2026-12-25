@@ -327,16 +327,16 @@
 
 				<!-- P&L Preview -->
 				{#if pnlPreview}
-					{@const preview = pnlPreview}
+					{const preview = $derived(pnlPreview)}
 					<div class={pnlPreviewClass}>
 						<div class="pnl-result">{preview.result}</div>
 						<div class="pnl-details">
-							<span class="pnl-percent"
-								>{preview.isProfit ? '+' : ''}{preview.pnlPercent.toFixed(2)}%</span
-							>
-							<span class="pnl-diff"
-								>{preview.isProfit ? '+' : ''}{formatPrice(preview.priceDiff)} per share</span
-							>
+							<span class="pnl-percent">
+								{preview.isProfit ? '+' : ''}{preview.pnlPercent.toFixed(2)}%
+							</span>
+							<span class="pnl-diff">
+								{preview.isProfit ? '+' : ''}{formatPrice(preview.priceDiff)} per share
+							</span>
 						</div>
 					</div>
 				{/if}
@@ -350,7 +350,8 @@
 						oninput={(event) => updateForm('notes', event.currentTarget.value)}
 						placeholder="Why are you closing this position? Target hit, stopped out, etc..."
 						class="form-textarea"
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 
 				<!-- Error Message -->
@@ -367,7 +368,7 @@
 
 				<!-- Actions Footer -->
 				<div class="form-actions">
-					<button type="button" class="btn-cancel" onclick={handleClose}> Cancel </button>
+					<button type="button" class="btn-cancel" onclick={handleClose}>Cancel</button>
 					<button type="submit" class="btn-close-position" disabled={isSaving || !form.exit_price}>
 						{#if isSaving}
 							<svg aria-hidden="true" class="spinner" viewBox="0 0 24 24" width="18" height="18">

@@ -1,3 +1,4 @@
+/** Development-only Svelte source inspector for Vite. */
 import { Plugin } from "vite";
 import { PreprocessorGroup } from "svelte/compiler";
 interface PreprocessorOptions {

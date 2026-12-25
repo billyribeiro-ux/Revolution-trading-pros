@@ -153,7 +153,7 @@
 			style:--y={`${mouse.y}px`}
 		>
 			{#each features as feature, i (feature.title)}
-				{const IconComponent = feature.icon}
+				{const IconComponent = $derived(feature.icon)}
 				{#if isVisible}
 					<div
 						in:heavySlide={{ delay: 300 + i * 150 }}
@@ -276,11 +276,13 @@
 							>
 								<IconCheck
 									size={12}
-									class={feature.accent === 'cyan'
-										? 'text-cyan-500'
-										: feature.accent === 'emerald'
-											? 'text-emerald-500'
-											: 'text-indigo-500'}
+									class={
+										feature.accent === 'cyan'
+											? 'text-cyan-500'
+											: feature.accent === 'emerald'
+												? 'text-emerald-500'
+												: 'text-indigo-500'
+									}
 								/>
 								<span>MODULE ACTIVE</span>
 							</div>

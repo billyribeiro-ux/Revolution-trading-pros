@@ -161,7 +161,7 @@
 					href="/dashboard/{roomSlug}/video/{video.previousVideo.slug}"
 					title={video.previousVideo.title}
 				>
-					<i class="fa fa-chevron-circle-left"></i><span> Previous</span>
+					<i class="fa fa-chevron-circle-left"></i><span>Previous</span>
 				</a>
 			</div>
 		{/if}
@@ -171,7 +171,7 @@
 		{#if video.nextVideo}
 			<div id="dv-next" class="cpost-next">
 				<a href="/dashboard/{roomSlug}/video/{video.nextVideo.slug}" title={video.nextVideo.title}>
-					<span>Next </span><i class="fa fa-chevron-circle-right"></i>
+					<span>Next</span><i class="fa fa-chevron-circle-right"></i>
 				</a>
 			</div>
 		{/if}
@@ -235,9 +235,9 @@
 									{relatedVideo.title}
 								</a>
 							</h4>
-							<span class="article-card__meta"
-								><small>{relatedVideo.date} with {relatedVideo.author}</small></span
-							><br />
+							<span class="article-card__meta">
+								<small>{relatedVideo.date} with {relatedVideo.author}</small>
+							</span><br />
 							<div class="card-description">
 								<div class="u--hide-read-more u--squash">{relatedVideo.excerpt}</div>
 							</div>
@@ -245,8 +245,10 @@
 						<footer class="card-footer">
 							<a
 								class="btn btn-tiny btn-default"
-								href="/dashboard/{roomSlug}/video/{relatedVideo.slug}">Watch Now</a
+								href="/dashboard/{roomSlug}/video/{relatedVideo.slug}"
 							>
+								Watch Now
+							</a>
 						</footer>
 					</div>
 				</article>

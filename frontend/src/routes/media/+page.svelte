@@ -164,7 +164,8 @@
 							type="text"
 							bind:value={searchQuery}
 							oninput={(e: Event) =>
-								mediaStore.setSearchQuery((e.currentTarget as HTMLInputElement).value)}
+								mediaStore.setSearchQuery((e.currentTarget as HTMLInputElement).value)
+							}
 							placeholder="Search files..."
 							class="search-input"
 						/>
@@ -178,7 +179,8 @@
 								(e.currentTarget as HTMLSelectElement).value === 'all'
 									? null
 									: (e.currentTarget as HTMLSelectElement).value
-							)}
+							)
+						}
 						class="filter-select"
 					>
 						<option value="all">All Types</option>
@@ -215,7 +217,7 @@
 								<IconTrash size={18} />
 								Delete
 							</button>
-							<button class="bulk-btn" onclick={() => mediaStore.deselectAll()}> Clear </button>
+							<button class="bulk-btn" onclick={() => mediaStore.deselectAll()}>Clear</button>
 						</div>
 					{/if}
 				</div>
@@ -237,7 +239,8 @@
 								role="button"
 								tabindex="0"
 								onkeydown={(e: KeyboardEvent) =>
-									e.key === 'Enter' && mediaStore.toggleFileSelection(file.id)}
+									e.key === 'Enter' && mediaStore.toggleFileSelection(file.id)
+								}
 							>
 								{#if file.file_type === 'image'}
 									<div class="file-thumbnail">
@@ -250,7 +253,7 @@
 										/>
 									</div>
 								{:else}
-									{@const FileIcon = getFileIcon(file.file_type)}
+									{const FileIcon = $derived(getFileIcon(file.file_type))}
 									<div class="file-icon-wrapper">
 										<FileIcon size={48} class="file-icon" />
 									</div>

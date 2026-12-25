@@ -218,9 +218,7 @@
 		<!-- Change Indicator -->
 		<div class={['kpi-card__trend', trendClass]}>
 			<span class="kpi-card__trend-icon">{trendIcon}</span>
-			<span class="kpi-card__trend-value">
-				{Math.abs(kpi.change_percentage).toFixed(1)}%
-			</span>
+			<span class="kpi-card__trend-value">{Math.abs(kpi.change_percentage).toFixed(1)}%</span>
 		</div>
 	</div>
 

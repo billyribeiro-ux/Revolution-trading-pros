@@ -173,9 +173,10 @@
 											{/if}
 											<tr>
 												<td>Price</td>
-												<td
-													>{formatCurrency(subscription.price, subscription.currency)} / {subscription.interval}</td
-												>
+												<td>
+													{formatCurrency(subscription.price, subscription.currency)} /
+													{subscription.interval}
+												</td>
 											</tr>
 											<tr>
 												<td>Total Paid</td>
@@ -188,13 +189,13 @@
 														<form
 															method="post"
 															action="?/cancel"
-															use:enhance={() => {
+															{@attach enhance(() => {
 																isSubmitting = true;
 																return async ({ update }) => {
 																	await update();
 																	isSubmitting = false;
 																};
-															}}
+															})}
 															style="display: inline;"
 														>
 															<button
@@ -210,13 +211,13 @@
 														<form
 															method="post"
 															action="?/pause"
-															use:enhance={() => {
+															{@attach enhance(() => {
 																isSubmitting = true;
 																return async ({ update }) => {
 																	await update();
 																	isSubmitting = false;
 																};
-															}}
+															})}
 															style="display: inline;"
 														>
 															<button

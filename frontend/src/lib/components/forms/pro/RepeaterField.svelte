@@ -193,7 +193,8 @@
 									value={row.values[field.name]}
 									{disabled}
 									onchange={(e: Event) =>
-										updateField(row.id, field.name, (e.target as HTMLSelectElement).value)}
+										updateField(row.id, field.name, (e.target as HTMLSelectElement).value)
+									}
 								>
 									<option value="">{field.placeholder || 'Select...'}</option>
 									{#each field.options || [] as option (option.value)}
@@ -209,7 +210,8 @@
 									{disabled}
 									rows="3"
 									oninput={(e: Event) =>
-										updateField(row.id, field.name, (e.target as HTMLTextAreaElement).value)}
+										updateField(row.id, field.name, (e.target as HTMLTextAreaElement).value)
+									}
 								></textarea>
 							{:else}
 								<input
@@ -220,7 +222,8 @@
 									placeholder={field.placeholder}
 									{disabled}
 									oninput={(e: Event) =>
-										updateField(row.id, field.name, (e.target as HTMLInputElement).value)}
+										updateField(row.id, field.name, (e.target as HTMLInputElement).value)
+									}
 								/>
 							{/if}
 						</div>

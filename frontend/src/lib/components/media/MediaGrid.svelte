@@ -145,7 +145,7 @@
 			</div>
 		{:else}
 			{#each items as item (item.id)}
-				{const isSelected = selectedIds.includes(item.id)}
+				{const isSelected = $derived(selectedIds.includes(item.id))}
 				<div
 					class={['grid-item', { selected: isSelected }]}
 					role="button"

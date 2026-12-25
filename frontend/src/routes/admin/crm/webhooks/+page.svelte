@@ -336,9 +336,9 @@
 							class={['webhook-toggle', { active: webhook.is_active }]}
 							onclick={() => toggleWebhookStatus(webhook)}
 							disabled={togglingWebhook === webhook.id}
-							aria-label={webhook.is_active
-								? `Deactivate ${webhook.name}`
-								: `Activate ${webhook.name}`}
+							aria-label={
+								webhook.is_active ? `Deactivate ${webhook.name}` : `Activate ${webhook.name}`
+							}
 							title={webhook.is_active ? 'Click to deactivate' : 'Click to activate'}
 						>
 							{#if togglingWebhook === webhook.id}
@@ -356,7 +356,7 @@
 						</div>
 					</div>
 					<div class="webhook-events">
-						{const webhookEvents = getWebhookEvents(webhook)}
+						{const webhookEvents = $derived(getWebhookEvents(webhook))}
 						<span class="events-label">Events:</span>
 						<div class="events-list">
 							{#each webhookEvents.slice(0, 3) as event (event)}
@@ -378,9 +378,9 @@
 						</div>
 						{#if webhook.last_triggered_at}
 							<div class="stat-item">
-								<span class="stat-text"
-									>Last triggered: {formatDate(webhook.last_triggered_at)}</span
-								>
+								<span class="stat-text">
+									Last triggered: {formatDate(webhook.last_triggered_at)}
+								</span>
 							</div>
 						{/if}
 					</div>
@@ -434,8 +434,10 @@
 			onclick={() => {
 				currentPage--;
 				void loadWebhooks();
-			}}>Previous</button
+			}}
 		>
+			Previous
+		</button>
 		<span>Page {currentPage} of {totalPages}</span>
 		<button
 			class="btn-primary"
@@ -443,8 +445,10 @@
 			onclick={() => {
 				currentPage++;
 				void loadWebhooks();
-			}}>Next</button
+			}}
 		>
+			Next
+		</button>
 	</nav>
 </div>
 
@@ -478,9 +482,11 @@
 <ConfirmationModal
 	isOpen={showDeleteModal}
 	title="Delete Webhook"
-	message={pendingDeleteWebhook
-		? `Are you sure you want to delete the webhook "${pendingDeleteWebhook.name}"? This action cannot be undone.`
-		: ''}
+	message={
+		pendingDeleteWebhook
+			? `Are you sure you want to delete the webhook "${pendingDeleteWebhook.name}"? This action cannot be undone.`
+			: ''
+	}
 	confirmText="Delete"
 	variant="danger"
 	onConfirm={confirmDeleteWebhook}

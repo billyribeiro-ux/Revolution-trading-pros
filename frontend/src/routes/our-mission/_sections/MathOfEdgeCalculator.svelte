@@ -123,9 +123,7 @@
 					</div>
 					<div class="metric-tile">
 						<div class="metric-label">Expectancy (per trade)</div>
-						<div class={['metric-value', expectedValueClass]}>
-							${expectedValue.toFixed(2)}
-						</div>
+						<div class={['metric-value', expectedValueClass]}>${expectedValue.toFixed(2)}</div>
 					</div>
 				</div>
 
@@ -149,8 +147,8 @@
 								significant emotional damage (-{simRisk * 5}% equity).
 							{:else}
 								<span class="tone-success">OPTIMAL:</span> Your sizing allows you to weather
-								statistical variance. You can survive a 10-trade losing streak with only {simRisk *
-									10}% drawdown.
+								statistical variance. You can survive a 10-trade losing streak with only
+								{simRisk * 10}% drawdown.
 							{/if}
 						</p>
 					</div>

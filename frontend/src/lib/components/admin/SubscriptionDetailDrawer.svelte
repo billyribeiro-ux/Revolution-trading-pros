@@ -273,7 +273,7 @@
 </script>
 
 {#if isOpen && subscription}
-	{@const sub = subscription}
+	{const sub = $derived(subscription)}
 	<div
 		class="drawer-backdrop"
 		role="presentation"
@@ -460,14 +460,18 @@
 												'Card'}
 										</span>
 										{#if subscription.paymentMethod.last4}
-											<span class="payment-method-info"
-												>•••• {subscription.paymentMethod.last4}</span
-											>
+											<span class="payment-method-info">
+												•••• {subscription.paymentMethod.last4}
+											</span>
 										{/if}
-										{#if subscription.paymentMethod.expiryMonth && subscription.paymentMethod.expiryYear}
+										{#if
+											subscription.paymentMethod.expiryMonth &&
+											subscription.paymentMethod.expiryYear
+										}
 											<span class="payment-method-expiry">
-												Expires {subscription.paymentMethod.expiryMonth}/{subscription.paymentMethod
-													.expiryYear}
+												Expires {subscription.paymentMethod.expiryMonth}/{
+													subscription.paymentMethod.expiryYear
+												}
 											</span>
 										{/if}
 									</div>
@@ -611,14 +615,21 @@
 								<div class="spinner"></div>
 								<p>Loading payment history...</p>
 							</div>
-						{:else if paymentHistory.length === 0 && (!subscription.paymentHistory || subscription.paymentHistory.length === 0)}
+						{:else if
+							paymentHistory.length === 0 &&
+							(!subscription.paymentHistory || subscription.paymentHistory.length === 0)
+						}
 							<div class="empty-state">
 								<IconReceipt size={48} />
 								<p>No payment history found</p>
 							</div>
 						{:else}
 							<div class="payments-list">
-								{#each paymentHistory.length > 0 ? paymentHistory : subscription.paymentHistory || [] as payment (payment.id)}
+								{#each
+									paymentHistory.length > 0
+										? paymentHistory
+										: subscription.paymentHistory || [] as payment (payment.id)
+								}
 									<div class="payment-card">
 										<div class="payment-header">
 											<span class="payment-amount">{formatCurrency(payment.amount)}</span>

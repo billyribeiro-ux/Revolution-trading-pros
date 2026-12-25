@@ -241,8 +241,8 @@
 	<!-- Star Rating -->
 	<div class={ratingClass} role="group" aria-label="Rating: {rating} out of {MAX_RATING} stars">
 		{#each Array(MAX_RATING) as _, index (index)}
-			{@const starValue = index + 1}
-			{@const isFilled = starValue <= (hoverRating || rating)}
+			{const starValue = $derived(index + 1)}
+			{const isFilled = $derived(starValue <= (hoverRating || rating))}
 			{#if props.isEditing}
 				<button
 					type="button"
@@ -325,8 +325,10 @@
 					oninput={handleAuthorNameInput}
 					onpaste={handlePaste}
 					role="textbox"
-					aria-label="Author name">{authorName}</span
+					aria-label="Author name"
 				>
+					{authorName}
+				</span>
 				<span class="testimonial-block__meta">
 					<span
 						contenteditable="true"
@@ -334,8 +336,10 @@
 						oninput={handleAuthorTitleInput}
 						onpaste={handlePaste}
 						role="textbox"
-						aria-label="Author title">{authorTitle}</span
+						aria-label="Author title"
 					>
+						{authorTitle}
+					</span>
 					<span class="testimonial-block__separator">,</span>
 					<span
 						contenteditable="true"
@@ -343,8 +347,10 @@
 						oninput={handleAuthorCompanyInput}
 						onpaste={handlePaste}
 						role="textbox"
-						aria-label="Author company">{authorCompany}</span
+						aria-label="Author company"
 					>
+						{authorCompany}
+					</span>
 				</span>
 			{:else}
 				<span class="testimonial-block__name">{authorName}</span>
@@ -363,7 +369,13 @@
 	<div class="testimonial-block__settings">
 		<!-- Show Photo Toggle -->
 		<label class="testimonial-block__setting">
-			<input name="showPhoto" id="testimonialblock-showPhoto" type="checkbox" checked={showPhoto} onchange={handleShowPhotoChange} />
+			<input
+				name="showPhoto"
+				id="testimonialblock-showPhoto"
+				type="checkbox"
+				checked={showPhoto}
+				onchange={handleShowPhotoChange}
+			/>
 			<span>Show author photo</span>
 		</label>
 
@@ -398,7 +410,9 @@
 						<span class="testimonial-block__upload-divider">or</span>
 
 						<div class="testimonial-block__url-input-wrapper">
-							<input name="urlInputValue" id="testimonialblock-urlInputValue"
+							<input
+								name="urlInputValue"
+								id="testimonialblock-urlInputValue"
 								type="url"
 								class="testimonial-block__url-input"
 								placeholder="Paste image URL..."
@@ -416,12 +430,14 @@
 							</button>
 						</div>
 
-						<span class="testimonial-block__upload-hint"> JPG, PNG, WebP (max 5MB) </span>
+						<span class="testimonial-block__upload-hint">JPG, PNG, WebP (max 5MB)</span>
 					</div>
 				{/if}
 
 				<!-- Hidden file input -->
-				<input name="testimonial_block_fi" id="testimonialblock-testimonial_block_fi"
+				<input
+					name="testimonial_block_fi"
+					id="testimonialblock-testimonial_block_fi"
 					type="file"
 					accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
 					onchange={handleFileSelect}

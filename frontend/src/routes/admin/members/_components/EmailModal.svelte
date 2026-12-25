@@ -55,7 +55,8 @@
 
 			<div class="form-group">
 				<label for="email-subject">Subject</label>
-				<input autocomplete="email"
+				<input
+					autocomplete="email"
 					id="email-subject"
 					name="email-subject"
 					type="text"
@@ -70,7 +71,8 @@
 					id="email-body"
 					bind:value={body}
 					rows="10"
-					placeholder="Email body... Use {'{{ name }}'} for personalization"></textarea>
+					placeholder="Email body... Use {'{{ name }}'} for personalization"
+				></textarea>
 			</div>
 		</div>
 
@@ -257,12 +259,10 @@
 	.btn-primary {
 		background: var(--primary-500);
 		color: var(--bg-base);
-		
 	}
 
 	.btn-primary:hover:not(:disabled) {
 		background: var(--primary-400);
-		
 	}
 
 	.btn-primary:disabled {

@@ -184,8 +184,7 @@
 		<!-- Unread Badge -->
 		{#if unreadCount > 0}
 			<span
-				class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 flex items-center justify-center
-					bg-red-500 text-white text-xs font-bold rounded-full animate-pulse"
+				class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 flex items-center justify-center bg-red-500 text-white text-xs font-bold rounded-full animate-pulse"
 			>
 				{unreadCount > 99 ? '99+' : unreadCount}
 			</span>
@@ -235,7 +234,7 @@
 					</div>
 				{:else}
 					{#each notifications.filter((n) => !n.dismissed) as notification (notification.id)}
-						{const NotifIcon = iconMap[notification.type]}
+						{const NotifIcon = $derived(iconMap[notification.type])}
 						<div
 							transition:fade={{ duration: 150 }}
 							class={[
@@ -244,7 +243,8 @@
 							]}
 							onclick={() => handleNotificationClick(notification)}
 							onkeypress={(e: KeyboardEvent) =>
-								e.key === 'Enter' && handleNotificationClick(notification)}
+								e.key === 'Enter' && handleNotificationClick(notification)
+							}
 							role="button"
 							tabindex="0"
 						>
@@ -295,8 +295,7 @@
 										e.stopPropagation();
 										notificationStore.dismiss(notification.id);
 									}}
-									class="flex-shrink-0 p-1 rounded opacity-0 group-hover:opacity-100
-										hover:bg-slate-700/50 transition-all"
+									class="flex-shrink-0 p-1 rounded opacity-0 group-hover:opacity-100 hover:bg-slate-700/50 transition-all"
 									aria-label="Dismiss"
 								>
 									<IconX size={16} class="text-slate-500" />

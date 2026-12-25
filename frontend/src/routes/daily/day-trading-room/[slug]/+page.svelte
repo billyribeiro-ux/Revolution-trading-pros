@@ -145,16 +145,18 @@
 					<a
 						class="breadcrumb-cat breadcrumb-custom-post-type-daily"
 						href="/dashboard/day-trading-room/daily-videos"
-						title="Daily Videos">Daily Videos</a
+						title="Daily Videos"
 					>
+						Daily Videos
+					</a>
 				</li>
 				<li class="separator">/</li>
 				<li class="item-cat"></li>
 				<li class="separator">/</li>
 				<li class={currentBreadcrumbItemClass(currentVideo.id)}>
-					<strong class={currentBreadcrumbClass(currentVideo.id)} title={currentVideo.title}
-						>{currentVideo.title}</strong
-					>
+					<strong class={currentBreadcrumbClass(currentVideo.id)} title={currentVideo.title}>
+						{currentVideo.title}
+					</strong>
 				</li>
 			</ul>
 		</div>
@@ -166,7 +168,7 @@
 			<div id="dv-previous" class="cpost-previous">
 				{#if previousVideo}
 					<a href="/daily/day-trading-room/{previousVideo.slug}" title={previousVideo.title}>
-						<i class="fa fa-chevron-circle-left"></i><span> Previous</span>
+						<i class="fa fa-chevron-circle-left"></i><span>Previous</span>
 					</a>
 				{/if}
 			</div>
@@ -174,7 +176,7 @@
 			<div id="dv-next" class="cpost-next">
 				{#if nextVideo}
 					<a href="/daily/day-trading-room/{nextVideo.slug}" title={nextVideo.title}>
-						<span>Next </span><i class="fa fa-chevron-circle-right"></i>
+						<span>Next</span><i class="fa fa-chevron-circle-right"></i>
 					</a>
 				{/if}
 			</div>

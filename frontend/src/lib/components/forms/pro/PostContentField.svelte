@@ -235,7 +235,8 @@
 			maxlength={maxLength}
 			oninput={handleInput}
 			class="plain-textarea"
-			aria-labelledby={label ? 'content-label' : undefined}></textarea>
+			aria-labelledby={label ? 'content-label' : undefined}
+		></textarea>
 	{/if}
 
 	<div class="stats-bar">

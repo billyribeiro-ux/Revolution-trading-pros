@@ -152,8 +152,8 @@
 	<!-- Insights -->
 	<div class="curve-insights">
 		{#each cohorts as cohort (cohort.name ?? cohort)}
-			{const day30 = cohort.data.find((d) => d.day === 30)}
-			{const day90 = cohort.data.find((d) => d.day === 90)}
+			{const day30 = $derived(cohort.data.find((d) => d.day === 30))}
+			{const day90 = $derived(cohort.data.find((d) => d.day === 90))}
 			<div class="insight-item">
 				<div class="insight-cohort" style:border-left-color={cohort.color}>
 					{cohort.name}

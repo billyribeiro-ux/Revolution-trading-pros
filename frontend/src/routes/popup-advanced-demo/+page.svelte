@@ -275,9 +275,9 @@
 
 		<!-- Controls -->
 		<div class="demo-controls">
-			<button class="control-btn danger" onclick={clearHistory}> Clear History </button>
-			<a href="/popup-demo" class="control-btn secondary"> View Basic Demos </a>
-			<a href="/admin/popups/create" class="control-btn primary"> Create Custom Popup </a>
+			<button class="control-btn danger" onclick={clearHistory}>Clear History</button>
+			<a href="/popup-demo" class="control-btn secondary">View Basic Demos</a>
+			<a href="/admin/popups/create" class="control-btn primary">Create Custom Popup</a>
 		</div>
 
 		<!-- Demo Grid -->
@@ -356,7 +356,7 @@
 						</div>
 					</div>
 
-					<button class="test-btn" onclick={() => showPopup(popup)}> Test This Popup </button>
+					<button class="test-btn" onclick={() => showPopup(popup)}>Test This Popup</button>
 				</div>
 			{/each}
 		</div>
@@ -370,7 +370,8 @@
 					<h3>⏰ Countdown Timers</h3>
 					<ul>
 						<li>
-							<strong>Flexible Display:</strong> Show/hide days, hours, minutes, seconds individually
+							<strong>Flexible Display:</strong> Show/hide days, hours, minutes, seconds
+							individually
 						</li>
 						<li><strong>Custom Colors:</strong> Match your brand with custom timer colors</li>
 						<li>

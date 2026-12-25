@@ -41,9 +41,9 @@
 					<h3>{currentVideo.week_title}</h3>
 					<h4>{currentVideo.video_title}</h4>
 					<p class="video-url">{currentVideo.video_url}</p>
-					<span class="video-date"
-						>Published: {new Date(currentVideo.published_at).toLocaleDateString()}</span
-					>
+					<span class="video-date">
+						Published: {new Date(currentVideo.published_at).toLocaleDateString()}
+					</span>
 				</div>
 			</div>
 		</div>

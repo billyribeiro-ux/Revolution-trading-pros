@@ -756,8 +756,6 @@
 {/if}
 
 <div class="admin-datasources">
-	
-
 	<div class="admin-page-container">
 		{#if !selectedDatasource}
 			<!-- Datasources List View -->
@@ -782,7 +780,8 @@
 			<div class="filters-bar">
 				<div class="search-box">
 					<IconSearch size={18} />
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="text"
 						id="search-datasources"
 						name="search"
@@ -846,9 +845,7 @@
 									<p class="card-description">{datasource.description}</p>
 								{/if}
 								<div class="card-stats">
-									<span class="stat">
-										<strong>{datasource.entry_count}</strong> entries
-									</span>
+									<span class="stat"><strong>{datasource.entry_count}</strong> entries</span>
 									<span class="stat-sep">|</span>
 									<span class="stat">Updated {formatDate(datasource.updated_at)}</span>
 								</div>
@@ -897,10 +894,8 @@
 			{#if pagination.total > pagination.limit}
 				<div class="pagination">
 					<span class="pagination-info">
-						Showing {pagination.offset + 1} - {Math.min(
-							pagination.offset + pagination.limit,
-							pagination.total
-						)} of {pagination.total}
+						Showing {pagination.offset + 1} -
+						{Math.min(pagination.offset + pagination.limit, pagination.total)} of {pagination.total}
 					</span>
 					<div class="pagination-buttons">
 						<button
@@ -965,7 +960,8 @@
 			<div class="filters-bar">
 				<div class="search-box">
 					<IconSearch size={18} />
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="text"
 						id="search-entries"
 						name="search"
@@ -974,7 +970,9 @@
 					/>
 				</div>
 				{#if dimensions.length > 1}
-					<select id="datasources-selecteddimension" name="datasources_selecteddimension"
+					<select
+						id="datasources-selecteddimension"
+						name="datasources_selecteddimension"
 						class="dimension-select"
 						value={selectedDimension}
 						onchange={handleDimensionChange}
@@ -1095,7 +1093,8 @@
 				<div class="form-grid">
 					<div class="form-group full-width">
 						<label for="ds-name">Name *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="ds-name"
 							name="ds-name"
 							type="text"
@@ -1108,7 +1107,8 @@
 
 					<div class="form-group">
 						<label for="ds-slug">Slug *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="ds-slug"
 							name="ds-slug"
 							type="text"
@@ -1134,7 +1134,8 @@
 							id="ds-description"
 							bind:value={datasourceForm.description}
 							placeholder="Brief description of this datasource"
-							rows="3"></textarea>
+							rows="3"
+						></textarea>
 					</div>
 				</div>
 			</div>
@@ -1182,7 +1183,8 @@
 			<div class="modal-body">
 				<div class="form-group">
 					<label for="entry-name">Name (Label) *</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="entry-name"
 						name="entry-name"
 						type="text"
@@ -1195,7 +1197,8 @@
 
 				<div class="form-group">
 					<label for="entry-value">Value *</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="entry-value"
 						name="entry-value"
 						type="text"
@@ -1219,9 +1222,7 @@
 			</div>
 
 			<div class="modal-footer">
-				<button class="btn-secondary" onclick={closeEntryModal} disabled={isSaving}>
-					Cancel
-				</button>
+				<button class="btn-secondary" onclick={closeEntryModal} disabled={isSaving}>Cancel</button>
 				<button class="btn-primary" onclick={saveEntry} disabled={isSaving}>
 					{#if isSaving}
 						Saving...
@@ -1300,9 +1301,11 @@
 <ConfirmationModal
 	isOpen={showDeleteDatasourceModal}
 	title="Delete Datasource"
-	message={pendingDeleteDatasource
-		? `Delete datasource "${pendingDeleteDatasource.name}"? This will also delete all ${pendingDeleteDatasource.entry_count} entries.`
-		: ''}
+	message={
+		pendingDeleteDatasource
+			? `Delete datasource "${pendingDeleteDatasource.name}"? This will also delete all ${pendingDeleteDatasource.entry_count} entries.`
+			: ''
+	}
 	confirmText="Delete"
 	variant="danger"
 	onConfirm={confirmDeleteDatasource}
@@ -1341,9 +1344,6 @@
 	}
 
 	/* Background Effects */
-	
-
-	
 
 	/* Header */
 	.page-header {
@@ -1461,7 +1461,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;

@@ -60,7 +60,7 @@
 
 			<h2 class="section-title">Billing Address</h2>
 
-			<form method="POST" use:enhance>
+			<form method="POST" {@attach enhance()}>
 				<div class="form-row">
 					<div class="form-group col-md-6">
 						<label for="firstName">First Name <span class="required">*</span></label>

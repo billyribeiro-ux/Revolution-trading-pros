@@ -14,9 +14,7 @@
 </script>
 
 <div class="table-footer">
-	<span class="results-count">
-		Showing {startIndex} - {endIndex} of {totalCount} leads
-	</span>
+	<span class="results-count">Showing {startIndex} - {endIndex} of {totalCount} leads</span>
 	<div class="pagination">
 		<button
 			class="pagination-btn"
@@ -25,9 +23,7 @@
 		>
 			Previous
 		</button>
-		<span class="pagination-info">
-			Page {currentPage} of {totalPages}
-		</span>
+		<span class="pagination-info">Page {currentPage} of {totalPages}</span>
 		<button
 			class="pagination-btn"
 			disabled={currentPage === totalPages}

@@ -16,8 +16,12 @@
 </script>
 
 <div class="activity-section">
-	{#if loading}<p role="status">Loading activity…</p>{:else if error}<p role="alert">{error}</p>
-		<button onclick={onRefresh}>Retry activity</button>{:else if timeline.length === 0}
+	{#if loading}
+		<p role="status">Loading activity…</p>
+	{:else if error}
+		<p role="alert">{error}</p>
+		<button onclick={onRefresh}>Retry activity</button>
+	{:else if timeline.length === 0}
 		<div class="empty-state">
 			<IconActivity size={48} />
 			<h3>No recorded activity on this page</h3>
@@ -47,15 +51,23 @@
 			{/each}
 		</div>
 	{/if}
-	{#if meta && !error}<nav aria-label="activity pages">
+	{#if meta && !error}
+		<nav aria-label="activity pages">
 			<button
 				disabled={loading || meta.current_page <= 1}
-				onclick={() => onPage(meta.current_page - 1)}>Previous</button
-			><span>Page {meta.current_page} of {meta.total_pages}; {meta.total} records</span><button
-				disabled={loading || meta.current_page >= meta.total_pages}
-				onclick={() => onPage(meta.current_page + 1)}>Next</button
+				onclick={() => onPage(meta.current_page - 1)}
 			>
-		</nav>{/if}
+				Previous
+			</button><span>
+				Page {meta.current_page} of {meta.total_pages}; {meta.total} records
+			</span><button
+				disabled={loading || meta.current_page >= meta.total_pages}
+				onclick={() => onPage(meta.current_page + 1)}
+			>
+				Next
+			</button>
+		</nav>
+	{/if}
 </div>
 
 <style>

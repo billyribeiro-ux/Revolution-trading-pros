@@ -175,7 +175,7 @@
 
 	<div class="editor-tabs">
 		{#each tabs as tab (tab.id)}
-			{@const TabIcon = tab.icon}
+			{const TabIcon = $derived(tab.icon)}
 			<button
 				class={{ tab: true, active: activeTab === tab.id }}
 				onclick={() => (activeTab = tab.id)}
@@ -214,7 +214,8 @@
 						bind:value={meta.description}
 						placeholder="Enter meta description..."
 						rows="3"
-						maxlength="170"></textarea>
+						maxlength="170"
+					></textarea>
 					<div class="hint">Recommended: 150-160 characters</div>
 				</div>
 
@@ -277,7 +278,8 @@
 						id="og-description"
 						bind:value={meta.og_description}
 						placeholder="Leave empty to use meta description"
-						rows="2"></textarea>
+						rows="2"
+					></textarea>
 				</div>
 
 				<div class="form-group">
@@ -328,7 +330,8 @@
 						id="twitter-description"
 						bind:value={meta.twitter_description}
 						placeholder="Leave empty to use OG description"
-						rows="2"></textarea>
+						rows="2"
+					></textarea>
 				</div>
 
 				<div class="form-group">

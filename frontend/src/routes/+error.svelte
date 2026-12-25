@@ -134,14 +134,14 @@
 					Sign In
 				</a>
 			{:else if status === 404}
-				<a href="/" class="btn btn-primary"> Go Home </a>
-				<button type="button" class="btn btn-secondary" onclick={handleGoBack}> Go Back </button>
+				<a href="/" class="btn btn-primary">Go Home</a>
+				<button type="button" class="btn btn-secondary" onclick={handleGoBack}>Go Back</button>
 			{:else if status >= 500}
-				<button type="button" class="btn btn-primary" onclick={handleRetry}> Try Again </button>
-				<a href="/" class="btn btn-secondary"> Go Home </a>
+				<button type="button" class="btn btn-primary" onclick={handleRetry}>Try Again</button>
+				<a href="/" class="btn btn-secondary">Go Home</a>
 			{:else}
-				<a href="/" class="btn btn-primary"> Go Home </a>
-				<button type="button" class="btn btn-secondary" onclick={handleGoBack}> Go Back </button>
+				<a href="/" class="btn btn-primary">Go Home</a>
+				<button type="button" class="btn btn-secondary" onclick={handleGoBack}>Go Back</button>
 			{/if}
 		</div>
 

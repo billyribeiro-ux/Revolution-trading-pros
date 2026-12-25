@@ -225,7 +225,7 @@
 		<!-- Section Title - matches WordPress exactly -->
 		<section class="dashboard__content-section">
 			<h2 class="section-title">
-				Small Account Mentorship Learning Center<span> | </span><span>Overview</span>
+				Small Account Mentorship Learning Center<span>|</span><span>Overview</span>
 			</h2>
 			<p></p>
 		</section>

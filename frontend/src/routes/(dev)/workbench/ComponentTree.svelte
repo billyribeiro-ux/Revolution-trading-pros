@@ -251,9 +251,11 @@
 										}}
 										role="button"
 										tabindex="0"
-										aria-label={favorites.has(component.relativePath)
-											? 'Remove from favorites'
-											: 'Add to favorites'}
+										aria-label={
+											favorites.has(component.relativePath)
+												? 'Remove from favorites'
+												: 'Add to favorites'
+										}
 									>
 										{favorites.has(component.relativePath) ? '⭐' : '☆'}
 									</span>

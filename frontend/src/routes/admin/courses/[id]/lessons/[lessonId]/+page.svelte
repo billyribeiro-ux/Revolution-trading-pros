@@ -309,9 +309,9 @@
 		<div class="error-banner" role="alert">
 			<span>{errorMessage}</span>
 
-			<button type="button" aria-label="Dismiss" onclick={() => (errorMessage = '')}
-				><IconX size={14} aria-hidden="true" /></button
-			>
+			<button type="button" aria-label="Dismiss" onclick={() => (errorMessage = '')}>
+				<IconX size={14} aria-hidden="true" />
+			</button>
 		</div>
 	{/if}
 	{#if loading}
@@ -344,11 +344,23 @@
 					<div class="form-grid">
 						<div class="form-group full">
 							<label for="title">Title</label>
-							<input autocomplete="off" id="title" name="title" type="text" bind:value={lesson.title} />
+							<input
+								autocomplete="off"
+								id="title"
+								name="title"
+								type="text"
+								bind:value={lesson.title}
+							/>
 						</div>
 						<div class="form-group full">
 							<label for="slug">Slug</label>
-							<input autocomplete="off" id="slug" name="slug" type="text" bind:value={lesson.slug} />
+							<input
+								autocomplete="off"
+								id="slug"
+								name="slug"
+								type="text"
+								bind:value={lesson.slug}
+							/>
 						</div>
 						<div class="form-group full">
 							<label for="description">Description</label>
@@ -365,7 +377,8 @@
 						</div>
 						<div class="form-group">
 							<label for="duration">Duration (minutes)</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="duration"
 								name="duration"
 								type="number"
@@ -374,11 +387,18 @@
 						</div>
 						<div class="form-group">
 							<label for="sort">Sort Order</label>
-							<input autocomplete="off" id="sort" name="sort" type="number" bind:value={lesson.sort_order} />
+							<input
+								autocomplete="off"
+								id="sort"
+								name="sort"
+								type="number"
+								bind:value={lesson.sort_order}
+							/>
 						</div>
 						<div class="form-group">
 							<label for="drip">Drip Days</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="drip"
 								name="drip"
 								type="number"
@@ -431,8 +451,10 @@
 										<button
 											type="button"
 											class="btn-cancel-upload"
-											onclick={() => (showVideoUploader = false)}>Cancel</button
+											onclick={() => (showVideoUploader = false)}
 										>
+											Cancel
+										</button>
 									</div>
 								{:else}
 									<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: video (video placeholder) -->
@@ -448,7 +470,8 @@
 										Upload Video
 									</button>
 									<span class="divider">or</span>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id="page-lesson-bunny-video-guid"
 										name="page-lesson-bunny-video-guid"
 										type="text"
@@ -465,7 +488,11 @@
 					<h2>Content</h2>
 					<div class="form-group full">
 						<label for="content">Lesson Content (HTML)</label>
-						<textarea id="content" rows="10" bind:value={lesson.content_html} class="code-input"
+						<textarea
+							id="content"
+							rows="10"
+							bind:value={lesson.content_html}
+							class="code-input"
 						></textarea>
 					</div>
 				</section>
@@ -516,7 +543,8 @@
 							<div class="no-thumb">No thumbnail</div>
 						{/if}
 					</div>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="page-lesson-thumbnail-url"
 						name="page-lesson-thumbnail-url"
 						type="text"

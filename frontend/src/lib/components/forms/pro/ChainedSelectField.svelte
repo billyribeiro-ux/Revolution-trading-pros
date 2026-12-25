@@ -94,8 +94,8 @@
 >
 	<div class={['selects-container', { horizontal: layout === 'horizontal' }]}>
 		{#each levels as level, index (level.name)}
-			{const options = getFilteredOptions(index)}
-			{const isDisabled = isLevelDisabled(index)}
+			{const options = $derived(getFilteredOptions(index))}
+			{const isDisabled = $derived(isLevelDisabled(index))}
 
 			<div class="select-group">
 				<label for="{name}_{level.name}" class="field-label">
@@ -110,7 +110,8 @@
 					name="{name}[{level.name}]"
 					value={selections[level.name] || ''}
 					onchange={(e: Event) =>
-						handleChange(level.name, (e.target as HTMLSelectElement).value, index)}
+						handleChange(level.name, (e.target as HTMLSelectElement).value, index)
+					}
 					disabled={isDisabled}
 					class={['select-input', { placeholder: !selections[level.name] }]}
 				>

@@ -58,9 +58,9 @@ Use the wrapper component in your Svelte files:
 
 ```svelte
 <script>
-  import InspectValue from '#lib/components/dev/InspectValue.svelte';
+	import InspectValue from '#lib/components/dev/InspectValue.svelte';
 
-  let myState = $state({ count: 0, user: { name: 'John' } });
+	let myState = $state({ count: 0, user: { name: 'John' } });
 </script>
 
 <InspectValue value={myState} label="My State" />
@@ -109,11 +109,9 @@ Automatic. Just use Chrome/Edge DevTools as normal.
 2. **Optimize with Svelte 5 patterns:**
 
    ```svelte
-   // ✅ Good: Derived state prevents re-renders
-   const filtered = $derived(items.filter(i => i.active));
-
-   // ❌ Bad: Function recreated on every render
-   const filtered = () => items.filter(i => i.active);
+   // ✅ Good: Derived state prevents re-renders const filtered = $derived(items.filter(i =>
+   i.active)); // ❌ Bad: Function recreated on every render const filtered = () => items.filter(i
+   => i.active);
    ```
 
 3. **Use $derived.by() for expensive computations:**

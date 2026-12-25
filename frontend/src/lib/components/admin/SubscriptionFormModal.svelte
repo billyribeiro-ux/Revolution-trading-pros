@@ -293,9 +293,9 @@
 					<div class="form-section">
 						{#if mode === 'create'}
 							<div class="form-group">
-								<label for="userId" class="form-label"
-									>User ID <span class="required">*</span></label
-								>
+								<label for="userId" class="form-label">
+									User ID <span class="required">*</span>
+								</label>
 								<input
 									id="userId"
 									type="text"
@@ -343,7 +343,8 @@
 								placeholder="Add any internal notes about this subscription..."
 								bind:value={notes}
 								disabled={isLoading}
-								rows="3"></textarea>
+								rows="3"
+							></textarea>
 						</div>
 					</div>
 				{:else if activeSection === 'billing'}
@@ -448,7 +449,13 @@
 					<div class="form-section">
 						<div class="form-group">
 							<label class="toggle-label" for="sub-auto-renew">
-								<input type="checkbox" id="sub-auto-renew" name="auto_renew" bind:checked={autoRenew} disabled={isLoading} />
+								<input
+									type="checkbox"
+									id="sub-auto-renew"
+									name="auto_renew"
+									bind:checked={autoRenew}
+									disabled={isLoading}
+								/>
 								<span class="toggle-text">
 									<strong>Auto-Renew</strong>
 									<span>Automatically renew subscription at the end of each billing period</span>
@@ -479,9 +486,10 @@
 								<div class="trial-info">
 									<IconCalendar size={16} />
 									<span>
-										Trial will end on <strong
-											>{new Date(Date.now() + trialDays * 86400000).toLocaleDateString()}</strong
-										>
+										Trial will end on
+										<strong>
+											{new Date(Date.now() + trialDays * 86400000).toLocaleDateString()}
+										</strong>
 									</span>
 								</div>
 							{/if}
@@ -493,9 +501,9 @@
 								<div class="meta-grid">
 									<div class="meta-item">
 										<span class="meta-label">Created</span>
-										<span class="meta-value"
-											>{new Date(subscription.createdAt).toLocaleDateString()}</span
-										>
+										<span class="meta-value">
+											{new Date(subscription.createdAt).toLocaleDateString()}
+										</span>
 									</div>
 									<div class="meta-item">
 										<span class="meta-label">Status</span>

@@ -257,7 +257,7 @@
 					<div class="perf-section-title">Core Web Vitals</div>
 					<div class="perf-vitals-grid">
 						{#each ['LCP', 'FCP', 'CLS', 'INP', 'TTFB'] as const as vital (vital)}
-							{@const metric = snapshot.webVitals[vital]}
+							{const metric = $derived(snapshot.webVitals[vital])}
 							<div class="perf-vital">
 								<span class="perf-vital-name">{vital}</span>
 								{#if metric}
@@ -284,9 +284,8 @@
 								class="perf-memory-value"
 								style:color={getMemoryColor(snapshot.memoryMetrics.usagePercentage)}
 							>
-								{formatBytes(snapshot.memoryMetrics.usedJSHeapSize)} / {formatBytes(
-									snapshot.memoryMetrics.jsHeapSizeLimit
-								)}
+								{formatBytes(snapshot.memoryMetrics.usedJSHeapSize)} /
+								{formatBytes(snapshot.memoryMetrics.jsHeapSizeLimit)}
 							</span>
 						</div>
 						<div class="perf-memory-bar">
@@ -320,8 +319,8 @@
 						</div>
 
 						{#each Object.entries(snapshot.editorMetrics).slice(0, 8) as [name, metric] (name)}
-							{@const avg = metric.count > 0 ? metric.sum / metric.count : 0}
-							{@const color = avg < 16 ? '#10b981' : avg < 50 ? '#f59e0b' : '#ef4444'}
+							{const avg = $derived(metric.count > 0 ? metric.sum / metric.count : 0)}
+							{const color = $derived(avg < 16 ? '#10b981' : avg < 50 ? '#f59e0b' : '#ef4444')}
 							<div class="perf-metric-row">
 								<span class="perf-metric-name" title={name}>
 									{name
@@ -344,13 +343,12 @@
 						<div class="perf-section-title">Recent Operations</div>
 						<div class="perf-ops-list">
 							{#each snapshot.operationMetrics.slice(-5).reverse() as op (op.operation ?? op)}
-								{@const color =
-									op.duration < 100 ? '#10b981' : op.duration < 500 ? '#f59e0b' : '#ef4444'}
+								{const color = $derived(
+									op.duration < 100 ? '#10b981' : op.duration < 500 ? '#f59e0b' : '#ef4444'
+								)}
 								<div class="perf-op-row">
 									<span class="perf-op-name">{op.operation}</span>
-									<span class="perf-op-duration" style:color>
-										{op.duration.toFixed(0)}ms
-									</span>
+									<span class="perf-op-duration" style:color>{op.duration.toFixed(0)}ms</span>
 									<span
 										class={{
 											'perf-op-status': true,
@@ -388,7 +386,8 @@
 		font-family: ui-monospace, 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
 		font-size: 11px;
 		color: #e5e7eb;
-		box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3),
+		box-shadow:
+			0 20px 25px -5px rgba(0, 0, 0, 0.3),
 			0 10px 10px -5px rgba(0, 0, 0, 0.2);
 		overflow: hidden;
 		user-select: none;

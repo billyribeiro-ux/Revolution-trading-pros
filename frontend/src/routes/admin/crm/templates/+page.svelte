@@ -345,8 +345,6 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <div class="admin-crm-templates" role="main" aria-label="Email Templates">
-	
-
 	<div class="admin-page-container">
 		<!-- Header -->
 		<header class="page-header">
@@ -419,7 +417,8 @@
 		<div class="filters-bar">
 			<div class="search-box">
 				<IconSearch size={18} />
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					id="page-searchquery"
 					name="page-searchquery"
 					type="text"
@@ -438,7 +437,9 @@
 					</button>
 				{/if}
 			</div>
-			<select id="templates-selectedcategory" name="templates_selectedcategory"
+			<select
+				id="templates-selectedcategory"
+				name="templates_selectedcategory"
 				value={selectedCategory}
 				onchange={(event) => updateSelectedCategory(event.currentTarget.value)}
 				class="filter-select"
@@ -449,7 +450,9 @@
 					<option value={category.slug}>{category.name} ({category.templates_count})</option>
 				{/each}
 			</select>
-			<select id="templates-perpage" name="templates_perpage"
+			<select
+				id="templates-perpage"
+				name="templates_perpage"
 				value={perPage}
 				onchange={(e) => changePerPage(parseInt(e.currentTarget.value))}
 				class="filter-select per-page-select"
@@ -581,9 +584,11 @@
 								e.stopPropagation();
 								toggleSelectTemplate(template.id);
 							}}
-							aria-label={selectedTemplates.has(template.id)
-								? `Deselect ${template.title}`
-								: `Select ${template.title}`}
+							aria-label={
+								selectedTemplates.has(template.id)
+									? `Deselect ${template.title}`
+									: `Select ${template.title}`
+							}
 						>
 							{#if selectedTemplates.has(template.id)}
 								<IconSquareCheck size={20} />
@@ -641,9 +646,9 @@
 							</div>
 							<div class="template-footer">
 								<span class="template-date">
-									<time datetime={template.updated_at}
-										>Updated {formatDate(template.updated_at)}</time
-									>
+									<time datetime={template.updated_at}>
+										Updated {formatDate(template.updated_at)}
+									</time>
 								</span>
 								<div class="template-actions">
 									<button
@@ -684,7 +689,11 @@
 
 					<div class="pagination-pages">
 						{#each Array.from({ length: totalPages }, (_, i) => i + 1) as page (page)}
-							{#if page === 1 || page === totalPages || (page >= currentPage - 1 && page <= currentPage + 1)}
+							{#if
+								page === 1 ||
+								page === totalPages ||
+								(page >= currentPage - 1 && page <= currentPage + 1)
+							}
 								<button
 									class={['pagination-page', { active: page === currentPage }]}
 									onclick={() => goToPage(page)}
@@ -939,7 +948,6 @@
 		text-decoration: none;
 		font-size: 0.9rem;
 	}
-
 
 	.btn-secondary {
 		display: flex;

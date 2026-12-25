@@ -34,7 +34,7 @@
 <div class="submissions-page">
 	<div class="page-header">
 		<div>
-			<button class="btn-back" onclick={() => goto('/admin/forms')}> ← Back to Forms </button>
+			<button class="btn-back" onclick={() => goto('/admin/forms')}>← Back to Forms</button>
 			<h1>Form Submissions</h1>
 			{#if form}
 				<p class="page-description">{form.title}</p>

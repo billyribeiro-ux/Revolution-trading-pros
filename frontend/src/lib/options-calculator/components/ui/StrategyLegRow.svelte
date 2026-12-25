@@ -114,8 +114,10 @@
 			style:background={leg.type === 'call' ? 'var(--calc-call-bg)' : undefined}
 			style:color={leg.type === 'call' ? 'var(--calc-call)' : 'var(--calc-text-muted)'}
 			aria-label="Call"
-			aria-pressed={leg.type === 'call'}>C</button
+			aria-pressed={leg.type === 'call'}
 		>
+			C
+		</button>
 		<button
 			type="button"
 			onclick={() => updateType('put')}
@@ -123,8 +125,10 @@
 			style:background={leg.type === 'put' ? 'var(--calc-put-bg)' : undefined}
 			style:color={leg.type === 'put' ? 'var(--calc-put)' : 'var(--calc-text-muted)'}
 			aria-label="Put"
-			aria-pressed={leg.type === 'put'}>P</button
+			aria-pressed={leg.type === 'put'}
 		>
+			P
+		</button>
 	</div>
 
 	<!-- Strike -->
@@ -134,8 +138,10 @@
 			onclick={() => updateStrike(-1)}
 			class="w-5 h-5 flex items-center justify-center rounded text-xs cursor-pointer"
 			style="color: var(--calc-text-muted);"
-			aria-label="Decrease strike"><IconMinus size={10} aria-hidden="true" /></button
+			aria-label="Decrease strike"
 		>
+			<IconMinus size={10} aria-hidden="true" />
+		</button>
 		<input
 			type="number"
 			value={leg.strike}
@@ -149,8 +155,10 @@
 			onclick={() => updateStrike(1)}
 			class="w-5 h-5 flex items-center justify-center rounded text-xs cursor-pointer"
 			style="color: var(--calc-text-muted);"
-			aria-label="Increase strike"><IconPlus size={10} aria-hidden="true" /></button
+			aria-label="Increase strike"
 		>
+			<IconPlus size={10} aria-hidden="true" />
+		</button>
 	</div>
 
 	<!-- DTE -->
@@ -183,19 +191,25 @@
 			onclick={() => updateQuantity(-1)}
 			class="w-4 h-4 flex items-center justify-center rounded text-xs cursor-pointer"
 			style="color: var(--calc-text-muted);"
-			aria-label="Decrease quantity"><IconMinus size={8} aria-hidden="true" /></button
+			aria-label="Decrease quantity"
 		>
+			<IconMinus size={8} aria-hidden="true" />
+		</button>
 		<span
 			class="text-xs w-5 text-center"
-			style="color: var(--calc-text); font-family: var(--calc-font-mono);">{leg.quantity}</span
+			style="color: var(--calc-text); font-family: var(--calc-font-mono);"
 		>
+			{leg.quantity}
+		</span>
 		<button
 			type="button"
 			onclick={() => updateQuantity(1)}
 			class="w-4 h-4 flex items-center justify-center rounded text-xs cursor-pointer"
 			style="color: var(--calc-text-muted);"
-			aria-label="Increase quantity"><IconPlus size={8} aria-hidden="true" /></button
+			aria-label="Increase quantity"
 		>
+			<IconPlus size={8} aria-hidden="true" />
+		</button>
 	</div>
 
 	<!-- Computed Price -->

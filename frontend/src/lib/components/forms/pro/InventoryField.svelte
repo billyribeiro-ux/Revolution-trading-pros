@@ -204,10 +204,10 @@
 		aria-label={label}
 	>
 		{#each products as product (product.id)}
-			{@const stockStatus = getStockStatus(product)}
-			{@const isSelected = selections.has(product.id)}
-			{@const quantity = selections.get(product.id) ?? 0}
-			{@const maxQty = getMaxQuantity(product)}
+			{const stockStatus = $derived(getStockStatus(product))}
+			{const isSelected = $derived(selections.has(product.id))}
+			{const quantity = $derived(selections.get(product.id) ?? 0)}
+			{const maxQty = $derived(getMaxQuantity(product))}
 
 			<div class={getProductItemClass(isSelected, stockStatus)}>
 				{#if product.image}
@@ -257,10 +257,8 @@
 								min="0"
 								max={maxQty}
 								oninput={(e: Event) =>
-									handleQuantityChange(
-										product,
-										parseInt((e.target as HTMLInputElement).value) || 0
-									)}
+									handleQuantityChange(product, parseInt((e.target as HTMLInputElement).value) || 0)
+								}
 								{disabled}
 							/>
 							<button
@@ -284,7 +282,8 @@
 								value={product.id}
 								checked={isSelected}
 								onchange={(e: Event) =>
-									handleCheckboxChange(product, (e.target as HTMLInputElement).checked)}
+									handleCheckboxChange(product, (e.target as HTMLInputElement).checked)
+								}
 								{disabled}
 							/>
 							<span class="radio-custom"></span>

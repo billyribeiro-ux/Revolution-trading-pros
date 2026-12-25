@@ -174,8 +174,10 @@
 	<a href="/admin/crm/deals">← Deals</a>
 	<h1>{id ? 'Edit Deal' : 'New Deal'}</h1>
 	{#if error}<div role="alert">{error}</div>{/if}
-	{#if loading}<p role="status">Loading deal…</p>
-	{:else if !loaded}<button type="button" onclick={() => void load()}>Retry loading</button>
+	{#if loading}
+		<p role="status">Loading deal…</p>
+	{:else if !loaded}
+		<button type="button" onclick={() => void load()}>Retry loading</button>
 	{:else}
 		<form onsubmit={(event) => void save(event)}>
 			<label for="deal-name">Deal name</label><input
@@ -209,10 +211,12 @@
 				bind:value={pipelineId}
 				onchange={choosePipeline}
 				required
-				><option value="">Select pipeline</option>{#each pipelines as pipeline (pipeline.id)}<option
-						value={pipeline.id}>{pipeline.name}</option
-					>{/each}</select
 			>
+				<option value="">Select pipeline</option>
+				{#each pipelines as pipeline (pipeline.id)}
+					<option value={pipeline.id}>{pipeline.name}</option>
+				{/each}
+			</select>
 			<label for="deal-stage">Stage</label><select
 				id="deal-stage"
 				bind:value={stageId}
@@ -220,19 +224,25 @@
 					probability = targetStage?.probability ?? 50;
 				}}
 				required
-				><option value="">Select stage</option
-				>{#each stages.filter((s) => id || (!s.is_closed_won && !s.is_closed_lost)) as stage (stage.id)}<option
-						value={stage.id}>{stage.name}</option
-					>{/each}</select
 			>
-			{#if !pipelines.length}<p>
-					No active pipelines. A pipeline with an open stage is required before saving a deal.
-				</p>{/if}
-			{#if targetStage?.is_closed_lost}<label for="deal-lost-reason">Lost reason</label><textarea
+				<option value="">Select stage</option>
+				{#each
+					stages.filter((s) => id || (!s.is_closed_won && !s.is_closed_lost)) as stage (stage.id)
+				}
+					<option value={stage.id}>{stage.name}</option>
+				{/each}
+			</select>
+			{#if !pipelines.length}
+				<p>No active pipelines. A pipeline with an open stage is required before saving a deal.</p>
+			{/if}
+			{#if targetStage?.is_closed_lost}
+				<label for="deal-lost-reason">Lost reason</label><textarea
 					id="deal-lost-reason"
 					bind:value={lostReason}
 					maxlength={10000}
-					required></textarea>{/if}
+					required
+				></textarea>
+			{/if}
 			<div class="columns">
 				<div>
 					<label for="deal-probability">Probability (%)</label><input
@@ -250,10 +260,11 @@
 					<label for="deal-priority">Priority</label><select
 						id="deal-priority"
 						bind:value={priority}
-						>{#each ['low', 'medium', 'high', 'urgent'] as option (option)}<option value={option}
-								>{option}</option
-							>{/each}</select
 					>
+						{#each ['low', 'medium', 'high', 'urgent'] as option (option)}
+							<option value={option}>{option}</option>
+						{/each}
+					</select>
 				</div>
 			</div>
 			<label for="deal-close">Expected close date</label><input
@@ -264,72 +275,92 @@
 			<fieldset>
 				<legend>Contact</legend>
 				<p>{contactId ? contactLabel : 'No linked contact'}</p>
-				{#if contactId}<button
+				{#if contactId}
+					<button
 						type="button"
 						onclick={() => {
 							contactId = '';
 							contactLabel = '';
-						}}>Clear contact</button
-					>{/if}
+						}}
+					>
+						Clear contact
+					</button>
+				{/if}
 				<label for="deal-contact-search">Find contact</label>
 				<div class="search">
 					<input id="deal-contact-search" bind:value={contactSearch} /><button
 						type="button"
 						disabled={searching !== null}
-						onclick={() => void search('contact')}>Search contacts</button
+						onclick={() => void search('contact')}
 					>
+						Search contacts
+					</button>
 				</div>
 				{#if searching === 'contact'}<p role="status">Searching…</p>{/if}
 				<ul>
-					{#each contacts as contact (contact.id)}<li>
+					{#each contacts as contact (contact.id)}
+						<li>
 							<button
 								type="button"
 								onclick={() => {
 									contactId = contact.id;
 									contactLabel = contactName(contact);
 									contacts = [];
-								}}>{contactName(contact)} · {contact.email}</button
+								}}
 							>
-						</li>{/each}
+								{contactName(contact)} · {contact.email}
+							</button>
+						</li>
+					{/each}
 				</ul>
-				<small
-					>Search returns up to 25 matches. Refine the name or email to find another contact.</small
-				>
+				<small>
+					Search returns up to 25 matches. Refine the name or email to find another contact.
+				</small>
 			</fieldset>
 			<fieldset>
 				<legend>Company</legend>
 				<p>{companyId ? companyLabel : 'No linked company'}</p>
-				{#if companyId}<button
+				{#if companyId}
+					<button
 						type="button"
 						onclick={() => {
 							companyId = '';
 							companyLabel = '';
-						}}>Clear company</button
-					>{/if}
+						}}
+					>
+						Clear company
+					</button>
+				{/if}
 				<label for="deal-company-search">Find company</label>
 				<div class="search">
 					<input id="deal-company-search" bind:value={companySearch} /><button
 						type="button"
 						disabled={searching !== null}
-						onclick={() => void search('company')}>Search companies</button
+						onclick={() => void search('company')}
 					>
+						Search companies
+					</button>
 				</div>
 				{#if searching === 'company'}<p role="status">Searching…</p>{/if}
 				<ul>
-					{#each companies as company (company.id)}<li>
+					{#each companies as company (company.id)}
+						<li>
 							<button
 								type="button"
 								onclick={() => {
 									companyId = company.id;
 									companyLabel = company.name;
 									companies = [];
-								}}>{company.name}</button
+								}}
 							>
-						</li>{/each}
+								{company.name}
+							</button>
+						</li>
+					{/each}
 				</ul>
-				<small
-					>Search returns up to 25 matches. Refine the company name to find another record.</small
-				>
+				<small>
+					Search returns up to 25 matches. Refine the company name to find another record.
+				</small>
 			</fieldset>
 			{#if searchError}<p role="alert">{searchError}</p>{/if}
 			<label for="deal-source">Source channel</label><input
@@ -350,11 +381,14 @@
 				id="deal-custom"
 				bind:value={customFields}
 				rows={5}
-				maxlength={65536}></textarea>
+				maxlength={65536}
+			></textarea>
 			<div class="actions">
 				<button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save Deal'}</button><a
-					href={id ? `/admin/crm/deals/${id}` : '/admin/crm/deals'}>Cancel</a
+					href={id ? `/admin/crm/deals/${id}` : '/admin/crm/deals'}
 				>
+					Cancel
+				</a>
 			</div>
 		</form>
 	{/if}

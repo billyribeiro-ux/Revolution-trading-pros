@@ -305,9 +305,11 @@
 <div class="subscribers-page">
 	<PageHeader onexport={handleExport} onadd={() => (showAddModal = true)} />
 
-	{#if statsError}<p role="alert">
+	{#if statsError}
+		<p role="alert">
 			{statsError} <button onclick={() => void loadStats()}>Retry statistics</button>
-		</p>{/if}
+		</p>
+	{/if}
 	<StatsGrid {stats} />
 
 	<FiltersBar

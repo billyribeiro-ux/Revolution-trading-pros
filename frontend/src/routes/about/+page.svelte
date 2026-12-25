@@ -194,8 +194,10 @@
 			class="ticker__toggle"
 			onclick={() => (tickerPaused = !tickerPaused)}
 			aria-pressed={tickerPaused}
-			aria-label="Pause market ticker">{tickerPaused ? 'Resume' : 'Pause'}</button
+			aria-label="Pause market ticker"
 		>
+			{tickerPaused ? 'Resume' : 'Pause'}
+		</button>
 	</section>
 
 	<section id="about-content" class="about__content">
@@ -219,11 +221,11 @@
 						</div>
 
 						<h1 class="hero__title">
-							Trade Real <span class="hero__title-gradient hero__title-gradient--slate"
-								>Capital.</span
-							><br />
-							<span class="hero__title-gradient hero__title-gradient--amber">Real Mentors.</span><br
-							/>
+							Trade Real
+							<span class="hero__title-gradient hero__title-gradient--slate">Capital.</span><br />
+							<span class="hero__title-gradient hero__title-gradient--amber">
+								Real Mentors.
+							</span><br />
 							<span class="hero__title-mute">Real Time.</span>
 						</h1>
 
@@ -247,7 +249,7 @@
 
 					<div class="hero__stats">
 						{#each stats as stat (stat.label)}
-							{@const Icon = stat.icon}
+							{const Icon = $derived(stat.icon)}
 							<div {@attach interactiveCard} class="stat interactive-card">
 								<div class="stat__sheen" aria-hidden="true"></div>
 								<div class="stat__icon">
@@ -334,7 +336,13 @@
 							accountable, and a system that prioritizes long-term survival over gambling.
 						</p>
 						<ul class="alone__checks">
-							{#each ['No pump and dumps', 'No fake P&L screenshots', 'Real-time voice commentary'] as item (item)}
+							{#each
+								[
+									'No pump and dumps',
+									'No fake P&L screenshots',
+									'Real-time voice commentary'
+								] as item (item)
+							}
 								<li class="check">
 									<div class="check__icon"><IconCheck size={14} stroke={3} /></div>
 									<span class="check__text">{item}</span>
@@ -364,7 +372,7 @@
 
 					<div class="features">
 						{#each features as feat, i (feat.title)}
-							{@const Icon = feat.icon}
+							{const Icon = $derived(feat.icon)}
 							<div {@attach interactiveCard} class="feature interactive-card">
 								<div class="feature__ghost-icon" aria-hidden="true">
 									<Icon size={200} />
@@ -520,9 +528,11 @@
 									<span class="faq__chev">
 										<IconChevronDown
 											size={20}
-											class={openFaqIndex === i
-												? 'faq__chev-icon faq__chev-icon--open'
-												: 'faq__chev-icon'}
+											class={
+												openFaqIndex === i
+													? 'faq__chev-icon faq__chev-icon--open'
+													: 'faq__chev-icon'
+											}
 										/>
 									</span>
 								</button>
@@ -573,9 +583,7 @@
 				</div>
 
 				<div class="final-cta__trust">
-					<span class="final-cta__trust-item">
-						<IconShieldLock size={12} /> Secure Payment
-					</span>
+					<span class="final-cta__trust-item"><IconShieldLock size={12} /> Secure Payment</span>
 					<span class="final-cta__trust-sep" aria-hidden="true"></span>
 					<span class="final-cta__trust-item final-cta__trust-item--muted">Cancel Anytime</span>
 					<span class="final-cta__trust-sep" aria-hidden="true"></span>

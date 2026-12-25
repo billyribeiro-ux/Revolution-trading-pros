@@ -83,8 +83,8 @@
 <!-- Mobile Card Layout (< 768px) -->
 <div class="mobile-cards trades-mobile">
 	{#each trades as trade (trade.id)}
-		{@const hasNotes = !!trade.notes && trade.notes.trim().length > 0}
-		{@const isExpanded = expandedNotes.has(trade.id)}
+		{const hasNotes = $derived(!!trade.notes && trade.notes.trim().length > 0)}
+		{const isExpanded = $derived(expandedNotes.has(trade.id))}
 
 		<article class={tradeCardClass(trade.result)} aria-label="{trade.ticker} trade">
 			<!-- Card Header: Ticker + Result Badge -->
@@ -221,8 +221,8 @@
 			</thead>
 			<tbody>
 				{#each trades as trade (trade.id)}
-					{@const hasNotes = !!trade.notes && trade.notes.trim().length > 0}
-					{@const isExpanded = expandedNotes.has(trade.id)}
+					{const hasNotes = $derived(!!trade.notes && trade.notes.trim().length > 0)}
+					{const isExpanded = $derived(expandedNotes.has(trade.id))}
 
 					<tr class={tradeRowClass(trade.result, hasNotes)}>
 						<td class="ticker-cell">

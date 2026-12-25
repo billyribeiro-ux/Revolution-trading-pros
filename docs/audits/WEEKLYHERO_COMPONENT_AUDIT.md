@@ -240,13 +240,13 @@ import type { RoomResource } from '$lib/api/room-resources';
 
 ```svelte
 <WeeklyHero
-  {weeklyContent}
-  {tradePlan}
-  {isAdmin}
-  roomSlug={ROOM_SLUG}
-  onAddEntry={openTradeEntryModal}
-  onEditEntry={openEditTradeEntryModal}
-  onUploadVideo={openVideoUploadModal}
+	{weeklyContent}
+	{tradePlan}
+	{isAdmin}
+	roomSlug={ROOM_SLUG}
+	onAddEntry={openTradeEntryModal}
+	onEditEntry={openEditTradeEntryModal}
+	onUploadVideo={openVideoUploadModal}
 />
 ```
 
@@ -488,10 +488,15 @@ import { toastStore } from '$lib/stores/toast.svelte';
 
 ```svelte
 <VideoUploadModal
-  isOpen={isVideoUploadModalOpen}
-  roomSlug={ROOM_SLUG}
-  onClose={closeVideoUploadModal}
-  onSuccess={fetchWeeklyVideo}  # ⭐ Refreshes video data
+	isOpen={isVideoUploadModalOpen}
+	roomSlug={ROOM_SLUG}
+	onClose={closeVideoUploadModal}
+	onSuccess={fetchWeeklyVideo}
+	#
+	⭐
+	Refreshes
+	video
+	data
 />
 ```
 

@@ -182,8 +182,9 @@
 				<h3 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">Resources by Type</h3>
 				<div class="space-y-3">
 					{#each analytics.by_type as item (item.resource_type)}
-						{const percentage =
-							analytics.total_resources > 0 ? (item.count / analytics.total_resources) * 100 : 0}
+						{const percentage = $derived(
+							analytics.total_resources > 0 ? (item.count / analytics.total_resources) * 100 : 0
+						)}
 						<div>
 							<div class="flex items-center justify-between text-sm">
 								<div class="flex items-center gap-2">
@@ -198,9 +199,9 @@
 									{:else}
 										<Icon name="IconFileDescription" size={16} class="text-gray-500" />
 									{/if}
-									<span class="capitalize text-gray-700 dark:text-gray-300"
-										>{item.resource_type}</span
-									>
+									<span class="capitalize text-gray-700 dark:text-gray-300">
+										{item.resource_type}
+									</span>
 								</div>
 								<span class="font-medium text-gray-900 dark:text-white">{item.count}</span>
 							</div>
@@ -227,17 +228,18 @@
 				</h3>
 				<div class="space-y-3">
 					{#each analytics.by_access_level as item (item.access_level)}
-						{const percentage =
-							analytics.total_resources > 0 ? (item.count / analytics.total_resources) * 100 : 0}
+						{const percentage = $derived(
+							analytics.total_resources > 0 ? (item.count / analytics.total_resources) * 100 : 0
+						)}
 						<div>
 							<div class="flex items-center justify-between text-sm">
 								<div class="flex items-center gap-2">
 									<div
 										class={['h-3 w-3 rounded-full', getAccessLevelColor(item.access_level)]}
 									></div>
-									<span class="capitalize text-gray-700 dark:text-gray-300"
-										>{item.access_level}</span
-									>
+									<span class="capitalize text-gray-700 dark:text-gray-300">
+										{item.access_level}
+									</span>
 								</div>
 								<span class="font-medium text-gray-900 dark:text-white">{item.count}</span>
 							</div>

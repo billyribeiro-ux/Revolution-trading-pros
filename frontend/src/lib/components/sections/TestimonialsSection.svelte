@@ -179,9 +179,9 @@
 				<div class="flex gap-4">
 					<span class="font-bold">{item.symbol}</span>
 					<span>{item.price}</span>
-					<span class={item.change.startsWith('-') ? 'text-red-500' : 'text-emerald-500'}
-						>{item.change}</span
-					>
+					<span class={item.change.startsWith('-') ? 'text-red-500' : 'text-emerald-500'}>
+						{item.change}
+					</span>
 				</div>
 			{/each}
 		</div>
@@ -190,9 +190,9 @@
 				<div class="flex gap-4">
 					<span class="font-bold">{item.symbol}</span>
 					<span>{item.price}</span>
-					<span class={item.change.startsWith('-') ? 'text-red-500' : 'text-emerald-500'}
-						>{item.change}</span
-					>
+					<span class={item.change.startsWith('-') ? 'text-red-500' : 'text-emerald-500'}>
+						{item.change}
+					</span>
 				</div>
 			{/each}
 		</div>

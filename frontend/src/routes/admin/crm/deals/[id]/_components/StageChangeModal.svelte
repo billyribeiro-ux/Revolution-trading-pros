@@ -67,11 +67,12 @@
 					value={stageChangeReason}
 					oninput={(e) => onUpdateReason(e.currentTarget.value)}
 					placeholder="Why is this stage changing?"
-					rows="3"></textarea>
+					rows="3"
+				></textarea>
 			</div>
 		</div>
 		<div class="modal-footer">
-			<button class="btn-secondary" onclick={onCancel} disabled={processingAction}> Cancel </button>
+			<button class="btn-secondary" onclick={onCancel} disabled={processingAction}>Cancel</button>
 			<button class="btn-primary" onclick={onConfirm} disabled={processingAction}>
 				{#if processingAction}
 					<div class="btn-spinner"></div>

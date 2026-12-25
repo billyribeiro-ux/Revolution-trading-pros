@@ -320,7 +320,8 @@
 							<select
 								value={collab.role}
 								onchange={(e: Event) =>
-									updateRole(collab.id, (e.target as HTMLSelectElement).value)}
+									updateRole(collab.id, (e.target as HTMLSelectElement).value)
+								}
 								class="role-badge"
 							>
 								{#each roles as role (role.value)}

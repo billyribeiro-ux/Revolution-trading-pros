@@ -129,7 +129,8 @@
 				contenteditable="true"
 				class="related-posts-title"
 				oninput={(e) =>
-					updateContent({ relatedPostsTitle: (e.target as HTMLElement).textContent || '' })}
+					updateContent({ relatedPostsTitle: (e.target as HTMLElement).textContent || '' })
+				}
 				onpaste={handlePaste}
 			>
 				{title}
@@ -251,10 +252,13 @@
 	<div class="related-posts-settings">
 		<label class="setting-field">
 			<span>Number of Posts:</span>
-			<select name="postCount" id="relatedpostsblock-postCount"
+			<select
+				name="postCount"
+				id="relatedpostsblock-postCount"
 				value={postCount}
 				onchange={(e) =>
-					updateContent({ relatedPostsCount: parseInt((e.target as HTMLSelectElement).value, 10) })}
+					updateContent({ relatedPostsCount: parseInt((e.target as HTMLSelectElement).value, 10) })
+				}
 			>
 				<option value="2">2 Posts</option>
 				<option value="3">3 Posts</option>
@@ -263,29 +267,35 @@
 		</label>
 
 		<label class="setting-checkbox">
-			<input name="showCategory" id="relatedpostsblock-showCategory"
+			<input
+				name="showCategory"
+				id="relatedpostsblock-showCategory"
 				type="checkbox"
 				checked={showCategory}
 				onchange={(e) =>
-					updateSettings({ relatedPostsShowCategory: (e.target as HTMLInputElement).checked })}
+					updateSettings({ relatedPostsShowCategory: (e.target as HTMLInputElement).checked })
+				}
 			/>
 			<span>Show Category</span>
 		</label>
 
 		<label class="setting-checkbox">
-			<input name="showExcerpt" id="relatedpostsblock-showExcerpt"
+			<input
+				name="showExcerpt"
+				id="relatedpostsblock-showExcerpt"
 				type="checkbox"
 				checked={showExcerpt}
 				onchange={(e) =>
-					updateSettings({ relatedPostsShowExcerpt: (e.target as HTMLInputElement).checked })}
+					updateSettings({ relatedPostsShowExcerpt: (e.target as HTMLInputElement).checked })
+				}
 			/>
 			<span>Show Excerpt</span>
 		</label>
 
 		<div class="settings-note">
-			<small
-				>Posts will be automatically populated from your content library based on category and tags.</small
-			>
+			<small>
+				Posts will be automatically populated from your content library based on category and tags.
+			</small>
 		</div>
 	</div>
 {/if}

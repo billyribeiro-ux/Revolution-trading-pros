@@ -432,9 +432,7 @@
 		<div class="trap__inner">
 			<div class="trap__grid">
 				<div class="trap__copy">
-					<h2 class="trap__heading">
-						The <span class="trap__heading-accent">Retail</span> Trap.
-					</h2>
+					<h2 class="trap__heading">The <span class="trap__heading-accent">Retail</span> Trap.</h2>
 					<p class="trap__lede">
 						90% of traders fail because they treat the market like a casino. They chase alerts, lack
 						a risk model, and trade their P&L instead of the chart.
@@ -496,7 +494,7 @@
 
 			<div class="curriculum__grid">
 				{#each courses as course (course.id)}
-					{@const Icon = course.icon}
+					{const Icon = $derived(course.icon)}
 					<div
 						{@attach spotlightCard}
 						class={['spotlight-card', 'courses-card', `courses-card--${course.variant}`]}

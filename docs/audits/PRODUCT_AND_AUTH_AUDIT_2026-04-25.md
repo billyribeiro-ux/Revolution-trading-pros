@@ -630,22 +630,22 @@ Use site (any `+page.svelte`):
 
 ```svelte
 <script lang="ts">
-  import { getPosts, getPost } from './data.remote';
-  import { createPost } from './commands.remote';
+	import { getPosts, getPost } from './data.remote';
+	import { createPost } from './commands.remote';
 
-  const posts = getPosts({ limit: 10 });
+	const posts = getPosts({ limit: 10 });
 </script>
 
 {#if posts.error}
-  <p>Couldn't load posts.</p>
+	<p>Couldn't load posts.</p>
 {:else if posts.loading}
-  <p>Loading…</p>
+	<p>Loading…</p>
 {:else}
-  <ul>
-    {#each posts.current as post (post.id)}
-      <li><a href="/blog/{post.slug}">{post.title}</a></li>
-    {/each}
-  </ul>
+	<ul>
+		{#each posts.current as post (post.id)}
+			<li><a href="/blog/{post.slug}">{post.title}</a></li>
+		{/each}
+	</ul>
 {/if}
 ```
 

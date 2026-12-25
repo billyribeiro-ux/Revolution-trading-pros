@@ -577,9 +577,7 @@
 					</button>
 				{/each}
 			</div>
-			<button type="button" class="view-all-btn" onclick={openAssetManager}>
-				View all assets
-			</button>
+			<button type="button" class="view-all-btn" onclick={openAssetManager}>View all assets</button>
 		</div>
 	{/if}
 
@@ -677,9 +675,9 @@
 							{item.file.name}
 						</div>
 						<div class="item-meta">
-							<span class="item-size"
-								>{formatFileSize(item.processedImage?.size || item.file.size)}</span
-							>
+							<span class="item-size">
+								{formatFileSize(item.processedImage?.size || item.file.size)}
+							</span>
 							{#if item.processedImage && item.processedImage.compressionRatio < 0.9}
 								<span class="compression-badge">
 									-{Math.round((1 - item.processedImage.compressionRatio) * 100)}%
@@ -736,7 +734,8 @@
 						type="button"
 						class="remove-btn"
 						onclick={() =>
-							item.status === 'uploading' ? cancelUpload(item.id) : removeItem(item.id)}
+							item.status === 'uploading' ? cancelUpload(item.id) : removeItem(item.id)
+						}
 						title={item.status === 'uploading' ? 'Cancel upload' : 'Remove'}
 						aria-label={item.status === 'uploading' ? 'Cancel upload' : 'Remove item'}
 					>

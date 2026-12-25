@@ -481,15 +481,18 @@
 												<a
 													href={product.url}
 													class="btn btn-xs btn-orange"
-													title="View {product.name}">Learn&nbsp;More</a
+													title="View {product.name}"
 												>
+													Learn&nbsp;More
+												</a>
 											</div>
 											<div class="product-price">
 												<span class="woocommerce-Price-amount amount">
-													<bdi
-														><span class="woocommerce-Price-currencySymbol">$</span
-														>{product.price.toLocaleString()}</bdi
-													>
+													<bdi>
+														<span class="woocommerce-Price-currencySymbol">
+															$
+														</span>{product.price.toLocaleString()}
+													</bdi>
 												</span>
 											</div>
 										</footer>
@@ -503,7 +506,7 @@
 				<div class="not-found">
 					<h1>Store Not Found</h1>
 					<p>The trader store you're looking for could not be found.</p>
-					<a href={storeRoot} class="btn btn-default"> ← Back to All Stores </a>
+					<a href={storeRoot} class="btn btn-default">← Back to All Stores</a>
 				</div>
 			{/if}
 		</section>

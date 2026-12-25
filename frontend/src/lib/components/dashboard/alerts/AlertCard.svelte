@@ -142,8 +142,8 @@
 	<!-- Admin Actions -->
 	{#if isAdmin}
 		<div class="admin-actions">
-			<button class="admin-action-btn edit" onclick={() => onEdit?.(alert)}> Edit </button>
-			<button class="admin-action-btn delete" onclick={() => onDelete?.(alert.id)}> Delete </button>
+			<button class="admin-action-btn edit" onclick={() => onEdit?.(alert)}>Edit</button>
+			<button class="admin-action-btn delete" onclick={() => onDelete?.(alert.id)}>Delete</button>
 		</div>
 	{/if}
 </div>

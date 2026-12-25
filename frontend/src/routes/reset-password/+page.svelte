@@ -144,7 +144,7 @@
 
 				<!-- New password field -->
 				<div class="reset-field">
-					<label for="password" class="reset-field-label"> New Password </label>
+					<label for="password" class="reset-field-label">New Password</label>
 					<div class="reset-input-wrap">
 						<div class="reset-input-icon">
 							<IconLock size={20} />
@@ -188,9 +188,7 @@
 
 				<!-- Confirm password field -->
 				<div class="reset-field">
-					<label for="password_confirmation" class="reset-field-label">
-						Confirm New Password
-					</label>
+					<label for="password_confirmation" class="reset-field-label">Confirm New Password</label>
 					<div class="reset-input-wrap">
 						<div class="reset-input-icon">
 							<IconLock size={20} />

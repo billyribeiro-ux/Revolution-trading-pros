@@ -104,50 +104,55 @@
 			<p>Choose a component from the sidebar to preview it here</p>
 		</div>
 	{:else if componentLoad}
-		{#await componentLoad}
-			<div class="loading-state">
-				<div class="spinner"></div>
-				<p>Loading {component.name}...</p>
-			</div>
-		{:then loaded}
-			{@const LoadedComponent = loaded.component}
-			<div class="preview-wrapper" style={wrapperStyle}>
-				<div class="preview-container" style={containerStyle}>
-					{#key JSON.stringify(propValues)}
-						<LoadedComponent {...propValues} />
-					{/key}
+		{#key componentLoad}
+			<svelte:boundary>
+				{#snippet pending()}
+					<div class="loading-state">
+						<div class="spinner"></div>
+						<p>Loading {component.name}...</p>
+					</div>
+				{/snippet}
+				{#snippet failed(error)}
+					<div class="error-state">
+						<span class="error-icon">❌</span>
+						<h3>Failed to Load</h3>
+						<p class="error-message">
+							{error instanceof Error ? error.message : 'Failed to load component'}
+						</p>
+						<button class="retry-btn" onclick={() => (retryNonce += 1)}>↻ Retry</button>
+					</div>
+				{/snippet}
+				{const loaded = $derived(await componentLoad)}
+				{const LoadedComponent = $derived(loaded.component)}
+				<div class="preview-wrapper" style={wrapperStyle}>
+					<div class="preview-container" style={containerStyle}>
+						{#key JSON.stringify(propValues)}
+							<LoadedComponent {...propValues} />
+						{/key}
+					</div>
 				</div>
-			</div>
 
-			<!-- Render info bar -->
-			<div class="render-info">
-				<span class="info-item">
-					<span class="info-label">Component:</span>
-					{component.name}
-				</span>
-				<span class="info-item">
-					<span class="info-label">Viewport:</span>
-					{viewport.width}×{viewport.height ?? 'auto'}
-				</span>
-				<span class="info-item">
-					<span class="info-label">Zoom:</span>
-					{zoom}%
-				</span>
-				<span class="info-item">
-					<span class="info-label">Load:</span>
-					{loaded.renderTime}ms
-				</span>
-			</div>
-		{:catch error}
-			<div class="error-state">
-				<span class="error-icon">❌</span>
-				<h3>Failed to Load</h3>
-				<p class="error-message">
-					{error instanceof Error ? error.message : 'Failed to load component'}
-				</p>
-				<button class="retry-btn" onclick={() => (retryNonce += 1)}> ↻ Retry </button>
-			</div>
-		{/await}
+				<!-- Render info bar -->
+				<div class="render-info">
+					<span class="info-item">
+						<span class="info-label">Component:</span>
+						{component.name}
+					</span>
+					<span class="info-item">
+						<span class="info-label">Viewport:</span>
+						{viewport.width}×{viewport.height ?? 'auto'}
+					</span>
+					<span class="info-item">
+						<span class="info-label">Zoom:</span>
+						{zoom}%
+					</span>
+					<span class="info-item">
+						<span class="info-label">Load:</span>
+						{loaded.renderTime}ms
+					</span>
+				</div>
+			</svelte:boundary>
+		{/key}
 	{/if}
 </div>
 

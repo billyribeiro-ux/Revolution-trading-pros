@@ -38,9 +38,7 @@
 	<div class="journey-header">
 		<h3 class="journey-title">User Journey Map</h3>
 		<div class="journey-stats">
-			<span class="stat-item">
-				{formatNumber(journeyData[0]?.users || 0)} users started
-			</span>
+			<span class="stat-item">{formatNumber(journeyData[0]?.users || 0)} users started</span>
 			<span class="stat-item">
 				{(
 					((journeyData[journeyData.length - 1]?.users ?? 0) / (journeyData[0]?.users ?? 1)) *
@@ -60,9 +58,7 @@
 							<div class="step-name">{step.step}</div>
 							<div class="step-users">{formatNumber(step.users)} users</div>
 						</div>
-						<div class="step-badge">
-							{step.conversion_rate.toFixed(1)}%
-						</div>
+						<div class="step-badge">{step.conversion_rate.toFixed(1)}%</div>
 					</div>
 
 					<div class="step-metrics">

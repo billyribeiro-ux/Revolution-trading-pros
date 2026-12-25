@@ -95,9 +95,7 @@
 					onchange={(value) => handleInputChange(field.key, value)}
 				/>
 				{#if field.key === 'timeToExpiry'}
-					<div class="days-display">
-						≈ {daysDisplay}
-					</div>
+					<div class="days-display">≈ {daysDisplay}</div>
 				{/if}
 			</div>
 		{/each}

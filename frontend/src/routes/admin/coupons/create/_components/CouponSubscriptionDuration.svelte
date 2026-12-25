@@ -34,14 +34,15 @@
 			<option value="forever">Forever — every billing period</option>
 			<option value="repeating">Repeating — first N months</option>
 		</select>
-		<span class="help-text"
-			>Applies only to subscriptions; one-time products always charge once.</span
-		>
+		<span class="help-text">
+			Applies only to subscriptions; one-time products always charge once.
+		</span>
 	</div>
 	{#if formData.duration === 'repeating'}
 		<div class="form-group">
 			<label for="duration-in-months">Number of Months</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="duration-in-months"
 				name="duration_in_months"
 				type="number"

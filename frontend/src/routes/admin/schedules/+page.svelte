@@ -585,8 +585,6 @@
 
 <div class="admin-schedules">
 	<div class="admin-page-container">
-		
-
 		<PageHeaderBar conflictCount={conflicts.length} onaddSchedule={openCreateModal} />
 
 		<!-- Alerts -->

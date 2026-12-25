@@ -79,7 +79,7 @@
 	<div class="insights-list">
 		{#if insights.length > 0}
 			{#each insights as insight (insight.id)}
-				{const Icon = getIcon(insight.type)}
+				{const Icon = $derived(getIcon(insight.type))}
 				<div class={['insight-card', getSeverityClass(insight.severity)]}>
 					<div class="insight-icon">
 						<Icon size={20} />

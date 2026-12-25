@@ -72,14 +72,24 @@
 
 	{#if is3DView}
 		<!-- Three.js is only fetched the first time the 3D view is opened. -->
-		{#await import('./charts/GreeksOrbit3D.svelte')}
-			<div
-				class="flex h-[300px] items-center justify-center rounded-xl border text-xs"
-				style="border-color: var(--calc-border); color: var(--calc-text-muted);"
-			>
-				Loading 3D view...
-			</div>
-		{:then { default: GreeksOrbit3D }}
+		<svelte:boundary>
+			{#snippet pending()}
+				<div
+					class="flex h-[300px] items-center justify-center rounded-xl border text-xs"
+					style="border-color: var(--calc-border); color: var(--calc-text-muted);"
+				>
+					Loading 3D view...
+				</div>
+			{/snippet}
+			{#snippet failed()}
+				<div
+					class="rounded-xl border p-6 text-center text-xs"
+					style="border-color: var(--calc-border); color: var(--calc-text-muted);"
+				>
+					3D view failed to load.
+				</div>
+			{/snippet}
+			{const { default: GreeksOrbit3D } = $derived(await import('./charts/GreeksOrbit3D.svelte'))}
 			<!-- A WebGL/runtime failure stays inside the panel instead of failing the page. -->
 			<svelte:boundary>
 				<GreeksOrbit3D
@@ -99,14 +109,7 @@
 					</div>
 				{/snippet}
 			</svelte:boundary>
-		{:catch}
-			<div
-				class="rounded-xl border p-6 text-center text-xs"
-				style="border-color: var(--calc-border); color: var(--calc-text-muted);"
-			>
-				3D view failed to load.
-			</div>
-		{/await}
+		</svelte:boundary>
 	{:else}
 		<div class="grid grid-cols-5 gap-2">
 			{#each FIRST_ORDER as greek (greek.key)}

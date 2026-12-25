@@ -123,7 +123,8 @@
 					checked={selectedValues.includes(option.value)}
 					disabled={disabled || (isAtMaxLimit() && !selectedValues.includes(option.value))}
 					onchange={(e: Event) =>
-						handleCheckboxChange(option.value, (e.target as HTMLInputElement).checked)}
+						handleCheckboxChange(option.value, (e.target as HTMLInputElement).checked)
+					}
 				/>
 				<span class="checkbox-custom">
 					<Icon name="IconCheck" size={12} stroke={3} />
@@ -178,9 +179,9 @@
 			{:else if maxSelected > 0}
 				Select up to {maxSelected} option{maxSelected > 1 ? 's' : ''}
 			{/if}
-			<span class="selection-count"
-				>({selectedValues.length + (otherChecked ? 1 : 0)} selected)</span
-			>
+			<span class="selection-count">
+				({selectedValues.length + (otherChecked ? 1 : 0)} selected)
+			</span>
 		</div>
 	{/if}
 

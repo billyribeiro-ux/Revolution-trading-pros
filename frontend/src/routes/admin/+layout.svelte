@@ -289,11 +289,8 @@
 
 				<!-- Icon-only utility cluster (notifications · connection · rate · shortcuts).
 				     Grouped together visually so the row reads as one toolbar, not 5 stand-alone buttons. -->
-				{#if access.global}<div
-						class="header-utility-group"
-						role="group"
-						aria-label="Admin utilities"
-					>
+				{#if access.global}
+					<div class="header-utility-group" role="group" aria-label="Admin utilities">
 						<!-- Notifications -->
 						<button
 							type="button"
@@ -332,7 +329,8 @@
 						>
 							<IconCommand size={18} aria-hidden="true" />
 						</button>
-					</div>{/if}
+					</div>
+				{/if}
 
 				<a href="/" class="view-site-btn" title="View main website" aria-label="View Site">
 					<IconWorld size={18} aria-hidden="true" class="view-site-icon" />
@@ -343,13 +341,17 @@
 
 		<!-- Content -->
 		<main id="main-content" class="admin-content">
-			{#if access.error}<p role="alert">{access.error}</p>
-				<button onclick={() => void access.refresh().catch(() => undefined)}
-					>Refresh CRM permissions</button
-				>{/if}
-			{#if access.page(page.url.pathname)}{@render props.children()}{:else}<p role="alert">
-					Your current CRM access does not include this page.
-				</p>{/if}
+			{#if access.error}
+				<p role="alert">{access.error}</p>
+				<button onclick={() => void access.refresh().catch(() => undefined)}>
+					Refresh CRM permissions
+				</button>
+			{/if}
+			{#if access.page(page.url.pathname)}
+				{@render props.children()}
+			{:else}
+				<p role="alert">Your current CRM access does not include this page.</p>
+			{/if}
 		</main>
 	</div>
 </div>
@@ -359,8 +361,10 @@
 <div class="admin-tokens">
 	<Toast />
 	<CommandPalette bind:isOpen={isCommandPaletteOpen} />
-	{#if access.global}<NotificationCenter bind:isOpen={isNotificationCenterOpen} />
+	{#if access.global}
+		<NotificationCenter bind:isOpen={isNotificationCenterOpen} />
 		<KeyboardShortcutsHelp bind:isOpen={isKeyboardHelpOpen} />
-		<ConnectionHealthPanel bind:isOpen={isConnectionHealthOpen} />{/if}
+		<ConnectionHealthPanel bind:isOpen={isConnectionHealthOpen} />
+	{/if}
 	<OfflineIndicator />
 </div>

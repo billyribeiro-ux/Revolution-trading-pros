@@ -137,10 +137,13 @@
 <section>
 	<a href={back}>← {kind === 'leads' ? 'Leads' : 'Contacts'}</a>
 	<h1>{id ? 'Edit' : 'New'} {kind === 'leads' ? 'Lead' : 'Contact'}</h1>
-	{#if error}<p role="alert">{error}</p>
-		{#if !loaded}<button onclick={() => void load()} disabled={loading}>Retry loading</button
-			>{/if}{/if}
-	{#if loading}<p role="status">Loading contact…</p>{:else if loaded}
+	{#if error}
+		<p role="alert">{error}</p>
+		{#if !loaded}<button onclick={() => void load()} disabled={loading}>Retry loading</button>{/if}
+	{/if}
+	{#if loading}
+		<p role="status">Loading contact…</p>
+	{:else if loaded}
 		<form onsubmit={(event) => void save(event)}>
 			<label for="contact-email">Email address</label><input
 				id="contact-email"
@@ -191,22 +194,24 @@
 				id="contact-status"
 				bind:value={fields.status}
 				disabled={saving}
-				><option value="" disabled>Unknown (preserve current status)</option
-				>{#each statuses as status (status)}<option value={status}>{status}</option>{/each}</select
 			>
+				<option value="" disabled>Unknown (preserve current status)</option>
+				{#each statuses as status (status)}<option value={status}>{status}</option>{/each}
+			</select>
 			<label for="contact-lifecycle">Lifecycle stage</label><select
 				id="contact-lifecycle"
 				bind:value={fields.lifecycle_stage}
 				disabled={saving}
-				><option value="">Unknown</option>{#each lifecycleStages as stage (stage)}<option
-						value={stage}>{stage}</option
-					>{/each}</select
 			>
+				<option value="">Unknown</option>
+				{#each lifecycleStages as stage (stage)}<option value={stage}>{stage}</option>{/each}
+			</select>
 			<div>
 				<button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save Contact'}</button>
 				<a href={back}>Cancel</a>
 			</div>
-		</form>{/if}
+		</form>
+	{/if}
 </section>
 
 <style>

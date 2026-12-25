@@ -358,7 +358,7 @@
 </script>
 
 {#snippet serviceIcon(service: Service)}
-	{@const ServiceGlyph = getServiceIcon(service)}
+	{const ServiceGlyph = $derived(getServiceIcon(service))}
 	{#if ServiceGlyph}
 		<ServiceGlyph size={22} aria-hidden="true" />
 	{:else}
@@ -431,17 +431,17 @@
 				<option value="sandbox">Sandbox</option>
 			</select>
 			{#if runtimeEnvironment}
-				<span
-					>Application uses {runtimeEnvironment === 'production' ? 'Production' : 'Sandbox'}</span
-				>
+				<span>
+					Application uses {runtimeEnvironment === 'production' ? 'Production' : 'Sandbox'}
+				</span>
 			{/if}
 		</div>
 		{#if loadError}
 			<div role="alert" class="connection-error">
 				<p>{loadError}</p>
-				<button class="btn-configure" onclick={() => void fetchConnections()}
-					>Retry connections</button
-				>
+				<button class="btn-configure" onclick={() => void fetchConnections()}>
+					Retry connections
+				</button>
 			</div>
 		{/if}
 		{#if isLoading}
@@ -485,9 +485,9 @@
 									<div class="service-info">
 										<div class="service-name-row">
 											<h3 class="service-name">{service.name}</h3>
-											<span class={['status-badge', { active: service.is_connected }]}
-												>{service.connection?.health_status || service.status}</span
-											>
+											<span class={['status-badge', { active: service.is_connected }]}>
+												{service.connection?.health_status || service.status}
+											</span>
 										</div>
 										<p class="service-description line-clamp-2">{service.description}</p>
 									</div>
@@ -563,9 +563,9 @@
 										</div>
 										<div class="stat-row">
 											<span class="stat-label">Last verified</span>
-											<span class="stat-value"
-												>{formatDate(service.connection.last_verified_at)}</span
-											>
+											<span class="stat-value">
+												{formatDate(service.connection.last_verified_at)}
+											</span>
 										</div>
 									</div>
 								{/if}
@@ -646,9 +646,11 @@
 								<p class="service-description line-clamp-2">
 									{service.description}
 								</p>
-								{#if service.connection?.last_error}<p role="status">
+								{#if service.connection?.last_error}
+									<p role="status">
 										{service.connection.last_error}
-									</p>{/if}
+									</p>
+								{/if}
 								<p>{service.status}</p>
 								<button onclick={() => openConnectModal(service)} class="btn-connect">
 									Connect
@@ -897,9 +899,7 @@
 				<div class="confirm-icon" aria-hidden="true">
 					<IconInfoCircle size={28} class="confirm-icon-svg" />
 				</div>
-				<h3 class="confirm-title">
-					Disconnect {disconnectingService.name}?
-				</h3>
+				<h3 class="confirm-title">Disconnect {disconnectingService.name}?</h3>
 				<p class="confirm-copy">
 					This will remove all stored credentials. You can reconnect anytime.
 				</p>

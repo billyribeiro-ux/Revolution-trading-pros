@@ -46,7 +46,8 @@
 			</div>
 			<div class="form-group">
 				<label for="new-file-url">New File URL</label>
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					bind:this={urlInput}
 					type="url"
 					id="new-file-url"
@@ -200,7 +201,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.6;

@@ -70,7 +70,7 @@
 						<h1 class="account-title">My Account</h1>
 						<p class="account-subtitle">Welcome back, {$authStore.user?.name || 'User'}!</p>
 					</div>
-					<button onclick={handleLogout} class="outline-button"> Sign Out </button>
+					<button onclick={handleLogout} class="outline-button">Sign Out</button>
 				</div>
 			</div>
 
@@ -125,7 +125,7 @@
 								</p>
 							</div>
 						</div>
-						<button class="secondary-button"> Edit Profile </button>
+						<button class="secondary-button">Edit Profile</button>
 					</div>
 
 					<!-- Quick Actions -->
@@ -299,7 +299,7 @@
 								<h3 class="empty-title">No Products Yet</h3>
 								<p class="empty-copy">Browse our courses and indicators to get started</p>
 								<div class="empty-actions">
-									<a href="/courses" class="primary-button"> Browse Courses </a>
+									<a href="/courses" class="primary-button">Browse Courses</a>
 									<a href="/indicators" class="outline-button outline-button--strong">
 										View Indicators
 									</a>
@@ -317,9 +317,11 @@
 										</div>
 										<p class="product-description">{product.description}</p>
 										<a
-											href={product.type === 'indicator'
-												? `/indicators/${product.slug}`
-												: `/courses/${product.slug}`}
+											href={
+												product.type === 'indicator'
+													? `/indicators/${product.slug}`
+													: `/courses/${product.slug}`
+											}
 											class="product-link"
 										>
 											View Details

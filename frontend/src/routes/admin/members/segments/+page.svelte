@@ -658,12 +658,13 @@
 		</div>
 
 		<form class="segment-search" onsubmit={searchConfiguration}>
-			<label
-				>Search {activeTab === 'saved' ? 'saved filters' : activeTab}
-				{#if activeTab === 'segments'}<input
-						type="search"
-						bind:value={segmentSearch}
-					/>{:else}<input type="search" bind:value={configSearch[configKind]} />{/if}
+			<label>
+				Search {activeTab === 'saved' ? 'saved filters' : activeTab}
+				{#if activeTab === 'segments'}
+					<input type="search" bind:value={segmentSearch} />
+				{:else}
+					<input type="search" bind:value={configSearch[configKind]} />
+				{/if}
 			</label><button class="btn-secondary" type="submit">Search</button>
 		</form>
 
@@ -819,14 +820,18 @@
 					<button
 						class="btn-secondary"
 						disabled={segmentPage <= 1}
-						onclick={() => loadData(segmentPage - 1)}>Previous segments</button
+						onclick={() => loadData(segmentPage - 1)}
 					>
+						Previous segments
+					</button>
 					<span>Page {segmentPage} · {segmentTotal} segments</span>
 					<button
 						class="btn-secondary"
 						disabled={segmentPage * 20 >= segmentTotal}
-						onclick={() => loadData(segmentPage + 1)}>Next segments</button
+						onclick={() => loadData(segmentPage + 1)}
 					>
+						Next segments
+					</button>
 				</nav>
 			{/if}
 
@@ -840,9 +845,7 @@
 									<span class="tag-dot"></span>
 									{tag.name}
 								</div>
-								<div class="tag-count">
-									{formatNumber(tag.memberCount)} members
-								</div>
+								<div class="tag-count">{formatNumber(tag.memberCount)} members</div>
 							</div>
 
 							<div class="tag-actions">
@@ -881,17 +884,15 @@
 								<h3>{filter.name}</h3>
 								<div class="filter-meta">
 									<span>Created {formatDate(filter.createdAt)}</span>
-									<span
-										>Recorded applies: {filter.usageCount === null ? '—' : filter.usageCount}</span
-									>
+									<span>
+										Recorded applies: {filter.usageCount === null ? '—' : filter.usageCount}
+									</span>
 								</div>
 							</div>
 
 							<div class="filter-pills">
 								{#each Object.entries(filter.filters) as [key, value] (key)}
-									<span class="filter-pill">
-										{key}: {value}
-									</span>
+									<span class="filter-pill">{key}: {value}</span>
 								{/each}
 							</div>
 
@@ -907,8 +908,10 @@
 									class="btn-icon"
 									type="button"
 									title="Edit Filter"
-									onclick={() => beginFilter(filter)}><IconEdit size={16} /></button
+									onclick={() => beginFilter(filter)}
 								>
+									<IconEdit size={16} />
+								</button>
 								<button
 									class="btn-icon"
 									type="button"
@@ -946,14 +949,18 @@
 				<button
 					class="btn-secondary"
 					disabled={configPages[configKind] <= 1}
-					onclick={() => configPage(configPages[configKind] - 1)}>Previous</button
+					onclick={() => configPage(configPages[configKind] - 1)}
 				>
+					Previous
+				</button>
 				<span>Page {configPages[configKind]} · {configTotals[configKind]} records</span>
 				<button
 					class="btn-secondary"
 					disabled={configPages[configKind] * 20 >= configTotals[configKind]}
-					onclick={() => configPage(configPages[configKind] + 1)}>Next</button
+					onclick={() => configPage(configPages[configKind] + 1)}
 				>
+					Next
+				</button>
 			</nav>
 		{/if}
 	</div>
@@ -1139,7 +1146,7 @@
 			</div>
 
 			<div class="modal-footer">
-				<button class="btn-secondary" onclick={() => (showCreateTagModal = false)}> Cancel </button>
+				<button class="btn-secondary" onclick={() => (showCreateTagModal = false)}>Cancel</button>
 				<button class="btn-primary" disabled={savingAction} onclick={handleCreateTag}>
 					<IconCheck size={18} />
 					{savingAction ? 'Saving...' : editTagId === undefined ? 'Create Tag' : 'Save Tag'}
@@ -1186,7 +1193,8 @@
 					<label for="filter-settings">Filter settings (JSON)</label><textarea
 						id="filter-settings"
 						class="filter-json"
-						bind:value={filterSettings}></textarea>
+						bind:value={filterSettings}
+					></textarea>
 				</div>
 
 				<p class="help-text">
@@ -1196,9 +1204,7 @@
 			</div>
 
 			<div class="modal-footer">
-				<button class="btn-secondary" onclick={() => (showSaveFilterModal = false)}>
-					Cancel
-				</button>
+				<button class="btn-secondary" onclick={() => (showSaveFilterModal = false)}>Cancel</button>
 				<button class="btn-primary" disabled={savingAction} onclick={handleSaveFilter}>
 					<IconCheck size={18} />
 					Save Filter

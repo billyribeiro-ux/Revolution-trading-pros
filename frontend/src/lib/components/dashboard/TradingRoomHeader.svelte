@@ -104,7 +104,7 @@
 		{:else}
 			<h1 class="dashboard__page-title">{displayTitle}</h1>
 		{/if}
-		<a href={startHereUrl} class="btn btn-xs btn-default"> New? Start Here </a>
+		<a href={startHereUrl} class="btn btn-xs btn-default">New? Start Here</a>
 	</div>
 	{#if showTradingRoomControls}
 		<div class="dashboard__header-right">

@@ -522,15 +522,15 @@
 			</p>
 			<div class="header-actions">
 				<div class="period-selector">
-					<button class={{ active: selectedPeriod === '7d' }} onclick={() => changePeriod('7d')}
-						>7D</button
-					>
-					<button class={{ active: selectedPeriod === '30d' }} onclick={() => changePeriod('30d')}
-						>30D</button
-					>
-					<button class={{ active: selectedPeriod === '90d' }} onclick={() => changePeriod('90d')}
-						>90D</button
-					>
+					<button class={{ active: selectedPeriod === '7d' }} onclick={() => changePeriod('7d')}>
+						7D
+					</button>
+					<button class={{ active: selectedPeriod === '30d' }} onclick={() => changePeriod('30d')}>
+						30D
+					</button>
+					<button class={{ active: selectedPeriod === '90d' }} onclick={() => changePeriod('90d')}>
+						90D
+					</button>
 				</div>
 				<button
 					class={['btn-secondary', { loading: isUserRefreshing }]}
@@ -604,11 +604,63 @@
 				</div>
 			{:else}
 				<div class="metrics-grid">
-					{#each [{ label: 'Sessions', value: analytics.sessions.value, change: analytics.sessions.change, trend: analytics.sessions.trend, icon: IconEye, color: 'blue' }, { label: 'Pageviews', value: analytics.pageviews.value, change: analytics.pageviews.change, trend: analytics.pageviews.trend, icon: IconClick, color: 'purple' }, { label: 'Avg. Duration', value: analytics.avgSessionDuration.value, change: analytics.avgSessionDuration.change, trend: analytics.avgSessionDuration.trend, icon: IconClock, color: 'cyan', isText: true }, { label: 'Total Users', value: analytics.totalUsers.value, change: analytics.totalUsers.change, trend: analytics.totalUsers.trend, icon: IconUsers, color: 'green' }, { label: 'Bounce Rate', value: analytics.bounceRate.value, change: analytics.bounceRate.change, trend: analytics.bounceRate.trend, icon: IconActivity, color: 'orange', suffix: '%', invertTrend: true }, { label: 'New Users', value: analytics.newUsers.value, change: analytics.newUsers.change, trend: analytics.newUsers.trend, icon: IconUserCircle, color: 'pink' }] as metric, i (i)}
-						{@const MetricIcon = metric.icon}
-						<div
-							class={['metric-card', metric.color]}
-						>
+					{#each
+						[
+							{
+								label: 'Sessions',
+								value: analytics.sessions.value,
+								change: analytics.sessions.change,
+								trend: analytics.sessions.trend,
+								icon: IconEye,
+								color: 'blue'
+							},
+							{
+								label: 'Pageviews',
+								value: analytics.pageviews.value,
+								change: analytics.pageviews.change,
+								trend: analytics.pageviews.trend,
+								icon: IconClick,
+								color: 'purple'
+							},
+							{
+								label: 'Avg. Duration',
+								value: analytics.avgSessionDuration.value,
+								change: analytics.avgSessionDuration.change,
+								trend: analytics.avgSessionDuration.trend,
+								icon: IconClock,
+								color: 'cyan',
+								isText: true
+							},
+							{
+								label: 'Total Users',
+								value: analytics.totalUsers.value,
+								change: analytics.totalUsers.change,
+								trend: analytics.totalUsers.trend,
+								icon: IconUsers,
+								color: 'green'
+							},
+							{
+								label: 'Bounce Rate',
+								value: analytics.bounceRate.value,
+								change: analytics.bounceRate.change,
+								trend: analytics.bounceRate.trend,
+								icon: IconActivity,
+								color: 'orange',
+								suffix: '%',
+								invertTrend: true
+							},
+							{
+								label: 'New Users',
+								value: analytics.newUsers.value,
+								change: analytics.newUsers.change,
+								trend: analytics.newUsers.trend,
+								icon: IconUserCircle,
+								color: 'pink'
+							}
+						] as metric, i (i)
+					}
+						{const MetricIcon = $derived(metric.icon)}
+						<div class={['metric-card', metric.color]}>
 							<div class={['metric-icon-wrap', metric.color]}>
 								<MetricIcon size={20} />
 							</div>
@@ -654,9 +706,7 @@
 		<!-- SEO & Site Health Row -->
 		<div class="dual-panel-row">
 			<!-- SEO Overview -->
-			<section
-				class="analytics-panel glass-panel seo-panel"
-			>
+			<section class="analytics-panel glass-panel seo-panel">
 				<div class="panel-header">
 					<div class="panel-title">
 						<div class="panel-icon google-icon">
@@ -668,9 +718,7 @@
 						</div>
 					</div>
 					{#if seoConnected}
-						<a href="/admin/seo" class="panel-link">
-							View Details <IconExternalLink size={14} />
-						</a>
+						<a href="/admin/seo" class="panel-link">View Details <IconExternalLink size={14} /></a>
 					{:else}
 						<a href="/admin/connections" class="panel-badge not-connected">
 							<IconPlugConnected size={14} />
@@ -737,7 +785,10 @@
 										: '—'}
 								{/if}
 							</div>
-							{#if seoMetrics.totalImpressions.value !== null && seoMetrics.totalImpressions.change !== 0}
+							{#if
+								seoMetrics.totalImpressions.value !== null &&
+								seoMetrics.totalImpressions.change !== 0
+							}
 								<div class="seo-metric-change positive">
 									<IconArrowUpRight size={12} />
 									+{seoMetrics.totalImpressions.change}%
@@ -849,9 +900,7 @@
 			</section>
 
 			<!-- Site Health -->
-			<section
-				class="analytics-panel glass-panel health-panel"
-			>
+			<section class="analytics-panel glass-panel health-panel">
 				<div class="panel-header">
 					<div class="panel-title">
 						<div class="panel-icon health-icon">
@@ -871,38 +920,41 @@
 						{#if deviceBreakdown.desktop + deviceBreakdown.mobile + deviceBreakdown.tablet === 0}
 							<p class="no-data">No device data reported by analytics yet.</p>
 						{:else}
-						<div class="device-bars">
-							<div class="device-row">
-								<div class="device-info">
-									<IconDevices size={16} />
-									<span>Desktop</span>
+							<div class="device-bars">
+								<div class="device-row">
+									<div class="device-info">
+										<IconDevices size={16} />
+										<span>Desktop</span>
+									</div>
+									<div class="device-bar-wrap">
+										<div
+											class="device-bar desktop"
+											style:width={`${deviceBreakdown.desktop}%`}
+										></div>
+									</div>
+									<span class="device-percent">{deviceBreakdown.desktop}%</span>
 								</div>
-								<div class="device-bar-wrap">
-									<div class="device-bar desktop" style:width={`${deviceBreakdown.desktop}%`}></div>
+								<div class="device-row">
+									<div class="device-info">
+										<IconDeviceMobile size={16} />
+										<span>Mobile</span>
+									</div>
+									<div class="device-bar-wrap">
+										<div class="device-bar mobile" style:width={`${deviceBreakdown.mobile}%`}></div>
+									</div>
+									<span class="device-percent">{deviceBreakdown.mobile}%</span>
 								</div>
-								<span class="device-percent">{deviceBreakdown.desktop}%</span>
+								<div class="device-row">
+									<div class="device-info">
+										<IconBrowser size={16} />
+										<span>Tablet</span>
+									</div>
+									<div class="device-bar-wrap">
+										<div class="device-bar tablet" style:width={`${deviceBreakdown.tablet}%`}></div>
+									</div>
+									<span class="device-percent">{deviceBreakdown.tablet}%</span>
+								</div>
 							</div>
-							<div class="device-row">
-								<div class="device-info">
-									<IconDeviceMobile size={16} />
-									<span>Mobile</span>
-								</div>
-								<div class="device-bar-wrap">
-									<div class="device-bar mobile" style:width={`${deviceBreakdown.mobile}%`}></div>
-								</div>
-								<span class="device-percent">{deviceBreakdown.mobile}%</span>
-							</div>
-							<div class="device-row">
-								<div class="device-info">
-									<IconBrowser size={16} />
-									<span>Tablet</span>
-								</div>
-								<div class="device-bar-wrap">
-									<div class="device-bar tablet" style:width={`${deviceBreakdown.tablet}%`}></div>
-								</div>
-								<span class="device-percent">{deviceBreakdown.tablet}%</span>
-							</div>
-						</div>
 						{/if}
 					</div>
 
@@ -915,8 +967,10 @@
 									class={[
 										'error-count',
 										{ 'has-errors': (seoMetrics.error404Count.value ?? 0) > 0 }
-									]}>{seoMetrics.error404Count.value ?? 0}</span
+									]}
 								>
+									{seoMetrics.error404Count.value ?? 0}
+								</span>
 								<span class="error-label">Logged</span>
 							</div>
 							<div class="error-stat">
@@ -944,9 +998,7 @@
 		</div>
 
 		<!-- Business Overview -->
-		<section
-			class="analytics-panel glass-panel business-panel"
-		>
+		<section class="analytics-panel glass-panel business-panel">
 			<div class="panel-header">
 				<div class="panel-title">
 					<div class="panel-icon business-icon">
@@ -960,12 +1012,47 @@
 			</div>
 
 			<div class="business-grid">
-				{#each [{ href: '/admin/members', icon: IconUserCircle, value: stats.totalMembers, label: 'Total Members', color: 'indigo' }, { href: '/admin/subscriptions', icon: IconReceipt, value: stats.activeSubscriptions, label: 'Active Membership Records', color: 'teal' }, { href: '/admin/products', icon: IconShoppingCart, value: stats.totalProducts, label: 'Products', color: 'emerald' }, { href: '/admin/blog', icon: IconNews, value: stats.totalPosts, label: 'Blog Posts', color: 'blue' }, { href: '/admin/coupons', icon: IconTicket, value: stats.activeCoupons, label: 'Active Coupons', color: 'amber' }] as item, i (i)}
-					{@const BusinessIcon = item.icon}
-					<a
-						href={item.href}
-						class={['business-card', item.color]}
-					>
+				{#each
+					[
+						{
+							href: '/admin/members',
+							icon: IconUserCircle,
+							value: stats.totalMembers,
+							label: 'Total Members',
+							color: 'indigo'
+						},
+						{
+							href: '/admin/subscriptions',
+							icon: IconReceipt,
+							value: stats.activeSubscriptions,
+							label: 'Active Membership Records',
+							color: 'teal'
+						},
+						{
+							href: '/admin/products',
+							icon: IconShoppingCart,
+							value: stats.totalProducts,
+							label: 'Products',
+							color: 'emerald'
+						},
+						{
+							href: '/admin/blog',
+							icon: IconNews,
+							value: stats.totalPosts,
+							label: 'Blog Posts',
+							color: 'blue'
+						},
+						{
+							href: '/admin/coupons',
+							icon: IconTicket,
+							value: stats.activeCoupons,
+							label: 'Active Coupons',
+							color: 'amber'
+						}
+					] as item, i (i)
+				}
+					{const BusinessIcon = $derived(item.icon)}
+					<a href={item.href} class={['business-card', item.color]}>
 						<div class={['business-card-icon', item.color]}>
 							<BusinessIcon size={28} />
 						</div>
@@ -974,7 +1061,9 @@
 								{#if isLoading}
 									<span class="skeleton-bar skeleton-bar--value" aria-hidden="true"></span>
 									<span class="sr-only">Loading {item.label}</span>
-								{:else}{item.value === null ? 'Unavailable' : formatNumber(item.value)}{/if}
+								{:else}
+									{item.value === null ? 'Unavailable' : formatNumber(item.value)}
+								{/if}
 							</span>
 							<span class="business-card-label">{item.label}</span>
 						</div>
@@ -987,9 +1076,7 @@
 		</section>
 
 		<!-- Quick Actions - Uses remaining icons -->
-		<section
-			class="analytics-panel glass-panel quick-actions-panel"
-		>
+		<section class="analytics-panel glass-panel quick-actions-panel">
 			<div class="panel-header">
 				<div class="panel-title">
 					<div class="panel-icon actions-icon">
@@ -1007,12 +1094,29 @@
 				     Tiles whose dedicated routes don't yet exist are aliased to the
 				     closest existing surface (see docs/audits/ADMIN_QUICK_ACTIONS_BACKLOG.md
 				     for the full mapping and what's missing). -->
-				{#each [{ href: '/admin/email/campaigns', icon: IconMail, label: 'Email', color: 'blue' }, { href: '/admin/forms', icon: IconForms, label: 'Forms', color: 'purple' }, { href: '/admin/popups', icon: IconBellRinging, label: 'Notifications', color: 'amber' }, { href: '/admin/media', icon: IconPhoto, label: 'Media', color: 'pink' }, { href: '/admin/videos', icon: IconVideo, label: 'Videos', color: 'red' }, { href: '/admin/categories', icon: IconTag, label: 'Tags', color: 'green' }, { href: '/admin/seo', icon: IconSeo, label: 'SEO', color: 'orange' }, { href: '/admin/seo', icon: IconLink, label: 'Links', color: 'cyan' }, { href: '/admin/categories', icon: IconFilter, label: 'Filters', color: 'indigo' }, { href: '/admin/email/campaigns', icon: IconSend, label: 'Broadcast', color: 'teal' }, { href: '/admin/settings', icon: IconWorld, label: 'Global', color: 'slate' }, { href: '/admin/indicators', icon: IconAlertTriangle, label: 'Alerts', color: 'yellow' }] as action, i (i)}
-					{@const ActionIcon = action.icon}
-					<a
-						href={action.href}
-						class={['quick-action-card', action.color]}
-					>
+				{#each
+					[
+						{ href: '/admin/email/campaigns', icon: IconMail, label: 'Email', color: 'blue' },
+						{ href: '/admin/forms', icon: IconForms, label: 'Forms', color: 'purple' },
+						{
+							href: '/admin/popups',
+							icon: IconBellRinging,
+							label: 'Notifications',
+							color: 'amber'
+						},
+						{ href: '/admin/media', icon: IconPhoto, label: 'Media', color: 'pink' },
+						{ href: '/admin/videos', icon: IconVideo, label: 'Videos', color: 'red' },
+						{ href: '/admin/categories', icon: IconTag, label: 'Tags', color: 'green' },
+						{ href: '/admin/seo', icon: IconSeo, label: 'SEO', color: 'orange' },
+						{ href: '/admin/seo', icon: IconLink, label: 'Links', color: 'cyan' },
+						{ href: '/admin/categories', icon: IconFilter, label: 'Filters', color: 'indigo' },
+						{ href: '/admin/email/campaigns', icon: IconSend, label: 'Broadcast', color: 'teal' },
+						{ href: '/admin/settings', icon: IconWorld, label: 'Global', color: 'slate' },
+						{ href: '/admin/indicators', icon: IconAlertTriangle, label: 'Alerts', color: 'yellow' }
+					] as action, i (i)
+				}
+					{const ActionIcon = $derived(action.icon)}
+					<a href={action.href} class={['quick-action-card', action.color]}>
 						<div class={['quick-action-icon', action.color]}>
 							<ActionIcon size={20} />
 						</div>
@@ -1024,9 +1128,7 @@
 
 		<!-- Top Pages Section - Uses topPages data -->
 		{#if hasRealAnalyticsData && topPages.length > 0}
-			<section
-				class="analytics-panel glass-panel top-pages-panel"
-			>
+			<section class="analytics-panel glass-panel top-pages-panel">
 				<div class="panel-header">
 					<div class="panel-title">
 						<div class="panel-icon pages-icon">
@@ -1034,9 +1136,9 @@
 						</div>
 						<div>
 							<h2>Top Pages</h2>
-							<span class="panel-subtitle"
-								>Most visited pages {hasRealSeoData ? '(with SEO data)' : ''}</span
-							>
+							<span class="panel-subtitle">
+								Most visited pages {hasRealSeoData ? '(with SEO data)' : ''}
+							</span>
 						</div>
 					</div>
 				</div>
@@ -1283,7 +1385,6 @@
 		min-width: 0;
 		justify-content: center;
 	}
-
 
 	.panel-badge.not-connected {
 		background: var(--warning-soft);
@@ -1732,7 +1833,7 @@
 		.skeleton-bar {
 			animation: none;
 			background: var(--bg-surface, #1c2128);
-	}
+		}
 	}
 
 	/* Visually-hidden helper for screen-reader-only loading announcements.

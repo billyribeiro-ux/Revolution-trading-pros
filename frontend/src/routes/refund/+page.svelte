@@ -7,14 +7,14 @@
 	<h2>7-Day Money-Back Guarantee</h2>
 	<p>
 		We stand behind the quality of our platform. If you are not satisfied with your subscription for
-		any reason, you may request a full refund within <strong>7 days</strong> of your initial purchase.
-		No questions asked.
+		any reason, you may request a full refund within <strong>7 days</strong> of your initial
+		purchase. No questions asked.
 	</p>
 	<p>
-		To request a refund within the 7-day window, contact our support team at <a
-			href="mailto:support@revolutiontradingpros.com">support@revolutiontradingpros.com</a
-		> with your account email and the reason for your request (optional). Refunds are processed within
-		5–10 business days back to your original payment method.
+		To request a refund within the 7-day window, contact our support team at
+		<a href="mailto:support@revolutiontradingpros.com">support@revolutiontradingpros.com</a> with
+		your account email and the reason for your request (optional). Refunds are processed within 5–10
+		business days back to your original payment method.
 	</p>
 
 	<h2>After the 7-Day Window</h2>
@@ -26,10 +26,10 @@
 
 	<h2>Cancellations</h2>
 	<p>
-		You may cancel your subscription at any time from your <a href="/dashboard/account/billing"
-			>billing settings</a
-		> in your dashboard. Cancellation takes effect at the end of your current billing cycle — you will
-		not be charged again, and you will retain access until the cycle ends.
+		You may cancel your subscription at any time from your
+		<a href="/dashboard/account/billing">billing settings</a> in your dashboard. Cancellation takes
+		effect at the end of your current billing cycle — you will not be charged again, and you will
+		retain access until the cycle ends.
 	</p>
 
 	<h2>Exceptions</h2>
@@ -55,9 +55,8 @@
 
 	<h2>Contact Us</h2>
 	<p>
-		For any refund-related questions, please contact our billing team at <a
-			href="mailto:billing@revolutiontradingpros.com">billing@revolutiontradingpros.com</a
-		>
-		or visit our <a href="/contact">contact page</a>.
+		For any refund-related questions, please contact our billing team at
+		<a href="mailto:billing@revolutiontradingpros.com">billing@revolutiontradingpros.com</a> or
+		visit our <a href="/contact">contact page</a>.
 	</p>
 </InformationPage>

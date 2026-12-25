@@ -57,7 +57,7 @@
 							href="/dashboard/spx-profit-pulse/premium-videos/{video.previousVideo.slug}"
 							title={video.previousVideo.title}
 						>
-							<i class="fa fa-chevron-circle-left"></i><span> Previous</span>
+							<i class="fa fa-chevron-circle-left"></i><span>Previous</span>
 						</a>
 					</div>
 				{/if}
@@ -70,7 +70,7 @@
 							href="/dashboard/spx-profit-pulse/premium-videos/{video.nextVideo.slug}"
 							title={video.nextVideo.title}
 						>
-							<span>Next </span><i class="fa fa-chevron-circle-right"></i>
+							<span>Next</span><i class="fa fa-chevron-circle-right"></i>
 						</a>
 					</div>
 				{/if}

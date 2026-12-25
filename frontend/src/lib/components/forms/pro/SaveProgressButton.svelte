@@ -174,7 +174,7 @@
 
 				<div class="modal-actions">
 					<button type="button" class="btn-cancel" onclick={closeModal}>Cancel</button>
-					<button type="submit" class="btn-save" disabled={!saveEmail}> Save & Send Link </button>
+					<button type="submit" class="btn-save" disabled={!saveEmail}>Save & Send Link</button>
 				</div>
 			</form>
 		</div>

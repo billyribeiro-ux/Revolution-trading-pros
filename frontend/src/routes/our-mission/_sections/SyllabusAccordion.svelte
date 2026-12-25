@@ -54,9 +54,8 @@
 					<span>Objective.</span>
 				</h2>
 				<p class="section-copy">
-					Most traders look at a chart and see "patterns." We look at a chart and see <strong
-						>Auctions</strong
-					>.
+					Most traders look at a chart and see "patterns." We look at a chart and see
+					<strong>Auctions</strong>.
 				</p>
 				<p class="section-copy section-copy--last">
 					We teach you to read the raw data of the market: Volume, Liquidity, and Time. This allows

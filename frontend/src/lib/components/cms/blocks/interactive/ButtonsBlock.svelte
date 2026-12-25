@@ -97,9 +97,12 @@
 						class={['btn', `btn-${button.style}`, 'editable-btn']}
 						role="textbox"
 						oninput={(e) =>
-							updateButton(index, { text: (e.target as HTMLElement).textContent || '' })}
-						onpaste={handlePaste}>{button.text}</span
+							updateButton(index, { text: (e.target as HTMLElement).textContent || '' })
+						}
+						onpaste={handlePaste}
 					>
+						{button.text}
+					</span>
 					{#if buttons.length > 1}
 						<button
 							type="button"
@@ -137,7 +140,9 @@
 					<span class="setting-title">Button {index + 1}</span>
 					<label class="setting-field">
 						<span>URL:</span>
-						<input name="url" id="buttonsblock-url"
+						<input
+							name="url"
+							id="buttonsblock-url"
 							type="url"
 							value={button.url}
 							oninput={(e) => updateButton(index, { url: (e.target as HTMLInputElement).value })}
@@ -145,12 +150,15 @@
 					</label>
 					<label class="setting-field">
 						<span>Style:</span>
-						<select name="style" id="buttonsblock-style"
+						<select
+							name="style"
+							id="buttonsblock-style"
 							value={button.style}
 							onchange={(e) =>
 								updateButton(index, {
 									style: (e.target as HTMLSelectElement).value as ButtonItem['style']
-								})}
+								})
+							}
 						>
 							<option value="primary">Primary</option>
 							<option value="secondary">Secondary</option>
@@ -159,11 +167,14 @@
 						</select>
 					</label>
 					<label class="setting-checkbox">
-						<input name="newTab" id="buttonsblock-newTab"
+						<input
+							name="newTab"
+							id="buttonsblock-newTab"
 							type="checkbox"
 							checked={button.newTab}
 							onchange={(e) =>
-								updateButton(index, { newTab: (e.target as HTMLInputElement).checked })}
+								updateButton(index, { newTab: (e.target as HTMLInputElement).checked })
+							}
 						/>
 						<span>New tab</span>
 					</label>
@@ -172,7 +183,9 @@
 			<div class="layout-settings">
 				<label class="setting-field">
 					<span>Layout:</span>
-					<select name="layout" id="buttonsblock-layout"
+					<select
+						name="layout"
+						id="buttonsblock-layout"
 						value={layout}
 						onchange={(e) =>
 							props.onUpdate({
@@ -180,7 +193,8 @@
 									...props.block.settings,
 									buttonLayout: (e.target as HTMLSelectElement).value as 'row' | 'column' | 'wrap'
 								}
-							})}
+							})
+						}
 					>
 						<option value="row">Row</option>
 						<option value="column">Column</option>
@@ -189,16 +203,21 @@
 				</label>
 				<label class="setting-field">
 					<span>Align:</span>
-					<select name="alignment" id="buttonsblock-alignment"
+					<select
+						name="alignment"
+						id="buttonsblock-alignment"
 						value={alignment}
 						onchange={(e) =>
 							props.onUpdate({
 								settings: {
 									...props.block.settings,
 									buttonAlignment: (e.target as HTMLSelectElement).value as
-										'left' | 'center' | 'right'
+										| 'left'
+										| 'center'
+										| 'right'
 								}
-							})}
+							})
+						}
 					>
 						<option value="left">Left</option>
 						<option value="center">Center</option>

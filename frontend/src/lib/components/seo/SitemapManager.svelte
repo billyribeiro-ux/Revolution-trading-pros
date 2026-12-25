@@ -234,26 +234,33 @@
 			<p>Saved source facts, publication eligibility and current XML output.</p>
 		</div>
 		<div class="actions">
-			<a href="/{kind}-sitemap.xml" target="_blank" rel="noopener noreferrer">View Sitemap</a
-			><button type="button" disabled={loading || busy || !saved} onclick={() => void regenerate()}
-				>Regenerate</button
-			><button type="button" disabled={loading || busy} onclick={() => void load()}
-				>Refresh saved state</button
-			>{#if kind === 'video'}<button type="button" disabled={busy} onclick={() => editSource()}
-					>Add Video</button
-				>{/if}
+			<a href="/{kind}-sitemap.xml" target="_blank" rel="noopener noreferrer">
+				View Sitemap
+			</a><button
+				type="button"
+				disabled={loading || busy || !saved}
+				onclick={() => void regenerate()}
+			>
+				Regenerate
+			</button><button type="button" disabled={loading || busy} onclick={() => void load()}>
+				Refresh saved state
+			</button>{#if kind === 'video'}
+				<button type="button" disabled={busy} onclick={() => editSource()}>Add Video</button>
+			{/if}
 		</div>
 	</header>
-	{#if error}<p role="alert">{error}</p>{/if}{#if notice}<p role="status">{notice}</p>{/if}
-	{#if loading}<p role="status">Loading saved sitemap sources…</p>{:else if saved && settings}
+	{#if error}<p role="alert">{error}</p>{/if}
+	{#if notice}<p role="status">{notice}</p>{/if}
+	{#if loading}
+		<p role="status">Loading saved sitemap sources…</p>
+	{:else if saved && settings}
 		<form onsubmit={(event) => void save(event)}>
 			<fieldset disabled={busy}>
 				<legend>Sitemap Settings · saved version {saved.settings_version}</legend>
-				<label class="check"
-					><input type="checkbox" bind:checked={settings.enabled} /> Enable {kind === 'news'
-						? 'News'
-						: 'Video'} Sitemap</label
-				>
+				<label class="check">
+					<input type="checkbox" bind:checked={settings.enabled} /> Enable
+					{kind === 'news' ? 'News' : 'Video'} Sitemap
+				</label>
 				{#if 'publication_name' in settings}
 					<label for="{uid}-name">Publication Name</label><input
 						id="{uid}-name"
@@ -291,14 +298,15 @@
 						publication date can appear. Their original dates are never reset by generation.
 					</p>
 				{:else}
-					<label class="check"
-						><input type="checkbox" checked={settings.include_thumbnails} disabled /> Include video thumbnails
-						(required by Google)</label
-					>
+					<label class="check">
+						<input type="checkbox" checked={settings.include_thumbnails} disabled /> Include video
+						thumbnails (required by Google)
+					</label>
 					<fieldset>
-						<legend>Supported platforms included in the sitemap</legend
-						>{#each SITEMAP_VIDEO_PLATFORMS as platform (platform)}<label class="check"
-								><input
+						<legend>Supported platforms included in the sitemap</legend>
+						{#each SITEMAP_VIDEO_PLATFORMS as platform (platform)}
+							<label class="check">
+								<input
 									type="checkbox"
 									checked={settings.platforms.includes(platform)}
 									onchange={(event) => {
@@ -307,33 +315,39 @@
 												? [...settings.platforms, platform]
 												: settings.platforms.filter((value) => value !== platform);
 									}}
-								/>{platform}</label
-							>{/each}
+								/>{platform}
+							</label>
+						{/each}
 					</fieldset>
-					<label class="check"
-						><input type="checkbox" bind:checked={settings.include_uploader} /> Include actual uploader
-						information</label
-					><label class="check"
-						><input type="checkbox" bind:checked={settings.detect_from_content} /> Find saved learning-center
-						videos for publication review</label
-					>
+					<label class="check">
+						<input type="checkbox" bind:checked={settings.include_uploader} /> Include actual
+						uploader information
+					</label><label class="check">
+						<input type="checkbox" bind:checked={settings.detect_from_content} /> Find saved
+						learning-center videos for publication review
+					</label>
 					<p>
 						Thumbnails are required. Only explicitly approved public watch pages can appear.
 						Room-assigned and private dashboard videos remain excluded. Turning the sitemap off does
 						not revoke an approved public watch page.
 					</p>
-				{/if}<button type="submit">Save Settings</button>
+				{/if}
+				<button type="submit">Save Settings</button>
 			</fieldset>
 		</form>
 		<section class="generation" aria-label="Recorded generation">
 			<h2>Recorded generation</h2>
-			{#if saved.last_generation}<p>
-					<time datetime={saved.last_generation.created_at}
-						>{formatDate(saved.last_generation.created_at)}</time
-					>
-					· {saved.last_generation.entry_count} actual entries · saved settings version {saved
-						.last_generation.settings_version}
-				</p>{:else}<p>No generation has been recorded.</p>{/if}
+			{#if saved.last_generation}
+				<p>
+					<time datetime={saved.last_generation.created_at}>
+						{formatDate(saved.last_generation.created_at)}
+					</time>
+					· {saved.last_generation.entry_count} actual entries · saved settings version
+					{saved.last_generation.settings_version}
+				</p>
+			{:else}
+				<p>No generation has been recorded.</p>
+			{/if}
 			<p>
 				Regenerate reads current eligible records and saves an audit snapshot. Public XML is
 				generated from current source records, including expiration and publication changes.
@@ -342,69 +356,92 @@
 		<section aria-label="Source eligibility">
 			<h2>Source eligibility</h2>
 			<p>
-				{saved.preview.meta.total} saved source records · Page {page} of {saved.preview.meta
-					.last_page}. {settings.enabled
+				{saved.preview.meta.total} saved source records · Page {page} of
+				{saved.preview.meta.last_page}.
+				{settings.enabled
 					? 'Sitemap enabled.'
 					: 'Sitemap disabled; XML intentionally contains no entries.'}
 			</p>
-			{#if !saved.preview.data.length}<p>No saved source records match this view.</p>{:else}<div
-					class="table-scroll"
-				>
+			{#if !saved.preview.data.length}
+				<p>No saved source records match this view.</p>
+			{:else}
+				<div class="table-scroll">
 					<table>
-						<thead
-							><tr
-								><th>Source</th><th>Actual publication</th><th>Eligibility</th><th>Actions</th></tr
-							></thead
-						><tbody
-							>{#each saved.preview.data as entry (entry.record.id)}<tr
-									><td>{entry.record.title}<br /><code>{entry.record.path}</code></td><td
-										>{formatDate(entry.record.published_at)}<br />{entry.record.author_name ??
-											'Author unavailable'}</td
-									><td>{entry.eligible ? 'Eligible' : entry.exclusion_reason}</td><td
-										><div class="actions">
-											{#if entry.eligible}<a
-													href={entry.record.path}
-													target="_blank"
-													rel="noopener noreferrer">View public page</a
-												>{/if}{#if kind === 'news'}<a href="/admin/blog/edit/{entry.record.id}"
-													>Edit source article</a
-												>{:else if 'source_hash' in entry.record}<button
+						<thead>
+							<tr>
+								<th>Source</th>
+								<th>Actual publication</th>
+								<th>Eligibility</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each saved.preview.data as entry (entry.record.id)}
+								<tr>
+									<td>{entry.record.title}<br /><code>{entry.record.path}</code></td>
+									<td>
+										{formatDate(entry.record.published_at)}<br />{entry.record.author_name ??
+											'Author unavailable'}
+									</td>
+									<td>{entry.eligible ? 'Eligible' : entry.exclusion_reason}</td>
+									<td>
+										<div class="actions">
+											{#if entry.eligible}
+												<a href={entry.record.path} target="_blank" rel="noopener noreferrer">
+													View public page
+												</a>
+											{/if}{#if kind === 'news'}
+												<a href="/admin/blog/edit/{entry.record.id}">Edit source article</a>
+											{:else if 'source_hash' in entry.record}
+												<button
 													type="button"
 													disabled={busy}
 													onclick={() => openApproval(entry.record as VideoCandidate)}
-													>Review publication</button
-												><button
+												>
+													Review publication
+												</button><button
 													type="button"
 													disabled={busy}
 													onclick={() => editSource(entry.record as VideoCandidate)}
-													>Edit metadata</button
-												>{#if entry.record.mapping_id}<button
+												>
+													Edit metadata
+												</button>{#if entry.record.mapping_id}
+													<button
 														type="button"
 														disabled={busy}
 														onclick={() => {
 															removal = entry.record as VideoCandidate;
-														}}>Remove public listing</button
-													>{/if}{/if}
-										</div></td
-									></tr
-								>{/each}</tbody
-						>
+														}}
+													>
+														Remove public listing
+													</button>
+												{/if}
+											{/if}
+										</div>
+									</td>
+								</tr>
+							{/each}
+						</tbody>
 					</table>
-				</div>{/if}
+				</div>
+			{/if}
 			<nav aria-label="Sitemap source pages">
-				<button type="button" disabled={busy || page <= 1} onclick={() => void load(page - 1)}
-					>Previous page</button
-				><button
+				<button type="button" disabled={busy || page <= 1} onclick={() => void load(page - 1)}>
+					Previous page
+				</button><button
 					type="button"
 					disabled={busy || page >= saved.preview.meta.last_page}
-					onclick={() => void load(page + 1)}>Next page</button
+					onclick={() => void load(page + 1)}
 				>
+					Next page
+				</button>
 			</nav>
 		</section>
 	{/if}
 </section>
 
-{#if approval}<dialog
+{#if approval}
+	<dialog
 		{@attach modal}
 		aria-labelledby="{uid}-approval-title"
 		oncancel={(event) => {
@@ -415,37 +452,42 @@
 		<h2 id="{uid}-approval-title">Approve public watch page</h2>
 		<p>{approval.title}</p>
 		<p>
-			This approval makes the saved learning-center video available on a public, indexable page at <code
-				>{approval.path}</code
-			>. Actual title, description, date, author, duration and media must be complete. Room-assigned
-			videos cannot be approved.
+			This approval makes the saved learning-center video available on a public, indexable page at
+			<code>{approval.path}</code>. Actual title, description, date, author, duration and media must
+			be complete. Room-assigned videos cannot be approved.
 		</p>
 		<label for="{uid}-author">Actual public author profile</label><select
 			id="{uid}-author"
 			bind:value={authorSlug}
 			disabled={busy}
-			><option value="">Choose the matching author</option
-			>{#each authors as author (author.slug)}<option value={author.slug}>{author.name}</option
-				>{/each}</select
 		>
+			<option value="">Choose the matching author</option>
+			{#each authors as author (author.slug)}
+				<option value={author.slug}>{author.name}</option>
+			{/each}
+		</select>
 		<p>
 			Saved video author: {approval.author_name ?? 'Unavailable'}. Approval never changes the source
 			author.
 		</p>
 		{#if error}<p role="alert">{error}</p>{/if}
 		<div class="actions">
-			<button type="button" disabled={busy || !authorSlug} onclick={() => void approve()}
-				>Approve public watch page</button
-			><button
+			<button type="button" disabled={busy || !authorSlug} onclick={() => void approve()}>
+				Approve public watch page
+			</button><button
 				type="button"
 				disabled={busy}
 				onclick={() => {
 					approval = null;
-				}}>Cancel</button
+				}}
 			>
+				Cancel
+			</button>
 		</div>
-	</dialog>{/if}
-{#if showSource}<dialog
+	</dialog>
+{/if}
+{#if showSource}
+	<dialog
 		{@attach modal}
 		aria-labelledby="{uid}-source-title"
 		oncancel={(event) => {
@@ -460,8 +502,11 @@
 			Enter actual metadata from the video. Saving does not guess thumbnails, dates, duration or
 			authors. Public page approval is a separate explicit action.
 		</p>
-		{#if error}<p role="alert">{error}</p>{/if}{#if traderError}<p role="alert">{traderError}</p>
-			<button type="button" onclick={() => void loadTraders()}>Retry saved authors</button>{/if}
+		{#if error}<p role="alert">{error}</p>{/if}
+		{#if traderError}
+			<p role="alert">{traderError}</p>
+			<button type="button" onclick={() => void loadTraders()}>Retry saved authors</button>
+		{/if}
 		<form onsubmit={(event) => void saveSource(event)}>
 			<fieldset disabled={busy || traderLoading || !!traderError}>
 				<label for="{uid}-video-title">Video title</label><input
@@ -475,7 +520,8 @@
 					required
 					minlength={50}
 					maxlength={2048}
-					rows={4}></textarea>
+					rows={4}
+				></textarea>
 				<p>
 					Use an actual public video file on the configured Bunny/R2 media hosts, or a supported
 					YouTube, Vimeo, Bunny, Dailymotion, TED or Wistia player URL. Unsupported hosts remain
@@ -490,11 +536,12 @@
 					id="{uid}-platform"
 					bind:value={draft.video_platform}
 					required
-					><option value="">Choose platform</option
-					>{#each SITEMAP_VIDEO_PLATFORMS as platform (platform)}<option value={platform}
-							>{platform}</option
-						>{/each}</select
-				><label for="{uid}-thumbnail">Actual thumbnail URL</label><input
+				>
+					<option value="">Choose platform</option>
+					{#each SITEMAP_VIDEO_PLATFORMS as platform (platform)}
+						<option value={platform}>{platform}</option>
+					{/each}
+				</select><label for="{uid}-thumbnail">Actual thumbnail URL</label><input
 					id="{uid}-thumbnail"
 					type="url"
 					bind:value={draft.thumbnail_url}
@@ -517,20 +564,25 @@
 					id="{uid}-trader"
 					bind:value={draft.trader_id}
 					required
-					><option value="">Choose the actual saved author</option
-					>{#each traders as trader (trader.id)}<option value={trader.id}>{trader.name}</option
-						>{/each}</select
-				><button type="submit">Save source video</button>
+				>
+					<option value="">Choose the actual saved author</option>
+					{#each traders as trader (trader.id)}
+						<option value={trader.id}>{trader.name}</option>
+					{/each}
+				</select><button type="submit">Save source video</button>
 			</fieldset>
 			<button
 				type="button"
 				disabled={busy}
 				onclick={() => {
 					showSource = false;
-				}}>Cancel</button
+				}}
 			>
+				Cancel
+			</button>
 		</form>
-	</dialog>{/if}
+	</dialog>
+{/if}
 <ConfirmationModal
 	isOpen={removal !== null}
 	title="Remove Public Video Listing"

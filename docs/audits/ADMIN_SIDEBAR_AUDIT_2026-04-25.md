@@ -48,8 +48,7 @@ All 24 primary sidebar links route to **fully implemented** pages (>50 LOC, real
 **File:** `AdminSidebar.svelte:108`
 
 ```svelte
-let currentPath = $derived(page.url.pathname);
-class:active={currentPath === item.href}
+let currentPath = $derived(page.url.pathname); class:active={currentPath === item.href}
 ```
 
 The exact-match comparison fails for any deep route:
@@ -88,8 +87,8 @@ Picking the longest match correctly disambiguates `/admin/members` vs `/admin/me
 
 ```svelte
 <a href="/" class="exit-btn">
-    <IconLogout size={18} />
-    <span>Exit Admin</span>
+	<IconLogout size={18} />
+	<span>Exit Admin</span>
 </a>
 ```
 

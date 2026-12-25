@@ -61,9 +61,7 @@
 					<div class="deal-header">
 						<div>
 							<h1 class="deal-title">{deal.name}</h1>
-							<p class="deal-subtitle">
-								{deal.pipeline?.name} · {deal.stage?.name}
-							</p>
+							<p class="deal-subtitle">{deal.pipeline?.name} · {deal.stage?.name}</p>
 						</div>
 						<div class="amount-card">
 							<p class="amount-value">

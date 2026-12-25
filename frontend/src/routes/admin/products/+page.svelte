@@ -160,7 +160,8 @@
 	}
 
 	function formatPrice(price: number | null | undefined, salePrice?: number | null) {
-		const safePrice = typeof price === 'number' && Number.isFinite(price) ? price : Number(price ?? 0) || 0;
+		const safePrice =
+			typeof price === 'number' && Number.isFinite(price) ? price : Number(price ?? 0) || 0;
 		const safeSale =
 			salePrice !== null && salePrice !== undefined && Number.isFinite(Number(salePrice))
 				? Number(salePrice)
@@ -181,8 +182,6 @@
 </svelte:head>
 
 <div class="admin-products">
-	
-
 	<div class="admin-page-container">
 		<header class="page-header">
 			<h1>Products Management</h1>
@@ -190,7 +189,8 @@
 			<div class="header-actions">
 				<div class="search-box">
 					<IconSearch size={18} />
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="search-products"
 						name="search-products"
 						type="text"
@@ -213,7 +213,7 @@
 		<div class="filter-bar">
 			<div class="type-filter">
 				{#each productTypes as type (type.value)}
-					{@const Icon = type.icon}
+					{const Icon = $derived(type.icon)}
 					<button
 						class={{ 'type-btn': true, active: selectedType === type.value }}
 						onclick={() => selectProductType(type.value)}
@@ -255,7 +255,7 @@
 				<h3>No products found</h3>
 				{#if searchQuery}
 					<p>No products match your search "{searchQuery}"</p>
-					<button class="btn-secondary" onclick={() => (searchQuery = '')}> Clear Search </button>
+					<button class="btn-secondary" onclick={() => (searchQuery = '')}>Clear Search</button>
 				{:else}
 					<p>Create your first {selectedType === 'all' ? 'product' : selectedType}</p>
 					<button class="btn-primary" onclick={() => goto('/admin/products/create')}>
@@ -267,8 +267,8 @@
 		{:else}
 			<div class="products-grid">
 				{#each filteredProducts as product (product.id)}
-					{@const TypeIcon = getTypeIcon(product.type)}
-					{@const pricing = formatPrice(product.price, product.sale_price)}
+					{const TypeIcon = $derived(getTypeIcon(product.type))}
+					{const pricing = $derived(formatPrice(product.price, product.sale_price))}
 					<div class={{ 'product-card': true, deleting: deleting === product.id }}>
 						<div class="product-header">
 							<div class="product-type-badge">
@@ -398,10 +398,7 @@
 	}
 
 	.type-btn.active {
-		background: var(
-			--admin-btn-primary-bg,
-			var(--primary-500)
-		);
+		background: var(--admin-btn-primary-bg, var(--primary-500));
 		border-color: transparent;
 		color: var(--admin-btn-primary-text, var(--bg-base));
 	}

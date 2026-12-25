@@ -290,8 +290,10 @@
 				<h4>Devices</h4>
 				<div class="device-grid">
 					{#each Object.entries(dashboard.device_breakdown) as [device, count] (device)}
-						{@const DeviceIcon = getDeviceIcon(device)}
-						{@const total = Object.values(dashboard.device_breakdown).reduce((a, b) => a + b, 0)}
+						{const DeviceIcon = $derived(getDeviceIcon(device))}
+						{const total = $derived(
+							Object.values(dashboard.device_breakdown).reduce((a, b) => a + b, 0)
+						)}
 						<div class="device-item">
 							<DeviceIcon size={24} />
 							<div class="device-info">

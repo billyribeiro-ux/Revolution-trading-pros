@@ -2046,7 +2046,11 @@
 		<span class="chrome-brand">RTP<i>//</i>REBUILD</span>
 		<div class="tape-viewport">
 			<div class="tape-track" aria-hidden="true">
-				{#each [...liveTickers, ...liveTickers, ...liveTickers] as ticker, index (ticker.symbol + '-' + index)}
+				{#each
+					[...liveTickers, ...liveTickers, ...liveTickers] as ticker, index (ticker.symbol +
+					'-' +
+					index)
+				}
 					<div class="tape-item">
 						<span class="tape-symbol">{ticker.symbol}</span>
 						<span class="tape-price">{ticker.price.toFixed(2)}</span>
@@ -2089,9 +2093,9 @@
 				     .gsap-on transform gate hides them until the rise plays. -->
 				<h1 class="hero-title">
 					<span class="line"><span class="line-inner">The market didn’t wait.</span></span>
-					<span class="line"
-						><span class="line-inner">Neither did <em class="serif-accent">we.</em></span></span
-					>
+					<span class="line">
+						<span class="line-inner">Neither did <em class="serif-accent">we.</em></span>
+					</span>
 				</h1>
 
 				<div class="hero-lower">
@@ -2148,9 +2152,9 @@
 							aria-label="Time until the next daily update at 9:30 AM Eastern"
 						>
 							<span class="timer-label">Next update</span>
-							<span class="timer-clock"
-								>{countdown.hours}:{countdown.minutes}:{countdown.seconds}</span
-							>
+							<span class="timer-clock">
+								{countdown.hours}:{countdown.minutes}:{countdown.seconds}
+							</span>
 							<span class="timer-meta">9:30 AM ET · Monday–Friday</span>
 						</p>
 					</div>
@@ -2289,9 +2293,9 @@
 				<article class="desk-module panel" aria-label="Time and sales">
 					<div class="module-head">
 						<span class="module-title">Time &amp; sales</span>
-						<span class="module-tag"
-							>{sessionState === 'open' ? 'Live prints' : 'Session replay'}</span
-						>
+						<span class="module-tag">
+							{sessionState === 'open' ? 'Live prints' : 'Session replay'}
+						</span>
 					</div>
 					<div class="prints-stream" role="log" aria-live="off" aria-label="Recent prints">
 						{#each prints as print (print.id)}
@@ -2388,8 +2392,10 @@
 								type="button"
 								class={{ active: activeTimeframe === timeframe }}
 								aria-pressed={activeTimeframe === timeframe}
-								onclick={() => setTimeframe(timeframe)}>{timeframe}</button
+								onclick={() => setTimeframe(timeframe)}
 							>
+								{timeframe}
+							</button>
 						{/each}
 					</div>
 				</div>
@@ -2512,8 +2518,9 @@
 		>
 			<div class="scene-head">
 				<p class="scene-slate">
-					<span class="slate-no">Scene 05</span><span class="slate-title">Trading universities</span
-					>
+					<span class="slate-no">Scene 05</span><span class="slate-title">
+						Trading universities
+					</span>
 				</p>
 				<h2>Two universities. One standard.</h2>
 			</div>
@@ -2768,13 +2775,7 @@
 			var(--bg);
 		color: var(--text);
 		font-family:
-			Inter,
-			ui-sans-serif,
-			system-ui,
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			sans-serif;
+			Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 		-webkit-font-smoothing: antialiased;
 	}
 

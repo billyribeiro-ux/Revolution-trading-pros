@@ -519,7 +519,7 @@
 								<button class="btn-secondary" onclick={() => openUpgradeModal(sub)}>
 									Change Plan
 								</button>
-								<button class="btn-danger" onclick={() => openCancelModal(sub)}> Cancel </button>
+								<button class="btn-danger" onclick={() => openCancelModal(sub)}>Cancel</button>
 							{:else if sub.cancelAtPeriodEnd || sub.status === 'cancelled'}
 								<button
 									class="btn-primary"
@@ -606,7 +606,8 @@
 			</div>
 			<div class="modal-body">
 				<p class="modal-description">
-					Are you sure you want to cancel your <strong>{selectedSubscription.productName}</strong> subscription?
+					Are you sure you want to cancel your
+					<strong>{selectedSubscription.productName}</strong> subscription?
 				</p>
 
 				<div class="field-group">
@@ -616,7 +617,8 @@
 						bind:value={cancelReason}
 						rows="3"
 						placeholder="Please let us know why you're cancelling..."
-						class="field-textarea"></textarea>
+						class="field-textarea"
+					></textarea>
 				</div>
 
 				<div class="field-group">
@@ -625,16 +627,15 @@
 						<span>Cancel immediately (lose access now)</span>
 					</label>
 					<p class="field-hint">
-						If unchecked, you'll keep access until {formatDate(
-							selectedSubscription.currentPeriodEnd
-						)}
+						If unchecked, you'll keep access until
+						{formatDate(selectedSubscription.currentPeriodEnd)}
 					</p>
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button class="btn-secondary" onclick={() => (showCancelModal = false)}
-					>Keep Subscription</button
-				>
+				<button class="btn-secondary" onclick={() => (showCancelModal = false)}>
+					Keep Subscription
+				</button>
 				<button
 					class="btn-danger"
 					onclick={confirmCancel}
@@ -671,12 +672,17 @@
 			</div>
 			<div class="modal-body">
 				<p class="modal-description modal-description--loose">
-					Current plan: <strong>{selectedSubscription.productName}</strong>
-					({selectedSubscription.total}/{selectedSubscription.interval})
+					Current plan: <strong>{selectedSubscription.productName}</strong> ({
+						selectedSubscription.total
+					}/{selectedSubscription.interval})
 				</p>
 
 				<div class="plan-options">
-					{#each availablePlans.filter((p) => p.id !== selectedSubscription?.planId && p.is_active) as plan (plan.id)}
+					{#each
+						availablePlans.filter(
+							(p) => p.id !== selectedSubscription?.planId && p.is_active
+						) as plan (plan.id)
+					}
 						<button
 							class={['plan-option', selectedNewPlanId === plan.id && 'plan-option--selected']}
 							onclick={() => previewPlanChange(plan.id)}

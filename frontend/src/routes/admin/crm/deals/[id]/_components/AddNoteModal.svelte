@@ -40,11 +40,12 @@
 					value={newNoteContent}
 					oninput={(e) => onUpdateContent(e.currentTarget.value)}
 					placeholder="Write your note here..."
-					rows="6"></textarea>
+					rows="6"
+				></textarea>
 			</div>
 		</div>
 		<div class="modal-footer">
-			<button class="btn-secondary" onclick={onCancel} disabled={processingAction}> Cancel </button>
+			<button class="btn-secondary" onclick={onCancel} disabled={processingAction}>Cancel</button>
 			<button
 				class="btn-primary"
 				onclick={onConfirm}

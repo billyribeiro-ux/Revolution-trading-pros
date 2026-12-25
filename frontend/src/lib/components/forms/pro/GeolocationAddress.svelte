@@ -223,7 +223,8 @@
 				name="{name}[address_line_1]"
 				value={addressValue.address_line_1}
 				oninput={(e: Event) =>
-					handleInputChange('address_line_1', (e.target as HTMLInputElement).value)}
+					handleInputChange('address_line_1', (e.target as HTMLInputElement).value)
+				}
 				placeholder="123 Main Street"
 				{disabled}
 				{required}
@@ -238,7 +239,8 @@
 				name="{name}[address_line_2]"
 				value={addressValue.address_line_2}
 				oninput={(e: Event) =>
-					handleInputChange('address_line_2', (e.target as HTMLInputElement).value)}
+					handleInputChange('address_line_2', (e.target as HTMLInputElement).value)
+				}
 				placeholder="Apt, Suite, Unit, etc."
 				{disabled}
 			/>

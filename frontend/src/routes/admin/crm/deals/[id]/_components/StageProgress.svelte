@@ -22,10 +22,11 @@
 	<h3>Stage Progress</h3>
 	<div class="stages-row">
 		{#each openStages as stage (stage.id)}
-			{const isCurrent = stage.id === deal?.stage_id}
-			{const isPast =
+			{const isCurrent = $derived(stage.id === deal?.stage_id)}
+			{const isPast = $derived(
 				stages.findIndex((s) => s.id === stage.id) <
-				stages.findIndex((s) => s.id === deal?.stage_id)}
+					stages.findIndex((s) => s.id === deal?.stage_id)
+			)}
 			<button
 				class={['stage-item', { current: isCurrent, past: isPast }]}
 				onclick={() => !isCurrent && onSelectStage(stage)}

@@ -42,8 +42,11 @@
 		<dl>
 			<dt>Website</dt>
 			<dd>
-				{#if website}<a href={website} rel="noopener noreferrer" target="_blank">{website}</a
-					>{:else}{company.website || 'Not specified'}{/if}
+				{#if website}
+					<a href={website} rel="noopener noreferrer" target="_blank">{website}</a>
+				{:else}
+					{company.website || 'Not specified'}
+				{/if}
 			</dd>
 			<dt>Industry</dt>
 			<dd>{company.industry?.replaceAll('_', ' ') || 'Not specified'}</dd>

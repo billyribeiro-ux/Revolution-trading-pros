@@ -61,7 +61,12 @@
 	class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 perspective-container mb-32"
 >
 	{#each rooms as room (room.id)}
-		<article {@attach tilt} class="group relative h-full card-3d" role="region" aria-label={room.name}>
+		<article
+			{@attach tilt}
+			class="group relative h-full card-3d"
+			role="region"
+			aria-label={room.name}
+		>
 			<div
 				class={`absolute -inset-px rounded-3xl bg-linear-to-b opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm 
                     ${room.accent === 'cyan' ? 'from-cyan-500/50' : ''}
@@ -82,8 +87,10 @@
                                     ${room.accent === 'cyan' ? 'text-cyan-300 bg-cyan-500/10 border-cyan-500/20' : ''}
                                     ${room.accent === 'emerald' ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20' : ''}
                                     ${room.accent === 'amber' ? 'text-amber-300 bg-amber-500/10 border-amber-500/20' : ''}
-                                `}>{room.badge}</span
+                                `}
 							>
+								{room.badge}
+							</span>
 						</div>
 					{/if}
 					<div
@@ -210,8 +217,10 @@
 									stroke="currentColor"
 									stroke-width="2.5"
 									stroke-linecap="round"
-									stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg
+									stroke-linejoin="round"
 								>
+									<polyline points="20 6 9 17 4 12"></polyline>
+								</svg>
 								{feature}
 							</li>
 						{/each}
@@ -242,8 +251,10 @@
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
-								stroke-width="2"><path d="M5 12h14m-7-7l7 7-7 7" /></svg
+								stroke-width="2"
 							>
+								<path d="M5 12h14m-7-7l7 7-7 7" />
+							</svg>
 						</a>
 					</div>
 				</div>

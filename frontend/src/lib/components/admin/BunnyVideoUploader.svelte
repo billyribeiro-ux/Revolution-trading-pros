@@ -268,7 +268,7 @@
 				<Icon name="IconCircleCheck" size={32} />
 			</div>
 			<p>Video uploaded successfully!</p>
-			<button type="button" class="btn-link" onclick={clearFile}> Upload another video </button>
+			<button type="button" class="btn-link" onclick={clearFile}>Upload another video</button>
 		</div>
 	{:else if videoFile}
 		<div class="file-selected">
@@ -537,7 +537,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-upload :global(svg) {
 		width: 20px;

@@ -135,8 +135,10 @@
 				<label class="flex flex-col gap-1">
 					<span
 						class="text-[10px] uppercase tracking-wider font-medium"
-						style="color: var(--calc-text-muted);">Width</span
+						style="color: var(--calc-text-muted);"
 					>
+						Width
+					</span>
 					<input
 						type="text"
 						bind:value={embedWidth}
@@ -147,8 +149,10 @@
 				<label class="flex flex-col gap-1">
 					<span
 						class="text-[10px] uppercase tracking-wider font-medium"
-						style="color: var(--calc-text-muted);">Height (px)</span
+						style="color: var(--calc-text-muted);"
 					>
+						Height (px)
+					</span>
 					<input
 						type="text"
 						inputmode="numeric"
@@ -160,8 +164,10 @@
 				<label class="flex flex-col gap-1">
 					<span
 						class="text-[10px] uppercase tracking-wider font-medium"
-						style="color: var(--calc-text-muted);">Theme</span
+						style="color: var(--calc-text-muted);"
 					>
+						Theme
+					</span>
 					<select
 						bind:value={embedTheme}
 						class="text-xs px-2 py-1.5 rounded-lg outline-none cursor-pointer"
@@ -180,7 +186,8 @@
 			>
 				<pre
 					class="text-[10px] whitespace-pre-wrap break-all leading-relaxed"
-					style="color: var(--calc-text-secondary); font-family: var(--calc-font-mono);">{embedCode}</pre>
+					style="color: var(--calc-text-secondary); font-family: var(--calc-font-mono);"
+					>{embedCode}</pre>
 			</div>
 
 			<!-- Copy Button -->

@@ -173,9 +173,9 @@
 						>
 							<div class="flex items-center gap-2">
 								<IconLockSquare size={14} class="text-amber-600" />
-								<span class="text-[10px] font-mono uppercase text-slate-500 tracking-widest"
-									>Secure_Enclave_v4.2</span
-								>
+								<span class="text-[10px] font-mono uppercase text-slate-500 tracking-widest">
+									Secure_Enclave_v4.2
+								</span>
 							</div>
 							<div class="text-[10px] font-mono text-emerald-500">TLS 1.3 ENCRYPTED</div>
 						</div>
@@ -208,9 +208,9 @@
 								class="flex items-center justify-between w-full bg-amber-700 hover:bg-amber-600 text-white px-6 py-4 transition-all duration-200 group/btn shadow-[0_4px_20px_rgba(180,83,9,0.2)]"
 							>
 								<div class="flex flex-col">
-									<span class="text-xs font-mono uppercase tracking-widest text-amber-200/80"
-										>Action</span
-									>
+									<span class="text-xs font-mono uppercase tracking-widest text-amber-200/80">
+										Action
+									</span>
 									<span class="text-lg font-bold tracking-wide">EXECUTE ORDER</span>
 								</div>
 								<IconArrowRight

@@ -239,8 +239,6 @@
 </svelte:head>
 
 <div class="admin-boards">
-	
-
 	<!-- Header -->
 	<div class="boards-header">
 		<div class="boards-container boards-header-inner">
@@ -454,7 +452,8 @@
 				<div class="boards-toolbar">
 					<div class="search-field">
 						<IconSearch class="search-icon" />
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="boards-searchquery"
 							name="boards-searchquery"
 							type="text"
@@ -672,9 +671,7 @@
 													</div>
 												</a>
 											</td>
-											<td>
-												{board.completed_task_count || 0}/{board.task_count || 0}
-											</td>
+											<td>{board.completed_task_count || 0}/{board.task_count || 0}</td>
 											<td>
 												{board.member_count || 1}
 											</td>
@@ -731,7 +728,8 @@
 				<div class="modal-body">
 					<div class="form-field">
 						<label class="form-label" for="board-title">Board Title</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							type="text"
 							id="board-title"
 							name="board-title"
@@ -747,7 +745,8 @@
 							bind:value={newBoard.description}
 							placeholder="Enter description..."
 							rows="3"
-							class="form-control"></textarea>
+							class="form-control"
+						></textarea>
 					</div>
 					<div class="form-field">
 						<label class="form-label" for="board-type">Board Type</label>
@@ -772,9 +771,7 @@
 					{/if}
 				</div>
 				<div class="modal-footer">
-					<button onclick={() => (showCreateModal = false)} class="secondary-button">
-						Cancel
-					</button>
+					<button onclick={() => (showCreateModal = false)} class="secondary-button">Cancel</button>
 					<button onclick={createBoard} disabled={!newBoard.title.trim()} class="primary-button">
 						Create Board
 					</button>
@@ -793,7 +790,8 @@
 				<div class="modal-body">
 					<div class="form-field">
 						<label class="form-label" for="folder-name">Folder Name</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							type="text"
 							id="folder-name"
 							name="folder-name"
@@ -814,9 +812,7 @@
 					</div>
 				</div>
 				<div class="modal-footer">
-					<button onclick={() => (showFolderModal = false)} class="secondary-button">
-						Cancel
-					</button>
+					<button onclick={() => (showFolderModal = false)} class="secondary-button">Cancel</button>
 					<button onclick={createFolder} disabled={!newFolder.title.trim()} class="primary-button">
 						Create Folder
 					</button>
@@ -864,10 +860,6 @@
 		background: var(--bg-base, #0d1117);
 		color: var(--text-primary, #f0f6fc);
 	}
-
-	
-
-	
 
 	.boards-header,
 	.boards-content {
@@ -1434,7 +1426,6 @@
 
 	.board-card:hover {
 		border-color: #e6b800;
-		
 	}
 
 	.board-card:hover {
@@ -1704,7 +1695,6 @@
 	.modal-panel {
 		width: min(100%, 28rem);
 		border-radius: 0.75rem;
-		
 	}
 
 	.modal-header,

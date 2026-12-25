@@ -147,7 +147,6 @@
 	}
 	.btn-builder:hover {
 		background: var(--primary-500, #e6b800);
-		
 	}
 
 	@media (max-width: 767.98px) {

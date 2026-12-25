@@ -254,13 +254,17 @@
 		{#if collapsed}
 			<Tooltip text={user.name} position="right" delay={150}>
 				<a href="/dashboard/account" class="dashboard__profile-nav-item" aria-label={user.name}>
-					<span class="dashboard__profile-photo" style:background-image={profileAvatarBackground}
+					<span
+						class="dashboard__profile-photo"
+						style:background-image={profileAvatarBackground}
 					></span>
 				</a>
 			</Tooltip>
 		{:else}
 			<a href="/dashboard/account" class="dashboard__profile-nav-item">
-				<span class="dashboard__profile-photo" style:background-image={profileAvatarBackground}
+				<span
+					class="dashboard__profile-photo"
+					style:background-image={profileAvatarBackground}
 				></span>
 				<span class="dashboard__profile-name">{user.name}</span>
 			</a>
@@ -289,8 +293,10 @@
 									class={[
 										'dashboard__nav-item-text',
 										link.bold && 'dashboard__nav-item-label-emphasized'
-									]}>{link.text}</span
+									]}
 								>
+									{link.text}
+								</span>
 							</a>
 						{/if}
 					</li>
@@ -474,12 +480,14 @@
 							item.submenu &&
 							item.submenu.length > 0 &&
 							!expandedSubmenus.has(item.text) &&
-							toggleSubmenu(item.text)}
+							toggleSubmenu(item.text)
+						}
 						onmouseleave={() =>
 							item.submenu &&
 							item.submenu.length > 0 &&
 							expandedSubmenus.has(item.text) &&
-							toggleSubmenu(item.text)}
+							toggleSubmenu(item.text)
+						}
 					>
 						{#if item.submenu && item.submenu.length > 0}
 							<!-- Item with submenu - opens on HOVER -->

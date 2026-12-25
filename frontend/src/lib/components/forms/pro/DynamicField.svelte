@@ -261,7 +261,8 @@
 						checked={selectedValues.includes(option.value)}
 						{disabled}
 						onchange={(e: Event) =>
-							handleCheckboxChange(option.value, (e.target as HTMLInputElement).checked)}
+							handleCheckboxChange(option.value, (e.target as HTMLInputElement).checked)
+						}
 					/>
 					<span class="checkbox-label">{option.label}</span>
 				</label>

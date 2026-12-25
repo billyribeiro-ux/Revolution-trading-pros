@@ -114,7 +114,8 @@
 				<div class="toolbar-group">
 					<label class="toolbar-label" for="bg-color">Background:</label>
 					<div class="color-picker-wrapper">
-						<input name="color_picker"
+						<input
+							name="color_picker"
 							type="color"
 							id="bg-color"
 							class="color-picker"
@@ -154,7 +155,8 @@
 
 				<div class="toolbar-group">
 					<label class="toolbar-label" for="border-radius">Radius:</label>
-					<select name="borderRadius"
+					<select
+						name="borderRadius"
 						id="border-radius"
 						class="select-input"
 						value={borderRadius}
@@ -244,9 +246,9 @@
 						<span class="placeholder-text">Group content</span>
 						<span class="placeholder-hint">Drop blocks here to group them</span>
 					{:else}
-						<span class="placeholder-text"
-							>{children.length} nested block{children.length !== 1 ? 's' : ''}</span
-						>
+						<span class="placeholder-text">
+							{children.length} nested block{children.length !== 1 ? 's' : ''}
+						</span>
 					{/if}
 				</div>
 			{:else}

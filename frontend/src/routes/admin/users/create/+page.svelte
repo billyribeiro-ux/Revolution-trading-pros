@@ -43,7 +43,6 @@
  *    - Team notifications
  *    - Calendar integration
  * 
- * @component
  */
 -->
 
@@ -1108,7 +1107,7 @@
 
 		<nav class="step-nav" aria-label="Create user steps">
 			{#each STEPS as step, i (step.key)}
-				{@const StepIcon = step.icon}
+				{const StepIcon = $derived(step.icon)}
 				<button
 					type="button"
 					class={{
@@ -1202,11 +1201,19 @@
 					</div>
 					<div class="field-group">
 						<label for="phone">Phone</label>
-						<input id="phone" name="phone" type="tel" autocomplete="tel" bind:value={formData.phone} class="form-control" />
+						<input
+							id="phone"
+							name="phone"
+							type="tel"
+							autocomplete="tel"
+							bind:value={formData.phone}
+							class="form-control"
+						/>
 					</div>
 					<div class="field-group">
 						<label for="employee_id">Employee ID</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="employee_id"
 							type="text"
 							bind:value={formData.employee_id}
@@ -1300,15 +1307,30 @@
 				{/if}
 				<div class="checkbox-stack">
 					<label class="checkbox-row" for="create-user-require-2fa">
-						<input type="checkbox" id="create-user-require-2fa" name="require_2fa" bind:checked={formData.require_2fa} />
+						<input
+							type="checkbox"
+							id="create-user-require-2fa"
+							name="require_2fa"
+							bind:checked={formData.require_2fa}
+						/>
 						<span>Require Two-Factor Authentication</span>
 					</label>
 					<label class="checkbox-row" for="create-user-temporary-password">
-						<input type="checkbox" id="create-user-temporary-password" name="temporary_password" bind:checked={formData.temporary_password} />
+						<input
+							type="checkbox"
+							id="create-user-temporary-password"
+							name="temporary_password"
+							bind:checked={formData.temporary_password}
+						/>
 						<span>Temporary password (expires)</span>
 					</label>
 					<label class="checkbox-row" for="create-user-require-password-change">
-						<input type="checkbox" id="create-user-require-password-change" name="require_password_change" bind:checked={formData.require_password_change} />
+						<input
+							type="checkbox"
+							id="create-user-require-password-change"
+							name="require_password_change"
+							bind:checked={formData.require_password_change}
+						/>
 						<span>Require password change on first login</span>
 					</label>
 				</div>
@@ -1323,7 +1345,8 @@
 					<div class="form-grid">
 						<div class="field-group">
 							<label for="session_timeout">Session Timeout (min)</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="session_timeout"
 								type="number"
 								bind:value={formData.session_timeout}
@@ -1332,7 +1355,8 @@
 						</div>
 						<div class="field-group">
 							<label for="password_expires">Password Expires</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="password_expires"
 								type="date"
 								bind:value={formData.password_expires_at}
@@ -1344,7 +1368,7 @@
 			{:else if activeStep === 'role'}
 				<div class="role-grid">
 					{#each ROLE_DEFINITIONS as role (role.key)}
-						{@const RoleIcon = role.icon}
+						{const RoleIcon = $derived(role.icon)}
 						<button
 							type="button"
 							class={{ 'role-card': true, selected: formData.role === role.key }}
@@ -1427,7 +1451,8 @@
 					</div>
 					<div class="field-group">
 						<label for="job_title">Job Title</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="job_title"
 							type="text"
 							bind:value={formData.job_title}
@@ -1445,11 +1470,18 @@
 					</div>
 					<div class="field-group">
 						<label for="office">Office</label>
-						<input autocomplete="off" id="office" type="text" bind:value={formData.office} class="form-control" />
+						<input
+							autocomplete="off"
+							id="office"
+							type="text"
+							bind:value={formData.office}
+							class="form-control"
+						/>
 					</div>
 					<div class="field-group">
 						<label for="cost_center">Cost Center</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="cost_center"
 							type="text"
 							bind:value={formData.cost_center}
@@ -1458,7 +1490,8 @@
 					</div>
 					<div class="field-group">
 						<label for="start_date">Start Date</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="start_date"
 							type="date"
 							bind:value={formData.start_date}
@@ -1470,7 +1503,13 @@
 				<div class="form-grid">
 					<div class="field-group">
 						<label for="timezone">Timezone</label>
-						<input autocomplete="off" id="timezone" type="text" bind:value={formData.timezone} class="form-control" />
+						<input
+							autocomplete="off"
+							id="timezone"
+							type="text"
+							bind:value={formData.timezone}
+							class="form-control"
+						/>
 					</div>
 					<div class="field-group">
 						<label for="language">Language</label>
@@ -1484,24 +1523,49 @@
 			{:else if activeStep === 'compliance'}
 				<div class="compliance-stack">
 					<label class="check-card" for="create-user-terms-accepted">
-						<input type="checkbox" id="create-user-terms-accepted" name="terms_accepted" bind:checked={formData.terms_accepted} />
+						<input
+							type="checkbox"
+							id="create-user-terms-accepted"
+							name="terms_accepted"
+							bind:checked={formData.terms_accepted}
+						/>
 						<span>I accept the Terms of Service *</span>
 					</label>
 					<label class="check-card" for="create-user-privacy-accepted">
-						<input type="checkbox" id="create-user-privacy-accepted" name="privacy_accepted" bind:checked={formData.privacy_accepted} />
+						<input
+							type="checkbox"
+							id="create-user-privacy-accepted"
+							name="privacy_accepted"
+							bind:checked={formData.privacy_accepted}
+						/>
 						<span>I accept the Privacy Policy *</span>
 					</label>
 					<label class="check-card" for="create-user-data-processing-consent">
-						<input type="checkbox" id="create-user-data-processing-consent" name="data_processing_consent" bind:checked={formData.data_processing_consent} />
+						<input
+							type="checkbox"
+							id="create-user-data-processing-consent"
+							name="data_processing_consent"
+							bind:checked={formData.data_processing_consent}
+						/>
 						<span>Data Processing Consent</span>
 					</label>
 					<label class="check-card" for="create-user-marketing-consent">
-						<input type="checkbox" id="create-user-marketing-consent" name="marketing_consent" bind:checked={formData.marketing_consent} />
+						<input
+							type="checkbox"
+							id="create-user-marketing-consent"
+							name="marketing_consent"
+							bind:checked={formData.marketing_consent}
+						/>
 						<span>Marketing Communications</span>
 					</label>
 					<div class="field-group">
 						<label for="onboarding">Onboarding Plan</label>
-						<select id="onboarding" name="onboarding_plan" bind:value={formData.onboarding_plan} class="form-control">
+						<select
+							id="onboarding"
+							name="onboarding_plan"
+							bind:value={formData.onboarding_plan}
+							class="form-control"
+						>
 							{#each onboardingPlans as plan (plan.id)}
 								<option value={plan.id}>{plan.name}</option>
 							{/each}
@@ -1524,21 +1588,33 @@
 					<h3>Review & Submit</h3>
 					<div class="review-grid">
 						<span>Name:</span><span>{formData.first_name} {formData.last_name}</span>
-						<span>Username:</span><span>{formData.username}</span>
-						<span>Email:</span><span>{formData.email}</span>
+						<span>Username:</span><span>{formData.username}</span> <span>Email:</span><span>
+							{formData.email}
+						</span>
 						<span>Role:</span><span class="text-capitalize">{formData.role}</span>
 						<span>Department:</span><span>{formData.department || 'Not set'}</span>
 						<span>Status:</span><span class="text-capitalize">{formData.status}</span>
-						<span>Activation:</span><span class="text-capitalize">{formData.activation_method}</span
-						>
+						<span>Activation:</span><span class="text-capitalize">
+							{formData.activation_method}
+						</span>
 					</div>
 					<div class="review-options">
 						<label class="checkbox-row" for="create-user-send-welcome-email">
-							<input type="checkbox" id="create-user-send-welcome-email" name="send_welcome_email" bind:checked={formData.send_welcome_email} />
+							<input
+								type="checkbox"
+								id="create-user-send-welcome-email"
+								name="send_welcome_email"
+								bind:checked={formData.send_welcome_email}
+							/>
 							<span>Send welcome email</span>
 						</label>
 						<label class="checkbox-row" for="create-user-add-to-directory">
-							<input type="checkbox" id="create-user-add-to-directory" name="add_to_directory" bind:checked={formData.add_to_directory} />
+							<input
+								type="checkbox"
+								id="create-user-add-to-directory"
+								name="add_to_directory"
+								bind:checked={formData.add_to_directory}
+							/>
 							<span>Add to directory</span>
 						</label>
 					</div>
@@ -1570,7 +1646,7 @@
 						{saving ? 'Creating...' : 'Create User'}
 					</button>
 				{:else}
-					<button type="button" class="primary-button" onclick={nextStep}> Next </button>
+					<button type="button" class="primary-button" onclick={nextStep}>Next</button>
 				{/if}
 			</div>
 		</form>

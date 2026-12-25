@@ -133,7 +133,7 @@ pub async fn proof(main: &PgPool) -> UpgradeFixture {
     let (legacy_reset, legacy_reset_hash) = utils::generate_verification_token();
     sqlx::query("INSERT INTO password_resets(email,token,expires_at) VALUES($1,$2,(NOW() AT TIME ZONE 'UTC')+INTERVAL '1 hour')").bind(&duplicate_emails[0]).bind(legacy_reset_hash).execute(&pool).await.unwrap();
     let now = chrono::Utc::now().timestamp();
-    let old_jwt=jsonwebtoken::encode(&jsonwebtoken::Header::default(),&json!({"sub":duplicate_ids[0],"iat":now,"exp":now+3600,"token_type":"access","tv":0,"jti":Uuid::new_v4()}),&jsonwebtoken::EncodingKey::from_secret(std::env::var("JWT_SECRET").unwrap().as_bytes())).unwrap();
+    let old_jwt=jsonwebtoken::encode(&jsonwebtoken::Header::default(),&json!({"sub":duplicate_ids[0],"iat":now,"exp":now+3600,"token_type":"access","tv":0,"jti":Uuid::new_v4()}),&jsonwebtoken::EncodingKey::from_secret(std::env::var("JWT_SECRET").unwrap().as_bytes()).unwrap()).unwrap();
     let before = dates(&pool).await;
     sqlx::migrate!("./migrations")
         .run_to(117, &pool)

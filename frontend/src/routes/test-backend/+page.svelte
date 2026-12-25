@@ -280,7 +280,7 @@
 					</div>
 
 					<div class="form-group">
-						<label for="message"> Message </label>
+						<label for="message">Message</label>
 						<textarea
 							id="message"
 							bind:value={formData.message}
@@ -288,7 +288,8 @@
 							required
 							disabled={formStatus === 'submitting'}
 							class={['input-field', { error: Boolean(formErrors.message) }]}
-							rows="5"></textarea>
+							rows="5"
+						></textarea>
 						{#if formErrors.message}
 							<span class="error-text">{formErrors.message[0]}</span>
 						{/if}

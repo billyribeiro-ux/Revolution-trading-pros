@@ -114,29 +114,37 @@
 <div class="ticker-block" role="region" aria-label="Stock tickers">
 	<div class={['ticker-container', `layout-${layout}`]}>
 		{#each tickers as ticker, index (ticker.id)}
-			{const isPositive = ticker.change >= 0}
+			{const isPositive = $derived(ticker.change >= 0)}
 			<div class={['ticker-card', { positive: isPositive, negative: !isPositive }]}>
 				{#if props.isEditing}
-					<input name="symbol" id="tickerblock-symbol"
+					<input
+						name="symbol"
+						id="tickerblock-symbol"
 						type="text"
 						class="ticker-symbol-input"
 						value={ticker.symbol}
 						oninput={(e) =>
-							updateTicker(index, { symbol: (e.target as HTMLInputElement).value.toUpperCase() })}
+							updateTicker(index, { symbol: (e.target as HTMLInputElement).value.toUpperCase() })
+						}
 						aria-label="Ticker symbol"
 					/>
 					<div class="ticker-edit-fields">
-						<input name="price" id="tickerblock-price"
+						<input
+							name="price"
+							id="tickerblock-price"
 							type="number"
 							step="0.01"
 							value={ticker.price}
 							oninput={(e) =>
 								updateTicker(index, {
 									price: parseFloat((e.target as HTMLInputElement).value) || 0
-								})}
+								})
+							}
 							aria-label="Price"
 						/>
-						<input name="change" id="tickerblock-change"
+						<input
+							name="change"
+							id="tickerblock-change"
 							type="number"
 							step="0.01"
 							value={ticker.change}
@@ -193,7 +201,9 @@
 		<div class="ticker-settings">
 			<label class="setting-field">
 				<span>Layout:</span>
-				<select name="layout" id="tickerblock-layout"
+				<select
+					name="layout"
+					id="tickerblock-layout"
 					value={layout}
 					onchange={(e) =>
 						props.onUpdate({
@@ -201,7 +211,8 @@
 								...props.block.settings,
 								tickerLayout: (e.target as HTMLSelectElement).value as 'grid' | 'list'
 							}
-						})}
+						})
+					}
 				>
 					<option value="grid">Grid</option>
 					<option value="list">List</option>

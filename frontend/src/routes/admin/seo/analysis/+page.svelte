@@ -215,11 +215,19 @@
 					<div class="badge-row">
 						<Badge variant={analysis.has_meta_title ? 'success' : 'danger'}>
 							Title
-							{#if analysis.has_meta_title}<IconCheck size={14} aria-label="present" />{:else}<IconX size={14} aria-label="missing" />{/if}
+							{#if analysis.has_meta_title}
+								<IconCheck size={14} aria-label="present" />
+							{:else}
+								<IconX size={14} aria-label="missing" />
+							{/if}
 						</Badge>
 						<Badge variant={analysis.has_meta_description ? 'success' : 'danger'}>
 							Description
-							{#if analysis.has_meta_description}<IconCheck size={14} aria-label="present" />{:else}<IconX size={14} aria-label="missing" />{/if}
+							{#if analysis.has_meta_description}
+								<IconCheck size={14} aria-label="present" />
+							{:else}
+								<IconX size={14} aria-label="missing" />
+							{/if}
 						</Badge>
 					</div>
 				</Card>
@@ -232,7 +240,9 @@
 					<ul class="insight-list">
 						{#each analysis.suggestions as suggestion (suggestion)}
 							<li class="insight-item">
-								<span class="insight-item__icon insight-item__icon--warning"><IconAlertTriangle size={16} aria-hidden="true" /></span>
+								<span class="insight-item__icon insight-item__icon--warning">
+									<IconAlertTriangle size={16} aria-hidden="true" />
+								</span>
 								<span class="insight-item__text">{suggestion}</span>
 							</li>
 						{/each}
@@ -247,7 +257,9 @@
 					<ul class="insight-list insight-list--compact">
 						{#each analysis.analysis_results as result (result)}
 							<li class="insight-item">
-								<span class="insight-item__icon insight-item__icon--success"><IconCheck size={16} aria-hidden="true" /></span>
+								<span class="insight-item__icon insight-item__icon--success">
+									<IconCheck size={16} aria-hidden="true" />
+								</span>
 								<span class="insight-item__text">{result}</span>
 							</li>
 						{/each}

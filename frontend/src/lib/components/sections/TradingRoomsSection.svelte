@@ -133,9 +133,9 @@
 						></span>
 						<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
 					</span>
-					<span class="text-xs font-mono uppercase tracking-widest text-emerald-500/80"
-						>Market Access Open</span
-					>
+					<span class="text-xs font-mono uppercase tracking-widest text-emerald-500/80">
+						Market Access Open
+					</span>
 				</div>
 
 				<h2
@@ -159,7 +159,7 @@
 			class="grid md:grid-cols-3 gap-px bg-zinc-800 border border-zinc-800 rounded-lg overflow-hidden shadow-2xl shadow-black/50"
 		>
 			{#each products as item, i (item.id)}
-				{const IconComponent = item.icon}
+				{const IconComponent = $derived(item.icon)}
 				{#if isVisible}
 					<div
 						in:heavySlide={{ delay: 300 + i * 100 }}
@@ -248,7 +248,13 @@
 									<rect x="280" y="70" width="20" height="35" fill="#3b82f6" opacity="0.9"></rect>
 
 									<g class="animate-live-candle origin-bottom">
-										<line x1="340" y1="20" x2="340" y2="80" stroke="#60a5fa" stroke-width="1"
+										<line
+											x1="340"
+											y1="20"
+											x2="340"
+											y2="80"
+											stroke="#60a5fa"
+											stroke-width="1"
 										></line>
 
 										<rect x="330" y="40" width="20" height="30" fill="#60a5fa"></rect>
@@ -368,9 +374,9 @@
 								href={item.href}
 								class="flex items-center justify-between w-full text-sm font-medium text-zinc-300 transition-colors duration-300 group-hover:text-white"
 							>
-								<span class="group-hover:translate-x-1 transition-transform duration-300"
-									>{item.cta}</span
-								>
+								<span class="group-hover:translate-x-1 transition-transform duration-300">
+									{item.cta}
+								</span>
 								<div
 									class={[
 										'p-1.5 rounded bg-zinc-900 group-hover:text-white transition-colors duration-300',

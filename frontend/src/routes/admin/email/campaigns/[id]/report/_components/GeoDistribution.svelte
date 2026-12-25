@@ -38,7 +38,7 @@
 	<div class="geo-list">
 		{#if !distribution.length}<p>No geographic observations supplied.</p>{/if}
 		{#each distribution.slice(0, 8) as geo, i (`${geo.country_code}:${geo.country}`)}
-			{const maxOpens = distribution[0]?.opens || 1}
+			{const maxOpens = $derived(distribution[0]?.opens || 1)}
 			<div class="geo-row" in:fly={{ x: 10, duration: 300, delay: 350 + i * 40 }}>
 				<div class="geo-info">
 					<span class="geo-flag">{getFlagEmoji(`${geo.country_code}:${geo.country}`)}</span>

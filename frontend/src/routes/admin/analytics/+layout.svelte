@@ -40,8 +40,8 @@
 <div class="analytics-shell">
 	<nav class="analytics-tabs" aria-label="Analytics sections">
 		{#each navItems as item (item.href)}
-			{@const Icon = item.icon}
-			{@const active = currentPath === item.href}
+			{const Icon = $derived(item.icon)}
+			{const active = $derived(currentPath === item.href)}
 			<a
 				href={item.href}
 				class={{ 'analytics-tab': true, active }}

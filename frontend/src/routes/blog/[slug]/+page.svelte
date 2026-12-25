@@ -196,15 +196,22 @@
 						{/if}
 						<div class="author-details">
 							{#if post.author}
-								{#if data.authorProfile}<a
-										class="author-name"
-										href="/authors/{data.authorProfile.slug}">{post.author.name}</a
-									>{:else}<span class="author-name">{post.author.name}</span>{/if}
+								{#if data.authorProfile}
+									<a class="author-name" href="/authors/{data.authorProfile.slug}">
+										{post.author.name}
+									</a>
+								{:else}
+									<span class="author-name">{post.author.name}</span>
+								{/if}
 							{/if}
 							<div class="meta-row">
-								{#if post.published_at}<time class="date" datetime={post.published_at}
-										>{formatDate(post.published_at)} UTC</time
-									>{:else}<span class="date">Publication date unavailable</span>{/if}
+								{#if post.published_at}
+									<time class="date" datetime={post.published_at}>
+										{formatDate(post.published_at)} UTC
+									</time>
+								{:else}
+									<span class="date">Publication date unavailable</span>
+								{/if}
 								<span class="separator">•</span>
 								<span class="reading-time">{formatReadingTime(readingTime)}</span>
 								{#if post.views !== undefined}
@@ -257,7 +264,7 @@
 						<!-- Structured content blocks (sanitized for XSS protection).
 						     Reads via blockData() so both legacy {data} and editor {content} shapes work. -->
 						{#each post.content_blocks as block, _bi (_bi)}
-							{@const d = blockData(block)}
+							{const d = $derived(blockData(block))}
 							{#if block.type === 'paragraph'}
 								<p>{@html sanitizeBlogContent((d['text'] as string) || '')}</p>
 							{:else if block.type === 'heading'}
@@ -286,7 +293,10 @@
 								{/if}
 							{:else if block.type === 'checklist'}
 								<ul class="checklist">
-									{#each (d['checklistItems'] as Array<{ text: string; checked: boolean }>) || [] as item, _ci (_ci)}
+									{#each
+										(d['checklistItems'] as Array<{ text: string; checked: boolean }>) ||
+										[] as item, _ci (_ci)
+									}
 										<li class={getChecklistItemClass(item.checked)}>
 											<input type="checkbox" checked={item.checked} disabled />
 											{@html sanitizeBlogContent(item.text)}
@@ -315,14 +325,21 @@
 								<!-- Block URLs are author input: only relative and http(s)/mailto/tel
 									     URLs reach an attribute (a javascript: src or href would run in
 									     this origin). -->
-								{@const embedUrl = safeUrl(String(d['url'] ?? ''))}
+								{const embedUrl = $derived(safeUrl(String(d['url'] ?? '')))}
 								{#if embedUrl}
 									<div class="video-embed">
 										<iframe
 											src={embedUrl}
 											title={(d['caption'] as string) || 'Embedded video'}
 											frameborder="0"
-											allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+											allow="
+												accelerometer;
+												autoplay;
+												clipboard-write;
+												encrypted-media;
+												gyroscope;
+												picture-in-picture;
+											"
 											allowfullscreen
 										></iframe>
 									</div>
@@ -347,11 +364,11 @@
 							{:else if block.type === 'spacer'}
 								<div style:height={getSpacerHeight(d['height'])}></div>
 							{:else if block.type === 'button'}
-								{@const buttonUrl = safeUrl(String(d['url'] ?? ''))}
+								{const buttonUrl = $derived(safeUrl(String(d['url'] ?? '')))}
 								{#if buttonUrl}
-									<a class="block-button" href={buttonUrl}
-										>{(d['text'] as string) || (d['label'] as string) || 'Learn more'}</a
-									>
+									<a class="block-button" href={buttonUrl}>
+										{(d['text'] as string) || (d['label'] as string) || 'Learn more'}
+									</a>
 								{/if}
 							{/if}
 						{/each}

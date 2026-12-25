@@ -126,10 +126,13 @@
 	</div>
 
 	<div class="language-bar">
-		<select name="sourceLang" id="aitranslationblock-sourceLang"
+		<select
+			name="sourceLang"
+			id="aitranslationblock-sourceLang"
 			value={sourceLang}
 			onchange={(e) =>
-				updateContent({ translationSourceLang: (e.target as HTMLSelectElement).value })}
+				updateContent({ translationSourceLang: (e.target as HTMLSelectElement).value })
+			}
 			aria-label="Source language"
 		>
 			{#each languages as lang (lang.code)}
@@ -141,10 +144,13 @@
 			<IconArrowsLeftRight size={18} />
 		</button>
 
-		<select name="targetLang" id="aitranslationblock-targetLang"
+		<select
+			name="targetLang"
+			id="aitranslationblock-targetLang"
 			value={targetLang}
 			onchange={(e) =>
-				updateContent({ translationTargetLang: (e.target as HTMLSelectElement).value })}
+				updateContent({ translationTargetLang: (e.target as HTMLSelectElement).value })
+			}
 			aria-label="Target language"
 		>
 			{#each languages as lang (lang.code)}
@@ -159,12 +165,15 @@
 				<span>{languages.find((l) => l.code === sourceLang)?.name || 'Source'}</span>
 			</div>
 			{#if props.isEditing}
-				<textarea name="sourceText" id="aitranslationblock-sourceText"
+				<textarea
+					name="sourceText"
+					id="aitranslationblock-sourceText"
 					class="panel-content"
 					placeholder="Enter text to translate..."
 					value={sourceText}
 					oninput={(e) =>
-						updateContent({ translationSource: (e.target as HTMLTextAreaElement).value })}
+						updateContent({ translationSource: (e.target as HTMLTextAreaElement).value })
+					}
 				></textarea>
 			{:else}
 				<div class="panel-content readonly">{sourceText || 'No source text'}</div>
@@ -218,7 +227,8 @@
 
 			<div class="view-toggle">
 				<label>
-					<input id="aitranslationblock-radio_input"
+					<input
+						id="aitranslationblock-radio_input"
 						type="radio"
 						name="view-{props.blockId}"
 						value="stacked"
@@ -228,7 +238,8 @@
 					Stacked
 				</label>
 				<label>
-					<input id="aitranslationblock-radio_input"
+					<input
+						id="aitranslationblock-radio_input"
 						type="radio"
 						name="view-{props.blockId}"
 						value="side-by-side"

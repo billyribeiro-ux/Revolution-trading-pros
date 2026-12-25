@@ -26,7 +26,8 @@
 	data-slot={dataSlot}
 	class={['ui-textarea', className]}
 	bind:value
-	{...restProps}></textarea>
+	{...restProps}
+></textarea>
 
 <style>
 	.ui-textarea {

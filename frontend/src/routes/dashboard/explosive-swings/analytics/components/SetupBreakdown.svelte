@@ -143,9 +143,9 @@
 						<div class="legend-content">
 							<div class="legend-header">
 								<span class="setup-name">{setup.setup}</span>
-								<span class="setup-count"
-									>{setup.total_trades} trades ({setup.percentage.toFixed(0)}%)</span
-								>
+								<span class="setup-count">
+									{setup.total_trades} trades ({setup.percentage.toFixed(0)}%)
+								</span>
 							</div>
 							<div class="setup-stats">
 								<span class={['stat', { profit: setup.win_rate >= 50, loss: setup.win_rate < 50 }]}>

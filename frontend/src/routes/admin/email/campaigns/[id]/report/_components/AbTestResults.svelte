@@ -39,15 +39,13 @@
 			</div>
 			<div>
 				<h3>A/B Test Results</h3>
-				<span class="panel-subtitle"
-					>Recorded subject variants; no statistical winner has been declared</span
-				>
+				<span class="panel-subtitle">
+					Recorded subject variants; no statistical winner has been declared
+				</span>
 			</div>
 		</div>
 		{#if results.winner}
-			<span class="winner-badge">
-				Winner: Variant {results.winner.toUpperCase()}
-			</span>
+			<span class="winner-badge">Winner: Variant {results.winner.toUpperCase()}</span>
 		{/if}
 	</div>
 

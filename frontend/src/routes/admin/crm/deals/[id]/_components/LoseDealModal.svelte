@@ -46,11 +46,12 @@
 					oninput={(e) => onUpdateReason(e.currentTarget.value)}
 					placeholder="Why was this deal lost? (required)"
 					rows="4"
-					required></textarea>
+					required
+				></textarea>
 			</div>
 		</div>
 		<div class="modal-footer">
-			<button class="btn-secondary" onclick={onCancel} disabled={processingAction}> Cancel </button>
+			<button class="btn-secondary" onclick={onCancel} disabled={processingAction}>Cancel</button>
 			<button
 				class="btn-danger"
 				onclick={onConfirm}

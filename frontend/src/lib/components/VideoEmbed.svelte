@@ -85,7 +85,15 @@
 		startTime?: number;
 		endTime?: number | null;
 		defaultQuality?:
-			'auto' | '144p' | '240p' | '360p' | '480p' | '720p' | '1080p' | '1440p' | '2160p';
+			| 'auto'
+			| '144p'
+			| '240p'
+			| '360p'
+			| '480p'
+			| '720p'
+			| '1080p'
+			| '1440p'
+			| '2160p';
 		defaultSpeed?: number;
 		volume?: number;
 		// Display Props
@@ -1486,7 +1494,6 @@
  *    - Error recovery
  * 
  * @version 3.0.0 (Google L7+ Enterprise)
- * @component
  */
 -->
 <!-- Main Container -->
@@ -1497,9 +1504,9 @@
 	style:max-width={maxWidth}
 	style:height={height || 'auto'}
 	style:border-radius={borderRadius}
-	style:box-shadow={shadow
-		? '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)'
-		: undefined}
+	style:box-shadow={
+		shadow ? '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)' : undefined
+	}
 	role="region"
 	aria-label="Video player"
 	onmouseenter={() => (_isHovering = true)}
@@ -1569,7 +1576,15 @@
 				src={embedUrl}
 				{title}
 				frameborder="0"
-				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+				allow="
+					accelerometer;
+					autoplay;
+					clipboard-write;
+					encrypted-media;
+					gyroscope;
+					picture-in-picture;
+					fullscreen;
+				"
 				class="video-iframe"
 			></iframe>
 		{/if}
@@ -1653,7 +1668,8 @@
 									step="0.1"
 									value={currentVolume}
 									oninput={(e: Event & { currentTarget: HTMLInputElement }) =>
-										setVolume(parseFloat((e.currentTarget as HTMLInputElement).value))}
+										setVolume(parseFloat((e.currentTarget as HTMLInputElement).value))
+									}
 									class="volume-slider"
 								/>
 							</div>

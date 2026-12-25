@@ -11,14 +11,14 @@
 	},
 	"dependencies": {
 		"@revolution/imagify": "workspace:*",
-		"sharp": "0.35.5"
+		"sharp": "0.35.6"
 	},
 	"devDependencies": {
-		"@types/node": "26.6.6",
-		"typescript": "6.0.3",
+		"@types/node": "26.6.12",
+		"typescript": "7.1.2",
 		"vite-plus": "catalog:"
 	},
 	"engines": {
-		"node": ">=26.13.0"
+		"node": ">=26.15.1"
 	}
 }

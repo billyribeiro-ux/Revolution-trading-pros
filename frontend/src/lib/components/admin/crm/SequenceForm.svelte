@@ -246,59 +246,79 @@
 	<a href="/admin/crm/sequences">← Sequences</a>
 	<header>
 		<h1>{id ? 'Edit Sequence' : 'New Sequence'}</h1>
-		<button type="button" onclick={() => void load()} disabled={busy || loading}
-			>Reload saved state</button
-		>
+		<button type="button" onclick={() => void load()} disabled={busy || loading}>
+			Reload saved state
+		</button>
 	</header>
 	{#if error}<p role="alert">{error}</p>{/if}
 	{#if notice}<p role="status">{notice}</p>{/if}
-	{#if loading}<p role="status">Loading sequence…</p>{:else if ready}
+	{#if loading}
+		<p role="status">Loading sequence…</p>
+	{:else if ready}
 		{#if saved}
 			<div class="saved">
-				<span
-					>Saved status: <strong>{saved.status}</strong> · Version {saved.authoring_version}</span
-				><button
+				<span>
+					Saved status: <strong>{saved.status}</strong> · Version {saved.authoring_version}
+				</span><button
 					type="button"
 					onclick={() => void status()}
-					disabled={busy ||
-						!access.can('POST', active ? '/sequences/{id}/pause' : '/sequences/{id}/activate')}
-					>{active ? 'Pause sequence' : 'Activate saved sequence'}</button
-				><button
+					disabled={
+						busy ||
+						!access.can('POST', active ? '/sequences/{id}/pause' : '/sequences/{id}/activate')
+					}
+				>
+					{active ? 'Pause sequence' : 'Activate saved sequence'}
+				</button><button
 					type="button"
-					disabled={busy ||
+					disabled={
+						busy ||
 						!access.can('POST', '/sequences/{id}/test') ||
-						!access.can('GET', '/sequences/{id}/tests')}
+						!access.can('GET', '/sequences/{id}/tests')
+					}
 					onclick={() => {
 						showTest = true;
-					}}>Test saved email</button
-				><a href="/admin/crm/sequences/{saved.id}">Analytics</a
-				>{#if access.page(`/admin/crm/sequences/${saved.id}/subscribers`)}<a
-						href="/admin/crm/sequences/{saved.id}/subscribers">Subscribers</a
-					>{/if}
+					}}
+				>
+					Test saved email
+				</button><a href="/admin/crm/sequences/{saved.id}">Analytics</a>{#if
+					access.page(`/admin/crm/sequences/${saved.id}/subscribers`)
+				}
+					<a href="/admin/crm/sequences/{saved.id}/subscribers">Subscribers</a>
+				{/if}
 			</div>
 			{#if saved.last_error}<p role="alert">{saved.last_error}</p>{/if}
-			{#if saved.trigger_error}<p role="alert">
+			{#if saved.trigger_error}
+				<p role="alert">
 					Trigger needs review: {saved.trigger_error}.{#if saved.trigger_type === 'legacy'}
-						Stored trigger: <code>{saved.historical_trigger_type}</code>.{/if} Choose a supported trigger
-					and review its settings to repair it explicitly.
-				</p>{/if}
-			{#if saved.definition_error}<p role="alert">
+						Stored trigger: <code>{saved.historical_trigger_type}</code>.
+					{/if}
+					Choose a supported trigger and review its settings to repair it explicitly.
+				</p>
+			{/if}
+			{#if saved.definition_error}
+				<p role="alert">
 					Stored emails need review: {saved.definition_error}. Saving reviewed emails preserves the
 					original revision.
 				</p>
 				<details>
 					<summary>Original stored emails</summary>
 					<pre>{JSON.stringify(saved.historical_steps, null, 2)}</pre>
-				</details>{/if}
-			{#if stats}<p>
-					Recorded receipts: {stats.total_sent} accepted · {stats.total_delivered} delivered · {stats.failed}
-					failed · {stats.unknown} awaiting reconciliation · {stats.queued} queued · {stats.processing}
+				</details>
+			{/if}
+			{#if stats}
+				<p>
+					Recorded receipts: {stats.total_sent} accepted · {stats.total_delivered} delivered ·
+					{stats.failed} failed · {stats.unknown} awaiting reconciliation · {stats.queued} queued ·
+					{stats.processing}
 					processing
-				</p>{/if}
+				</p>
+			{/if}
 		{/if}
-		{#if active}<p>
+		{#if active}
+			<p>
 				Pause the sequence before editing. Enrolled contacts continue with their saved revision.
-			</p>{/if}
+			</p>
+		{/if}
 		<form onsubmit={(event) => void save(event)}>
 			<fieldset disabled={busy || active}>
 				<legend>Sequence details</legend>
@@ -312,28 +332,34 @@
 					id="sequence-description"
 					bind:value={description}
 					maxlength={4000}
-					rows={3}></textarea>
+					rows={3}
+				></textarea>
 				<label for="sequence-format">Content format</label><select
 					id="sequence-format"
 					bind:value={format}
-					><option value="raw_html">HTML with text alternative</option><option value="plain_text"
-						>Plain text</option
-					></select
 				>
+					<option value="raw_html">HTML with text alternative</option>
+					<option value="plain_text">Plain text</option>
+				</select>
 				<label for="sequence-trigger">Enrollment trigger</label><select
 					id="sequence-trigger"
 					bind:value={trigger}
-					>{#if saved?.trigger_type === 'legacy'}<option value="legacy"
-							>Unsupported stored trigger — review required</option
-						>{/if}<option value="manual">Manual</option><option value="signup">Signup</option
-					><option value="purchase">Purchase</option><option value="tag_added">Tag added</option
-					><option value="custom_event">Custom event</option></select
 				>
+					{#if saved?.trigger_type === 'legacy'}
+						<option value="legacy">Unsupported stored trigger — review required</option>
+					{/if}
+					<option value="manual">Manual</option>
+					<option value="signup">Signup</option>
+					<option value="purchase">Purchase</option>
+					<option value="tag_added">Tag added</option>
+					<option value="custom_event">Custom event</option>
+				</select>
 				<label for="sequence-trigger-config">Trigger settings (JSON)</label><textarea
 					id="sequence-trigger-config"
 					bind:value={triggerConfig}
 					rows={3}
-					maxlength={65536}></textarea>
+					maxlength={65536}
+				></textarea>
 				<p>
 					Manual and signup triggers use <code>{'{}'}</code>. Tag added uses
 					<code>{'{"tag":"newsletter"}'}</code>; custom events use
@@ -349,16 +375,18 @@
 					id="sequence-audience"
 					bind:value={audience}
 					rows={4}
-					maxlength={65536}></textarea>
+					maxlength={65536}
+				></textarea>
 				<p>
 					Only confirmed contacts matching the saved filters can enroll. Consent is checked again
 					before each submission.
 				</p>
 			</fieldset>
 			<fieldset disabled={busy || active}>
-				<legend>Default sender</legend><label class="check"
-					><input type="checkbox" bind:checked={sender.is_custom} /> Use a custom sender</label
-				><label for="sequence-from-name">From name</label><input
+				<legend>Default sender</legend>
+				<label class="check">
+					<input type="checkbox" bind:checked={sender.is_custom} /> Use a custom sender
+				</label><label for="sequence-from-name">From name</label><input
 					id="sequence-from-name"
 					bind:value={sender.from_name}
 					maxlength={255}
@@ -381,18 +409,22 @@
 				<fieldset disabled={busy || active} data-sequence-step={index + 1}>
 					<legend>Email {index + 1}</legend>
 					<div class="step-actions">
-						<button type="button" onclick={() => move(index, -1)} disabled={index === 0}
-							>Move up</button
-						><button
+						<button type="button" onclick={() => move(index, -1)} disabled={index === 0}>
+							Move up
+						</button><button
 							type="button"
 							onclick={() => move(index, 1)}
-							disabled={index === mails.length - 1}>Move down</button
-						><button
+							disabled={index === mails.length - 1}
+						>
+							Move down
+						</button><button
 							type="button"
 							onclick={() => {
 								mails = mails.filter((other) => other.id !== mail.id);
-							}}>Remove email</button
+							}}
 						>
+							Remove email
+						</button>
 					</div>
 					<label for="mail-title-{mail.id}">Email title</label><input
 						id="mail-title-{mail.id}"
@@ -411,22 +443,24 @@
 						bind:value={mail.email_pre_header}
 						maxlength={500}
 					/>
-					<label for="mail-body-{mail.id}"
-						>{format === 'plain_text' ? 'Email text' : 'Email HTML'}</label
-					><textarea
+					<label for="mail-body-{mail.id}">
+						{format === 'plain_text' ? 'Email text' : 'Email HTML'}
+					</label><textarea
 						id="mail-body-{mail.id}"
 						bind:value={mail.email_body}
 						rows={12}
 						required
-						maxlength={1000000}></textarea>
+						maxlength={1000000}
+					></textarea>
 					<label for="mail-text-{mail.id}">Plain text alternative</label><textarea
 						id="mail-text-{mail.id}"
 						bind:value={mail.text_body}
 						rows={5}
-						maxlength={1000000}></textarea>
-					<label for="mail-delay-{mail.id}"
-						>Delay after the previous accepted email (first email: after enrollment)</label
-					><input
+						maxlength={1000000}
+					></textarea>
+					<label for="mail-delay-{mail.id}">
+						Delay after the previous accepted email (first email: after enrollment)
+					</label><input
 						id="mail-delay-{mail.id}"
 						type="number"
 						min={0}
@@ -434,23 +468,26 @@
 						step={1}
 						bind:value={mail.delay_value}
 						required
-					/><select aria-label="Delay unit for email {index + 1}" bind:value={mail.delay_unit}
-						><option value="minutes">Minutes</option><option value="hours">Hours</option><option
-							value="days">Days</option
-						><option value="weeks">Weeks</option></select
-					>
+					/><select aria-label="Delay unit for email {index + 1}" bind:value={mail.delay_unit}>
+						<option value="minutes">Minutes</option>
+						<option value="hours">Hours</option>
+						<option value="days">Days</option>
+						<option value="weeks">Weeks</option>
+					</select>
 					<label for="mail-status-{mail.id}">Step status</label><select
 						id="mail-status-{mail.id}"
 						bind:value={mail.status}
-						><option value="active">Active</option><option value="draft">Draft</option><option
-							value="paused">Paused</option
-						></select
 					>
+						<option value="active">Active</option>
+						<option value="draft">Draft</option>
+						<option value="paused">Paused</option>
+					</select>
 					<details>
-						<summary>Sender override and conditions</summary><label class="check"
-							><input type="checkbox" bind:checked={mail.settings.is_custom} /> Override sender for this
-							email</label
-						><label for="mail-from-name-{mail.id}">From name</label><input
+						<summary>Sender override and conditions</summary>
+						<label class="check">
+							<input type="checkbox" bind:checked={mail.settings.is_custom} /> Override sender for
+							this email
+						</label><label for="mail-from-name-{mail.id}">From name</label><input
 							id="mail-from-name-{mail.id}"
 							bind:value={mail.settings.from_name}
 							maxlength={255}
@@ -476,7 +513,8 @@
 							id="mail-conditions-{mail.id}"
 							bind:value={mail.conditionSource}
 							rows={5}
-							maxlength={65536}></textarea>
+							maxlength={65536}
+						></textarea>
 						<p>
 							Supported types: opened, clicked, not_opened, not_clicked, tag and custom. All
 							conditions must match.
@@ -485,21 +523,25 @@
 				</fieldset>
 			{/each}
 			<div class="step-actions">
-				<button type="button" onclick={addMail} disabled={busy || active || mails.length >= 50}
-					>Add email</button
-				><button type="submit" disabled={busy || active}
-					>{busy ? 'Working…' : saved ? 'Save sequence' : 'Create draft'}</button
-				>
+				<button type="button" onclick={addMail} disabled={busy || active || mails.length >= 50}>
+					Add email
+				</button><button type="submit" disabled={busy || active}>
+					{busy ? 'Working…' : saved ? 'Save sequence' : 'Create draft'}
+				</button>
 			</div>
 		</form>
 	{/if}
 </section>
-{#if showTest && saved}{#key saved.id}<SequenceTestDialog
+{#if showTest && saved}
+	{#key saved.id}
+		<SequenceTestDialog
 			sequenceId={saved.id}
 			onclose={() => {
 				showTest = false;
 			}}
-		/>{/key}{/if}
+		/>
+	{/key}
+{/if}
 
 <style>
 	.sequence-form {

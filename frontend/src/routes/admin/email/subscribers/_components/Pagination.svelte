@@ -13,9 +13,7 @@
 	<button class="btn-secondary small" disabled={page === 1} onclick={() => onpageChange(page - 1)}>
 		Previous
 	</button>
-	<span class="page-info">
-		Page {page} of {totalPages} ({total.toLocaleString()} total)
-	</span>
+	<span class="page-info">Page {page} of {totalPages} ({total.toLocaleString()} total)</span>
 	<button
 		class="btn-secondary small"
 		disabled={page === totalPages}

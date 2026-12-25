@@ -151,9 +151,11 @@
 		<!-- The icon's `class` prop is a plain string, so no clsx array here. -->
 		<IconChevronDown
 			size={9}
-			class={isOpen
-				? 'transition-transform motion-reduce:transition-none rotate-180'
-				: 'transition-transform motion-reduce:transition-none'}
+			class={
+				isOpen
+					? 'transition-transform motion-reduce:transition-none rotate-180'
+					: 'transition-transform motion-reduce:transition-none'
+			}
 			aria-hidden="true"
 		/>
 	</button>
@@ -176,7 +178,7 @@
 			aria-labelledby={triggerId}
 		>
 			{#each ITEMS as item (item.label)}
-				{const Icon = item.icon}
+				{const Icon = $derived(item.icon)}
 				<button
 					type="button"
 					onclick={() => choose(item)}
@@ -196,8 +198,10 @@
 								color: var(--calc-text-muted);
 								border: 1px solid var(--calc-border);
 								font-family: var(--calc-font-mono);
-							">{item.shortcut}</kbd
+							"
 						>
+							{item.shortcut}
+						</kbd>
 					{/if}
 				</button>
 			{/each}

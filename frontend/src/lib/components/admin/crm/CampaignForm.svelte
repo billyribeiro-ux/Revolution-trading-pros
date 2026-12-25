@@ -157,14 +157,15 @@
 	<a href="/admin/crm/campaigns">← Campaigns</a>
 	<h1>{id ? 'Edit Campaign' : 'New Campaign'}</h1>
 	{#if error}<p role="alert">{error}</p>{/if}
-	{#if loading}<p role="status">Loading campaign…</p>{:else if !loaded}<button
-			type="button"
-			onclick={() => void load()}>Retry loading</button
-		>{:else}
+	{#if loading}
+		<p role="status">Loading campaign…</p>
+	{:else if !loaded}
+		<button type="button" onclick={() => void load()}>Retry loading</button>
+	{:else}
 		<p>Save the email before choosing recipients and scheduling delivery.</p>
-		{#if status !== 'draft'}<p>
-				Current status: {status}. Sending or sent campaigns cannot be edited.
-			</p>{/if}
+		{#if status !== 'draft'}
+			<p>Current status: {status}. Sending or sent campaigns cannot be edited.</p>
+		{/if}
 		<form onsubmit={(event) => void save(event)}>
 			<label for="campaign-title">Campaign title</label><input
 				id="campaign-title"
@@ -182,31 +183,35 @@
 				bind:value={preheader}
 				maxlength={500}
 			/>
-			<label for="campaign-type">Email format</label><select id="campaign-type" bind:value={type}
-				><option value="regular">HTML email</option><option value="plain_text">Plain text</option
-				><option value="raw_html">Custom HTML</option></select
-			>
+			<label for="campaign-type">Email format</label><select id="campaign-type" bind:value={type}>
+				<option value="regular">HTML email</option>
+				<option value="plain_text">Plain text</option>
+				<option value="raw_html">Custom HTML</option>
+			</select>
 			<fieldset>
-				<legend>Start from an email template</legend><label for="campaign-template-search"
-					>Find template</label
-				>
+				<legend>Start from an email template</legend>
+				<label for="campaign-template-search">Find template</label>
 				<div class="search">
 					<input id="campaign-template-search" bind:value={templateSearch} /><button
 						type="button"
 						disabled={searching}
 						onclick={() => void findTemplates()}
-						>{searching ? 'Searching…' : 'Search templates'}</button
 					>
+						{searching ? 'Searching…' : 'Search templates'}
+					</button>
 				</div>
 				{#if searched && !templates.length}<p>No matching templates.</p>{/if}
 				<ul>
-					{#each templates as template (template.id)}<li>
-							<button type="button" onclick={() => applyTemplate(template)}
-								>Use {template.title}</button
-							>
-						</li>{/each}
+					{#each templates as template (template.id)}
+						<li>
+							<button type="button" onclick={() => applyTemplate(template)}>
+								Use {template.title}
+							</button>
+						</li>
+					{/each}
 				</ul>
-				{#if templateId}<p>
+				{#if templateId}
+					<p>
 						Based on template #{templateId}. Applying another template replaces the subject and
 						body.
 					</p>
@@ -216,33 +221,49 @@
 							templateId = null;
 							templateConfig = null;
 							design = 'raw';
-						}}>Unlink template</button
-					>{/if}
+						}}
+					>
+						Unlink template
+					</button>
+				{/if}
 			</fieldset>
-			<label for="campaign-body">{type === 'plain_text' ? 'Email text' : 'Email HTML'}</label
-			><textarea id="campaign-body" bind:value={body} maxlength={1000000} rows={18}></textarea>
+			<label for="campaign-body">
+				{type === 'plain_text' ? 'Email text' : 'Email HTML'}
+			</label><textarea
+				id="campaign-body"
+				bind:value={body}
+				maxlength={1000000}
+				rows={18}
+			></textarea>
 			{#if type !== 'plain_text'}
 				<label for="campaign-text-alternative">Plain-text alternative (optional)</label>
-				<textarea id="campaign-text-alternative" bind:value={textBody} maxlength={1000000} rows={5}
+				<textarea
+					id="campaign-text-alternative"
+					bind:value={textBody}
+					maxlength={1000000}
+					rows={5}
 				></textarea>
 			{/if}
 			<details>
-				<summary>Preview email</summary>{#if type === 'plain_text'}<pre>{body}</pre>{:else}<iframe
-						title="Campaign email preview"
-						sandbox=""
-						srcdoc={preview}
-					></iframe>{/if}
+				<summary>Preview email</summary>
+				{#if type === 'plain_text'}
+					<pre>{body}</pre>
+				{:else}
+					<iframe title="Campaign email preview" sandbox="" srcdoc={preview}></iframe>
+				{/if}
 			</details>
 			<fieldset>
-				<legend>Sender</legend><label class="check"
-					><input type="checkbox" bind:checked={customSender} />Use a custom sender</label
-				>
+				<legend>Sender</legend>
+				<label class="check">
+					<input type="checkbox" bind:checked={customSender} />Use a custom sender
+				</label>
 				<p>
 					{customSender
 						? 'The email provider must authorize this sender before delivery.'
 						: 'Use the sender configured for the email provider.'}
 				</p>
-				{#if customSender}<label for="campaign-from-name">From name</label><input
+				{#if customSender}
+					<label for="campaign-from-name">From name</label><input
 						id="campaign-from-name"
 						bind:value={fromName}
 						maxlength={255}
@@ -252,7 +273,8 @@
 						bind:value={fromEmail}
 						required
 						maxlength={255}
-					/>{/if}
+					/>
+				{/if}
 				<label for="campaign-reply-name">Reply-to name</label><input
 					id="campaign-reply-name"
 					bind:value={replyName}
@@ -265,23 +287,38 @@
 				/>
 			</fieldset>
 			<details>
-				<summary>Campaign link tracking</summary><label for="campaign-utm-source">UTM source</label
-				><input id="campaign-utm-source" bind:value={utm.utm_source} maxlength={255} /><label
-					for="campaign-utm-medium">UTM medium</label
-				><input id="campaign-utm-medium" bind:value={utm.utm_medium} maxlength={255} /><label
-					for="campaign-utm-campaign">UTM campaign</label
-				><input id="campaign-utm-campaign" bind:value={utm.utm_campaign} maxlength={255} /><label
-					for="campaign-utm-term">UTM term</label
-				><input id="campaign-utm-term" bind:value={utm.utm_term} maxlength={255} /><label
-					for="campaign-utm-content">UTM content</label
-				><input id="campaign-utm-content" bind:value={utm.utm_content} maxlength={255} />
+				<summary>Campaign link tracking</summary>
+				<label for="campaign-utm-source">UTM source</label><input
+					id="campaign-utm-source"
+					bind:value={utm.utm_source}
+					maxlength={255}
+				/><label for="campaign-utm-medium">UTM medium</label><input
+					id="campaign-utm-medium"
+					bind:value={utm.utm_medium}
+					maxlength={255}
+				/><label for="campaign-utm-campaign">UTM campaign</label><input
+					id="campaign-utm-campaign"
+					bind:value={utm.utm_campaign}
+					maxlength={255}
+				/><label for="campaign-utm-term">UTM term</label><input
+					id="campaign-utm-term"
+					bind:value={utm.utm_term}
+					maxlength={255}
+				/><label for="campaign-utm-content">UTM content</label><input
+					id="campaign-utm-content"
+					bind:value={utm.utm_content}
+					maxlength={255}
+				/>
 			</details>
 			<div class="actions">
 				<button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save Campaign'}</button><a
-					href={id ? `/admin/crm/campaigns/${id}` : '/admin/crm/campaigns'}>Cancel</a
+					href={id ? `/admin/crm/campaigns/${id}` : '/admin/crm/campaigns'}
 				>
+					Cancel
+				</a>
 			</div>
-		</form>{/if}
+		</form>
+	{/if}
 </section>
 
 <style>

@@ -191,7 +191,7 @@
 			<div id="w-previous" class="cpost-previous">
 				{#if previousEntry}
 					<a href="/watchlist/{previousEntry.slug}" title={previousEntry.title}>
-						<i class="fa fa-chevron-circle-left"></i><span> Previous</span>
+						<i class="fa fa-chevron-circle-left"></i><span>Previous</span>
 					</a>
 				{/if}
 			</div>
@@ -203,7 +203,7 @@
 			<div id="ww-next" class="cpost-next">
 				{#if nextEntry}
 					<a href="/watchlist/{nextEntry.slug}" title={nextEntry.title}>
-						<span>Next </span><i class="fa fa-chevron-circle-right"></i>
+						<span>Next</span><i class="fa fa-chevron-circle-right"></i>
 					</a>
 				{/if}
 			</div>

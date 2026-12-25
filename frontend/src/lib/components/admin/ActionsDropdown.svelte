@@ -133,7 +133,7 @@
 					disabled={action.disabled}
 				>
 					{#if action.icon}
-						{const Icon = action.icon}
+						{const Icon = $derived(action.icon)}
 						<Icon size={16} />
 					{/if}
 					<span>{action.label}</span>

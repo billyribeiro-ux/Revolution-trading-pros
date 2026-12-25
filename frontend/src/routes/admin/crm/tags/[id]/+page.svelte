@@ -158,7 +158,9 @@
 	- Search/filter contacts
 	- Full Svelte 5 $state/$derived/$effect reactivity
 -->
-<svelte:head><title>{tag?.title || 'Tag'} - Contact Tags - FluentCRM Pro</title></svelte:head>
+<svelte:head>
+	<title>{tag?.title || 'Tag'} - Contact Tags - FluentCRM Pro</title>
+</svelte:head>
 
 <div class="tag-detail-page">
 	<!-- Back Button & Header -->
@@ -228,7 +230,8 @@
 				<h2>Contacts with this Tag</h2>
 				<div class="search-box">
 					<IconSearch size={18} />
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="page-searchquery"
 						name="page-searchquery"
 						type="text"

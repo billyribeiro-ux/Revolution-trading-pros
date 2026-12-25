@@ -96,7 +96,8 @@
 				<div class="form-row">
 					<div class="form-group">
 						<label for="exit_price">Exit Price *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="exit_price"
 							name="exit_price"
 							type="number"
@@ -108,7 +109,13 @@
 					</div>
 					<div class="form-group">
 						<label for="exit_date">Exit Date</label>
-						<input autocomplete="off" id="exit_date" name="exit_date" type="date" bind:value={form.exit_date} />
+						<input
+							autocomplete="off"
+							id="exit_date"
+							name="exit_date"
+							type="date"
+							bind:value={form.exit_date}
+						/>
 					</div>
 				</div>
 
@@ -118,7 +125,8 @@
 						id="close_notes"
 						bind:value={form.notes}
 						placeholder="Optional notes about the exit..."
-						rows="2"></textarea>
+						rows="2"
+					></textarea>
 				</div>
 
 				<div class="modal-actions">

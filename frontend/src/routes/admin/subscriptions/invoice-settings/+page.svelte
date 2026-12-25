@@ -307,7 +307,9 @@
 											<div class="button-row">
 												<label class="primary-button file-button">
 													{uploading ? 'Uploading...' : 'Upload Logo'}
-													<input id="invoice-settings-file" name="invoice_settings_file"
+													<input
+														id="invoice-settings-file"
+														name="invoice_settings_file"
 														type="file"
 														class="visually-hidden"
 														accept="image/*"
@@ -316,7 +318,7 @@
 													/>
 												</label>
 												{#if logoUrl}
-													<button onclick={removeLogo} class="danger-soft-button"> Remove </button>
+													<button onclick={removeLogo} class="danger-soft-button">Remove</button>
 												{/if}
 											</div>
 											<p class="field-help">PNG, JPG, SVG or WebP. Max 2MB.</p>
@@ -339,7 +341,7 @@
 								<!-- Colors -->
 								<div class="form-grid form-grid--three">
 									<div class="form-field">
-										<label for="primary-color" class="form-label"> Primary Color </label>
+										<label for="primary-color" class="form-label">Primary Color</label>
 										<div class="color-row">
 											<input
 												type="color"
@@ -348,7 +350,8 @@
 												bind:value={settings.primary_color}
 												class="color-input"
 											/>
-											<input autocomplete="off"
+											<input
+												autocomplete="off"
 												type="text"
 												id="primary-color-text"
 												name="primary-color-text"
@@ -358,7 +361,7 @@
 										</div>
 									</div>
 									<div class="form-field">
-										<label for="secondary-color" class="form-label"> Secondary Color </label>
+										<label for="secondary-color" class="form-label">Secondary Color</label>
 										<div class="color-row">
 											<input
 												type="color"
@@ -367,7 +370,8 @@
 												bind:value={settings.secondary_color}
 												class="color-input"
 											/>
-											<input autocomplete="off"
+											<input
+												autocomplete="off"
 												type="text"
 												id="secondary-color-text"
 												name="secondary-color-text"
@@ -377,7 +381,7 @@
 										</div>
 									</div>
 									<div class="form-field">
-										<label for="accent-color" class="form-label"> Accent Color </label>
+										<label for="accent-color" class="form-label">Accent Color</label>
 										<div class="color-row">
 											<input
 												type="color"
@@ -386,7 +390,8 @@
 												bind:value={settings.accent_color}
 												class="color-input"
 											/>
-											<input autocomplete="off"
+											<input
+												autocomplete="off"
 												type="text"
 												id="accent-color-text"
 												name="accent-color-text"
@@ -399,7 +404,7 @@
 
 								<!-- Font Family -->
 								<div class="form-field">
-									<label for="font-family" class="form-label"> Font Family </label>
+									<label for="font-family" class="form-label">Font Family</label>
 									<select id="font-family" bind:value={settings.font_family} class="form-control">
 										{#each fonts as font (font.value)}
 											<option value={font.value}>{font.label}</option>
@@ -414,8 +419,9 @@
 							<div class="tab-panel" transition:fade>
 								<div class="form-grid form-grid--two">
 									<div class="form-field">
-										<label for="company-name" class="form-label"> Company Name </label>
-										<input autocomplete="off"
+										<label for="company-name" class="form-label">Company Name</label>
+										<input
+											autocomplete="off"
 											type="text"
 											id="company-name"
 											name="company-name"
@@ -425,7 +431,7 @@
 										/>
 									</div>
 									<div class="form-field">
-										<label for="company-email" class="form-label"> Email Address </label>
+										<label for="company-email" class="form-label">Email Address</label>
 										<input
 											type="email"
 											id="company-email"
@@ -440,7 +446,7 @@
 
 								<div class="form-grid form-grid--two">
 									<div class="form-field">
-										<label for="company-phone" class="form-label"> Phone Number </label>
+										<label for="company-phone" class="form-label">Phone Number</label>
 										<input
 											type="tel"
 											id="company-phone"
@@ -452,8 +458,9 @@
 										/>
 									</div>
 									<div class="form-field">
-										<label for="tax-id" class="form-label"> Tax ID / VAT Number </label>
-										<input autocomplete="off"
+										<label for="tax-id" class="form-label">Tax ID / VAT Number</label>
+										<input
+											autocomplete="off"
 											type="text"
 											id="tax-id"
 											name="tax-id"
@@ -465,8 +472,9 @@
 								</div>
 
 								<div class="form-field">
-									<label for="company-address" class="form-label"> Street Address </label>
-									<input autocomplete="street-address"
+									<label for="company-address" class="form-label">Street Address</label>
+									<input
+										autocomplete="street-address"
 										type="text"
 										id="company-address"
 										name="company-address"
@@ -479,7 +487,8 @@
 								<div class="form-grid form-grid--four">
 									<div class="form-field">
 										<label for="company-city" class="form-label">City</label>
-										<input autocomplete="address-level2"
+										<input
+											autocomplete="address-level2"
 											type="text"
 											id="company-city"
 											name="company-city"
@@ -489,7 +498,8 @@
 									</div>
 									<div class="form-field">
 										<label for="company-state" class="form-label">State</label>
-										<input autocomplete="address-level1"
+										<input
+											autocomplete="address-level1"
 											type="text"
 											id="company-state"
 											name="company-state"
@@ -499,7 +509,8 @@
 									</div>
 									<div class="form-field">
 										<label for="company-zip" class="form-label">ZIP</label>
-										<input autocomplete="postal-code"
+										<input
+											autocomplete="postal-code"
 											type="text"
 											id="company-zip"
 											name="company-zip"
@@ -528,8 +539,9 @@
 							<div class="tab-panel" transition:fade>
 								<div class="form-grid form-grid--two">
 									<div class="form-field">
-										<label for="header-text" class="form-label"> Header Text </label>
-										<input autocomplete="off"
+										<label for="header-text" class="form-label">Header Text</label>
+										<input
+											autocomplete="off"
 											type="text"
 											id="header-text"
 											name="header-text"
@@ -539,8 +551,9 @@
 										/>
 									</div>
 									<div class="form-field">
-										<label for="invoice-prefix" class="form-label"> Invoice Prefix </label>
-										<input autocomplete="off"
+										<label for="invoice-prefix" class="form-label">Invoice Prefix</label>
+										<input
+											autocomplete="off"
 											type="text"
 											id="invoice-prefix"
 											name="invoice-prefix"
@@ -552,8 +565,9 @@
 								</div>
 
 								<div class="form-field">
-									<label for="payment-terms" class="form-label"> Payment Terms </label>
-									<input autocomplete="off"
+									<label for="payment-terms" class="form-label">Payment Terms</label>
+									<input
+										autocomplete="off"
 										type="text"
 										id="payment-terms"
 										name="payment-terms"
@@ -564,8 +578,9 @@
 								</div>
 
 								<div class="form-field">
-									<label for="footer-text" class="form-label"> Footer Text </label>
-									<input autocomplete="off"
+									<label for="footer-text" class="form-label">Footer Text</label>
+									<input
+										autocomplete="off"
 										type="text"
 										id="footer-text"
 										name="footer-text"
@@ -659,7 +674,7 @@
 						{#if activeTab === 'advanced'}
 							<div class="tab-panel" transition:fade>
 								<div class="form-field">
-									<label for="custom-css" class="form-label"> Custom CSS </label>
+									<label for="custom-css" class="form-label">Custom CSS</label>
 									<p class="field-help field-help--spaced">
 										Add custom CSS to further customize your invoice appearance. Use CSS variables
 										like <code class="inline-code">var(--primary-color)</code>.
@@ -671,7 +686,8 @@
 										class="form-control textarea-control mono-control"
 										placeholder={`.invoice-title { font-size: 36px; }
 .items-table th { border-radius: 0; }
-.footer-text { font-style: italic; }`}></textarea>
+.footer-text { font-style: italic; }`}
+									></textarea>
 								</div>
 
 								<div class="danger-zone">
@@ -1320,7 +1336,7 @@
 		border: 1px solid var(--border-default, #30363d);
 		border-radius: 0.5rem;
 		background: var(--bg-elevated, #161b22);
-		
+
 		color: var(--text-primary, #f0f6fc);
 		font-size: 6px;
 	}
@@ -1461,7 +1477,6 @@
 		max-width: 800px;
 		margin-inline: auto;
 		background: var(--bg-elevated, #161b22);
-		
 	}
 
 	.icon-button {

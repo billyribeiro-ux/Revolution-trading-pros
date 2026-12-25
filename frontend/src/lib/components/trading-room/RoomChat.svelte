@@ -330,7 +330,8 @@
 							placeholder="Type a message..."
 							rows="1"
 							class="chat-input"
-							disabled={!isConnected}></textarea>
+							disabled={!isConnected}
+						></textarea>
 						<button
 							class="send-btn"
 							onclick={sendMessage}

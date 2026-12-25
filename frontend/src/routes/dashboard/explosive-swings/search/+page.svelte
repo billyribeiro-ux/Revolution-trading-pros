@@ -95,7 +95,7 @@
 					</div>
 					<h3>Search Error</h3>
 					<p>{search.error}</p>
-					<button class="retry-btn" onclick={() => search.performSearch()}> Try Again </button>
+					<button class="retry-btn" onclick={() => search.performSearch()}>Try Again</button>
 				</div>
 			{:else if search.query && !search.hasResults}
 				<SearchEmptyState query={search.query} onClearSearch={() => search.clearSearch()} />

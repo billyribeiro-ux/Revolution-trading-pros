@@ -134,8 +134,10 @@
 						text-anchor="end"
 						fill="var(--calc-text-muted)"
 						font-size="9px"
-						font-family="var(--calc-font-mono)">Intrinsic ${chart.intrinsic.toFixed(2)}</text
+						font-family="var(--calc-font-mono)"
 					>
+						Intrinsic ${chart.intrinsic.toFixed(2)}
+					</text>
 
 					<!-- Call / put decay lines -->
 					{#if showBoth || isCall}
@@ -175,8 +177,10 @@
 							text-anchor="middle"
 							fill="var(--calc-text-muted)"
 							font-size="8px"
-							font-family="var(--calc-font-mono)">{marker.dte}d</text
+							font-family="var(--calc-font-mono)"
 						>
+							{marker.dte}d
+						</text>
 					{/each}
 
 					<!-- Theta acceleration zone -->
@@ -195,8 +199,10 @@
 							fill="var(--calc-warning)"
 							font-size="9px"
 							font-family="var(--calc-font-body)"
-							opacity="0.7">Theta acceleration zone</text
+							opacity="0.7"
 						>
+							Theta acceleration zone
+						</text>
 					{/if}
 
 					<!-- Current time machine position -->
@@ -216,8 +222,10 @@
 							y={innerH - 4}
 							fill="var(--calc-accent)"
 							font-size="9px"
-							font-family="var(--calc-font-mono)">Day {calc.timeMachineDay}</text
+							font-family="var(--calc-font-mono)"
 						>
+							Day {calc.timeMachineDay}
+						</text>
 					{/if}
 
 					<!-- Axes -->
@@ -245,8 +253,10 @@
 						text-anchor="middle"
 						fill="var(--calc-text-muted)"
 						font-size="11px"
-						font-family="var(--calc-font-body)">Days from Now</text
+						font-family="var(--calc-font-body)"
 					>
+						Days from Now
+					</text>
 				</g>
 			{/if}
 		</svg>

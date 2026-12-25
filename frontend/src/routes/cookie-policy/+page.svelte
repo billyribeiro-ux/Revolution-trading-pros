@@ -114,9 +114,9 @@
 				value={$currentLanguage}
 				onchange={handleLanguageChange}
 			>
-				{#each getSupportedLanguages().slice(0, 7) as lang (lang)}<option value={lang}
-						>{languageNames[lang]}</option
-					>{/each}
+				{#each getSupportedLanguages().slice(0, 7) as lang (lang)}
+					<option value={lang}>{languageNames[lang]}</option>
+				{/each}
 			</select>
 		</label>
 	{/snippet}
@@ -168,7 +168,8 @@
 				>
 					<polyline points="6 9 6 2 18 2 18 9"></polyline>
 
-					<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
+					<path
+						d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"
 					></path>
 
 					<rect x="6" y="14" width="12" height="8"></rect>
@@ -207,9 +208,7 @@
 				</div>
 			</div>
 			{#if $consentStore.consentId}
-				<p class="consent-id">
-					{$t.consentId}: <code>{$consentStore.consentId}</code>
-				</p>
+				<p class="consent-id">{$t.consentId}: <code>{$consentStore.consentId}</code></p>
 			{/if}
 		</section>
 	{/if}
@@ -340,9 +339,7 @@
 								Categories: {vendor.requiredCategories.join(', ')}
 							</span>
 							{#if vendor.dataLocations}
-								<span class="vendor-locations">
-									Data: {vendor.dataLocations.join(', ')}
-								</span>
+								<span class="vendor-locations">Data: {vendor.dataLocations.join(', ')}</span>
 							{/if}
 						</div>
 						{#if vendor.privacyPolicyUrl}

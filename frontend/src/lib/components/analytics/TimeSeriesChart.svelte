@@ -178,7 +178,7 @@
 
 			<!-- X-axis labels -->
 			{#each xLabels as item (item.date)}
-				{@const index = data.indexOf(item)}
+				{const index = $derived(data.indexOf(item))}
 				<text
 					x={scaleX(index)}
 					y={height - 8}
@@ -238,7 +238,7 @@
 
 		<!-- Tooltip -->
 		{#if hoveredIndex !== null}
-			{@const point = data[hoveredIndex]}
+			{const point = $derived(data[hoveredIndex])}
 			<div
 				class="time-series-chart__tooltip"
 				style:left={`${tooltipX}px`}

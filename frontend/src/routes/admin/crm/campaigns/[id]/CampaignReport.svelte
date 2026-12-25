@@ -75,7 +75,9 @@
 <section class="campaign-report">
 	<a href="/admin/crm/campaigns">← Campaigns</a>
 	{#if error}<p role="alert">{error}</p>{/if}
-	{#if loading && !campaign}<p role="status">Loading campaign report…</p>{:else if campaign}
+	{#if loading && !campaign}
+		<p role="status">Loading campaign report…</p>
+	{:else if campaign}
 		<header>
 			<div>
 				<h1>{campaign.title}</h1>
@@ -83,13 +85,19 @@
 			</div>
 			<div class="actions">
 				<button onclick={() => void load()} disabled={loading}>Refresh</button><a
-					href={`/admin/crm/campaigns/${id}/edit`}>Edit Campaign</a
-				><button onclick={() => void duplicate()} disabled={busy}>Duplicate Campaign</button><button
+					href={`/admin/crm/campaigns/${id}/edit`}
+				>
+					Edit Campaign
+				</a><button onclick={() => void duplicate()} disabled={busy}>
+					Duplicate Campaign
+				</button><button
 					onclick={() => {
 						confirmDelete = true;
 					}}
-					disabled={busy}>Delete Campaign</button
+					disabled={busy}
 				>
+					Delete Campaign
+				</button>
 			</div>
 		</header>
 		{#if campaign.last_error}<p role="alert">{campaign.last_error}</p>{/if}
@@ -130,20 +138,24 @@
 			<dt>Updated</dt>
 			<dd>{date(campaign.updated_at)}</dd>
 		</dl>
-		{#key campaign.updated_at}<CampaignAudience
+		{#key campaign.updated_at}
+			<CampaignAudience
 				{id}
 				settings={campaign.subscriber_settings}
 				editable={['draft', 'paused', 'failed'].includes(campaign.status)}
 				onSaved={load}
-			/>{/key}
+			/>
+		{/key}
 
 		<h2>Email preview</h2>
-		{#if campaign.type === 'plain_text'}<pre>{campaign.email_body}</pre>{:else}<iframe
-				title="Campaign email preview"
-				sandbox=""
-				srcdoc={preview}
-			></iframe>{/if}
-	{:else}<button onclick={() => void load()}>Retry loading</button>{/if}
+		{#if campaign.type === 'plain_text'}
+			<pre>{campaign.email_body}</pre>
+		{:else}
+			<iframe title="Campaign email preview" sandbox="" srcdoc={preview}></iframe>
+		{/if}
+	{:else}
+		<button onclick={() => void load()}>Retry loading</button>
+	{/if}
 </section>
 <ConfirmationModal
 	isOpen={confirmDelete}

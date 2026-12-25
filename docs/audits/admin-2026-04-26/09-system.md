@@ -526,8 +526,8 @@ Hard-coded `'admin'` instead of the actual creator's identity (`event.locals.use
 **File:** [`frontend/src/routes/admin/users/edit/[id]/+page.svelte:262, 281`](../../../frontend/src/routes/admin/users/edit/%5Bid%5D/+page.svelte)
 
 ```svelte
-<input id="page-checkbox" name="page-checkbox" type="checkbox" …/>
-<input id="page-checkbox" name="page-checkbox" type="checkbox" …/>
+<input id="page-checkbox" name="page-checkbox" type="checkbox" … />
+<input id="page-checkbox" name="page-checkbox" type="checkbox" … />
 ```
 
 Two checkboxes with the same `id` is invalid HTML. Screen readers and label clicks will misbehave. Use `id="role-admin"` / `id="role-super-admin"`.

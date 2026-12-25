@@ -86,9 +86,9 @@
 			<h4 class="title">{props.course.title}</h4>
 			<div class="meta">
 				{#if props.course.lesson_count}<span>{props.course.lesson_count} lessons</span>{/if}
-				{#if props.course.total_duration_minutes}<span
-						>• {formatDuration(props.course.total_duration_minutes)}</span
-					>{/if}
+				{#if props.course.total_duration_minutes}
+					<span>• {formatDuration(props.course.total_duration_minutes)}</span>
+				{/if}
 			</div>
 		</div>
 		{#if showProgress}
@@ -126,9 +126,9 @@
 		<div class="image-wrap">
 			<img src={imageUrl} alt={props.course.title} loading={imgLoading} width="400" height="225" />
 			{#if props.course.card_badge}
-				<span class="badge" style:background-color={props.course.card_badge_color || '#047857'}
-					>{props.course.card_badge}</span
-				>
+				<span class="badge" style:background-color={props.course.card_badge_color || '#047857'}>
+					{props.course.card_badge}
+				</span>
 			{/if}
 		</div>
 		<div class="content">
@@ -142,14 +142,14 @@
 				<p class="desc">{props.course.card_description}</p>
 			{/if}
 			<div class="meta">
-				{#if props.course.instructor_name}<span class="instructor"
-						>{props.course.instructor_name}</span
-					>{/if}
+				{#if props.course.instructor_name}
+					<span class="instructor">{props.course.instructor_name}</span>
+				{/if}
 				<div class="stats">
 					{#if props.course.lesson_count}<span>{props.course.lesson_count} lessons</span>{/if}
-					{#if props.course.total_duration_minutes}<span
-							>• {formatDuration(props.course.total_duration_minutes)}</span
-						>{/if}
+					{#if props.course.total_duration_minutes}
+						<span>• {formatDuration(props.course.total_duration_minutes)}</span>
+					{/if}
 				</div>
 			</div>
 			<div class="footer">
@@ -157,8 +157,9 @@
 					<div class="rating">
 						<Icon name="IconStarFilled" size={14} />
 						<span>{props.course.avg_rating.toFixed(1)}</span>
-						{#if props.course.review_count}<span class="count">({props.course.review_count})</span
-							>{/if}
+						{#if props.course.review_count}
+							<span class="count">({props.course.review_count})</span>
+						{/if}
 					</div>
 				{/if}
 				<span class="price">{formatPrice(props.course.price_cents, props.course.is_free)}</span>

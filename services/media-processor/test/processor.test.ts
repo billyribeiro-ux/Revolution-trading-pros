@@ -43,7 +43,7 @@ describe('Sharp processor HTTP contract', () => {
 			expect(await response.json()).toMatchObject({
 				available: true,
 				engine: 'sharp',
-				version: '0.35.5'
+				version: sharp.versions.sharp
 			});
 		});
 	});

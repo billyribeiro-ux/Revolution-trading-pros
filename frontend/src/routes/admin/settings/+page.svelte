@@ -786,11 +786,11 @@
 <!--
     URL: /admin/settings
 -->
-<svelte:head><title>API Settings & Integrations | Admin</title></svelte:head>
+<svelte:head>
+	<title>API Settings & Integrations | Admin</title>
+</svelte:head>
 <!-- Apple-grade Settings Dashboard -->
 <div class="admin-settings">
-	
-
 	<div class="admin-page-container">
 		<!-- Header -->
 		<header class="page-header" in:fly={{ y: -20, duration: 600, easing: quintOut }}>
@@ -907,7 +907,8 @@
 			<div class="filter-section" in:fly={{ y: 20, duration: 600, delay: 200, easing: quintOut }}>
 				<!-- Search -->
 				<div class="search-wrapper">
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="search-integrations"
 						name="search"
 						type="text"
@@ -928,8 +929,9 @@
 						All
 					</button>
 					{#each categoryList as [key, category] (key)}
-						{@const CategoryIcon =
-							typeof category.icon === 'function' ? category.icon : getCategoryIcon(key)}
+						{const CategoryIcon = $derived(
+							typeof category.icon === 'function' ? category.icon : getCategoryIcon(key)
+						)}
 						<button
 							onclick={() => (selectedCategory = key)}
 							class={{ 'filter-btn': true, active: selectedCategory === key }}
@@ -992,14 +994,15 @@
 								<div class="connection-info">
 									<div class="info-row">
 										<span>API Calls Today</span>
-										<span class="info-value"
-											>{service.connection.api_calls_today?.toLocaleString() || 0}</span
-										>
+										<span class="info-value">
+											{service.connection.api_calls_today?.toLocaleString() || 0}
+										</span>
 									</div>
 									<div class="info-row">
 										<span>Last Verified</span>
-										<span class="info-value">{formatDate(service.connection.last_verified_at)}</span
-										>
+										<span class="info-value">
+											{formatDate(service.connection.last_verified_at)}
+										</span>
 									</div>
 								</div>
 							{/if}
@@ -1062,7 +1065,8 @@
 									<h3>Site Name</h3>
 									<p>Your website display name</p>
 								</div>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="site-name"
 									name="site_name"
 									type="text"
@@ -1329,9 +1333,6 @@
 	}
 
 	/* Background Effects - fixed position for parallax */
-	
-
-	
 
 	/* Content wrapper */
 	.admin-page-container {
@@ -1402,7 +1403,6 @@
 		background: var(--primary-500);
 		color: var(--bg-base);
 		font-weight: 600;
-		
 	}
 
 	/* ═══════════════════════════════════════════════════════════════════════════
@@ -1581,8 +1581,6 @@
 		height: 6px;
 		border-radius: 50%;
 	}
-
-	
 
 	.status-connected {
 		background: rgba(52, 211, 153, 0.15);
@@ -2312,7 +2310,6 @@
 
 	.modal-action--primary {
 		background: var(--warning-emphasis, #d29922);
-		
 	}
 
 	.modal-action--primary:hover,

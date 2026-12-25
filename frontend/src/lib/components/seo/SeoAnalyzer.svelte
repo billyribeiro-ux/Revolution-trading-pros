@@ -190,7 +190,7 @@
 
 			<div class="results-list">
 				{#each analysis.results as result (result.test)}
-					{const StatusIcon = getStatusIcon(result.status)}
+					{const StatusIcon = $derived(getStatusIcon(result.status))}
 					<div class={['result-item', getStatusColor(result.status)]}>
 						<div class="result-icon">
 							<StatusIcon size={20} />

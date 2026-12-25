@@ -32,12 +32,12 @@
 		"prepublishOnly": "pnpm run build"
 	},
 	"dependencies": {
-		"magic-string": "^1.4.5"
+		"magic-string": "^1.5.3"
 	},
 	"devDependencies": {
-		"@types/node": "^26.6.6",
-		"svelte": "^5.57.3",
-		"typescript": "^6.0.3",
+		"@types/node": "^26.6.12",
+		"svelte": "^5.63.0",
+		"typescript": "^7.1.2",
 		"vite": "catalog:",
 		"vite-plus": "catalog:",
 		"vitest": "catalog:"

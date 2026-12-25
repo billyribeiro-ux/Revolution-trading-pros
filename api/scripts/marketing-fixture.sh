@@ -3,7 +3,12 @@ set -euo pipefail
 
 # Fresh PostgreSQL only; no caller database/provider credentials are inherited.
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
-binary="$root/api/target/debug/examples/marketing_public_fixture"
+target_dir=$(
+  cd "$root/api"
+  cargo metadata --offline --no-deps --format-version 1 |
+    node -pe 'JSON.parse(require("node:fs").readFileSync(0)).target_directory'
+)
+binary="$target_dir/debug/examples/marketing_public_fixture"
 [[ -x "$binary" ]] || { echo 'Build the marketing_public_fixture example first.' >&2; exit 1; }
 for port in 55485 19085; do
   if lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then

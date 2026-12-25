@@ -28,7 +28,8 @@
 	<div class="seo-settings">
 		<div class="form-group">
 			<label for="meta_title">Meta Title</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="meta_title"
 				name="meta_title"
 				type="text"
@@ -43,7 +44,8 @@
 				id="meta_description"
 				bind:value={formData.meta_description}
 				placeholder="SEO description for search engines..."
-				rows="2"></textarea>
+				rows="2"
+			></textarea>
 		</div>
 
 		<div class="form-group">
@@ -60,7 +62,8 @@
 
 		<div class="form-group">
 			<label for="canonical_url">Canonical URL</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="canonical_url"
 				name="canonical_url"
 				type="url"

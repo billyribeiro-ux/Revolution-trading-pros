@@ -150,8 +150,6 @@
 </script>
 
 <div class="admin-coupons">
-	
-
 	<div class="admin-page-container">
 		<CouponsPageHeader
 			{loading}

@@ -75,7 +75,7 @@
 			<div class="empty-state">
 				<IconFolder size={48} />
 				<p>No categories found</p>
-				<button class="btn-primary" onclick={onAdd}> Create your first category </button>
+				<button class="btn-primary" onclick={onAdd}>Create your first category</button>
 			</div>
 		{:else}
 			{#each categories as category (category.id)}
@@ -91,7 +91,8 @@
 							type="checkbox"
 							checked={selected.has(category.id)}
 							onchange={(e: Event) =>
-								onToggleSelect(category.id, (e.currentTarget as HTMLInputElement).checked)}
+								onToggleSelect(category.id, (e.currentTarget as HTMLInputElement).checked)
+							}
 						/>
 					</label>
 					<div class="item-color" style:background={category.color}></div>
@@ -200,7 +201,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-danger-ghost {
 		display: flex;

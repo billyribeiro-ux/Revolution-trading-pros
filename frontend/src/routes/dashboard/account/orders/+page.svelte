@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Icon from '#lib/components/Icon.svelte';
+
 	interface Order {
 		id: number;
 		number: string;
@@ -28,10 +30,6 @@
 
 <svelte:head>
 	<title>My Orders - Revolution Trading Pros</title>
-	<link
-		rel="stylesheet"
-		href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-	/>
 </svelte:head>
 
 <!-- My Account Header -->
@@ -58,18 +56,16 @@
 								<table class="orders-table">
 									<thead>
 										<tr>
-											<th class="order-column">Order</th><th class="date-column">Date</th><th
-												class="actions-column">Actions</th
-											>
+											<th class="order-column">Order</th>
+											<th class="date-column">Date</th>
+											<th class="actions-column">Actions</th>
 										</tr>
 									</thead>
 									<tbody class="orders-table-body">
 										{#each orders as order (order.id)}
 											<tr>
 												<td class="order-column">
-													<a href="/dashboard/account/view-order/{order.id}">
-														#{order.number}
-													</a>
+													<a href="/dashboard/account/view-order/{order.id}">#{order.number}</a>
 												</td>
 												<td class="date-column">
 													<time datetime={order.date}>{formatDate(order.date)}</time>
@@ -95,7 +91,7 @@
 																<ul class="dropdown-menu__menu dropdown-menu__menu--compact">
 																	<li>
 																		<a href="/dashboard/account/view-order/{order.id}">
-																			<i class="fa fa-eye icon--sm"></i>View
+																			<Icon name="IconEye" size={14} />View
 																		</a>
 																	</li>
 																</ul>
@@ -194,14 +190,7 @@
 		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 		padding: 20px;
 		font-family:
-			'Open Sans',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			Oxygen,
-			Ubuntu,
-			sans-serif;
+			'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
 		line-height: 1.6;
 	}
 
@@ -402,6 +391,7 @@
 
 	.dropdown-menu__menu li a {
 		display: flex;
+		gap: 10px;
 		align-items: center;
 		padding: 8px 15px;
 		color: #333333;
@@ -415,18 +405,6 @@
 		background: #f5f5f5;
 		color: #0984ae;
 		text-decoration: none;
-	}
-
-	.dropdown-menu__menu li a i {
-		margin-right: 10px;
-		width: 14px;
-		text-align: center;
-		color: inherit;
-		font-size: 14px;
-	}
-
-	.icon--sm {
-		font-size: 14px;
 	}
 
 	/* Info Message - No Orders */

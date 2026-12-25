@@ -91,8 +91,6 @@
 </svelte:head>
 
 <div class="admin-forms-create">
-	
-
 	<div class="admin-page-container">
 		{#if showTemplateSelector}
 			<FormTemplateSelector onSelect={handleTemplateSelect} onCancel={handleStartFromScratch} />

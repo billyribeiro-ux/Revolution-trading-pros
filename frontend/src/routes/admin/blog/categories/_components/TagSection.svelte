@@ -73,7 +73,7 @@
 			<div class="empty-state">
 				<IconTag size={48} />
 				<p>No tags found</p>
-				<button class="btn-primary" onclick={onAdd}> Create your first tag </button>
+				<button class="btn-primary" onclick={onAdd}>Create your first tag</button>
 			</div>
 		{:else}
 			{#each tags as tag (tag.id)}
@@ -87,7 +87,8 @@
 							type="checkbox"
 							checked={selected.has(tag.id)}
 							onchange={(e: Event) =>
-								onToggleSelect(tag.id, (e.currentTarget as HTMLInputElement).checked)}
+								onToggleSelect(tag.id, (e.currentTarget as HTMLInputElement).checked)
+							}
 						/>
 					</label>
 					<div class="item-color" style:background={tag.color}></div>
@@ -193,7 +194,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-danger-ghost {
 		display: flex;

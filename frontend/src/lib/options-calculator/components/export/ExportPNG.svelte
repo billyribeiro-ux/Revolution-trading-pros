@@ -219,19 +219,21 @@
 				<div class="flex flex-col gap-1.5">
 					<span
 						class="text-[10px] uppercase tracking-wider font-medium"
-						style="color: var(--calc-text-muted);">Capture Zone</span
+						style="color: var(--calc-text-muted);"
 					>
+						Capture Zone
+					</span>
 					<div class="grid grid-cols-4 gap-1.5">
 						{#each ZONES as z (z.id)}
-							{const Icon = z.icon}
+							{const Icon = $derived(z.icon)}
 							{const selected = $derived(zone === z.id)}
 							<button
 								type="button"
 								onclick={() => (zone = z.id)}
 								class="flex flex-col items-center gap-1 py-2.5 rounded-lg text-[10px] font-medium cursor-pointer transition-all motion-reduce:transition-none duration-150"
-								style:background={selected
-									? 'var(--calc-accent-glow)'
-									: 'var(--calc-surface-hover)'}
+								style:background={
+									selected ? 'var(--calc-accent-glow)' : 'var(--calc-surface-hover)'
+								}
 								style:color={selected ? 'var(--calc-accent)' : 'var(--calc-text-muted)'}
 								style:border="1px solid {selected ? 'var(--calc-accent)' : 'var(--calc-border)'}"
 								aria-pressed={selected}
@@ -247,8 +249,10 @@
 				<div class="flex flex-col gap-1.5">
 					<span
 						class="text-[10px] uppercase tracking-wider font-medium"
-						style="color: var(--calc-text-muted);">Aspect Ratio</span
+						style="color: var(--calc-text-muted);"
 					>
+						Aspect Ratio
+					</span>
 					<div class="grid grid-cols-4 gap-1.5">
 						{#each RATIOS as r (r.id)}
 							{const selected = $derived(aspectRatio === r.id)}
@@ -256,9 +260,9 @@
 								type="button"
 								onclick={() => (aspectRatio = r.id)}
 								class="py-2 rounded-lg text-[10px] font-medium cursor-pointer transition-all motion-reduce:transition-none duration-150"
-								style:background={selected
-									? 'var(--calc-accent-glow)'
-									: 'var(--calc-surface-hover)'}
+								style:background={
+									selected ? 'var(--calc-accent-glow)' : 'var(--calc-surface-hover)'
+								}
 								style:color={selected ? 'var(--calc-accent)' : 'var(--calc-text-muted)'}
 								style:border="1px solid {selected ? 'var(--calc-accent)' : 'var(--calc-border)'}"
 								aria-pressed={selected}
@@ -273,8 +277,10 @@
 				<div class="flex flex-col gap-2">
 					<span
 						class="text-[10px] uppercase tracking-wider font-medium"
-						style="color: var(--calc-text-muted);">Branding</span
+						style="color: var(--calc-text-muted);"
 					>
+						Branding
+					</span>
 					<label
 						class="flex items-center gap-2 text-xs cursor-pointer"
 						style="color: var(--calc-text-secondary);"

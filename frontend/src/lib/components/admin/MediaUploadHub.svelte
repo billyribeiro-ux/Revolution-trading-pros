@@ -599,9 +599,9 @@
 						<span class="stat failed"><IconAlertCircle size={14} /> {failedCount}</span>
 					{/if}
 					{#if pendingCount > 0}
-						<span class="stat pending"
-							><IconLoader size={14} class="spinning" /> {pendingCount}</span
-						>
+						<span class="stat pending">
+							<IconLoader size={14} class="spinning" /> {pendingCount}
+						</span>
 					{/if}
 				</div>
 			</div>
@@ -609,8 +609,8 @@
 			<!-- Queue Items -->
 			<div class="queue-list">
 				{#each uploadQueue as item (item.id)}
-					{const TypeIcon = getTypeIcon(item.type)}
-					{const StatusIcon = getStatusIcon(item.status)}
+					{const TypeIcon = $derived(getTypeIcon(item.type))}
+					{const StatusIcon = $derived(getStatusIcon(item.status))}
 					<div
 						class={[
 							'queue-item',
@@ -650,9 +650,9 @@
 						<div class="item-status" style:color={getStatusColor(item.status)}>
 							<StatusIcon
 								size={20}
-								class={item.status === 'uploading' || item.status === 'processing'
-									? 'spinning'
-									: ''}
+								class={
+									item.status === 'uploading' || item.status === 'processing' ? 'spinning' : ''
+								}
 							/>
 						</div>
 
@@ -669,9 +669,7 @@
 			<!-- Actions -->
 			<div class="queue-actions">
 				{#if completedCount > 0}
-					<button type="button" class="btn-action" onclick={clearCompleted}>
-						Clear Completed
-					</button>
+					<button type="button" class="btn-action" onclick={clearCompleted}>Clear Completed</button>
 				{/if}
 				{#if failedCount > 0}
 					<button type="button" class="btn-action primary" onclick={retryFailed}>
@@ -1013,8 +1011,6 @@
 	:global(.spinning) {
 		animation: spin 1s linear infinite;
 	}
-
-	
 
 	@keyframes spin {
 		from {

@@ -114,11 +114,11 @@ The settings load path issues `boardsAPI.getStorageConfig()` then binds the resp
 
 ```svelte
 <input
-    type="password"
-    id="secret-key"
-    autocomplete="current-password"
-    bind:value={storageConfig.secret_key}
-    ...
+	type="password"
+	id="secret-key"
+	autocomplete="current-password"
+	bind:value={storageConfig.secret_key}
+	...
 />
 ```
 

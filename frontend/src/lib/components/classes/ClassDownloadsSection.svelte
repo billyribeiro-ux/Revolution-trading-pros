@@ -243,13 +243,7 @@
 		margin: 0 0 20px 0;
 		text-align: left;
 		line-height: 1.2;
-		font-family:
-			'Open Sans',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			sans-serif;
+		font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 	}
 
 	.class-downloads-container {

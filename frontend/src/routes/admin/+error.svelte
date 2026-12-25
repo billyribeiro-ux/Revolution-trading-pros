@@ -378,7 +378,6 @@
 		color: var(--bg-base);
 	}
 
-
 	.btn-secondary {
 		background: var(--bg-surface);
 		color: var(--text-primary);

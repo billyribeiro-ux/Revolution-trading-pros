@@ -331,7 +331,7 @@
 
 			<div class="setup-grid">
 				{#each goldenSetup as item (item.title)}
-					{@const Icon = item.icon}
+					{const Icon = $derived(item.icon)}
 					<div class="setup-item">
 						<div class="setup-icon-wrapper">
 							<Icon size={24} class="setup-icon" />
@@ -359,9 +359,9 @@
 						the RSI crosses 30, or sell when lines cross, without understanding context.
 					</p>
 					<p class="truth-text">
-						<strong>Here is the reality:</strong> Indicators are just derivatives of price. They are tools,
-						not crystal balls. In our community, we teach you to use these tools to build a case—a "confluence"
-						of evidence—that tilts the probabilities in your favor.
+						<strong>Here is the reality:</strong> Indicators are just derivatives of price. They are
+						tools, not crystal balls. In our community, we teach you to use these tools to build a
+						case—a "confluence" of evidence—that tilts the probabilities in your favor.
 					</p>
 					<ul class="truth-list">
 						<li class="truth-list__item">
@@ -441,8 +441,10 @@
 				{#each categories as category (category)}
 					<button
 						class={['filter-button', { active: selectedCategory === category }]}
-						onclick={() => (selectedCategory = category)}>{category}</button
+						onclick={() => (selectedCategory = category)}
 					>
+						{category}
+					</button>
 				{/each}
 			</div>
 		</div>
@@ -452,7 +454,7 @@
 		<div class="section-container">
 			<div class="indicators-grid">
 				{#each filteredIndicators as indicator, index (indicator.id)}
-					{@const Icon = indicator.icon}
+					{const Icon = $derived(indicator.icon)}
 					<article
 						{@attach revealIndicatorCard(indicator.id)}
 						class={['indicator-card', { visible: visibleCards.has(indicator.id) }]}
@@ -512,9 +514,7 @@
 	<section class="confluence-section">
 		<div class="confluence-section__fade" aria-hidden="true"></div>
 		<div class="section-container confluence-section__inner">
-			<h2 class="section-title">
-				The Power of <span class="gradient-text">Confluence</span>
-			</h2>
+			<h2 class="section-title">The Power of <span class="gradient-text">Confluence</span></h2>
 			<p class="section-subtitle">
 				A single indicator can be wrong. Three indicators telling the same story are rarely wrong.
 				This is how we find high-probability trades.
@@ -525,8 +525,8 @@
 					<div class="step-number step-number--blue">1</div>
 					<h3 class="confluence-step__title">Trend</h3>
 					<p class="confluence-step__desc">
-						We use <strong>Moving Averages</strong> to determine if the market is bullish or bearish.
-						We never fight the trend.
+						We use <strong>Moving Averages</strong> to determine if the market is bullish or
+						bearish. We never fight the trend.
 					</p>
 				</div>
 
@@ -542,8 +542,8 @@
 					<div class="step-number step-number--emerald">2</div>
 					<h3 class="confluence-step__title">Location</h3>
 					<p class="confluence-step__desc">
-						We wait for price to return to value areas like <strong>VWAP</strong> or Support zones. We
-						don't chase extended moves.
+						We wait for price to return to value areas like <strong>VWAP</strong> or Support zones.
+						We don't chase extended moves.
 					</p>
 				</div>
 
@@ -559,8 +559,8 @@
 					<div class="step-number step-number--purple">3</div>
 					<h3 class="confluence-step__title">Momentum</h3>
 					<p class="confluence-step__desc">
-						We execute when <strong>RSI or MACD</strong> confirms the buyers are stepping back in. This
-						creates the "sniper" entry.
+						We execute when <strong>RSI or MACD</strong> confirms the buyers are stepping back in.
+						This creates the "sniper" entry.
 					</p>
 				</div>
 			</div>

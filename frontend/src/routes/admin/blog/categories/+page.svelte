@@ -508,9 +508,11 @@
 <ConfirmationModal
 	isOpen={showDeleteCategoryModal}
 	title="Delete Category"
-	message={pendingDeleteCategory
-		? `Delete "${pendingDeleteCategory.name}"? ${pendingDeleteCategory.post_count} posts will not be deleted.`
-		: ''}
+	message={
+		pendingDeleteCategory
+			? `Delete "${pendingDeleteCategory.name}"? ${pendingDeleteCategory.post_count} posts will not be deleted.`
+			: ''
+	}
 	confirmText="Delete"
 	variant="danger"
 	onConfirm={confirmDeleteCategory}
@@ -523,9 +525,11 @@
 <ConfirmationModal
 	isOpen={showDeleteTagModal}
 	title="Delete Tag"
-	message={pendingDeleteTag
-		? `Delete "${pendingDeleteTag.name}"? ${pendingDeleteTag.post_count} posts will not be deleted.`
-		: ''}
+	message={
+		pendingDeleteTag
+			? `Delete "${pendingDeleteTag.name}"? ${pendingDeleteTag.post_count} posts will not be deleted.`
+			: ''
+	}
 	confirmText="Delete"
 	variant="danger"
 	onConfirm={confirmDeleteTag}

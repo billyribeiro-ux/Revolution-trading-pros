@@ -38,9 +38,9 @@
 		</header>
 		<nav class="information-nav" aria-label="Legal and support">
 			{#each links as link (link.href)}
-				<a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}
-					>{link.label}</a
-				>
+				<a href={link.href} aria-current={page.url.pathname === link.href ? 'page' : undefined}>
+					{link.label}
+				</a>
 			{/each}
 		</nav>
 		<div class="information-prose">{@render children()}</div>

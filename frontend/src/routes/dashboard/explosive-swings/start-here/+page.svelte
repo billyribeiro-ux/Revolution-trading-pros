@@ -48,9 +48,9 @@
 		<section class="dashboard__content-section">
 			<!-- Welcome Heading -->
 			<h2 class="page-heading">
-				<span class="page-heading__text"
-					>Welcome to your Revolution Trading Pros Explosive Swings Membership</span
-				>
+				<span class="page-heading__text">
+					Welcome to your Revolution Trading Pros Explosive Swings Membership
+				</span>
 			</h2>
 
 			<!-- Intro Text -->
@@ -61,9 +61,9 @@
 					and "check all of the boxes" to ensure you're set-up for success.
 				</p>
 				<p>
-					The <strong>Getting Started Checklist</strong> below is essential. Regardless of if you're new
-					to trading or are a seasoned veteran, we want to help you navigate your way through the Revolution
-					Trading environment in the most efficient way possible.
+					The <strong>Getting Started Checklist</strong> below is essential. Regardless of if you're
+					new to trading or are a seasoned veteran, we want to help you navigate your way through
+					the Revolution Trading environment in the most efficient way possible.
 				</p>
 			</div>
 
@@ -121,15 +121,16 @@
 				</div>
 				<p class="support-copy">
 					As always, should you have questions or need assistance, please contact our dedicated
-					support team at <a href="mailto:support@revolutiontradingpros.com"
-						>support@revolutiontradingpros.com</a
-					> or call 512-266-8659.
+					support team at
+					<a href="mailto:support@revolutiontradingpros.com">support@revolutiontradingpros.com</a>
+					or call 512-266-8659.
 				</p>
 			</div>
 
 			<!-- Click + Intro -->
 			<div class="intro-container">
-				Click <svg
+				Click
+				<svg
 					aria-hidden="true"
 					xmlns="http://www.w3.org/2000/svg"
 					width="40"
@@ -161,9 +162,9 @@
 					>
 						<span class="accordion__label">
 							What is Explosive Swings?
-							<span class="accordion__subtitle"
-								><em>Learn about our swing trading alert service and how it works.</em></span
-							>
+							<span class="accordion__subtitle">
+								<em>Learn about our swing trading alert service and how it works.</em>
+							</span>
 						</span>
 						<span class="accordion__icon">
 							{#if isOpen(0)}
@@ -208,10 +209,9 @@
 					>
 						<span class="accordion__label">
 							Setting Up Your Alerts
-							<span class="accordion__subtitle"
-								><em>Configure your notification preferences to receive trade alerts instantly.</em
-								></span
-							>
+							<span class="accordion__subtitle">
+								<em>Configure your notification preferences to receive trade alerts instantly.</em>
+							</span>
 						</span>
 						<span class="accordion__icon">
 							{#if isOpen(1)}
@@ -239,13 +239,13 @@
 								<li>Verify your email address is correct in your account settings</li>
 								<li>Enable email notifications for "Explosive Swings"</li>
 								<li>
-									Add <strong>alerts@revolutiontradingpros.com</strong> to your email contacts to prevent
-									spam filtering
+									Add <strong>alerts@revolutiontradingpros.com</strong> to your email contacts to
+									prevent spam filtering
 								</li>
 							</ol>
 							<p>
-								<strong>Important:</strong> We recommend enabling both SMS and email alerts to ensure
-								you never miss a trade opportunity.
+								<strong>Important:</strong> We recommend enabling both SMS and email alerts to
+								ensure you never miss a trade opportunity.
 							</p>
 						</div>
 					{/if}
@@ -260,11 +260,11 @@
 					>
 						<span class="accordion__label">
 							Understanding Swing Trading
-							<span class="accordion__subtitle"
-								><em
-									>Learn the basics of swing trading and our approach to capturing explosive moves.</em
-								></span
-							>
+							<span class="accordion__subtitle">
+								<em>
+									Learn the basics of swing trading and our approach to capturing explosive moves.
+								</em>
+							</span>
 						</span>
 						<span class="accordion__icon">
 							{#if isOpen(2)}
@@ -284,7 +284,8 @@
 							<ul>
 								<li><strong>Multi-Day Holds:</strong> Positions typically held 2-14 days</li>
 								<li>
-									<strong>Momentum Focus:</strong> We target stocks and options showing explosive momentum
+									<strong>Momentum Focus:</strong> We target stocks and options showing explosive
+									momentum
 								</li>
 								<li>
 									<strong>Defined Risk:</strong> Every trade has clear stop loss and profit targets
@@ -302,9 +303,9 @@
 							<p><strong>Recommended Resources:</strong></p>
 							<ul>
 								<li>
-									<a href="/learning-center/swing-trading-basics"
-										>Swing Trading Fundamentals Course</a
-									>
+									<a href="/learning-center/swing-trading-basics">
+										Swing Trading Fundamentals Course
+									</a>
 								</li>
 								<li><a href="/learning-center/risk-management">Risk Management Guide</a></li>
 								<li>
@@ -324,10 +325,9 @@
 					>
 						<span class="accordion__label">
 							Broker Requirements & Setup
-							<span class="accordion__subtitle"
-								><em>Ensure your brokerage account is properly configured for swing trading.</em
-								></span
-							>
+							<span class="accordion__subtitle">
+								<em>Ensure your brokerage account is properly configured for swing trading.</em>
+							</span>
 						</span>
 						<span class="accordion__icon">
 							{#if isOpen(3)}
@@ -362,8 +362,8 @@
 								</div>
 								<div class="copy-column">
 									<strong>ThinkorSwim by TD Ameritrade/Schwab</strong><br />
-									Excellent platform for swing trading with advanced charting and analysis tools. Commission-free
-									stock and options trading.
+									Excellent platform for swing trading with advanced charting and analysis tools.
+									Commission-free stock and options trading.
 								</div>
 							</div>
 							<hr />
@@ -378,13 +378,13 @@
 								</div>
 								<div class="copy-column">
 									<strong>tastytrade</strong><br />
-									Great for options swing traders. Low fees, excellent mobile app, and powerful portfolio
-									management tools.
+									Great for options swing traders. Low fees, excellent mobile app, and powerful
+									portfolio management tools.
 								</div>
 							</div>
 							<p>
-								<strong>Important:</strong> We recommend having at least $10,000-$25,000 in your account
-								for proper position sizing and risk management.
+								<strong>Important:</strong> We recommend having at least $10,000-$25,000 in your
+								account for proper position sizing and risk management.
 							</p>
 						</div>
 					{/if}
@@ -399,10 +399,9 @@
 					>
 						<span class="accordion__label">
 							Additional Member Resources
-							<span class="accordion__subtitle"
-								><em>Access our library of educational content, tools, and support resources.</em
-								></span
-							>
+							<span class="accordion__subtitle">
+								<em>Access our library of educational content, tools, and support resources.</em>
+							</span>
 						</span>
 						<span class="accordion__icon">
 							{#if isOpen(4)}
@@ -431,9 +430,9 @@
 								Review our complete trade history and performance metrics.
 							</p>
 							<p>
-								<a class="resource-link" href="/dashboard/explosive-swings/alerts"
-									>View Alert Archive</a
-								>
+								<a class="resource-link" href="/dashboard/explosive-swings/alerts">
+									View Alert Archive
+								</a>
 							</p>
 
 							<p>

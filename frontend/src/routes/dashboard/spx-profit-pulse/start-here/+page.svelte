@@ -27,9 +27,9 @@
 		<section class="dashboard__content-section">
 			<!-- Welcome Heading -->
 			<h2 class="page-heading">
-				<span class="page-heading__text"
-					>Welcome to your Revolution Trading Pros SPX Profit Pulse Membership</span
-				>
+				<span class="page-heading__text">
+					Welcome to your Revolution Trading Pros SPX Profit Pulse Membership
+				</span>
 			</h2>
 
 			<!-- Intro Text -->
@@ -40,9 +40,9 @@
 					and "check all of the boxes" to ensure you're set-up for success.
 				</p>
 				<p>
-					The <strong>Getting Started Checklist</strong> below is essential. Regardless of if you're new
-					to trading or are a seasoned veteran, we want to help you navigate your way through the Revolution
-					Trading environment in the most efficient way possible.
+					The <strong>Getting Started Checklist</strong> below is essential. Regardless of if you're
+					new to trading or are a seasoned veteran, we want to help you navigate your way through
+					the Revolution Trading environment in the most efficient way possible.
 				</p>
 			</div>
 
@@ -100,9 +100,9 @@
 				</div>
 				<p class="support-copy">
 					As always, should you have questions or need assistance, please contact our dedicated
-					support team at <a href="mailto:support@revolutiontradingpros.com"
-						>support@revolutiontradingpros.com</a
-					> or call 512-266-8659.
+					support team at
+					<a href="mailto:support@revolutiontradingpros.com">support@revolutiontradingpros.com</a>
+					or call 512-266-8659.
 				</p>
 			</div>
 
@@ -128,9 +128,9 @@
 						</ul>
 					</div>
 					<div class="start-card__footer">
-						<a href="/dashboard/spx-profit-pulse/learning-center" class="start-card__link"
-							>Learn More →</a
-						>
+						<a href="/dashboard/spx-profit-pulse/learning-center" class="start-card__link">
+							Learn More →
+						</a>
 					</div>
 				</div>
 
@@ -178,9 +178,9 @@
 						</ul>
 					</div>
 					<div class="start-card__footer">
-						<a href="/dashboard/spx-profit-pulse/learning-center" class="start-card__link"
-							>View Resources →</a
-						>
+						<a href="/dashboard/spx-profit-pulse/learning-center" class="start-card__link">
+							View Resources →
+						</a>
 					</div>
 				</div>
 			</div>

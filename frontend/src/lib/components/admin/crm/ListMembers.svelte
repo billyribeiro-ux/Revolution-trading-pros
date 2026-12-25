@@ -71,8 +71,10 @@
 	<a href="/admin/crm/lists">← Contact Lists</a>
 	<h1>{list?.title ?? 'List Contacts'}</h1>
 	<a href="/admin/crm/lists/{id}/edit">Edit List</a>
-	{#if error}<p role="alert">{error}</p>
-		<button onclick={() => void load()}>Retry loading</button>{/if}
+	{#if error}
+		<p role="alert">{error}</p>
+		<button onclick={() => void load()}>Retry loading</button>
+	{/if}
 	{#if message}<p role="status">{message}</p>{/if}
 	<form
 		onsubmit={(event) => {
@@ -102,27 +104,40 @@
 		<input id="membership-search" type="search" bind:value={search} />
 		<button>Search</button>
 	</form>
-	{#if loading}<p role="status">Loading contacts…</p>{:else}
+	{#if loading}
+		<p role="status">Loading contacts…</p>
+	{:else}
 		<p>{total} matching contacts</p>
-		<button disabled={saving || selected.length === 0} onclick={() => void change(false)}
-			>Remove Selected From List</button
-		>
-		{#if contacts.length === 0}<p>No matching contacts in this list.</p>{:else}
+		<button disabled={saving || selected.length === 0} onclick={() => void change(false)}>
+			Remove Selected From List
+		</button>
+		{#if contacts.length === 0}
+			<p>No matching contacts in this list.</p>
+		{:else}
 			<table>
-				<thead><tr><th>Select</th><th>Contact ID</th><th>Email</th><th>Name</th></tr></thead><tbody>
+				<thead>
+					<tr>
+						<th>Select</th>
+						<th>Contact ID</th>
+						<th>Email</th>
+						<th>Name</th>
+					</tr>
+				</thead>
+				<tbody>
 					{#each contacts as contact (contact.id)}
-						<tr
-							><td
-								><input
+						<tr>
+							<td>
+								<input
 									type="checkbox"
 									bind:group={selected}
 									value={String(contact.id)}
 									aria-label={`Select ${contact.email}`}
-								/></td
-							><td>{contact.id}</td><td
-								><a href="/admin/crm/contacts/{contact.id}">{contact.email}</a></td
-							><td>{contact.first_name ?? ''} {contact.last_name ?? ''}</td></tr
-						>
+								/>
+							</td>
+							<td>{contact.id}</td>
+							<td><a href="/admin/crm/contacts/{contact.id}">{contact.email}</a></td>
+							<td>{contact.first_name ?? ''} {contact.last_name ?? ''}</td>
+						</tr>
 					{/each}
 				</tbody>
 			</table>
@@ -133,14 +148,18 @@
 				onclick={() => {
 					currentPage--;
 					void load();
-				}}>Previous</button
-			><span>Page {currentPage} of {totalPages}</span><button
+				}}
+			>
+				Previous
+			</button><span>Page {currentPage} of {totalPages}</span><button
 				disabled={currentPage >= totalPages}
 				onclick={() => {
 					currentPage++;
 					void load();
-				}}>Next</button
+				}}
 			>
+				Next
+			</button>
 		</nav>
 	{/if}
 </section>

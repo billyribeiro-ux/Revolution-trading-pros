@@ -266,7 +266,9 @@
 					<span class="author-block__upload-hint">Upload photo</span>
 				{/if}
 			</div>
-			<input name="author_block_file_in" id="authorblock-author_block_file_in"
+			<input
+				name="author_block_file_in"
+				id="authorblock-author_block_file_in"
 				type="file"
 				accept="image/*"
 				onchange={handleFileSelect}
@@ -286,7 +288,9 @@
 			<div class="author-block__photo-actions">
 				{#if showUrlInput}
 					<div class="author-block__url-input-wrapper">
-						<input name="urlInputValue" id="authorblock-urlInputValue"
+						<input
+							name="urlInputValue"
+							id="authorblock-urlInputValue"
 							type="url"
 							class="author-block__url-input"
 							placeholder="Paste image URL..."
@@ -335,7 +339,8 @@
 					contenteditable="true"
 					class="author-block__name"
 					oninput={(e) =>
-						updateContent({ authorName: (e.target as HTMLElement).textContent || '' })}
+						updateContent({ authorName: (e.target as HTMLElement).textContent || '' })
+					}
 					onpaste={handlePaste}
 					data-placeholder="Author Name"
 					role="textbox"
@@ -355,7 +360,8 @@
 						contenteditable="true"
 						class={['author-block__title', { 'author-block__title--empty': !title }]}
 						oninput={(e) =>
-							updateContent({ authorTitle: (e.target as HTMLElement).textContent || '' })}
+							updateContent({ authorTitle: (e.target as HTMLElement).textContent || '' })
+						}
 						onpaste={handlePaste}
 						data-placeholder="Job title or role"
 						role="textbox"
@@ -393,17 +399,22 @@
 				{#each socials as social, index (index)}
 					{#if props.isEditing}
 						<div class="author-block__social-edit">
-							<select name="platform" id="authorblock-platform"
+							<select
+								name="platform"
+								id="authorblock-platform"
 								value={social.platform}
 								onchange={(e) =>
-									updateSocial(index, 'platform', (e.target as HTMLSelectElement).value)}
+									updateSocial(index, 'platform', (e.target as HTMLSelectElement).value)
+								}
 								aria-label="Social platform"
 							>
 								{#each PLATFORM_OPTIONS as option (option.value)}
 									<option value={option.value}>{option.label}</option>
 								{/each}
 							</select>
-							<input name="url" id="authorblock-url"
+							<input
+								name="url"
+								id="authorblock-url"
 								type="url"
 								placeholder="https://..."
 								value={social.url}

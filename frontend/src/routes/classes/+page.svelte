@@ -88,8 +88,9 @@
 				fill="none"
 				stroke="currentColor"
 				stroke-width="1.5"
-				><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg
 			>
+				<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+			</svg>
 			<h2>Featured Trading Classes &amp; Curriculum</h2>
 			<p>
 				Master institutional-grade market structure, disciplined risk management, and repeatable
@@ -98,19 +99,21 @@
 				studies led by our senior trading desk.
 			</p>
 			<div class="featured-classes-links">
-				<a href="/classes/quickstart-precision-trading-c"
-					>Quickstart Precision Trading Class — Price-Action &amp; Execution</a
-				>
-				<a href="/classes/tax-loss-harvest-c"
-					>Strategic Tax-Loss Harvesting Class — Portfolio Optimization</a
-				>
-				<a href="/courses/day-trading-masterclass"
-					>Day Trading Masterclass — Intraday Tape &amp; Order Flow</a
-				>
-				<a href="/courses/swing-trading-pro"
-					>Swing Trading Pro — Multi-Day Momentum &amp; Position Sizing</a
-				>
-				<a href="/courses/options-trading">Options Trading Mastery — Greeks, Spreads &amp; Volatility</a>
+				<a href="/classes/quickstart-precision-trading-c">
+					Quickstart Precision Trading Class — Price-Action &amp; Execution
+				</a>
+				<a href="/classes/tax-loss-harvest-c">
+					Strategic Tax-Loss Harvesting Class — Portfolio Optimization
+				</a>
+				<a href="/courses/day-trading-masterclass">
+					Day Trading Masterclass — Intraday Tape &amp; Order Flow
+				</a>
+				<a href="/courses/swing-trading-pro">
+					Swing Trading Pro — Multi-Day Momentum &amp; Position Sizing
+				</a>
+				<a href="/courses/options-trading">
+					Options Trading Mastery — Greeks, Spreads &amp; Volatility
+				</a>
 				<a href="/courses/risk-management">Risk Management &amp; Capital Preservation Framework</a>
 			</div>
 		</div>

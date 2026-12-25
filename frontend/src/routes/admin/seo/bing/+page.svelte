@@ -270,7 +270,8 @@
 				</p>
 				<div class="submit-form">
 					<label for="url-to-submit" class="sr-only">URL to submit</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="url"
 						id="url-to-submit"
 						name="url-to-submit"
@@ -450,10 +451,9 @@
 					placeholder="https://yourdomain.com/page-1
 https://yourdomain.com/page-2
 https://yourdomain.com/page-3"
-					rows="10"></textarea>
-				<div class="batch-count">
-					{batchUrls.split('\n').filter((u) => u.trim()).length} URLs
-				</div>
+					rows="10"
+				></textarea>
+				<div class="batch-count">{batchUrls.split('\n').filter((u) => u.trim()).length} URLs</div>
 			</div>
 
 			<div class="modal-footer">

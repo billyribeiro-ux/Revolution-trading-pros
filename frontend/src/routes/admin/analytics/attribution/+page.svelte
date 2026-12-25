@@ -124,7 +124,7 @@
 		</div>
 		<div class="header-actions">
 			<PeriodSelector value={selectedPeriod} onchange={handlePeriodChange} />
-			<button type="button" class="secondary-button"> Export Report </button>
+			<button type="button" class="secondary-button">Export Report</button>
 		</div>
 	</div>
 
@@ -155,7 +155,7 @@
 	{:else if error}
 		<div class="error-card">
 			<p>{error}</p>
-			<button type="button" onclick={loadAttribution}> Retry </button>
+			<button type="button" onclick={loadAttribution}>Retry</button>
 		</div>
 	{:else if report}
 		<!-- Summary Stats -->
@@ -276,7 +276,9 @@
 											{channel}
 										</span>
 										{#if j < path.channels.length - 1}
-											<span class="path-arrow"><IconArrowRight size={14} aria-hidden="true" /></span>
+											<span class="path-arrow">
+												<IconArrowRight size={14} aria-hidden="true" />
+											</span>
 										{/if}
 									{/each}
 								</div>

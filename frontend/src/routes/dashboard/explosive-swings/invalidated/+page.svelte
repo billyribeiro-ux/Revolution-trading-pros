@@ -137,9 +137,7 @@
 				</svg>
 				<h3>Unable to load trades</h3>
 				<p>{error}</p>
-				<button type="button" class="retry-btn" onclick={fetchInvalidatedTrades}>
-					Try Again
-				</button>
+				<button type="button" class="retry-btn" onclick={fetchInvalidatedTrades}>Try Again</button>
 			</div>
 		{:else if trades.length === 0}
 			<div class="empty-state">
@@ -155,7 +153,7 @@
 				</svg>
 				<h3>No invalidated trades</h3>
 				<p>All setups have been executed successfully.</p>
-				<a href="/dashboard/explosive-swings/trades" class="back-btn"> View All Trades </a>
+				<a href="/dashboard/explosive-swings/trades" class="back-btn">View All Trades</a>
 			</div>
 		{:else}
 			<div class="trades-grid">

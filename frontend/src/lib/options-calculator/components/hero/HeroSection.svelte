@@ -88,13 +88,20 @@
 	<div class="hero-gradient absolute inset-0 -z-20" aria-hidden="true"></div>
 
 	{#if backgroundModule}
-		{#await backgroundModule then { default: Background }}
-			<div class="absolute inset-0 -z-10" aria-hidden="true">
-				<Background />
-			</div>
-		{:catch}
-			<!-- Decorative only: the gradient alone is a complete hero. -->
-		{/await}
+		{#key backgroundModule}
+			<svelte:boundary>
+				{#snippet pending()}
+					<!-- Show the gradient alone while the background loads. -->
+				{/snippet}
+				{#snippet failed()}
+					<!-- Decorative only: the gradient alone is a complete hero. -->
+				{/snippet}
+				{const { default: Background } = $derived(await backgroundModule)}
+				<div class="absolute inset-0 -z-10" aria-hidden="true">
+					<Background />
+				</div>
+			</svelte:boundary>
+		{/key}
 	{/if}
 
 	<div

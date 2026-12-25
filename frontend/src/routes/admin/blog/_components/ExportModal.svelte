@@ -76,7 +76,7 @@
 				</p>
 			</div>
 			<div class="modal-actions">
-				<button class="btn-secondary" onclick={onClose}> Cancel </button>
+				<button class="btn-secondary" onclick={onClose}>Cancel</button>
 				<button class="btn-primary" onclick={onExport}>
 					<IconDownload size={18} />
 					Export
@@ -198,9 +198,7 @@
 	.btn-primary {
 		background: var(--primary-500);
 		color: var(--bg-base, #0d1117);
-		
 	}
-
 
 	.btn-secondary {
 		background: var(--bg-hover, #252b33);

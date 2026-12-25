@@ -111,23 +111,34 @@
 	</p>
 	{#if error}<p role="alert">{error}</p>{/if}
 	{#if message}<p role="status">{message}</p>{/if}
-	{#if campaign.pause_reason === 'provider_unavailable'}<p role="status">
+	{#if campaign.pause_reason === 'provider_unavailable'}
+		<p role="status">
 			The email provider is unavailable. Queued work resumes when valid provider configuration is
 			available.
-		</p>{/if}
-	{#if campaign.pause_reason === 'uncertain_submission'}<p role="alert">
+		</p>
+	{/if}
+	{#if campaign.pause_reason === 'uncertain_submission'}
+		<p role="alert">
 			A submission outcome is unknown. Sending is paused until authenticated provider events
 			reconcile the receipt. Unknown submissions are never automatically retried.
-		</p>{/if}
-	{#if access.can('POST', '/campaigns/{id}/send') || access.can('POST', '/campaigns/{id}/schedule') || access.can('POST', '/campaigns/{id}/pause') || access.can('POST', '/campaigns/{id}/resume')}
+		</p>
+	{/if}
+	{#if
+		access.can('POST', '/campaigns/{id}/send') ||
+		access.can('POST', '/campaigns/{id}/schedule') ||
+		access.can('POST', '/campaigns/{id}/pause') ||
+		access.can('POST', '/campaigns/{id}/resume')
+	}
 		<div class="controls">
 			{#if campaign.status === 'draft'}
 				<button
 					disabled={busy || !access.can('POST', '/campaigns/{id}/send')}
 					onclick={() => {
 						confirmation = 'send';
-					}}>Send Now</button
+					}}
 				>
+					Send Now
+				</button>
 				<label for="campaign-schedule">Schedule in your local time</label><input
 					id="campaign-schedule"
 					type="datetime-local"
@@ -137,31 +148,52 @@
 					disabled={busy || !scheduled || !access.can('POST', '/campaigns/{id}/schedule')}
 					onclick={() => {
 						confirmation = 'schedule';
-					}}>Schedule Campaign</button
+					}}
 				>
+					Schedule Campaign
+				</button>
 			{:else if ['scheduled', 'sending'].includes(campaign.status)}
 				<button
 					disabled={busy || !access.can('POST', '/campaigns/{id}/pause')}
-					onclick={() => void mutate('pause')}>Pause Campaign</button
+					onclick={() => void mutate('pause')}
 				>
-			{:else if ['paused', 'failed'].includes(campaign.status) && campaign.pause_reason !== 'uncertain_submission'}
+					Pause Campaign
+				</button>
+			{:else if
+				['paused', 'failed'].includes(campaign.status) &&
+				campaign.pause_reason !== 'uncertain_submission'
+			}
 				<button
 					disabled={busy || !access.can('POST', '/campaigns/{id}/resume')}
 					onclick={() => {
 						confirmation = 'resume';
-					}}>Resume Campaign</button
+					}}
 				>
+					Resume Campaign
+				</button>
 			{/if}
 		</div>
 	{/if}
 	<dl class="delivery-counts">
-		{#each ['queued', 'processing', 'accepted', 'delivered', 'failed', 'unknown', 'skipped', 'unsubscribed'] as metric (metric)}<div
-			>
+		{#each
+			[
+				'queued',
+				'processing',
+				'accepted',
+				'delivered',
+				'failed',
+				'unknown',
+				'skipped',
+				'unsubscribed'
+			] as metric (metric)
+		}
+			<div>
 				<dt>{metric}</dt>
 				<dd>
 					{campaign.delivery_stats?.[metric] ?? (campaign.status === 'draft' ? 0 : 'Not recorded')}
 				</dd>
-			</div>{/each}
+			</div>
+		{/each}
 	</dl>
 	{#if access.can('GET', '/campaigns/{id}/deliveries')}
 		<button disabled={busy || loading} onclick={() => void load()}>Refresh Receipts</button>
@@ -169,58 +201,79 @@
 			id="delivery-status"
 			bind:value={filter}
 			onchange={() => void changePage(1)}
-			><option value="">All statuses</option
-			>{#each ['queued', 'processing', 'accepted', 'failed', 'unknown', 'skipped'] as status (status)}<option
-					value={status}>{status}</option
-				>{/each}</select
 		>
+			<option value="">All statuses</option>
+			{#each
+				['queued', 'processing', 'accepted', 'failed', 'unknown', 'skipped'] as status (status)
+			}
+				<option value={status}>{status}</option>
+			{/each}
+		</select>
 		{#if loading}<p role="status">Loading delivery receipts…</p>{/if}
-		{#if rows.length}<div class="table-scroll">
+		{#if rows.length}
+			<div class="table-scroll">
 				<table>
-					<thead
-						><tr
-							><th>Recipient</th><th>State</th><th>Attempts</th><th>Provider acceptance</th><th
-								>Delivery</th
-							><th>Details</th></tr
-						></thead
-					><tbody
-						>{#each rows as receipt (receipt.id)}<tr
-								><td>{receipt.display_name}<br />{receipt.email}</td><td>{receipt.status}</td><td
-									>{receipt.attempt_count}</td
-								><td>{date(receipt.accepted_at)}</td><td>{date(receipt.delivered_at)}</td><td
-									>{receipt.last_error ?? receipt.provider_message_id ?? 'No provider receipt'}</td
-								></tr
-							>{/each}</tbody
-					>
+					<thead>
+						<tr>
+							<th>Recipient</th>
+							<th>State</th>
+							<th>Attempts</th>
+							<th>Provider acceptance</th>
+							<th>Delivery</th>
+							<th>Details</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each rows as receipt (receipt.id)}
+							<tr>
+								<td>{receipt.display_name}<br />{receipt.email}</td>
+								<td>{receipt.status}</td>
+								<td>{receipt.attempt_count}</td>
+								<td>{date(receipt.accepted_at)}</td>
+								<td>{date(receipt.delivered_at)}</td>
+								<td>
+									{receipt.last_error ?? receipt.provider_message_id ?? 'No provider receipt'}
+								</td>
+							</tr>
+						{/each}
+					</tbody>
 				</table>
-			</div>{:else if !loading && !error}<p>
-				No delivery receipts match this filter. Draft campaigns have no frozen recipients.
-			</p>{/if}
+			</div>
+		{:else if !loading && !error}
+			<p>No delivery receipts match this filter. Draft campaigns have no frozen recipients.</p>
+		{/if}
 		<p>{total} receipts · Page {page} of {Math.max(1, pages)}</p>
 		<div class="controls">
-			<button disabled={loading || page <= 1} onclick={() => void changePage(page - 1)}
-				>Previous Receipts</button
-			><button disabled={loading || page >= pages} onclick={() => void changePage(page + 1)}
-				>Next Receipts</button
+			<button disabled={loading || page <= 1} onclick={() => void changePage(page - 1)}>
+				Previous Receipts
+			</button><button
+				disabled={loading || page >= pages}
+				onclick={() => void changePage(page + 1)}
 			>
+				Next Receipts
+			</button>
 		</div>
-	{:else}<p>Delivery history requires campaign and contact read permissions.</p>{/if}
+	{:else}
+		<p>Delivery history requires campaign and contact read permissions.</p>
+	{/if}
 </section>
 <ConfirmationModal
 	isOpen={confirmation !== null}
-	title={confirmation === 'schedule'
-		? 'Schedule Campaign'
-		: confirmation === 'resume'
-			? 'Resume Campaign'
-			: 'Send Campaign'}
-	message={confirmation === 'resume'
-		? 'Resume with the saved audience and content? Accepted recipients will not be sent again. Known failures may be retried; unknown outcomes require provider reconciliation.'
-		: 'Submit this campaign to its confirmed audience? This can send real email when the provider is configured.'}
-	confirmText={confirmation === 'schedule'
-		? 'Schedule'
-		: confirmation === 'resume'
-			? 'Resume'
-			: 'Send'}
+	title={
+		confirmation === 'schedule'
+			? 'Schedule Campaign'
+			: confirmation === 'resume'
+				? 'Resume Campaign'
+				: 'Send Campaign'
+	}
+	message={
+		confirmation === 'resume'
+			? 'Resume with the saved audience and content? Accepted recipients will not be sent again. Known failures may be retried; unknown outcomes require provider reconciliation.'
+			: 'Submit this campaign to its confirmed audience? This can send real email when the provider is configured.'
+	}
+	confirmText={
+		confirmation === 'schedule' ? 'Schedule' : confirmation === 'resume' ? 'Resume' : 'Send'
+	}
 	onConfirm={() => {
 		if (confirmation) void mutate(confirmation);
 	}}

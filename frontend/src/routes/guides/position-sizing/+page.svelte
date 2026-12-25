@@ -189,14 +189,18 @@
 				<a
 					href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210"
 					target="_blank"
-					rel="noopener noreferrer">FINRA Rule 4210 (Margin Requirements)</a
+					rel="noopener noreferrer"
 				>
+					FINRA Rule 4210 (Margin Requirements)
+				</a>
 				and
 				<a
 					href="https://www.cboe.com/tradable_products/equity_indices/equity_options/"
 					target="_blank"
-					rel="noopener noreferrer">Cboe Equity Options Specifications</a
-				>.
+					rel="noopener noreferrer"
+				>
+					Cboe Equity Options Specifications
+				</a>.
 			</p>
 		</section>
 	</div>

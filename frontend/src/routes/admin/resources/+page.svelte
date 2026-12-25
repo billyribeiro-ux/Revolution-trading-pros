@@ -801,8 +801,6 @@
 </svelte:head>
 
 <div class="admin-resources">
-	
-
 	<div class="admin-page-container">
 		<!-- Alerts -->
 
@@ -831,7 +829,8 @@
 		<div class="filters-bar">
 			<div class="search-box">
 				<IconSearch size={18} />
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="text"
 					id="search-resources"
 					name="search"
@@ -840,20 +839,32 @@
 				/>
 			</div>
 			<div class="filter-group">
-				<select id="resources-selectedresourcetype" name="resources_selectedresourcetype" bind:value={selectedResourceType}>
+				<select
+					id="resources-selectedresourcetype"
+					name="resources_selectedresourcetype"
+					bind:value={selectedResourceType}
+				>
 					<option value="all">All Types</option>
 					{#each RESOURCE_TYPES as type (type.id)}
 						<option value={type.id}>{type.name}</option>
 					{/each}
 				</select>
-				<select id="resources-selectedcontenttype" name="resources_selectedcontenttype" bind:value={selectedContentType}>
+				<select
+					id="resources-selectedcontenttype"
+					name="resources_selectedcontenttype"
+					bind:value={selectedContentType}
+				>
 					<option value="all">All Content</option>
 					{#each CONTENT_TYPES as type (type.id)}
 						<option value={type.id}>{type.name}</option>
 					{/each}
 				</select>
 				<!-- ICT 7: Section filter -->
-				<select id="resources-selectedsection" name="resources_selectedsection" bind:value={selectedSection}>
+				<select
+					id="resources-selectedsection"
+					name="resources_selectedsection"
+					bind:value={selectedSection}
+				>
 					<option value="all">All Sections</option>
 					{#each availableSections as section (section.id)}
 						<option value={section.id}>{section.name}</option>
@@ -902,7 +913,7 @@
 									loading="lazy"
 								/>
 							{:else}
-								{@const ResourceIcon = getResourceIcon(resource.resource_type)}
+								{const ResourceIcon = $derived(getResourceIcon(resource.resource_type))}
 								<div class="thumbnail-placeholder">
 									<ResourceIcon size={32} />
 								</div>
@@ -941,7 +952,7 @@
 							{#if resource.tags && resource.tags.length > 0}
 								<div class="resource-tags">
 									{#each (resource.tags || []).slice(0, 3) as tagId (tagId)}
-										{@const tag = getCategoryById(tagId)}
+										{const tag = $derived(getCategoryById(tagId))}
 										{#if tag}
 											<span class="tag" style:--tag-color={tag.color}>{tag.name}</span>
 										{/if}
@@ -952,13 +963,13 @@
 
 						<!-- Actions -->
 						<div class="resource-actions">
-							<button class="btn-icon" title="Replace" onclick={() => openReplaceModal(resource)}
-								><IconLink size={16} /></button
-							>
+							<button class="btn-icon" title="Replace" onclick={() => openReplaceModal(resource)}>
+								<IconLink size={16} />
+							</button>
 
-							<button class="btn-icon" title="Edit" onclick={() => openEditModal(resource)}
-								><IconEdit size={16} /></button
-							>
+							<button class="btn-icon" title="Edit" onclick={() => openEditModal(resource)}>
+								<IconEdit size={16} />
+							</button>
 
 							<button
 								class="btn-icon"
@@ -1061,9 +1072,11 @@
 <ConfirmationModal
 	isOpen={showDeleteModal}
 	title="Delete Resource"
-	message={pendingDeleteResource
-		? `Delete "${pendingDeleteResource.title}"? This action cannot be undone.`
-		: ''}
+	message={
+		pendingDeleteResource
+			? `Delete "${pendingDeleteResource.title}"? This action cannot be undone.`
+			: ''
+	}
 	confirmText="Delete"
 	variant="danger"
 	onConfirm={confirmDeleteResource}
@@ -1094,7 +1107,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.6;

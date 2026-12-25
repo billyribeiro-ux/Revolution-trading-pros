@@ -215,9 +215,9 @@
 						</button>
 					</div>
 
-					<button type="button" onclick={() => (showCreateModal = true)} class="primary-button"
-						>Create Segment</button
-					>
+					<button type="button" onclick={() => (showCreateModal = true)} class="primary-button">
+						Create Segment
+					</button>
 				</div>
 			{/if}
 		</header>
@@ -366,9 +366,7 @@
 									<td class="numeric-cell strong-cell">
 										{segment.user_count.toLocaleString()}
 									</td>
-									<td class="numeric-cell muted-cell">
-										{segment.percentage?.toFixed(1) || '-'}%
-									</td>
+									<td class="numeric-cell muted-cell">{segment.percentage?.toFixed(1) || '-'}%</td>
 									<td class="action-cell">
 										{#if !segment.is_system}
 											<button
@@ -416,7 +414,8 @@
 				<div class="form-stack">
 					<div class="field-group">
 						<label for="segment-name">Name</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="segment-name"
 							name="segment-name"
 							type="text"
@@ -432,14 +431,21 @@
 							bind:value={newSegment.description}
 							placeholder="Describe this segment..."
 							rows={2}
-							class="form-control textarea-control"></textarea>
+							class="form-control textarea-control"
+						></textarea>
 					</div>
 				</div>
 
 				<div>
 					<span class="field-label">Segment Type</span>
 					<div class="type-option-grid">
-						{#each [{ value: 'dynamic', label: 'Dynamic', desc: 'Auto-updates based on rules' }, { value: 'static', label: 'Static', desc: 'Manual user list' }, { value: 'computed', label: 'Computed', desc: 'Based on calculations' }] as type (type.value)}
+						{#each
+							[
+								{ value: 'dynamic', label: 'Dynamic', desc: 'Auto-updates based on rules' },
+								{ value: 'static', label: 'Static', desc: 'Manual user list' },
+								{ value: 'computed', label: 'Computed', desc: 'Based on calculations' }
+							] as type (type.value)
+						}
 							<button
 								type="button"
 								onclick={() => (newSegment.type = type.value as typeof newSegment.type)}
@@ -458,13 +464,15 @@
 				<div>
 					<div class="rules-header">
 						<span>Rules</span>
-						<button type="button" onclick={addRule} class="link-button"> + Add Rule </button>
+						<button type="button" onclick={addRule} class="link-button">+ Add Rule</button>
 					</div>
 
 					<div class="rule-list">
 						{#each newSegment.rules as rule, index (index)}
 							<div class="rule-row">
-								<select id="segments-rule-field" name="segments_rule_field"
+								<select
+									id="segments-rule-field"
+									name="segments_rule_field"
 									bind:value={rule.field}
 									class="form-control form-control--compact"
 									aria-label={`Rule ${index + 1} field`}
@@ -475,7 +483,9 @@
 									{/each}
 								</select>
 
-								<select id="segments-rule-operator" name="segments_rule_operator"
+								<select
+									id="segments-rule-operator"
+									name="segments_rule_operator"
 									bind:value={rule.operator}
 									class="form-control form-control--compact operator-control"
 									aria-label={`Rule ${index + 1} operator`}
@@ -485,7 +495,10 @@
 									{/each}
 								</select>
 
-								<input autocomplete="off" id="segments-rule-value" name="segments_rule_value"
+								<input
+									autocomplete="off"
+									id="segments-rule-value"
+									name="segments_rule_value"
 									type="text"
 									bind:value={rule.value}
 									placeholder="Value"
@@ -510,9 +523,9 @@
 			</div>
 
 			<footer class="modal-footer">
-				<button type="button" onclick={() => (showCreateModal = false)} class="secondary-button"
-					>Cancel</button
-				>
+				<button type="button" onclick={() => (showCreateModal = false)} class="secondary-button">
+					Cancel
+				</button>
 
 				<button
 					type="button"
@@ -596,7 +609,6 @@
 		height: 3rem;
 		border-radius: 1rem;
 		background: #06b6d4;
-		
 	}
 
 	h1,
@@ -691,12 +703,10 @@
 		border: 0;
 		background: #06b6d4;
 		color: #ffffff;
-		
 	}
 
 	.primary-button:hover:not(:disabled) {
 		background: #22d3ee;
-		
 	}
 
 	.primary-button--large {

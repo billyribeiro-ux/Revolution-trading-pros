@@ -78,11 +78,26 @@
 
 	const availableMethods: PaymentMethod[] = [
 		{ id: 'ideal', name: 'iDEAL', icon: IconBuildingBank, description: 'Dutch bank transfer' },
-		{ id: 'creditcard', name: 'Credit Card', icon: IconCreditCard, description: 'Visa, Mastercard, Amex' },
-		{ id: 'bancontact', name: 'Bancontact', icon: IconCreditCard, description: 'Belgian debit cards' },
+		{
+			id: 'creditcard',
+			name: 'Credit Card',
+			icon: IconCreditCard,
+			description: 'Visa, Mastercard, Amex'
+		},
+		{
+			id: 'bancontact',
+			name: 'Bancontact',
+			icon: IconCreditCard,
+			description: 'Belgian debit cards'
+		},
 		{ id: 'sofort', name: 'SOFORT', icon: IconBuildingBank, description: 'German bank transfer' },
 		{ id: 'klarna', name: 'Klarna', icon: IconShoppingCart, description: 'Pay later or slice it' },
-		{ id: 'banktransfer', name: 'Bank Transfer', icon: IconBuildingBank, description: 'Manual bank transfer' },
+		{
+			id: 'banktransfer',
+			name: 'Bank Transfer',
+			icon: IconBuildingBank,
+			description: 'Manual bank transfer'
+		},
 		{ id: 'paypal', name: 'PayPal', icon: IconCoin, description: 'PayPal account' },
 		{ id: 'applepay', name: 'Apple Pay', icon: IconBrandApple, description: 'Apple devices' },
 		{ id: 'eps', name: 'EPS', icon: IconBuildingBank, description: 'Austrian bank transfer' },
@@ -185,9 +200,7 @@
 		</div>
 	{/if}
 
-	<div class="amount-display">
-		Total: <strong>{formatAmount(amount, currency)}</strong>
-	</div>
+	<div class="amount-display">Total: <strong>{formatAmount(amount, currency)}</strong></div>
 
 	<div class="methods-grid">
 		{#each filteredMethods as method (method.id)}

@@ -108,7 +108,9 @@
 			<span class="code-block__icon" aria-hidden="true">
 				<IconCode size={16} />
 			</span>
-			<select name="code_block_language_" id="codeblock-code_block_language_"
+			<select
+				name="code_block_language_"
+				id="codeblock-code_block_language_"
 				value={props.block.content.language || 'javascript'}
 				onchange={handleLanguageChange}
 				disabled={!props.isEditing}
@@ -167,7 +169,7 @@
 
 	{#if props.isEditing}
 		<footer class="code-block__footer">
-			<span class="code-block__hint"> Press Tab for indentation. Paste code directly. </span>
+			<span class="code-block__hint">Press Tab for indentation. Paste code directly.</span>
 		</footer>
 	{/if}
 </div>
@@ -386,10 +388,7 @@
 	.code-block__hint {
 		font-size: 0.75rem;
 		color: #64748b;
-		font-family:
-			system-ui,
-			-apple-system,
-			sans-serif;
+		font-family: system-ui, -apple-system, sans-serif;
 	}
 
 	/* =========================================================================

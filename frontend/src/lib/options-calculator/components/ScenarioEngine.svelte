@@ -109,9 +109,9 @@
 			style="background: var(--calc-surface); border: 1px solid var(--calc-accent);"
 		>
 			<div class="flex flex-col gap-1">
-				<label for="{uid}-spot" class="text-[10px]" style="color: var(--calc-text-muted);"
-					>Spot %</label
-				>
+				<label for="{uid}-spot" class="text-[10px]" style="color: var(--calc-text-muted);">
+					Spot %
+				</label>
 				<input
 					id="{uid}-spot"
 					type="number"
@@ -122,9 +122,9 @@
 				/>
 			</div>
 			<div class="flex flex-col gap-1">
-				<label for="{uid}-vol" class="text-[10px]" style="color: var(--calc-text-muted);"
-					>Vol %</label
-				>
+				<label for="{uid}-vol" class="text-[10px]" style="color: var(--calc-text-muted);">
+					Vol %
+				</label>
 				<input
 					id="{uid}-vol"
 					type="number"
@@ -135,9 +135,9 @@
 				/>
 			</div>
 			<div class="flex flex-col gap-1">
-				<label for="{uid}-days" class="text-[10px]" style="color: var(--calc-text-muted);"
-					>Days</label
-				>
+				<label for="{uid}-days" class="text-[10px]" style="color: var(--calc-text-muted);">
+					Days
+				</label>
 				<input
 					id="{uid}-days"
 					type="number"
@@ -148,9 +148,9 @@
 				/>
 			</div>
 			<div class="flex flex-col gap-1">
-				<label for="{uid}-rate" class="text-[10px]" style="color: var(--calc-text-muted);"
-					>Rate (bp)</label
-				>
+				<label for="{uid}-rate" class="text-[10px]" style="color: var(--calc-text-muted);">
+					Rate (bp)
+				</label>
 				<div class="flex gap-1">
 					<input
 						id="{uid}-rate"
@@ -163,8 +163,10 @@
 					<button
 						type="submit"
 						class="text-xs px-2 py-1 rounded cursor-pointer"
-						style="background: var(--calc-accent); color: white;">Go</button
+						style="background: var(--calc-accent); color: white;"
 					>
+						Go
+					</button>
 				</div>
 			</div>
 		</form>
@@ -206,14 +208,18 @@
 						<th
 							scope="col"
 							class="text-left px-3 py-2 font-medium"
-							style="color: var(--calc-text-muted);">Scenario</th
+							style="color: var(--calc-text-muted);"
 						>
+							Scenario
+						</th>
 						{#each RESULT_COLUMNS as heading (heading)}
 							<th
 								scope="col"
 								class="text-right px-3 py-2 font-medium"
-								style="color: var(--calc-text-muted);">{heading}</th
+								style="color: var(--calc-text-muted);"
 							>
+								{heading}
+							</th>
 						{/each}
 					</tr>
 				</thead>
@@ -234,12 +240,12 @@
 								></span>
 								<span style="color: var(--calc-text-secondary);">{result.scenario.name}</span>
 							</td>
-							<td class="text-right px-3 py-2" style="color: var(--calc-text);"
-								>{formatCurrency(result.callPrice)}</td
-							>
-							<td class="text-right px-3 py-2" style="color: var(--calc-text);"
-								>{formatCurrency(result.putPrice)}</td
-							>
+							<td class="text-right px-3 py-2" style="color: var(--calc-text);">
+								{formatCurrency(result.callPrice)}
+							</td>
+							<td class="text-right px-3 py-2" style="color: var(--calc-text);">
+								{formatCurrency(result.putPrice)}
+							</td>
 							<td class="text-right px-3 py-2" style:color={changeColor}>
 								{result.callPriceChange >= 0 ? '+' : ''}{formatCurrency(result.callPriceChange)}
 							</td>

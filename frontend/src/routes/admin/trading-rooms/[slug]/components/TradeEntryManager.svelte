@@ -285,7 +285,8 @@
 	<!-- Quick Add Bar -->
 	{#if showQuickAdd}
 		<div class="quick-add-bar">
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="tradeentrymanager-quickform-ticker"
 				name="tradeentrymanager-quickform-ticker"
 				type="text"
@@ -294,12 +295,18 @@
 				class="quick-input ticker"
 				onkeydown={(e) => e.key === 'Enter' && quickAddEntry()}
 			/>
-			<select id="tradeentrymanager-quickform-bias" name="tradeentrymanager_quickform_bias" bind:value={quickForm.bias} class="quick-select">
+			<select
+				id="tradeentrymanager-quickform-bias"
+				name="tradeentrymanager_quickform_bias"
+				bind:value={quickForm.bias}
+				class="quick-select"
+			>
 				<option value="BULLISH">BULLISH</option>
 				<option value="BEARISH">BEARISH</option>
 				<option value="NEUTRAL">NEUTRAL</option>
 			</select>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="tradeentrymanager-quickform-entry"
 				name="tradeentrymanager-quickform-entry"
 				type="text"
@@ -307,7 +314,8 @@
 				bind:value={quickForm.entry}
 				class="quick-input"
 			/>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="tradeentrymanager-quickform-stop"
 				name="tradeentrymanager-quickform-stop"
 				type="text"
@@ -434,7 +442,8 @@
 				<div class="form-row">
 					<div class="form-group">
 						<label for="ticker">Ticker *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="ticker"
 							name="ticker"
 							type="text"
@@ -457,7 +466,8 @@
 				<div class="form-row">
 					<div class="form-group">
 						<label for="entry">Entry Price</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="entry"
 							name="entry"
 							type="text"
@@ -468,7 +478,8 @@
 					</div>
 					<div class="form-group">
 						<label for="stop">Stop Loss</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="stop"
 							name="stop"
 							type="text"
@@ -482,7 +493,8 @@
 				<div class="form-row targets">
 					<div class="form-group">
 						<label for="target1">Target 1</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="target1"
 							name="target1"
 							type="text"
@@ -493,7 +505,8 @@
 					</div>
 					<div class="form-group">
 						<label for="target2">Target 2</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="target2"
 							name="target2"
 							type="text"
@@ -504,7 +517,8 @@
 					</div>
 					<div class="form-group">
 						<label for="target3">Target 3</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="target3"
 							name="target3"
 							type="text"
@@ -515,7 +529,8 @@
 					</div>
 					<div class="form-group">
 						<label for="runner">Runner</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="runner"
 							name="runner"
 							type="text"
@@ -529,7 +544,8 @@
 				<div class="form-row">
 					<div class="form-group">
 						<label for="options_strike">Options Strike</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="options_strike"
 							name="options_strike"
 							type="text"
@@ -540,7 +556,8 @@
 					</div>
 					<div class="form-group">
 						<label for="options_exp">Expiration</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="options_exp"
 							name="options_exp"
 							type="text"
@@ -558,7 +575,8 @@
 						bind:value={form.notes}
 						placeholder="Entry thesis, key levels, catalysts..."
 						class="form-textarea"
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 
 				<div class="form-actions">

@@ -266,9 +266,7 @@
 
 			<!-- Filters -->
 			<div class="dashboard-filters">
-				<div class="dashboard-filters__count">
-					Showing <strong>{totalItems}</strong> sessions
-				</div>
+				<div class="dashboard-filters__count">Showing <strong>{totalItems}</strong> sessions</div>
 				<div class="dashboard-filters__search">
 					<form onsubmit={handleSearchSubmit} class="search-form">
 						<div class="search-input-wrapper">

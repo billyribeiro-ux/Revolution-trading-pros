@@ -76,8 +76,10 @@
 					<button
 						class="btn-icon btn-danger"
 						onclick={() => onDelete(video.id)}
-						title="Delete video">X</button
+						title="Delete video"
 					>
+						X
+					</button>
 				</div>
 			{/each}
 		</div>

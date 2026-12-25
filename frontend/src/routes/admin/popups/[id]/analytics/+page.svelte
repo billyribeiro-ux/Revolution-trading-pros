@@ -168,8 +168,8 @@
 		</div>
 	</div>
 {:else if popup && analytics}
-	{@const ViewsTrendIcon = getTrendIcon(analytics.views.trend)}
-	{@const ConversionsTrendIcon = getTrendIcon(analytics.conversions.trend)}
+	{const ViewsTrendIcon = $derived(getTrendIcon(analytics.views.trend))}
+	{const ConversionsTrendIcon = $derived(getTrendIcon(analytics.conversions.trend))}
 	<div class="analytics-page">
 		<!-- Header -->
 		<div class="page-header">
@@ -285,19 +285,17 @@
 				<div class="period-card period-card--blue">
 					<h3>Today</h3>
 					<div class="period-stack">
+						<p><span class="inline-strong">{formatNumber(analytics.views.today)}</span> views</p>
 						<p>
-							<span class="inline-strong">{formatNumber(analytics.views.today)}</span> views
-						</p>
-						<p>
-							<span class="inline-strong inline-strong--green"
-								>{formatNumber(analytics.conversions.today)}</span
-							>
+							<span class="inline-strong inline-strong--green">
+								{formatNumber(analytics.conversions.today)}
+							</span>
 							conversions
 						</p>
 						<p>
-							<span class="inline-strong inline-strong--purple"
-								>{formatPercent(analytics.conversion_rate.today)}</span
-							>
+							<span class="inline-strong inline-strong--purple">
+								{formatPercent(analytics.conversion_rate.today)}
+							</span>
 							rate
 						</p>
 					</div>
@@ -311,15 +309,15 @@
 							<span class="inline-strong">{formatNumber(analytics.views.this_week)}</span> views
 						</p>
 						<p>
-							<span class="inline-strong inline-strong--green"
-								>{formatNumber(analytics.conversions.this_week)}</span
-							>
+							<span class="inline-strong inline-strong--green">
+								{formatNumber(analytics.conversions.this_week)}
+							</span>
 							conversions
 						</p>
 						<p>
-							<span class="inline-strong inline-strong--purple"
-								>{formatPercent(analytics.conversion_rate.this_week)}</span
-							>
+							<span class="inline-strong inline-strong--purple">
+								{formatPercent(analytics.conversion_rate.this_week)}
+							</span>
 							rate
 						</p>
 					</div>
@@ -333,15 +331,15 @@
 							<span class="inline-strong">{formatNumber(analytics.views.this_month)}</span> views
 						</p>
 						<p>
-							<span class="inline-strong inline-strong--green"
-								>{formatNumber(analytics.conversions.this_month)}</span
-							>
+							<span class="inline-strong inline-strong--green">
+								{formatNumber(analytics.conversions.this_month)}
+							</span>
 							conversions
 						</p>
 						<p>
-							<span class="inline-strong inline-strong--purple"
-								>{formatPercent(analytics.conversion_rate.this_month)}</span
-							>
+							<span class="inline-strong inline-strong--purple">
+								{formatPercent(analytics.conversion_rate.this_month)}
+							</span>
 							rate
 						</p>
 					</div>
@@ -361,7 +359,9 @@
 					<!-- Desktop -->
 					<div>
 						<div class="bar-header">
-							<span class="bar-label"><IconDeviceDesktop size={16} aria-hidden="true" />Desktop</span>
+							<span class="bar-label">
+								<IconDeviceDesktop size={16} aria-hidden="true" />Desktop
+							</span>
 							<span class="bar-value">{formatNumber(analytics.device_breakdown.desktop)}</span>
 						</div>
 						<div class="progress-track progress-track--small">
@@ -455,9 +455,9 @@
 								</div>
 								<div class="rank-meta">
 									<span>{formatNumber(pageData.views)} views</span>
-									<span class="rank-conversions"
-										>{formatNumber(pageData.conversions)} conversions</span
-									>
+									<span class="rank-conversions">
+										{formatNumber(pageData.conversions)} conversions
+									</span>
 								</div>
 							</div>
 						{/each}
@@ -527,14 +527,14 @@
 
 		<!-- Insights & Recommendations -->
 		<Card class="insights-card">
-			<h2 class="section-heading"><IconBulb size={20} aria-hidden="true" /> Insights & Recommendations</h2>
+			<h2 class="section-heading">
+				<IconBulb size={20} aria-hidden="true" /> Insights & Recommendations
+			</h2>
 
 			<div class="insight-stack">
 				{#if analytics.conversion_rate.overall < 1}
 					<div class="insight insight--danger">
-						<p>
-							<strong>Low Conversion Rate:</strong> Your conversion rate is below 1%. Consider:
-						</p>
+						<p><strong>Low Conversion Rate:</strong> Your conversion rate is below 1%. Consider:</p>
 						<ul>
 							<li>Testing a more compelling headline</li>
 							<li>Simplifying your call-to-action</li>
@@ -544,9 +544,8 @@
 				{:else if analytics.conversion_rate.overall > 5}
 					<div class="insight insight--success">
 						<p>
-							<strong>Excellent Performance!</strong> Your conversion rate of {formatPercent(
-								analytics.conversion_rate.overall
-							)} is above industry average.
+							<strong>Excellent Performance!</strong> Your conversion rate of
+							{formatPercent(analytics.conversion_rate.overall)} is above industry average.
 						</p>
 					</div>
 				{/if}
@@ -554,8 +553,8 @@
 				{#if analytics.device_breakdown.mobile > analytics.views.total * 0.5}
 					<div class="insight insight--info">
 						<p>
-							<strong>Mobile-First Audience:</strong> Over 50% of your views come from mobile devices.
-							Ensure your popup is mobile-optimized.
+							<strong>Mobile-First Audience:</strong> Over 50% of your views come from mobile
+							devices. Ensure your popup is mobile-optimized.
 						</p>
 					</div>
 				{/if}
@@ -563,8 +562,8 @@
 				{#if analytics.views.total < 100}
 					<div class="insight insight--warning">
 						<p>
-							<strong>Limited Data:</strong> With fewer than 100 views, continue monitoring before making
-							major changes.
+							<strong>Limited Data:</strong> With fewer than 100 views, continue monitoring before
+							making major changes.
 						</p>
 					</div>
 				{/if}

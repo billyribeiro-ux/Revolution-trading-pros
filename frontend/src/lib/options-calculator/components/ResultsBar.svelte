@@ -112,9 +112,9 @@
 			class="flex flex-col gap-0.5 rounded-lg px-3 py-2"
 			style="background: var(--calc-surface); border: 1px solid var(--calc-border);"
 		>
-			<span class="text-[10px] uppercase tracking-wider" style="color: var(--calc-text-muted);"
-				>P(ITM)</span
-			>
+			<span class="text-[10px] uppercase tracking-wider" style="color: var(--calc-text-muted);">
+				P(ITM)
+			</span>
 			<span
 				class="text-sm font-semibold"
 				style="color: var(--calc-call); font-family: var(--calc-font-mono);"
@@ -126,9 +126,9 @@
 			class="flex flex-col gap-0.5 rounded-lg px-3 py-2"
 			style="background: var(--calc-surface); border: 1px solid var(--calc-border);"
 		>
-			<span class="text-[10px] uppercase tracking-wider" style="color: var(--calc-text-muted);"
-				>Expected Move</span
-			>
+			<span class="text-[10px] uppercase tracking-wider" style="color: var(--calc-text-muted);">
+				Expected Move
+			</span>
 			<span
 				class="text-sm font-semibold"
 				style="color: var(--calc-accent-text); font-family: var(--calc-font-mono);"
@@ -140,16 +140,15 @@
 			class="flex flex-col gap-0.5 rounded-lg px-3 py-2"
 			style="background: var(--calc-surface); border: 1px solid var(--calc-border);"
 		>
-			<span class="text-[10px] uppercase tracking-wider" style="color: var(--calc-text-muted);"
-				>1σ Range</span
-			>
+			<span class="text-[10px] uppercase tracking-wider" style="color: var(--calc-text-muted);">
+				1σ Range
+			</span>
 			<span
 				class="text-xs font-semibold"
 				style="color: var(--calc-text-secondary); font-family: var(--calc-font-mono);"
 			>
-				{formatCurrency(calc.probabilities.oneSDRange[0])} – {formatCurrency(
-					calc.probabilities.oneSDRange[1]
-				)}
+				{formatCurrency(calc.probabilities.oneSDRange[0])} –
+				{formatCurrency(calc.probabilities.oneSDRange[1])}
 			</span>
 		</div>
 	</div>

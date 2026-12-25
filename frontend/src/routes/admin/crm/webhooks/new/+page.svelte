@@ -232,9 +232,7 @@
 			<h2 class="section-title">Basic Information</h2>
 
 			<div class="form-group">
-				<label for="name">
-					Webhook Name <span class="required">*</span>
-				</label>
+				<label for="name">Webhook Name <span class="required">*</span></label>
 				<input
 					autocomplete="off"
 					type="text"
@@ -250,9 +248,7 @@
 			</div>
 
 			<div class="form-group">
-				<label for="url">
-					Webhook URL <span class="required">*</span>
-				</label>
+				<label for="url">Webhook URL <span class="required">*</span></label>
 				<input
 					autocomplete="off"
 					type="url"
@@ -270,7 +266,7 @@
 			</div>
 
 			<div class="form-group">
-				<label for="secret"> Secret Key (Optional) </label>
+				<label for="secret">Secret Key (Optional)</label>
 				<div class="input-with-action">
 					<input
 						autocomplete="off"
@@ -335,7 +331,7 @@
 			{:else}
 				<div class="events-grid">
 					{#each Object.entries(availableEvents) as [event, label] (event)}
-						{const webhookEvent = event as WebhookEvent}
+						{const webhookEvent = $derived(event as WebhookEvent)}
 						<button
 							type="button"
 							class={['event-chip', { selected: selectedEvents.has(webhookEvent) }]}

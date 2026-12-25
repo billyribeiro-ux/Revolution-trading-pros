@@ -194,9 +194,9 @@
 						</div>
 						<div class="pdf-info">
 							<span class="pdf-name">{pdf.filename}</span>
-							<span class="pdf-meta"
-								>{pdf.file_size_formatted} &bull; {pdf.download_count} downloads</span
-							>
+							<span class="pdf-meta">
+								{pdf.file_size_formatted} &bull; {pdf.download_count} downloads
+							</span>
 						</div>
 						<div class="pdf-actions">
 							{#if showPreview}

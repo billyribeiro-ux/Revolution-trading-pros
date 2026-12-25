@@ -160,7 +160,9 @@
 				<div class="filters-row">
 					<PeriodSelector value={selectedPeriod} onchange={handlePeriodChange} />
 
-					<select id="events-selectedeventtype" name="events_selectedeventtype"
+					<select
+						id="events-selectedeventtype"
+						name="events_selectedeventtype"
 						bind:value={selectedEventType}
 						onchange={handleEventTypeChange}
 						class="event-select"
@@ -174,7 +176,8 @@
 
 					<div class="search-column">
 						<div class="search-field">
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="page-searchquery"
 								name="page-searchquery"
 								type="text"
@@ -190,7 +193,7 @@
 						</div>
 					</div>
 
-					<button onclick={handleSearch} class="search-button"> Search </button>
+					<button onclick={handleSearch} class="search-button">Search</button>
 				</div>
 			</div>
 
@@ -225,11 +228,9 @@
 				<div class="events-panel-header">
 					<h3 class="events-title">
 						Events
-						<span class="events-count">
-							({totalEvents.toLocaleString()} total)
-						</span>
+						<span class="events-count">({totalEvents.toLocaleString()} total)</span>
 					</h3>
-					<button class="export-button"> Export CSV </button>
+					<button class="export-button">Export CSV</button>
 				</div>
 
 				{#if loading}
@@ -243,7 +244,7 @@
 							<IconAlertCircle size={32} aria-hidden="true" />
 						</div>
 						<p class="error-message">{error}</p>
-						<button onclick={loadEvents} class="retry-button"> Retry </button>
+						<button onclick={loadEvents} class="retry-button">Retry</button>
 					</div>
 				{:else if events.length === 0}
 					<div class="state-panel state-panel--empty">
@@ -305,9 +306,7 @@
 					<!-- Pagination -->
 					{#if totalPages > 1}
 						<div class="pagination">
-							<p class="pagination-label">
-								Page {page} of {totalPages}
-							</p>
+							<p class="pagination-label">Page {page} of {totalPages}</p>
 							<div class="pagination-actions">
 								<button
 									onclick={() => {
@@ -381,7 +380,7 @@
 		justify-content: center;
 		border-radius: 1rem;
 		background: var(--warning-emphasis, #d29922);
-		
+
 		color: #ffffff;
 	}
 
@@ -499,7 +498,7 @@
 	.event-filter-chip--active {
 		border-color: transparent;
 		background: var(--warning-emphasis, #d29922);
-		
+
 		color: #ffffff;
 	}
 
@@ -517,7 +516,6 @@
 	.search-button:hover,
 	.search-button:focus-visible {
 		background: var(--warning-emphasis, #d29922);
-		
 	}
 
 	.distribution-panel {

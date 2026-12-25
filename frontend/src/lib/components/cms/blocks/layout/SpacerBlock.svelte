@@ -154,7 +154,8 @@
 				<div class="toolbar-row">
 					<div class="toolbar-group slider-group">
 						<label class="toolbar-label" for="height-slider">Custom:</label>
-						<input name="heightInRem"
+						<input
+							name="heightInRem"
 							type="range"
 							id="height-slider"
 							class="height-slider"

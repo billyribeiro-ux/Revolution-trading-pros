@@ -317,7 +317,14 @@
 												class="media-frame"
 												src={video.embed_url}
 												title={video.title}
-												allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+												allow="
+													accelerometer;
+													autoplay;
+													clipboard-write;
+													encrypted-media;
+													gyroscope;
+													picture-in-picture;
+												"
 												allowfullscreen
 											></iframe>
 										{:else if video.play_url}

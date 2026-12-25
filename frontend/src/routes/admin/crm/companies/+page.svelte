@@ -387,8 +387,10 @@
 				onclick={() => {
 					currentPage--;
 					void loadCompanies();
-				}}>Previous</button
+				}}
 			>
+				Previous
+			</button>
 			<span>Page {currentPage} of {totalPages}</span>
 			<button
 				class="btn-secondary"
@@ -396,8 +398,10 @@
 				onclick={() => {
 					currentPage++;
 					void loadCompanies();
-				}}>Next</button
+				}}
 			>
+				Next
+			</button>
 		</nav>
 	</div>
 	<!-- End admin-page-container -->

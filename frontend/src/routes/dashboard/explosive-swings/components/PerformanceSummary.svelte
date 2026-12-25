@@ -80,9 +80,9 @@
 					<span class="metric-divider">|</span>
 					<div class="metric">
 						<span class="metric-label">Avg Loser:</span>
-						<span class="metric-value negative"
-							>{formatPercent(-Math.abs(performance.avgLossPercent))}</span
-						>
+						<span class="metric-value negative">
+							{formatPercent(-Math.abs(performance.avgLossPercent))}
+						</span>
 					</div>
 					{#if performance.riskRewardRatio > 0}
 						<span class="metric-divider">|</span>

@@ -205,9 +205,9 @@
 				</div>
 				<div class="progress-text">
 					<span class="progress-percent">{Math.round(totalProgress)}%</span>
-					<span class="progress-label"
-						>Uploading {uploadQueue.length} file{uploadQueue.length !== 1 ? 's' : ''}...</span
-					>
+					<span class="progress-label">
+						Uploading {uploadQueue.length} file{uploadQueue.length !== 1 ? 's' : ''}...
+					</span>
 				</div>
 				<div class="progress-bar">
 					<div class="progress-fill" style:width={`${totalProgress}%`}></div>
@@ -216,7 +216,7 @@
 				<!-- File list -->
 				<div class="file-list">
 					{#each uploadQueue as file (file.name)}
-						{const progress = uploadProgress.get(file.name) || 0}
+						{const progress = $derived(uploadProgress.get(file.name) || 0)}
 						<div class={['file-item', { error: progress < 0 }]}>
 							<span class="file-name">{file.name}</span>
 							<span class="file-size">{formatBytes(file.size)}</span>

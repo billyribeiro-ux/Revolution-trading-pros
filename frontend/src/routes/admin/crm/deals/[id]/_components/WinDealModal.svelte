@@ -48,11 +48,12 @@
 					value={winDetails}
 					oninput={(e) => onUpdateWinDetails(e.currentTarget.value)}
 					placeholder="Add notes about how this deal was won..."
-					rows="4"></textarea>
+					rows="4"
+				></textarea>
 			</div>
 		</div>
 		<div class="modal-footer">
-			<button class="btn-secondary" onclick={onCancel} disabled={processingAction}> Cancel </button>
+			<button class="btn-secondary" onclick={onCancel} disabled={processingAction}>Cancel</button>
 			<button class="btn-success" onclick={onConfirm} disabled={processingAction}>
 				{#if processingAction}
 					<div class="btn-spinner"></div>

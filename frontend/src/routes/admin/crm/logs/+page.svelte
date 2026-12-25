@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import {useCrmAccess} from '#lib/crm/access.svelte.js';
-	const access=useCrmAccess();
+	import { useCrmAccess } from '#lib/crm/access.svelte.js';
+	const access = useCrmAccess();
 	import IconActivityHeartbeat from '@tabler/icons-svelte-runes/icons/activity-heartbeat';
 	import IconSearch from '@tabler/icons-svelte-runes/icons/search';
 	import IconRefresh from '@tabler/icons-svelte-runes/icons/refresh';
@@ -35,7 +35,7 @@
 	// Clear logs confirmation modal state
 	let showClearLogsModal = $state(false);
 
-	let stats=$state<Awaited<ReturnType<typeof crmAPI.getLogStats>>|null>(null);
+	let stats = $state<Awaited<ReturnType<typeof crmAPI.getLogStats>> | null>(null);
 
 	async function loadLogs() {
 		const version = ++requestVersion;
@@ -60,8 +60,11 @@
 			matchingCount = logsResponse.meta.total;
 			stats = statsResponse;
 		} catch (err) {
-			if (version === requestVersion)
-				{logs=[];stats=null;error = err instanceof Error ? err.message : 'Failed to load logs';}
+			if (version === requestVersion) {
+				logs = [];
+				stats = null;
+				error = err instanceof Error ? err.message : 'Failed to load logs';
+			}
 		} finally {
 			if (version === requestVersion) isLoading = false;
 		}
@@ -80,7 +83,11 @@
 	}
 
 	async function confirmClearLogs() {
-		if(!access.can('POST','/logs/clear')){showClearLogsModal=false;error='Your role cannot clear system logs.';return;}
+		if (!access.can('POST', '/logs/clear')) {
+			showClearLogsModal = false;
+			error = 'Your role cannot clear system logs.';
+			return;
+		}
 		showClearLogsModal = false;
 
 		try {
@@ -168,7 +175,7 @@
 			<button class="btn-refresh" onclick={() => loadLogs()} disabled={isLoading}>
 				<IconRefresh size={18} class={isLoading ? 'spinning' : ''} />
 			</button>
-			<button class="btn-danger" onclick={clearLogs} disabled={!access.can('POST','/logs/clear')}>
+			<button class="btn-danger" onclick={clearLogs} disabled={!access.can('POST', '/logs/clear')}>
 				<IconTrash size={18} />
 				Clear Logs
 			</button>
@@ -200,7 +207,9 @@
 				<IconAlertTriangle size={24} />
 			</div>
 			<div class="stat-content">
-				<span class="stat-value">{stats?.by_level?.warning?.toLocaleString() ?? 'Not recorded'}</span>
+				<span class="stat-value">
+					{stats?.by_level?.warning?.toLocaleString() ?? 'Not recorded'}
+				</span>
 				<span class="stat-label">Warnings</span>
 			</div>
 		</div>
@@ -209,7 +218,9 @@
 				<IconExclamationCircle size={24} />
 			</div>
 			<div class="stat-content">
-				<span class="stat-value">{stats?.by_level?.critical?.toLocaleString() ?? 'Not recorded'}</span>
+				<span class="stat-value">
+					{stats?.by_level?.critical?.toLocaleString() ?? 'Not recorded'}
+				</span>
 				<span class="stat-label">Critical</span>
 			</div>
 		</div>
@@ -283,8 +294,8 @@
 	{:else}
 		<div class="logs-list">
 			{#each filteredLogs as log (log.id)}
-				{const LevelIcon = getLevelIcon(log.level)}
-				{const CategoryIcon = getCategoryIcon(log.category)}
+				{const LevelIcon = $derived(getLevelIcon(log.level))}
+				{const CategoryIcon = $derived(getCategoryIcon(log.category))}
 				<div data-log-id={log.id} class={['log-entry', getLevelColor(log.level)]}>
 					<div class="log-header">
 						<div class="log-level">
@@ -308,23 +319,27 @@
 					{/if}
 					{#if log.contact_id}
 						<div class="log-meta">
-							<a href="/admin/crm/contacts/{log.contact_id}" class="contact-link"> View Contact </a>
+							<a href="/admin/crm/contacts/{log.contact_id}" class="contact-link">View Contact</a>
 						</div>
 					{/if}
 				</div>
 			{/each}
 		</div>
 	{/if}
-	{#if !error}<nav aria-label="Log pages">
-			<button disabled={isLoading || currentPage <= 1} onclick={() => goToPage(currentPage - 1)}
-				>Previous</button
-			>
+	{#if !error}
+		<nav aria-label="Log pages">
+			<button disabled={isLoading || currentPage <= 1} onclick={() => goToPage(currentPage - 1)}>
+				Previous
+			</button>
 			<span>Page {currentPage} of {totalPages} · {matchingCount} matching logs</span>
 			<button
 				disabled={isLoading || currentPage >= totalPages}
-				onclick={() => goToPage(currentPage + 1)}>Next</button
+				onclick={() => goToPage(currentPage + 1)}
 			>
-		</nav>{/if}
+				Next
+			</button>
+		</nav>
+	{/if}
 </div>
 
 <ConfirmationModal

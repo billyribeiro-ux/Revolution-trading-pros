@@ -126,8 +126,6 @@
 </script>
 
 <div class="admin-popups">
-	
-
 	<div class="admin-page-container">
 		<!-- Header -->
 		<header class="page-header">
@@ -235,13 +233,9 @@
 								<div class="rule-tag">
 									{popup.displayRules.frequency}
 								</div>
-								<div class="rule-tag">
-									{popup.displayRules.delaySeconds}s delay
-								</div>
+								<div class="rule-tag">{popup.displayRules.delaySeconds}s delay</div>
 								{#if popup.displayRules.showOnScroll}
-									<div class="rule-tag">
-										Scroll {popup.displayRules.scrollPercentage}%
-									</div>
+									<div class="rule-tag">Scroll {popup.displayRules.scrollPercentage}%</div>
 								{/if}
 							</div>
 						</div>
@@ -331,7 +325,6 @@
 		text-decoration: none;
 		transition: all 0.2s;
 	}
-
 
 	/* Tabs */
 	.tabs {

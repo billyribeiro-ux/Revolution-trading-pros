@@ -109,9 +109,9 @@
 								Grow your trading skills and learn to read the market better.
 							</p>
 							<div class="card-button-wrapper">
-								<a target="_blank" href="https://www.youtube.com/@Revolutiontradingpros"
-									>LEARN MORE</a
-								>
+								<a target="_blank" href="https://www.youtube.com/@Revolutiontradingpros">
+									LEARN MORE
+								</a>
 							</div>
 						</div>
 					</div>
@@ -174,9 +174,9 @@
 					<a href="/dashboard/spx-profit-pulse/video-library">🎬 Video Library</a>
 					<a href="/dashboard/spx-profit-pulse/trades">📊 Trade Tracker</a>
 					<a href="/dashboard/spx-profit-pulse/favorites">⭐ My Favorites</a>
-					<a href="/api/export/watchlist?room_slug=spx-profit-pulse&format=csv" download
-						>📥 Export CSV</a
-					>
+					<a href="/api/export/watchlist?room_slug=spx-profit-pulse&format=csv" download>
+						📥 Export CSV
+					</a>
 					<a href="/dashboard/account">⚙️ Alert Settings</a>
 				</div>
 			</div>

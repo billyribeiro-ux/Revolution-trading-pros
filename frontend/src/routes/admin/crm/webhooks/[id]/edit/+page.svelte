@@ -302,9 +302,7 @@
 				<h2 class="section-title">Basic Information</h2>
 
 				<div class="form-group">
-					<label for="name">
-						Webhook Name <span class="required">*</span>
-					</label>
+					<label for="name">Webhook Name <span class="required">*</span></label>
 					<input
 						autocomplete="off"
 						type="text"
@@ -320,9 +318,7 @@
 				</div>
 
 				<div class="form-group">
-					<label for="url">
-						Webhook URL <span class="required">*</span>
-					</label>
+					<label for="url">Webhook URL <span class="required">*</span></label>
 					<input
 						autocomplete="off"
 						type="url"
@@ -335,13 +331,14 @@
 					{#if fieldErrors.url}
 						<span class="field-error">{fieldErrors.url}</span>
 					{:else}
-						<span class="field-hint">The URL that will receive POST requests when events occur</span
-						>
+						<span class="field-hint">
+							The URL that will receive POST requests when events occur
+						</span>
 					{/if}
 				</div>
 
 				<div class="form-group">
-					<label for="secret"> Secret Key (Optional) </label>
+					<label for="secret">Secret Key (Optional)</label>
 					<div class="input-with-action">
 						<input
 							autocomplete="off"
@@ -395,7 +392,8 @@
 				{/if}
 
 				<p class="section-description">
-					Select the events that will trigger this webhook ({selectedCount} of {totalEvents} selected)
+					Select the events that will trigger this webhook ({selectedCount} of
+					{totalEvents} selected)
 				</p>
 
 				{#if isLoadingEvents}
@@ -484,9 +482,9 @@
 							<span class="stat-label">Total Triggers</span>
 						</div>
 						<div class="stat-item">
-							<span class="stat-value failure"
-								>{originalWebhook.failure_count.toLocaleString()}</span
-							>
+							<span class="stat-value failure">
+								{originalWebhook.failure_count.toLocaleString()}
+							</span>
 							<span class="stat-label">Failures</span>
 						</div>
 						{#if originalWebhook.last_triggered_at}

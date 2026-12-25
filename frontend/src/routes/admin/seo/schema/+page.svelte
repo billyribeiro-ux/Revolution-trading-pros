@@ -167,7 +167,7 @@
 					</div>
 
 					<div class="card-footer">
-						<a href="/admin/seo/schema/{schema.id}/edit" class="edit-link"> Edit Schema → </a>
+						<a href="/admin/seo/schema/{schema.id}/edit" class="edit-link">Edit Schema →</a>
 					</div>
 				</div>
 			{/each}
@@ -188,9 +188,7 @@
 					{#if type.note}
 						<p class="type-note">{type.note}</p>
 					{/if}
-					<a href="/admin/seo/schema/create?type={type.name}" class="use-template">
-						Use Template
-					</a>
+					<a href="/admin/seo/schema/create?type={type.name}" class="use-template">Use Template</a>
 				</div>
 			{/each}
 		</div>

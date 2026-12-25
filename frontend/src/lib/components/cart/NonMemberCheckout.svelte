@@ -276,9 +276,9 @@
 											</div>
 
 											<div class="text-center">
-												<a href="/forgot-password" class="forgot-password-link"
-													>Forgot your password?</a
-												>
+												<a href="/forgot-password" class="forgot-password-link">
+													Forgot your password?
+												</a>
 											</div>
 										</form>
 									</div>
@@ -319,9 +319,9 @@
 
 										<div class="form-row">
 											<div class="form-group form-group-half">
-												<label for="reg_billing_first_name"
-													>First Name <abbr class="required" title="required">*</abbr></label
-												>
+												<label for="reg_billing_first_name">
+													First Name <abbr class="required" title="required">*</abbr>
+												</label>
 												<input
 													type="text"
 													class="form-control"
@@ -333,9 +333,9 @@
 											</div>
 
 											<div class="form-group form-group-half">
-												<label for="reg_billing_last_name"
-													>Last Name <abbr class="required" title="required">*</abbr></label
-												>
+												<label for="reg_billing_last_name">
+													Last Name <abbr class="required" title="required">*</abbr>
+												</label>
 												<input
 													type="text"
 													class="form-control"
@@ -348,9 +348,9 @@
 										</div>
 
 										<div class="form-group">
-											<label for="reg_email"
-												>Email Address <abbr class="required" title="required">*</abbr></label
-											>
+											<label for="reg_email">
+												Email Address <abbr class="required" title="required">*</abbr>
+											</label>
 											<input
 												type="email"
 												class="form-control"
@@ -363,9 +363,9 @@
 										</div>
 
 										<div class="form-group">
-											<label for="reg_password"
-												>Password <abbr class="required" title="required">*</abbr></label
-											>
+											<label for="reg_password">
+												Password <abbr class="required" title="required">*</abbr>
+											</label>
 											<input
 												type="password"
 												class="form-control"
@@ -420,9 +420,11 @@
 												<div class="product">
 													<div
 														class="product-image"
-														style:background-image={item.thumbnail || item.image
-															? `url(${item.thumbnail || item.image})`
-															: undefined}
+														style:background-image={
+															item.thumbnail || item.image
+																? `url(${item.thumbnail || item.image})`
+																: undefined
+														}
 													>
 														{#if !item.thumbnail && !item.image}
 															<IconShoppingCart size={20} />
@@ -496,7 +498,10 @@
 														<tr class="rtp-recurring-totals">
 															<th colspan="2">Recurring Totals</th>
 														</tr>
-														{#each cartStore.items.filter((i) => i.interval) as item (item.id + (item.interval || ''))}
+														{#each
+															cartStore.items.filter((i) => i.interval) as item (item.id +
+															(item.interval || ''))
+														}
 															<tr class="rtp-cart-subtotal rtp-recurring-total">
 																<td colspan="2">
 																	<span class="rtp-price-amount amount">
@@ -613,13 +618,7 @@
 		flex: 1;
 		background: var(--st-bg);
 		padding: 40px 0;
-		font-family:
-			'Open Sans',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			sans-serif;
+		font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 	}
 
 	.container {

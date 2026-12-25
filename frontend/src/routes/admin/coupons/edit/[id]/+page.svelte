@@ -15,7 +15,6 @@
  * submit/delete handlers, validation, and a thin page shell.
  *
  * @version 2.0.0 (Svelte 5 Nov/Dec 2025)
- * @component
  */
 -->
 

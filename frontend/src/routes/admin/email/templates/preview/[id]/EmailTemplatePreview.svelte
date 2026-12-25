@@ -58,15 +58,18 @@
 	</form>
 	{#if loading}<p class="text-muted" role="status">Loading preview...</p>{/if}
 	{#if error}<p class="alert alert-error" role="alert">{error}</p>{/if}
-	{#if preview}<h2 class="subject">{preview.subject}</h2>
+	{#if preview}
+		<h2 class="subject">{preview.subject}</h2>
 		<iframe
 			class="body"
 			title="Email template HTML preview"
 			sandbox=""
 			srcdoc={sanitizeHtml(preview.html, 'rich')}
 		></iframe>
-		{#if preview.text}<h3>Plain text alternative</h3>
-			<pre>{preview.text}</pre>{/if}
+		{#if preview.text}
+			<h3>Plain text alternative</h3>
+			<pre>{preview.text}</pre>
+		{/if}
 	{/if}
 	<a class="btn-secondary" href="/admin/email/templates">Back to List</a>
 </div>

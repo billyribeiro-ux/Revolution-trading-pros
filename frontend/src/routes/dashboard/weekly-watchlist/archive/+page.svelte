@@ -62,17 +62,19 @@
 	<!-- Pagination -->
 	{#if data.totalPages > 1}
 		<div class="pagination">
-			<span aria-current="page" class="pagination__number pagination__number--active"
-				>{data.currentPage}</span
-			>
+			<span aria-current="page" class="pagination__number pagination__number--active">
+				{data.currentPage}
+			</span>
 			{#if hasMorePages}
 				<a class="pagination__number" href="/dashboard/weekly-watchlist/archive?pg=2">2</a>
 				<a class="pagination__number" href="/dashboard/weekly-watchlist/archive?pg=3">3</a>
 				<span class="pagination__dots">&hellip;</span>
 				<a
 					class="pagination__number"
-					href="/dashboard/weekly-watchlist/archive?pg={data.totalPages}">{data.totalPages}</a
+					href="/dashboard/weekly-watchlist/archive?pg={data.totalPages}"
 				>
+					{data.totalPages}
+				</a>
 				<a class="pagination__next" href="/dashboard/weekly-watchlist/archive?pg=2">&raquo;</a>
 			{/if}
 		</div>

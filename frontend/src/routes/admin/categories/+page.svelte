@@ -444,7 +444,9 @@
 	- Category merge and export
 	- Full Svelte 5 $state/$derived/$effect reactivity
 -->
-<svelte:head><title>Categories | Admin Dashboard</title></svelte:head>
+<svelte:head>
+	<title>Categories | Admin Dashboard</title>
+</svelte:head>
 <!-- Toast Notification -->
 {#if showToast}
 	<div class={['toast', `toast-${toastType}`]} transition:fade>
@@ -460,8 +462,6 @@
 {/if}
 
 <div class="admin-categories">
-	
-
 	<div class="admin-page-container">
 		<!-- Header -->
 		<header class="page-header">
@@ -529,7 +529,8 @@
 		<div class="filters-bar">
 			<div class="search-box">
 				<IconSearch size={18} />
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="text"
 					id="search-categories"
 					name="search"
@@ -537,7 +538,12 @@
 					bind:value={searchQuery}
 				/>
 			</div>
-			<select id="categories-parentfilter" name="categories_parentfilter" class="filter-select" bind:value={parentFilter}>
+			<select
+				id="categories-parentfilter"
+				name="categories_parentfilter"
+				class="filter-select"
+				bind:value={parentFilter}
+			>
 				<option value={null}>All Categories</option>
 				<option value={0}>Root Categories Only</option>
 				{#each parentCategories as parent (parent.id)}
@@ -555,20 +561,21 @@
 			<div class="bulk-actions-bar" transition:fade>
 				<span class="selected-count">{selectedIds.size} selected</span>
 				<div class="bulk-buttons">
-					<button class="btn-bulk" onclick={() => bulkToggleVisibility(true)}
-						><IconEye size={16} />Show</button
-					>
+					<button class="btn-bulk" onclick={() => bulkToggleVisibility(true)}>
+						<IconEye size={16} />Show
+					</button>
 
-					<button class="btn-bulk" onclick={() => bulkToggleVisibility(false)}
-						><IconEyeOff size={16} />Hide</button
-					>
+					<button class="btn-bulk" onclick={() => bulkToggleVisibility(false)}>
+						<IconEyeOff size={16} />Hide
+					</button>
 
-					<button class="btn-bulk" onclick={() => (showMergeModal = true)}
-						><IconGitMerge size={16} />Merge</button
-					>
+					<button class="btn-bulk" onclick={() => (showMergeModal = true)}>
+						<IconGitMerge size={16} />Merge
+					</button>
 
-					<button class="btn-bulk danger" onclick={bulkDelete}><IconTrash size={16} />Delete</button
-					>
+					<button class="btn-bulk danger" onclick={bulkDelete}>
+						<IconTrash size={16} />Delete
+					</button>
 				</div>
 			</div>
 		{/if}
@@ -761,7 +768,8 @@
 				<div class="form-grid">
 					<div class="form-group full-width">
 						<label for="cat-name">Name *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="cat-name"
 							name="cat-name"
 							type="text"
@@ -775,7 +783,8 @@
 					<div class="form-group">
 						<label for="cat-slug">Slug *</label>
 						<!-- FIX-2026-04-26 (P0-4): mark as user-edited on input. -->
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="cat-slug"
 							name="cat-slug"
 							type="text"
@@ -791,7 +800,9 @@
 						<label for="cat-parent">Parent Category</label>
 						<select id="cat-parent" bind:value={categoryForm.parent_id}>
 							<option value={null}>None (Root Category)</option>
-							{#each parentCategories.filter((c) => c.id !== editingCategory?.id) as parent (parent.id)}
+							{#each
+								parentCategories.filter((c) => c.id !== editingCategory?.id) as parent (parent.id)
+							}
 								<option value={parent.id}>{parent.name}</option>
 							{/each}
 						</select>
@@ -803,7 +814,8 @@
 							id="cat-desc"
 							bind:value={categoryForm.description}
 							placeholder="Brief description of this category"
-							rows="3"></textarea>
+							rows="3"
+						></textarea>
 					</div>
 
 					<div class="form-group">
@@ -829,7 +841,8 @@
 
 					<div class="form-group full-width">
 						<label for="cat-meta-title">SEO Meta Title</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="cat-meta-title"
 							name="cat-meta-title"
 							type="text"
@@ -844,7 +857,8 @@
 							id="cat-meta-desc"
 							bind:value={categoryForm.meta_description}
 							placeholder="Custom description for search engines"
-							rows="2"></textarea>
+							rows="2"
+						></textarea>
 					</div>
 				</div>
 			</div>
@@ -885,15 +899,15 @@
 			<div class="modal-header">
 				<h3>Merge Categories</h3>
 
-				<button class="modal-close" onclick={() => (showMergeModal = false)}
-					><IconX size={20} /></button
-				>
+				<button class="modal-close" onclick={() => (showMergeModal = false)}>
+					<IconX size={20} />
+				</button>
 			</div>
 
 			<div class="modal-body">
 				<p class="merge-info">
-					Merge {selectedIds.size} selected categories into a single category. All associated content
-					will be moved to the target category.
+					Merge {selectedIds.size} selected categories into a single category. All associated
+					content will be moved to the target category.
 				</p>
 
 				<div class="form-group">
@@ -910,9 +924,9 @@
 			<div class="modal-footer">
 				<button class="btn-secondary" onclick={() => (showMergeModal = false)}>Cancel</button>
 
-				<button class="btn-primary" onclick={mergeCategories} disabled={!mergeForm.targetId}
-					><IconGitMerge size={18} />Merge Categories</button
-				>
+				<button class="btn-primary" onclick={mergeCategories} disabled={!mergeForm.targetId}>
+					<IconGitMerge size={18} />Merge Categories
+				</button>
 			</div>
 		</div>
 	</div>
@@ -1035,7 +1049,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;

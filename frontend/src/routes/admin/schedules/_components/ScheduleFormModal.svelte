@@ -85,7 +85,8 @@
 			>
 				<div class="form-group">
 					<label for="title">Event Title <span class="required">*</span></label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="text"
 						id="title"
 						name="title"
@@ -98,7 +99,8 @@
 				<div class="form-row">
 					<div class="form-group">
 						<label for="trader_name">Trader/Host</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							type="text"
 							id="trader_name"
 							name="trader_name"
@@ -142,7 +144,8 @@
 				<div class="form-row">
 					<div class="form-group">
 						<label for="start_time">Start Time <span class="required">*</span></label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							type="time"
 							id="start_time"
 							name="start_time"
@@ -153,7 +156,8 @@
 
 					<div class="form-group">
 						<label for="end_time">End Time <span class="required">*</span></label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							type="time"
 							id="end_time"
 							name="end_time"
@@ -178,7 +182,8 @@
 						id="description"
 						bind:value={formData.description}
 						placeholder="Optional description of the session..."
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 
 				<div class="form-group form-checkbox">

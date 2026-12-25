@@ -321,7 +321,7 @@
 											{session.device_description || session.device_name}
 										</h3>
 										{#if session.is_current}
-											<span class="session-current-badge"> This device </span>
+											<span class="session-current-badge">This device</span>
 										{/if}
 									</div>
 									<div class="session-meta">
@@ -431,9 +431,9 @@
 								clip-rule="evenodd"
 							></path>
 						</svg>
-						<span
-							>If you see a session you don't recognize, revoke it and change your password.</span
-						>
+						<span>
+							If you see a session you don't recognize, revoke it and change your password.
+						</span>
 					</li>
 				</ul>
 			</div>

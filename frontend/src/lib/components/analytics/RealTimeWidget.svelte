@@ -67,9 +67,7 @@
 			<span>Real-Time</span>
 		</div>
 		{#if lastUpdated}
-			<span class="real-time-widget__timestamp">
-				Updated {formatTime(lastUpdated)}
-			</span>
+			<span class="real-time-widget__timestamp">Updated {formatTime(lastUpdated)}</span>
 		{/if}
 	</div>
 

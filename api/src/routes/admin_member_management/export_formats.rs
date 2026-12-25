@@ -227,8 +227,8 @@ fn layout(
     builder.push_default(StyleProperty::LineHeight(LineHeight::Absolute(size * 1.6)));
     builder.push_default(StyleProperty::OverflowWrap(OverflowWrap::Anywhere));
     let mut shaped: Layout<()> = builder.build(text);
+    shaped.set_alignment(Alignment::Start, Default::default());
     shaped.break_all_lines(Some(width));
-    shaped.align(Alignment::Start, Default::default());
     let source: Arc<str> = Arc::from(text);
     let mut lines = Vec::new();
     for line in shaped.lines() {

@@ -182,13 +182,14 @@
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
-							><path
+						>
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M13 7l5 5m0 0l-5 5m5-5H6"
-							/></svg
-						>
+							/>
+						</svg>
 					</a>
 					<a href="#performance" class="hero__cta-secondary">View Results</a>
 				</div>
@@ -201,13 +202,14 @@
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
-							><path
+						>
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-							/></svg
-						>
+							/>
+						</svg>
 						<span>Verified Data</span>
 					</div>
 					<div class="hero__trust-item">
@@ -217,13 +219,14 @@
 							fill="none"
 							stroke="currentColor"
 							viewBox="0 0 24 24"
-							><path
+						>
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-							/></svg
-						>
+							/>
+						</svg>
 						<span>&lt; 5s Latency</span>
 					</div>
 				</div>
@@ -328,45 +331,45 @@
 					<div data-gsap class={['feature-card', `feature-card--${card.variant}`]}>
 						<div class="feature-card__icon">
 							{#if card.variant === 'primary'}
-								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-									><path
+								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										stroke-width="2"
 										d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
-									/></svg
-								>
+									/>
+								</svg>
 							{:else if card.variant === 'indigo'}
-								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-									><path
+								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										stroke-width="2"
 										d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"
-									/></svg
-								>
+									/>
+								</svg>
 							{:else if card.variant === 'emerald'}
-								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-									><path
+								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										stroke-width="2"
 										d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-									/></svg
-								>
+									/>
+								</svg>
 							{:else if card.variant === 'blue'}
 								<IconTrendingUp size={28} stroke={2} aria-hidden="true" />
 							{:else if card.variant === 'red'}
 								<IconLock size={28} stroke={2} aria-hidden="true" />
 							{:else}
-								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-									><path
+								<svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path
 										stroke-linecap="round"
 										stroke-linejoin="round"
 										stroke-width="2"
 										d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
-									/></svg
-								>
+									/>
+								</svg>
 							{/if}
 						</div>
 						<h3 class="feature-card__title">{card.title}</h3>
@@ -489,13 +492,14 @@
 						fill="none"
 						stroke="currentColor"
 						viewBox="0 0 24 24"
-						><path
+					>
+						<path
 							stroke-linecap="round"
 							stroke-linejoin="round"
 							stroke-width="2"
 							d="M17 8l4 4m0 0l-4 4m4-4H3"
-						/></svg
-					>
+						/>
+					</svg>
 				</a>
 			</div>
 
@@ -556,24 +560,30 @@
 						class={[
 							'pricing__toggle-btn',
 							{ 'pricing__toggle-btn--active': selectedPlan === 'monthly' }
-						]}>Monthly</button
+						]}
 					>
+						Monthly
+					</button>
 					<button
 						type="button"
 						onclick={() => (selectedPlan = 'quarterly')}
 						class={[
 							'pricing__toggle-btn',
 							{ 'pricing__toggle-btn--active': selectedPlan === 'quarterly' }
-						]}>Quarterly</button
+						]}
 					>
+						Quarterly
+					</button>
 					<button
 						type="button"
 						onclick={() => (selectedPlan = 'annual')}
 						class={[
 							'pricing__toggle-btn',
 							{ 'pricing__toggle-btn--active': selectedPlan === 'annual' }
-						]}>Annual</button
+						]}
 					>
+						Annual
+					</button>
 
 					<div
 						class="pricing__toggle-pill"
@@ -604,9 +614,7 @@
 									<li><span class="plan__check">✓</span> {feature}</li>
 								{/each}
 							</ul>
-							<a href={plan.checkoutHref} class="plan__cta plan__cta--ghost">
-								Select {plan.label}
-							</a>
+							<a href={plan.checkoutHref} class="plan__cta plan__cta--ghost">Select {plan.label}</a>
 						</div>
 					{:else if plan.variant === 'featured'}
 						<div
@@ -631,9 +639,7 @@
 									</li>
 								{/each}
 							</ul>
-							<a href={plan.checkoutHref} class="plan__cta plan__cta--primary">
-								Join {plan.label}
-							</a>
+							<a href={plan.checkoutHref} class="plan__cta plan__cta--primary">Join {plan.label}</a>
 						</div>
 					{:else if plan.variant === 'highlight'}
 						<div
@@ -697,13 +703,14 @@
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
-								><path
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M19 9l-7 7-7-7"
-								/></svg
-							>
+								/>
+							</svg>
 						</button>
 						{#if openFaq === i}
 							<div transition:slide={{ duration: 300, easing: cubicOut }} class="faq__panel">

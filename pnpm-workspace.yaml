@@ -30,43 +30,21 @@ allowBuilds:
   sharp: true
   workerd: true
 
-# pnpm's default `minimumReleaseAge` (24h) refuses versions published in the
-# last day. The 2026-10-28 sweep targets the npm `latest` of every package as
-# of that date, and these were all published inside that window. Each entry is
-# an exact version (never a range) so the exemption cannot widen to a future
-# release; prune entries once the lockfile no longer resolves them.
-minimumReleaseAgeExclude:
-  - '@threlte/extras@9.22.4'
-  - '@types/node@26.6.6'
-  - miniflare@5.20261023.2-beta
-  - wrangler@4.155.0
-
-peerDependencyRules:
-  allowedVersions:
-    # runed 0.38.0 (latest) now declares `@sveltejs/kit: ^3.0.0`, but
-    # bits-ui 2.20.2 (latest) and svelte-toolbelt 0.10.6 (latest) still depend
-    # on `runed: ^0.35.1` (`>=0.35.1 <0.36.0` under 0.x semver), which resolves
-    # runed 0.35.1 (`@sveltejs/kit: ^2.21.0`). runed 0.35.1 only imports
-    # `$app/environment`, `$app/navigation` and `$app/state`; all three resolve
-    # on Kit 3.1.0 (`$app/environment` is a deprecated re-export of `$app/env`),
-    # so the mismatch is a stale range, not a real break. Remove this once
-    # bits-ui and svelte-toolbelt bump `runed` to `^0.38.0`.
-    # (Added 2026-08-30; re-verified against Kit 3.1.0 stable 2026-10-28.)
-    runed>@sveltejs/kit: ^3.0.0
-    vite: '*'
-    vitest: '*'
-    # The former `vite-plugin-devtools-json>vite: ^8.0.0` rule is gone:
-    # vite-plugin-devtools-json 1.1.1+ declares `vite: ^5 || ^6 || ^7 || ^8`
-    # itself.
-  allowAny:
-    - vite
-    - vitest
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@1.4.0
-  vitest: 5.0.5
-  vite-plus: 1.4.0
-  '@vitest/browser-playwright': 5.0.5
-  '@vitest/coverage-v8': 5.0.5
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vitest: 5.1.2
+  vite-plus: 1.12.0
+  '@vitest/browser-playwright': 5.1.2
+  '@vitest/coverage-v8': 5.1.2
 overrides:
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
+  # typescript-eslint 8.x requires the legacy TypeScript compiler API. Keep its auto-installed
+  # peer on 6.x instead of reusing Square's private TypeScript 5.1.6 dependency.
+  'typescript-eslint>typescript:peer': ^6.0.3
+  # Both consumers still request the old Kit 2 build of runed.
+  runed@0.35.1: 0.38.0
+
+minimumReleaseAgeExclude:
+  - '@tabler/icons-svelte-runes@3.62.0'
+  - '@tabler/icons@3.62.0'

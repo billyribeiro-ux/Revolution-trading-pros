@@ -55,9 +55,10 @@
 			</div>
 			<div class="modal-body">
 				<p class="extend-info">
-					Extending: <strong
-						>{subscription.plan_name ?? `Plan #${subscription.plan_id} (name not recorded)`}</strong
-					>
+					Extending:
+					<strong>
+						{subscription.plan_name ?? `Plan #${subscription.plan_id} (name not recorded)`}
+					</strong>
 				</p>
 				<p>Recorded expiry: {recordedWallClock(subscription.expires_at)}</p>
 				<p>
@@ -101,17 +102,16 @@
 						value={newExpiry}
 						disabled={extending}
 						oninput={(event) => onNewExpiryChange(event.currentTarget.value)}
-					/><small
-						>For an open-ended or unrepresentable recorded expiry, choose the new expiry explicitly.
-						Day presets require a finite recorded expiry.</small
-					>
+					/><small>
+						For an open-ended or unrepresentable recorded expiry, choose the new expiry explicitly.
+						Day presets require a finite recorded expiry.
+					</small>
 				</div>
 				<p class="extend-preview">
-					New expiration: <strong
-						>{newExpiry
-							? `${newExpiry} UTC (operational convention)`
-							: 'Choose a new expiry'}</strong
-					>
+					New expiration:
+					<strong>
+						{newExpiry ? `${newExpiry} UTC (operational convention)` : 'Choose a new expiry'}
+					</strong>
 				</p>
 			</div>
 			<div class="modal-footer">

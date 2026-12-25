@@ -2,7 +2,7 @@
 // for information about these interfaces
 /// <reference types="@sveltejs/enhanced-img" />
 
-import type { PayPalNamespace } from '@paypal/paypal-js';
+import type { PayPalNamespace } from '@paypal/paypal-js/sdk-v5';
 import type { StripeConstructor } from '@stripe/stripe-js';
 import type { Square } from '@square/web-payments-sdk-types';
 import type { SEOInput } from '#lib/seo/types.js';

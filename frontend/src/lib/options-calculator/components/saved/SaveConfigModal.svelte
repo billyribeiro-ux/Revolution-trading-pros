@@ -223,8 +223,9 @@
 					onclick={close}
 					class="flex-1 text-xs py-2.5 rounded-lg cursor-pointer"
 					style="color: var(--calc-text-muted); border: 1px solid var(--calc-border);"
-					>Cancel</button
 				>
+					Cancel
+				</button>
 				<button
 					type="submit"
 					disabled={!canSave}

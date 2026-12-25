@@ -160,7 +160,8 @@
 					</div>
 					<div class="progress-stats">
 						<span class="progress-label">
-							<span class="optimized">{statistics.optimized_images}</span> of {statistics.total_images}
+							<span class="optimized">{statistics.optimized_images}</span> of
+							{statistics.total_images}
 							images optimized
 						</span>
 						<span class="progress-percent">{optimizationRate}%</span>
@@ -222,11 +223,10 @@
 
 					{#if statistics.job_stats.avg_processing_time_ms}
 						<div class="queue-meta">
-							<span
-								>Avg. processing time: {(
-									statistics.job_stats.avg_processing_time_ms / 1000
-								).toFixed(2)}s</span
-							>
+							<span>
+								Avg. processing time:
+								{(statistics.job_stats.avg_processing_time_ms / 1000).toFixed(2)}s
+							</span>
 						</div>
 					{/if}
 				</div>

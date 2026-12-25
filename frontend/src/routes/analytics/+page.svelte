@@ -147,7 +147,10 @@
 					</div>
 
 					<!-- Anomalies & Alerts -->
-					{#if dashboard.anomalies && (dashboard.anomalies.anomalies_count > 0 || dashboard.anomalies.alerts_triggered > 0)}
+					{#if
+						dashboard.anomalies &&
+						(dashboard.anomalies.anomalies_count > 0 || dashboard.anomalies.alerts_triggered > 0)
+					}
 						<div class="section anomaly-section">
 							<div class="section-header">
 								<div class="anomaly-heading">
@@ -258,21 +261,23 @@
 					{#if dashboard.cohorts && dashboard.cohorts.length > 0}
 						<div class="cohorts-list">
 							{#each dashboard.cohorts as cohort (cohort.name)}
-								{@const transformedData = cohort.retention_matrix.map((row) => ({
-									cohort_date: row.cohort,
-									cohort_size: row.size,
-									periods: Object.fromEntries(
-										row.periods.map((retention, index) => [
-											index,
-											{
-												active_users: Math.round((row.size * retention) / 100),
-												retention_rate: retention,
-												total_revenue: 0,
-												avg_revenue_per_user: 0
-											}
-										])
-									)
-								}))}
+								{const transformedData = $derived(
+									cohort.retention_matrix.map((row) => ({
+										cohort_date: row.cohort,
+										cohort_size: row.size,
+										periods: Object.fromEntries(
+											row.periods.map((retention, index) => [
+												index,
+												{
+													active_users: Math.round((row.size * retention) / 100),
+													retention_rate: retention,
+													total_revenue: 0,
+													avg_revenue_per_user: 0
+												}
+											])
+										)
+									}))
+								)}
 								<CohortMatrix data={transformedData} title={cohort.name} />
 							{/each}
 						</div>

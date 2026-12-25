@@ -284,7 +284,15 @@
 					title={mediaCaption || `${videoType === 'youtube' ? 'YouTube' : 'Vimeo'} video player`}
 					class={['video-iframe', videoPlayerClass]}
 					frameborder="0"
-					allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+					allow="
+						accelerometer;
+						autoplay;
+						clipboard-write;
+						encrypted-media;
+						gyroscope;
+						picture-in-picture;
+						web-share;
+					"
 					allowfullscreen
 					loading="lazy"
 					onload={handleIframeLoad}
@@ -328,11 +336,13 @@
 				<IconVideo size={48} aria-hidden="true" />
 			</div>
 			<span class="video-placeholder-title">Add a Video</span>
-			<span class="video-placeholder-subtitle"> Paste a YouTube, Vimeo, or direct video URL </span>
+			<span class="video-placeholder-subtitle">Paste a YouTube, Vimeo, or direct video URL</span>
 
 			<div class="video-url-input-wrapper">
 				<IconLink size={18} class="video-url-icon" />
-				<input name="urlInputValue" id="videoblock-urlInputValue"
+				<input
+					name="urlInputValue"
+					id="videoblock-urlInputValue"
 					type="url"
 					placeholder="https://www.youtube.com/watch?v=..."
 					value={urlInputValue}

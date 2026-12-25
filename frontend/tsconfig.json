@@ -8,6 +8,7 @@
 		"noImplicitReturns": true,
 		"noFallthroughCasesInSwitch": true
 	},
+	"files": ["config/svelte-imports.d.ts"],
 	"include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte", "vite.config.ts"],
 	// src/service-worker is its own project (webworker lib, not DOM) — see
 	// src/service-worker/tsconfig.json.

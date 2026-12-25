@@ -68,9 +68,9 @@
 	<div
 		class="absolute inset-0 pointer-events-none z-[9000] flex flex-col"
 		style:border={showFrame ? '2px solid transparent' : undefined}
-		style:border-image={showFrame
-			? 'linear-gradient(135deg, #6366f1, #00d4aa, #6366f1) 1'
-			: undefined}
+		style:border-image={
+			showFrame ? 'linear-gradient(135deg, #6366f1, #00d4aa, #6366f1) 1' : undefined
+		}
 		style:border-radius={showFrame ? '12px' : undefined}
 	>
 		<!-- Top Info Bar -->
@@ -84,18 +84,20 @@
 						<span
 							class="text-sm font-bold"
 							style:color={palette.text}
-							style:font-family={DISPLAY_FONT}>{ticker}</span
+							style:font-family={DISPLAY_FONT}
 						>
+							{ticker}
+						</span>
 					{/if}
 					{#if summaryText}
-						<span class="text-xs" style:color={palette.muted} style:font-family={MONO_FONT}
-							>|&nbsp;&nbsp;{summaryText}</span
-						>
+						<span class="text-xs" style:color={palette.muted} style:font-family={MONO_FONT}>
+							|&nbsp;&nbsp;{summaryText}
+						</span>
 					{/if}
 				</div>
-				<span class="text-[11px]" style:color={palette.muted} style:font-family={BODY_FONT}
-					>{stamp}</span
-				>
+				<span class="text-[11px]" style:color={palette.muted} style:font-family={BODY_FONT}>
+					{stamp}
+				</span>
 			</div>
 		{/if}
 
@@ -120,13 +122,15 @@
 						<span
 							class="text-xs font-bold"
 							style:color={palette.text}
-							style:font-family={DISPLAY_FONT}>Revolution Trading Pros</span
+							style:font-family={DISPLAY_FONT}
 						>
+							Revolution Trading Pros
+						</span>
 					{/if}
 				</div>
-				<span class="text-[11px]" style:color={palette.brand} style:font-family={BODY_FONT}
-					>revolutiontradingpros.com</span
-				>
+				<span class="text-[11px]" style:color={palette.brand} style:font-family={BODY_FONT}>
+					revolutiontradingpros.com
+				</span>
 			</div>
 		{/if}
 	</div>

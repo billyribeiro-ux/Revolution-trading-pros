@@ -572,13 +572,12 @@
 
 	// LIFECYCLE
 
-	onMount(() => { void loadData(); });
-
+	onMount(() => {
+		void loadData();
+	});
 </script>
 
 <div class="admin-crm-leads">
-	
-
 	<div class="admin-page-container">
 		<!-- Header - CENTERED -->
 		<PageHeader />
@@ -594,7 +593,8 @@
 				<div class="search-section">
 					<div class="search-box">
 						<IconSearch size={18} />
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="search-leads"
 							name="search-leads"
 							type="text"
@@ -617,7 +617,7 @@
 							<button class="btn-bulk" onclick={() => requestBulkUpdateStatus('qualified')}>
 								Mark Qualified
 							</button>
-							<button class="btn-bulk danger" onclick={requestBulkDelete}> Delete </button>
+							<button class="btn-bulk danger" onclick={requestBulkDelete}>Delete</button>
 						</div>
 					{/if}
 
@@ -791,13 +791,18 @@
 										</div>
 									</td>
 									<td>
-										<select id="leads-lead-status" name="leads_lead_status"
+										<select
+											id="leads-lead-status"
+											name="leads_lead_status"
 											class={['status-select', getStatusClass(lead.status)]}
 											value={lead.status}
 											onchange={(e) =>
-												updateLeadStatus(lead.id, (e.target as HTMLSelectElement).value)}
+												updateLeadStatus(lead.id, (e.target as HTMLSelectElement).value)
+											}
 										>
-											{#each statusOptions.filter((o) => o.value !== 'all') as option (option.value)}
+											{#each
+												statusOptions.filter((o) => o.value !== 'all') as option (option.value)
+											}
 												<option value={option.value}>{option.label}</option>
 											{/each}
 										</select>
@@ -1120,7 +1125,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;

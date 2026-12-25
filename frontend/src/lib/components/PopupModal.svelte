@@ -980,7 +980,6 @@
  *    - Focus management
  * 
  * @version 3.0.0 (Google L7+ Enterprise)
- * @component
  */
 -->
 <svelte:document onkeydown={handleKeydown}></svelte:document>
@@ -996,7 +995,8 @@
 		aria-label="Close popup"
 		onclick={() => currentPopup?.closeOnOverlayClick && closePopup()}
 		onkeydown={(e: KeyboardEvent) =>
-			e.key === 'Enter' && currentPopup?.closeOnOverlayClick && closePopup()}
+			e.key === 'Enter' && currentPopup?.closeOnOverlayClick && closePopup()
+		}
 		transition:fade={{ duration: 300 }}
 	></div>
 
@@ -1023,12 +1023,14 @@
 			style:backdrop-filter={`blur(${currentPopup.design.backdropBlur})`}
 			style:box-shadow={currentPopup.design.boxShadow}
 			style:background={currentPopup.design.backgroundGradient || undefined}
-			style:background-color={currentPopup.design.backgroundGradient
-				? undefined
-				: currentPopup.design.backgroundColor}
-			style:background-image={currentPopup.design.backgroundImage
-				? cssBackgroundImage(currentPopup.design.backgroundImage)
-				: undefined}
+			style:background-color={
+				currentPopup.design.backgroundGradient ? undefined : currentPopup.design.backgroundColor
+			}
+			style:background-image={
+				currentPopup.design.backgroundImage
+					? cssBackgroundImage(currentPopup.design.backgroundImage)
+					: undefined
+			}
 			style:background-size={currentPopup.design.backgroundImage ? 'cover' : undefined}
 			style:background-position={currentPopup.design.backgroundImage ? 'center' : undefined}
 		>
@@ -1143,9 +1145,9 @@
 											{#if typeof option === 'string'}
 												<option value={option}>{option}</option>
 											{:else}
-												<option value={option.value ?? option.label ?? ''}
-													>{option.label ?? option.value ?? ''}</option
-												>
+												<option value={option.value ?? option.label ?? ''}>
+													{option.label ?? option.value ?? ''}
+												</option>
 											{/if}
 										{/each}
 									</select>

@@ -194,52 +194,65 @@
 	</header>
 	{#if error}<p role="alert">{error}</p>{/if}
 	{#if notice}<p role="status">{notice}</p>{/if}
-	{#if loading}<p role="status">
-			Loading saved activity…
-		</p>{:else if sequence && stats && ready && access.can('GET', '/sequences/{id}')}
+	{#if loading}
+		<p role="status">Loading saved activity…</p>
+	{:else if sequence && stats && ready && access.can('GET', '/sequences/{id}')}
 		<nav aria-label="Sequence">
-			{#if access.page(`/admin/crm/sequences/${id}/edit`)}<a href="/admin/crm/sequences/{id}/edit"
-					>Edit sequence</a
-				>{/if}<a href="/admin/crm/sequences/{id}">Analytics</a
-			>{#if access.page(`/admin/crm/sequences/${id}/subscribers`)}<a
-					href="/admin/crm/sequences/{id}/subscribers">Subscribers</a
-				>{/if}<button
+			{#if access.page(`/admin/crm/sequences/${id}/edit`)}
+				<a href="/admin/crm/sequences/{id}/edit">Edit sequence</a>
+			{/if}<a href="/admin/crm/sequences/{id}">Analytics</a>{#if
+				access.page(`/admin/crm/sequences/${id}/subscribers`)
+			}
+				<a href="/admin/crm/sequences/{id}/subscribers">Subscribers</a>
+			{/if}<button
 				type="button"
-				disabled={busy ||
+				disabled={
+					busy ||
 					!access.can('POST', '/sequences/{id}/test') ||
-					!access.can('GET', '/sequences/{id}/tests')}
+					!access.can('GET', '/sequences/{id}/tests')
+				}
 				onclick={() => {
 					showTest = true;
-				}}>Test saved email</button
+				}}
 			>
+				Test saved email
+			</button>
 		</nav>
 		<p>
-			Saved status: <strong>{sequence.status}</strong> · Authoring version {sequence.authoring_version}.
-			Existing enrollments retain their original content revision.
+			Saved status: <strong>{sequence.status}</strong> · Authoring version
+			{sequence.authoring_version}. Existing enrollments retain their original content revision.
 		</p>
 		{#if sequence.last_error}<p role="alert">{sequence.last_error}</p>{/if}
-		{#if sequence.trigger_error}<p role="alert">
+		{#if sequence.trigger_error}
+			<p role="alert">
 				Trigger needs review: {sequence.trigger_error}.{#if sequence.trigger_type === 'legacy'}
-					Stored trigger: <code>{sequence.historical_trigger_type}</code>.{/if} Open the editor to review
-				the trigger settings.
-			</p>{/if}
-		{#if sequence.definition_error}<p role="alert">
-				Stored emails need review: {sequence.definition_error}
-			</p>{/if}
+					Stored trigger: <code>{sequence.historical_trigger_type}</code>.
+				{/if}
+				Open the editor to review the trigger settings.
+			</p>
+		{/if}
+		{#if sequence.definition_error}
+			<p role="alert">Stored emails need review: {sequence.definition_error}</p>
+		{/if}
 		{#if showSubscribers}
 			<form onsubmit={(event) => void enroll(event)}>
 				<fieldset disabled={busy || !access.can('POST', '/sequences/{id}/subscribe')}>
-					<legend>Enroll confirmed contacts</legend><label for="enroll-ids"
-						>Contact IDs (separated by commas or spaces)</label
-					><textarea id="enroll-ids" bind:value={contactIds} required rows={3}></textarea><a
-						href="/admin/crm/contacts">Find contacts</a
-					><label for="enroll-start">Starting email</label><select
-						id="enroll-start"
-						bind:value={startPosition}
-						>{#each sequence.emails?.filter((mail) => mail.status === 'active') ?? [] as mail (mail.id)}<option
-								value={mail.position}>Email {mail.position + 1}: {mail.title}</option
-							>{/each}</select
-					>
+					<legend>Enroll confirmed contacts</legend>
+					<label for="enroll-ids">Contact IDs (separated by commas or spaces)</label><textarea
+						id="enroll-ids"
+						bind:value={contactIds}
+						required
+						rows={3}
+					></textarea
+					><a href="/admin/crm/contacts">Find contacts</a><label for="enroll-start">
+						Starting email
+					</label><select id="enroll-start" bind:value={startPosition}>
+						{#each
+							sequence.emails?.filter((mail) => mail.status === 'active') ?? [] as mail (mail.id)
+						}
+							<option value={mail.position}>Email {mail.position + 1}: {mail.title}</option>
+						{/each}
+					</select>
 					<p>
 						Contacts must match the saved filters and have current newsletter confirmation. Repeated
 						enrollment keeps its existing progress.
@@ -255,63 +268,89 @@
 				/><label for="enrollment-status">Status</label><select
 					id="enrollment-status"
 					bind:value={status}
-					><option value="">All statuses</option
-					>{#each ['active', 'paused', 'completed', 'cancelled', 'failed'] as state (state)}<option
-							value={state}>{state}</option
-						>{/each}</select
-				><button type="submit" disabled={busy}>Apply filters</button>
+				>
+					<option value="">All statuses</option>
+					{#each ['active', 'paused', 'completed', 'cancelled', 'failed'] as state (state)}
+						<option value={state}>{state}</option>
+					{/each}
+				</select><button type="submit" disabled={busy}>Apply filters</button>
 			</form>
 			<p>{total} matching enrollments. Page {page} of {pages}.</p>
-			{#if subscribers.length === 0}<p>No enrollments match these filters.</p>{:else}
+			{#if subscribers.length === 0}
+				<p>No enrollments match these filters.</p>
+			{:else}
 				<div class="table-scroll">
 					<table>
-						<thead
-							><tr
-								><th>Select</th><th>Contact</th><th>Status</th><th>Accepted / opened / clicked</th
-								><th>Next execution</th><th>Revision and history</th></tr
-							></thead
-						><tbody
-							>{#each subscribers as tracker (tracker.id)}<tr
-									><td
-										>{#if tracker.contact_id && ['active', 'paused', 'failed'].includes(tracker.status)}<input
+						<thead>
+							<tr>
+								<th>Select</th>
+								<th>Contact</th>
+								<th>Status</th>
+								<th>Accepted / opened / clicked</th>
+								<th>Next execution</th>
+								<th>Revision and history</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each subscribers as tracker (tracker.id)}
+								<tr>
+									<td>
+										{#if
+											tracker.contact_id && ['active', 'paused', 'failed'].includes(tracker.status)
+										}
+											<input
 												type="checkbox"
 												aria-label="Select {tracker.contact_email}"
 												value={tracker.contact_id}
 												bind:group={selected}
 												disabled={busy}
-											/>{/if}</td
-									><td
-										>{tracker.contact_email}{#if tracker.contact_id}<br /><a
-												href="/admin/crm/contacts/{tracker.contact_id}"
-												>Contact {tracker.contact_id}</a
-											>{:else}<br />Contact deleted{/if}</td
-									><td
-										>{tracker.status}{#if tracker.last_error}<p>{tracker.last_error}</p>{/if}</td
-									><td
-										>{tracker.emails_sent} / {tracker.emails_opened} / {tracker.emails_clicked}</td
-									><td
-										>{tracker.next_execution_at
+											/>
+										{/if}
+									</td>
+									<td>
+										{tracker.contact_email}{#if tracker.contact_id}
+											<br /><a href="/admin/crm/contacts/{tracker.contact_id}">
+												Contact {tracker.contact_id}
+											</a>
+										{:else}
+											<br />Contact deleted
+										{/if}
+									</td>
+									<td>
+										{tracker.status}
+										{#if tracker.last_error}<p>{tracker.last_error}</p>{/if}
+									</td>
+									<td>
+										{tracker.emails_sent} / {tracker.emails_opened} / {tracker.emails_clicked}
+									</td>
+									<td>
+										{tracker.next_execution_at
 											? new Date(tracker.next_execution_at).toLocaleString()
-											: 'None'}</td
-									><td
-										><details>
+											: 'None'}
+									</td>
+									<td>
+										<details>
 											<summary>Enrollment {tracker.id}</summary>
 											<p>Saved revision: {tracker.revision_id}</p>
 											<ul>
-												{#each tracker.notes ?? [] as note, index (index)}<li>
-														{note.action} — {new Date(note.at).toLocaleString()}
-													</li>{/each}
+												{#each tracker.notes ?? [] as note, index (index)}
+													<li>{note.action} — {new Date(note.at).toLocaleString()}</li>
+												{/each}
 											</ul>
-										</details></td
-									></tr
-								>{/each}</tbody
-						>
+										</details>
+									</td>
+								</tr>
+							{/each}
+						</tbody>
 					</table>
 				</div>
 			{/if}
 			<div class="actions">
-				<button onclick={() => changePage(-1)} disabled={page <= 1 || busy}>Previous page</button
-				><button onclick={() => changePage(1)} disabled={page >= pages || busy}>Next page</button>
+				<button onclick={() => changePage(-1)} disabled={page <= 1 || busy}>
+					Previous page
+				</button><button onclick={() => changePage(1)} disabled={page >= pages || busy}>
+					Next page
+				</button>
 			</div>
 			<label for="remove-reason">Removal reason</label><input
 				id="remove-reason"
@@ -320,8 +359,9 @@
 			/><button
 				onclick={() => void remove()}
 				disabled={!selected.length || busy || !access.can('POST', '/sequences/{id}/unsubscribe')}
-				>Cancel {selected.length} selected enrollments</button
 			>
+				Cancel {selected.length} selected enrollments
+			</button>
 		{:else}
 			<dl>
 				<dt>Recorded enrollments</dt>
@@ -359,86 +399,121 @@
 				activity.
 			</p>
 		{/if}
-		{#if access.can('GET', '/sequences/{id}/triggers')}<section
-				aria-label="Recorded trigger activity"
-			>
+		{#if access.can('GET', '/sequences/{id}/triggers')}
+			<section aria-label="Recorded trigger activity">
 				<header>
 					<h2>Recorded trigger activity</h2>
 					<button
 						type="button"
 						disabled={triggerLoading || busy}
-						onclick={() => void loadTriggers(triggerPage)}>Refresh trigger activity</button
+						onclick={() => void loadTriggers(triggerPage)}
 					>
+						Refresh trigger activity
+					</button>
 				</header>
 				<p>
 					Each record links a captured source event to its saved sequence revision and actual
 					enrollment outcome. A recorded event or enrollment does not establish email submission or
 					delivery.
 				</p>
-				{#if triggerLoading}<p role="status">Loading recorded trigger activity…</p>
-				{:else if triggerError}<p role="alert">{triggerError}</p>
-					<button type="button" onclick={() => void loadTriggers(triggerPage)}
-						>Retry trigger activity</button
-					>
-				{:else}<p>{triggerTotal} recorded trigger events · Page {triggerPage} of {triggerPages}.</p>
-					{#if !triggerRecords.length}<p>No trigger events have been recorded for this sequence.</p>
-					{:else}<div class="table-scroll">
+				{#if triggerLoading}
+					<p role="status">Loading recorded trigger activity…</p>
+				{:else if triggerError}
+					<p role="alert">{triggerError}</p>
+					<button type="button" onclick={() => void loadTriggers(triggerPage)}>
+						Retry trigger activity
+					</button>
+				{:else}
+					<p>{triggerTotal} recorded trigger events · Page {triggerPage} of {triggerPages}.</p>
+					{#if !triggerRecords.length}
+						<p>No trigger events have been recorded for this sequence.</p>
+					{:else}
+						<div class="table-scroll">
 							<table>
-								<thead
-									><tr
-										><th>Source event</th><th>Enrollment result</th><th>Contact</th><th
-											>Saved revision</th
-										><th>Processing</th></tr
-									></thead
-								><tbody
-									>{#each triggerRecords as record (record.id)}<tr
-											><td
-												>{record.kind} · Event {record.event_id}<br /><time
+								<thead>
+									<tr>
+										<th>Source event</th>
+										<th>Enrollment result</th>
+										<th>Contact</th>
+										<th>Saved revision</th>
+										<th>Processing</th>
+									</tr>
+								</thead>
+								<tbody>
+									{#each triggerRecords as record (record.id)}
+										<tr>
+											<td>
+												{record.kind} · Event {record.event_id}<br /><time
 													datetime={record.happened_at}
-													>{new Date(record.happened_at).toLocaleString()}</time
-												></td
-											><td
-												>{record.status}{#if record.tracker_id}<br />Enrollment {record.tracker_id}{/if}{#if record.last_error}<p
-													>
+												>
+													{new Date(record.happened_at).toLocaleString()}
+												</time>
+											</td>
+											<td>
+												{record.status}{#if record.tracker_id}
+													<br />Enrollment {record.tracker_id}
+												{/if}
+												{#if record.last_error}
+													<p>
 														{record.last_error}
-													</p>{/if}</td
-											><td
-												>{#if record.contact_id}<a href="/admin/crm/contacts/{record.contact_id}"
-														>Contact {record.contact_id}</a
-													>{:else}Contact unavailable{/if}</td
-											><td><code>{record.revision_id}</code></td><td
-												>{record.attempts} recorded attempts{#if record.processed_at}<br /><time
-														datetime={record.processed_at}
-														>{new Date(record.processed_at).toLocaleString()}</time
-													>{/if}</td
-											></tr
-										>{/each}</tbody
-								>
+													</p>
+												{/if}
+											</td>
+											<td>
+												{#if record.contact_id}
+													<a href="/admin/crm/contacts/{record.contact_id}">
+														Contact {record.contact_id}
+													</a>
+												{:else}
+													Contact unavailable
+												{/if}
+											</td>
+											<td><code>{record.revision_id}</code></td>
+											<td>
+												{record.attempts} recorded attempts{#if record.processed_at}
+													<br /><time datetime={record.processed_at}>
+														{new Date(record.processed_at).toLocaleString()}
+													</time>
+												{/if}
+											</td>
+										</tr>
+									{/each}
+								</tbody>
 							</table>
-						</div>{/if}
+						</div>
+					{/if}
 					<nav aria-label="Trigger history pages">
 						<button
 							type="button"
 							disabled={triggerPage <= 1 || busy}
-							onclick={() => void loadTriggers(triggerPage - 1)}>Previous trigger page</button
-						><button
+							onclick={() => void loadTriggers(triggerPage - 1)}
+						>
+							Previous trigger page
+						</button><button
 							type="button"
 							disabled={triggerPage >= triggerPages || busy}
-							onclick={() => void loadTriggers(triggerPage + 1)}>Next trigger page</button
+							onclick={() => void loadTriggers(triggerPage + 1)}
 						>
+							Next trigger page
+						</button>
 					</nav>
 				{/if}
-			</section>{:else}<p>
-				Recorded trigger activity requires sequence and contact read permissions.
-			</p>{/if}
+			</section>
+		{:else}
+			<p>Recorded trigger activity requires sequence and contact read permissions.</p>
+		{/if}
 	{/if}
 </section>
-{#if showTest}{#key id}<SequenceTestDialog
+{#if showTest}
+	{#key id}
+		<SequenceTestDialog
 			sequenceId={id}
 			onclose={() => {
 				showTest = false;
 			}}
-		/>{/key}{/if}
+		/>
+	{/key}
+{/if}
 
 <style>
 	.sequence-detail {

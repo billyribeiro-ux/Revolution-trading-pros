@@ -575,8 +575,10 @@
 								<a
 									href="https://www.simplertrading.com/product/product-category/indicators/"
 									class="btn btn-orange"
-									target="_blank">See All Indicators</a
+									target="_blank"
 								>
+									See All Indicators
+								</a>
 							</div>
 						</section>
 					</div>

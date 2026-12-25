@@ -445,8 +445,8 @@
 						<div class="results-group" in:fly={{ y: 10, duration: 200, delay: categoryIndex * 50 }}>
 							<div class="group-label">{category}</div>
 							{#each items as item (item.id)}
-								{@const globalIndex = flatResults.indexOf(item)}
-								{@const Icon = item.icon}
+								{const globalIndex = $derived(flatResults.indexOf(item))}
+								{const Icon = $derived(item.icon)}
 								<button
 									class={{ 'result-item': true, selected: selectedIndex === globalIndex }}
 									onclick={() => selectItem(item)}

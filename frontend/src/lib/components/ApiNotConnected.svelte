@@ -243,7 +243,6 @@
 		box-shadow: none;
 	}
 
-
 	.connect-btn:active {
 		transform: translateY(-1px);
 	}

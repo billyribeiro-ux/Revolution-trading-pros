@@ -185,8 +185,8 @@
 			<div class="xss-warning" role="alert">
 				<IconAlertTriangle size={16} aria-hidden="true" />
 				<span>
-					<strong>Security Notice:</strong> HTML is sanitized to prevent XSS attacks. Some tags and attributes
-					may be removed.
+					<strong>Security Notice:</strong> HTML is sanitized to prevent XSS attacks. Some tags and
+					attributes may be removed.
 				</span>
 			</div>
 		{/if}
@@ -196,8 +196,9 @@
 			<!-- Code Editor -->
 			{#if viewMode === 'edit' || viewMode === 'split'}
 				<div class="editor-pane">
-					<label class="sr-only" for="html-editor-{props.blockId}"> HTML Code Editor </label>
-					<textarea name="enter_your_html_code"
+					<label class="sr-only" for="html-editor-{props.blockId}">HTML Code Editor</label>
+					<textarea
+						name="enter_your_html_code"
 						id="html-editor-{props.blockId}"
 						class="html-textarea"
 						style:height={editorHeightValue}
@@ -214,13 +215,12 @@ Example:
 						onkeydown={handleKeyDown}
 						spellcheck="false"
 						autocomplete="off"
-						autocapitalize="off"></textarea>
+						autocapitalize="off"
+					></textarea>
 
 					<!-- Editor Footer -->
 					<div class="editor-footer">
-						<div class="char-count">
-							{rawHtml.length} characters
-						</div>
+						<div class="char-count">{rawHtml.length} characters</div>
 						{#if wasSanitized}
 							<div class="sanitized-badge">
 								<IconShieldCheck size={14} aria-hidden="true" />
@@ -254,12 +254,15 @@ Example:
 			<div class="html-settings">
 				<label class="setting-field">
 					<span>Editor Height:</span>
-					<select name="editorHeight" id="htmlblock-editorHeight"
+					<select
+						name="editorHeight"
+						id="htmlblock-editorHeight"
 						value={editorHeight}
 						onchange={(e) =>
 							updateSettings({
 								htmlEditorHeight: (e.target as HTMLSelectElement).value as EditorHeight
-							})}
+							})
+						}
 					>
 						<option value="small">Small (150px)</option>
 						<option value="medium">Medium (250px)</option>
@@ -269,11 +272,14 @@ Example:
 				</label>
 
 				<label class="setting-checkbox">
-					<input name="showWarning" id="htmlblock-showWarning"
+					<input
+						name="showWarning"
+						id="htmlblock-showWarning"
 						type="checkbox"
 						checked={showWarning}
 						onchange={(e) =>
-							updateSettings({ htmlShowWarning: (e.target as HTMLInputElement).checked })}
+							updateSettings({ htmlShowWarning: (e.target as HTMLInputElement).checked })
+						}
 					/>
 					<span>Show security warning</span>
 				</label>

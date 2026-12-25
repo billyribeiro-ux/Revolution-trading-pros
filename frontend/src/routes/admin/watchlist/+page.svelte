@@ -247,8 +247,6 @@
 
 <div class="admin-watchlist">
 	<div class="admin-page-container">
-		
-
 		<!-- Header - Centered Style -->
 		<header class="page-header">
 			<h1>Weekly Watchlist</h1>
@@ -285,7 +283,8 @@
 		<div class="filters-bar">
 			<div class="search-box">
 				<IconSearch size={18} />
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="text"
 					id="search-watchlist"
 					name="search-watchlist"
@@ -295,7 +294,11 @@
 			</div>
 
 			<div class="filter-group">
-				<select id="watchlist-selectedstatus" name="watchlist_selectedstatus" bind:value={selectedStatus}>
+				<select
+					id="watchlist-selectedstatus"
+					name="watchlist_selectedstatus"
+					bind:value={selectedStatus}
+				>
 					<option value="">All Status</option>
 					<option value="published">Published</option>
 					<option value="draft">Draft</option>
@@ -304,7 +307,7 @@
 			</div>
 
 			{#if searchQuery || selectedStatus}
-				<button type="button" class="clear-btn" onclick={clearFilters}> Clear filters </button>
+				<button type="button" class="clear-btn" onclick={clearFilters}>Clear filters</button>
 			{/if}
 		</div>
 
@@ -386,8 +389,10 @@
 													<span
 														class="room-tag"
 														style:background-color={roomTagBackground(room.color)}
-														style:color={room.color}>{room.shortName}</span
+														style:color={room.color}
 													>
+														{room.shortName}
+													</span>
 												{/each}
 												{#if item.rooms.length > 2}
 													<span class="rooms-more">+{item.rooms.length - 2}</span>
@@ -453,9 +458,9 @@
 									{#if searchQuery || selectedStatus}
 										<button type="button" onclick={clearFilters}>Clear filters</button>
 									{:else}
-										<button type="button" onclick={() => (showCreateModal = true)}
-											>Create your first watchlist</button
-										>
+										<button type="button" onclick={() => (showCreateModal = true)}>
+											Create your first watchlist
+										</button>
 									{/if}
 								</td>
 							</tr>
@@ -496,7 +501,8 @@
 				<div class="form-grid">
 					<div class="form-group">
 						<label for="title">Title *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="title"
 							name="title"
 							type="text"
@@ -508,7 +514,8 @@
 
 					<div class="form-group">
 						<label for="trader">Trader *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="trader"
 							name="trader"
 							type="text"
@@ -520,7 +527,14 @@
 
 					<div class="form-group">
 						<label for="weekOf">Week Of *</label>
-						<input autocomplete="off" id="weekOf" name="weekOf" type="date" bind:value={newItem.weekOf} required />
+						<input
+							autocomplete="off"
+							id="weekOf"
+							name="weekOf"
+							type="date"
+							bind:value={newItem.weekOf}
+							required
+						/>
 					</div>
 
 					<div class="form-group">
@@ -537,12 +551,14 @@
 							id="description"
 							bind:value={newItem.description}
 							placeholder="Week of December 22, 2025."
-							rows="2"></textarea>
+							rows="2"
+						></textarea>
 					</div>
 
 					<div class="form-group full-width">
 						<label for="videoSrc">Video URL</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="videoSrc"
 							name="videoSrc"
 							type="url"
@@ -553,7 +569,8 @@
 
 					<div class="form-group">
 						<label for="videoPoster">Video Poster URL</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="videoPoster"
 							name="videoPoster"
 							type="url"
@@ -564,7 +581,8 @@
 
 					<div class="form-group">
 						<label for="spreadsheetSrc">Spreadsheet URL</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="spreadsheetSrc"
 							name="spreadsheetSrc"
 							type="url"
@@ -615,7 +633,7 @@
 				<button type="button" class="btn-cancel" onclick={() => (showDeleteModal = false)}>
 					Cancel
 				</button>
-				<button type="button" class="btn-delete" onclick={handleConfirmDelete}> Delete </button>
+				<button type="button" class="btn-delete" onclick={handleConfirmDelete}>Delete</button>
 			</div>
 		</div>
 	</div>
@@ -669,7 +687,6 @@
 		background: var(--primary-500, #e6b800);
 		color: var(--bg-base, #0d1117);
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.6;

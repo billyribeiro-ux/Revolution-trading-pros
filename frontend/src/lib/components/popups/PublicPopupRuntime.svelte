@@ -60,7 +60,11 @@
 		const storage = frequency === 'once_per_session' ? sessionStorage : localStorage;
 		const history = readHistory(storage.getItem(key));
 		if (!history.last) return false;
-		if (candidate.frequency_rules.max_impressions && history.count >= candidate.frequency_rules.max_impressions) return true;
+		if (
+			candidate.frequency_rules.max_impressions &&
+			history.count >= candidate.frequency_rules.max_impressions
+		)
+			return true;
 		const cooldown = candidate.frequency_rules.cooldown_hours;
 		if (cooldown && Date.now() - history.last < cooldown * 3_600_000) return true;
 		if (frequency === 'always') return false;
@@ -74,8 +78,14 @@
 		try {
 			const parsed: unknown = JSON.parse(value);
 			if (typeof parsed === 'number' && Number.isFinite(parsed)) return { last: parsed, count: 1 };
-			if (typeof parsed === 'object' && parsed !== null && 'last' in parsed && 'count' in parsed &&
-				typeof parsed.last === 'number' && typeof parsed.count === 'number') {
+			if (
+				typeof parsed === 'object' &&
+				parsed !== null &&
+				'last' in parsed &&
+				'count' in parsed &&
+				typeof parsed.last === 'number' &&
+				typeof parsed.count === 'number'
+			) {
 				return { last: parsed.last, count: parsed.count };
 			}
 		} catch {
@@ -103,7 +113,10 @@
 			const response = await fetch(`/api/popups/${popup.id}/${action}`, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ page_url: pathname, device_type: window.innerWidth < 768 ? 'mobile' : 'desktop' }),
+				body: JSON.stringify({
+					page_url: pathname,
+					device_type: window.innerWidth < 768 ? 'mobile' : 'desktop'
+				}),
 				keepalive: true
 			});
 			if (!response.ok && action === 'conversion') conversionRecorded = false;
@@ -179,7 +192,13 @@
 			const response = await fetch(`/api/popups/active?${params}`);
 			if (!response.ok) return;
 			const body: unknown = await response.json();
-			if (typeof body !== 'object' || body === null || !('popups' in body) || !Array.isArray(body.popups)) return;
+			if (
+				typeof body !== 'object' ||
+				body === null ||
+				!('popups' in body) ||
+				!Array.isArray(body.popups)
+			)
+				return;
 			const candidate = body.popups.find((item: unknown) => isPopup(item) && !shownRecently(item));
 			if (!isPopup(candidate) || disposed) return;
 			popup = candidate;
@@ -200,7 +219,11 @@
 		if (event.key === 'Escape' && popup?.close_on_escape) {
 			close();
 		} else if (event.key === 'Tab' && panel) {
-			const controls = [...panel.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')];
+			const controls = [
+				...panel.querySelectorAll<HTMLElement>(
+					'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+				)
+			];
 			if (controls.length === 0) return;
 			const first = controls[0];
 			const last = controls[controls.length - 1];
@@ -239,9 +262,19 @@
 		{#if popup.close_on_overlay_click}
 			<button class="popup-overlay" type="button" aria-label="Close popup" onclick={close}></button>
 		{/if}
-		<div class="popup-panel" role="dialog" aria-modal="true" aria-label={popup.title || 'Website message'} tabindex="-1" {@attach attachPanel} onkeydown={onKeydown}>
+		<div
+			class="popup-panel"
+			role="dialog"
+			aria-modal="true"
+			aria-label={popup.title || 'Website message'}
+			tabindex="-1"
+			{@attach attachPanel}
+			onkeydown={onKeydown}
+		>
 			{#if popup.show_close_button}
-				<button class="popup-close" type="button" aria-label="Close popup" onclick={close}>×</button>
+				<button class="popup-close" type="button" aria-label="Close popup" onclick={close}>
+					×
+				</button>
 			{/if}
 			{#if popup.title}<h2>{popup.title}</h2>{/if}
 			{#if popup.content}<p>{popup.content}</p>{/if}
@@ -249,17 +282,76 @@
 				<LoadedFormRenderer {form} onSuccess={() => void record('conversion')} />
 			{/if}
 			{#if popup.cta_text && safeLink(popup.cta_url)}
-				<a href={safeLink(popup.cta_url) ?? '#'} target={popup.cta_new_tab ? '_blank' : undefined} rel="noopener noreferrer" onclick={() => void record('conversion')}>{popup.cta_text}</a>
+				<a
+					href={safeLink(popup.cta_url) ?? '#'}
+					target={popup.cta_new_tab ? '_blank' : undefined}
+					rel="noopener noreferrer"
+					onclick={() => void record('conversion')}
+				>
+					{popup.cta_text}
+				</a>
 			{/if}
 		</div>
 	</div>
 {/if}
 
 <style>
-	.popup-backdrop{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;padding:1rem}
-	.popup-overlay{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(0,0,0,.7);cursor:pointer}
-	.popup-panel{position:relative;z-index:1;width:min(100%,38rem);max-height:90vh;overflow:auto;padding:2rem;border-radius:1rem;background:#fff;color:#1f2937;box-shadow:0 24px 64px rgba(0,0,0,.35)}
-	.popup-panel h2{margin-top:0}.popup-panel p{white-space:pre-wrap}.popup-panel a{display:inline-block;margin-top:1rem;padding:.75rem 1.25rem;border-radius:.5rem;background:#1d4ed8;color:#fff;text-decoration:none}
-	.popup-close{position:absolute;top:.5rem;right:.75rem;border:0;background:none;color:inherit;font-size:1.7rem;cursor:pointer}
-	:global(.popup-panel :focus-visible){outline:3px solid #1d4ed8;outline-offset:3px}
+	.popup-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 9998;
+		display: grid;
+		place-items: center;
+		padding: 1rem;
+	}
+	.popup-overlay {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border: 0;
+		background: rgba(0, 0, 0, 0.7);
+		cursor: pointer;
+	}
+	.popup-panel {
+		position: relative;
+		z-index: 1;
+		width: min(100%, 38rem);
+		max-height: 90vh;
+		overflow: auto;
+		padding: 2rem;
+		border-radius: 1rem;
+		background: #fff;
+		color: #1f2937;
+		box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+	}
+	.popup-panel h2 {
+		margin-top: 0;
+	}
+	.popup-panel p {
+		white-space: pre-wrap;
+	}
+	.popup-panel a {
+		display: inline-block;
+		margin-top: 1rem;
+		padding: 0.75rem 1.25rem;
+		border-radius: 0.5rem;
+		background: #1d4ed8;
+		color: #fff;
+		text-decoration: none;
+	}
+	.popup-close {
+		position: absolute;
+		top: 0.5rem;
+		right: 0.75rem;
+		border: 0;
+		background: none;
+		color: inherit;
+		font-size: 1.7rem;
+		cursor: pointer;
+	}
+	:global(.popup-panel :focus-visible) {
+		outline: 3px solid #1d4ed8;
+		outline-offset: 3px;
+	}
 </style>

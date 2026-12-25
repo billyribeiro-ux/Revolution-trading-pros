@@ -174,16 +174,16 @@
 				<div data-gsap class="hero__cta-row">
 					<a href="#pricing" class="hero__cta hero__cta--primary group">
 						Join the Room
-						<svg class="hero__cta-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg class="hero__cta-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M13 7l5 5m0 0l-5 5m5-5H6"
-							/></svg
-						>
+							/>
+						</svg>
 					</a>
-					<a href="#schedule" class="hero__cta hero__cta--ghost"> View Schedule </a>
+					<a href="#schedule" class="hero__cta hero__cta--ghost">View Schedule</a>
 				</div>
 
 				<div data-gsap class="hero__social">
@@ -246,9 +246,9 @@
 								<div class="hero__chat-avatar hero__chat-avatar--emerald">M</div>
 								<div class="hero__chat-text">
 									<span class="hero__chat-author hero__chat-author--mod">Mod:</span>
-									<span class="hero__chat-msg"
-										>Approaching VWAP support at 4500. Watch for the bounce.</span
-									>
+									<span class="hero__chat-msg">
+										Approaching VWAP support at 4500. Watch for the bounce.
+									</span>
 								</div>
 							</div>
 							<div class="hero__chat-row">
@@ -302,7 +302,8 @@
 			<div class="features__header">
 				<span class="features__eyebrow">The Experience</span>
 				<h2 data-gsap class="features__title">
-					A Professional Trading Floor <br /> On Your Screen
+					A Professional Trading Floor <br />
+					On Your Screen
 				</h2>
 				<p data-gsap class="features__lede">
 					Trading is lonely. It doesn't have to be. Surround yourself with winners and professional
@@ -313,14 +314,14 @@
 			<div class="features__grid">
 				<div data-gsap class="feature-card feature-card--primary group">
 					<div class="feature-card__icon">
-						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
-							/></svg
-						>
+							/>
+						</svg>
 					</div>
 					<h3 class="feature-card__title">Low-Latency Voice</h3>
 					<p class="feature-card__desc">
@@ -331,14 +332,14 @@
 
 				<div data-gsap class="feature-card feature-card--emerald group">
 					<div class="feature-card__icon">
-						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-							/></svg
-						>
+							/>
+						</svg>
 					</div>
 					<h3 class="feature-card__title">1080p Screen Share</h3>
 					<p class="feature-card__desc">
@@ -349,14 +350,14 @@
 
 				<div data-gsap class="feature-card feature-card--indigo group">
 					<div class="feature-card__icon">
-						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-							/></svg
-						>
+							/>
+						</svg>
 					</div>
 					<h3 class="feature-card__title">Pro Community</h3>
 					<p class="feature-card__desc">
@@ -480,9 +481,8 @@
 						</div>
 						<p class="timeline__card-desc">
 							High focus. Voice commentary is active. We execute our primary strategies: Opening
-							Range Breakout or Rejection. <span class="timeline__emph"
-								>This is the most profitable window of the day.</span
-							>
+							Range Breakout or Rejection.
+							<span class="timeline__emph">This is the most profitable window of the day.</span>
 						</p>
 					</div>
 				</div>
@@ -537,22 +537,28 @@
 						class={[
 							'pricing-toggle__btn',
 							selectedPlan === 'monthly' && 'pricing-toggle__btn--active'
-						]}>Monthly</button
+						]}
 					>
+						Monthly
+					</button>
 					<button
 						onclick={() => (selectedPlan = 'quarterly')}
 						class={[
 							'pricing-toggle__btn',
 							selectedPlan === 'quarterly' && 'pricing-toggle__btn--active'
-						]}>Quarterly</button
+						]}
 					>
+						Quarterly
+					</button>
 					<button
 						onclick={() => (selectedPlan = 'annual')}
 						class={[
 							'pricing-toggle__btn',
 							selectedPlan === 'annual' && 'pricing-toggle__btn--active'
-						]}>Annual</button
+						]}
 					>
+						Annual
+					</button>
 
 					<div
 						class="pricing-toggle__indicator"
@@ -621,9 +627,9 @@
 									</li>
 								{/each}
 							</ul>
-							<a href={plan.checkoutHref} class="plan__cta plan__cta--emerald"
-								>Select {plan.label}</a
-							>
+							<a href={plan.checkoutHref} class="plan__cta plan__cta--emerald">
+								Select {plan.label}
+							</a>
 						</div>
 					{/if}
 				{/each}
@@ -651,13 +657,14 @@
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
-								><path
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M19 9l-7 7-7-7"
-								/></svg
-							>
+								/>
+							</svg>
 						</button>
 						{#if openFaq === i}
 							<div transition:slide={{ duration: 300, easing: cubicOut }} class="faq__panel">
@@ -678,7 +685,7 @@
 				Don't miss the next opening bell. Join the room today and be ready for tomorrow's session.
 			</p>
 			<div class="bell-cta__actions">
-				<a href="#pricing" class="bell-cta__btn"> Get Access Now </a>
+				<a href="#pricing" class="bell-cta__btn">Get Access Now</a>
 			</div>
 			<p class="bell-cta__fine">30-Day Money Back Guarantee &bull; Cancel Anytime</p>
 		</div>

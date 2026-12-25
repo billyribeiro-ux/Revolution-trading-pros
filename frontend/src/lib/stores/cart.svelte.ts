@@ -128,7 +128,6 @@ function normalizeCartState(value: unknown): CartState {
 			}
 
 			const { interval: rawInterval, quantity: _quantity, ...rest } = candidate;
-			void _quantity;
 			const interval = isCartInterval(rawInterval) ? rawInterval : undefined;
 
 			return [
@@ -284,8 +283,6 @@ export const cartStore = {
 		ensurePersistedCartLoaded();
 		cartState.items = cartState.items.map((item) => {
 			const { couponCode: _couponCode, discount: _discount, ...rest } = item;
-			void _couponCode;
-			void _discount;
 			return rest as CartItem;
 		});
 	},

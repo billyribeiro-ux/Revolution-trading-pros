@@ -470,7 +470,7 @@
 		<!-- Section Title - matches WordPress exactly -->
 		<section class="dashboard__content-section">
 			<h2 class="section-title">
-				Day Trading Room Learning Center<span> | </span><span>Overview</span>
+				Day Trading Room Learning Center<span>|</span><span>Overview</span>
 			</h2>
 			<p></p>
 		</section>
@@ -520,9 +520,9 @@
 
 								<div class="article-card__type">
 									{#each video.tag_details as tag (tag.name)}
-										<span class="label label--info" style:background-color={tag.color}
-											>{tag.name}</span
-										>
+										<span class="label label--info" style:background-color={tag.color}>
+											{tag.name}
+										</span>
 									{/each}
 								</div>
 

@@ -724,7 +724,6 @@
  *    - Reduced motion
  *    - Focus management
  *
- * @component
  */
 -->
 <!-- Main Container -->
@@ -794,9 +793,9 @@
 				{/if}
 
 				{#if showSeconds}
-					{#if showSeparators && (showDays || showHours || showMinutes)}<span class="separator"
-							>:</span
-						>{/if}
+					{#if showSeparators && (showDays || showHours || showMinutes)}
+						<span class="separator">:</span>
+					{/if}
 					<div class={['time-unit', { flip: digitFlips['seconds'] }]}>
 						<div class="time-value">
 							{leadingZeros ? timeData.seconds.toString().padStart(2, '0') : timeData.seconds}
@@ -846,10 +845,15 @@
 		{#if format === 'circular'}
 			<div class="circular-timer">
 				{#each Object.entries(timeUnits) as [unit, max] (unit)}
-					{@const typedUnit = unit as TimeUnitKey}
-					{#if (typedUnit === 'days' && showDays) || (typedUnit === 'hours' && showHours) || (typedUnit === 'minutes' && showMinutes) || (typedUnit === 'seconds' && showSeconds)}
-						{@const value = timeData[typedUnit]}
-						{@const { radius, circumference, offset } = getCircleProps(value, max)}
+					{const typedUnit = $derived(unit as TimeUnitKey)}
+					{#if
+						(typedUnit === 'days' && showDays) ||
+						(typedUnit === 'hours' && showHours) ||
+						(typedUnit === 'minutes' && showMinutes) ||
+						(typedUnit === 'seconds' && showSeconds)
+					}
+						{const value = $derived(timeData[typedUnit])}
+						{const { radius, circumference, offset } = $derived(getCircleProps(value, max))}
 						<div class="circular-unit">
 							<svg aria-hidden="true" width="100" height="100">
 								<circle
@@ -946,9 +950,7 @@
 		{/if}
 
 		{#if showPercentage}
-			<div class="percentage-display">
-				{timeData.progress.toFixed(1)}% Complete
-			</div>
+			<div class="percentage-display">{timeData.progress.toFixed(1)}% Complete</div>
 		{/if}
 	{:else}
 		<div class="expired-message">

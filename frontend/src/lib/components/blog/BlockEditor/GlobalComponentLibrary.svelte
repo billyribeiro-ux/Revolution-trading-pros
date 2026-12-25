@@ -584,8 +584,8 @@
 						</button>
 
 						{#each Object.entries(categoryConfig) as [key, config] (key)}
-							{@const count = categories.find((c) => c.category === key)?.count || 0}
-							{@const Icon = config.icon}
+							{const count = $derived(categories.find((c) => c.category === key)?.count || 0)}
+							{const Icon = $derived(config.icon)}
 							<button
 								type="button"
 								class={['category-item', { active: selectedCategory === key }]}
@@ -606,7 +606,12 @@
 					<!-- Sort -->
 					<div class="sort-controls">
 						<label for="sort-select">Sort by:</label>
-						<select id="sort-select" name="sort_by" bind:value={sortBy} onchange={() => loadComponents()}>
+						<select
+							id="sort-select"
+							name="sort_by"
+							bind:value={sortBy}
+							onchange={() => loadComponents()}
+						>
 							<option value="updated_at">Recently Updated</option>
 							<option value="created_at">Recently Created</option>
 							<option value="name">Name</option>
@@ -641,13 +646,14 @@
 					{:else}
 						<div class="components-grid">
 							{#each filteredComponents as component (component.id)}
-								{@const config = categoryConfig[component.category]}
-								{@const Icon = config.icon}
+								{const config = $derived(categoryConfig[component.category])}
+								{const Icon = $derived(config.icon)}
 								<div
 									class={['component-card', { selected: selectedComponent?.id === component.id }]}
 									onclick={() => selectComponent(component)}
 									onkeydown={(e) =>
-										(e.key === 'Enter' || e.key === ' ') && selectComponent(component)}
+										(e.key === 'Enter' || e.key === ' ') && selectComponent(component)
+									}
 									role="button"
 									tabindex="0"
 								>
@@ -952,7 +958,8 @@
 						name="component_description"
 						bind:value={formDescription}
 						placeholder="Brief description of this component"
-						rows="2"></textarea>
+						rows="2"
+					></textarea>
 				</div>
 
 				<div class="form-row">
@@ -979,7 +986,12 @@
 
 				<div class="form-group">
 					<label class="checkbox-label" for="comp-is-global">
-						<input id="comp-is-global" name="is_global" type="checkbox" bind:checked={formIsGlobal} />
+						<input
+							id="comp-is-global"
+							name="is_global"
+							type="checkbox"
+							bind:checked={formIsGlobal}
+						/>
 						<span>Make globally available</span>
 					</label>
 				</div>
@@ -1301,7 +1313,6 @@
 
 	.component-card:hover {
 		border-color: var(--primary-500, #e6b800);
-		
 	}
 
 	.component-card.selected {
@@ -1503,12 +1514,12 @@
 	}
 
 	.detail-btn.active {
-		background: var(--info-soft, rgba(88,166,255,0.15));
+		background: var(--info-soft, rgba(88, 166, 255, 0.15));
 		color: var(--primary-500, #e6b800);
 	}
 
 	.detail-btn.danger:hover {
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 		color: var(--error-emphasis, #f85149);
 	}
 
@@ -1648,7 +1659,7 @@
 
 	.version-item.current {
 		border-color: var(--primary-500, #e6b800);
-		background: var(--info-soft, rgba(88,166,255,0.15));
+		background: var(--info-soft, rgba(88, 166, 255, 0.15));
 	}
 
 	.version-info {
@@ -1759,12 +1770,12 @@
 	}
 
 	.status-badge.synced {
-		background: var(--success-soft, rgba(63,185,80,0.15));
+		background: var(--success-soft, rgba(63, 185, 80, 0.15));
 		color: var(--success-emphasis, #3fb950);
 	}
 
 	.status-badge.outdated {
-		background: var(--warning-soft, rgba(210,153,34,0.15));
+		background: var(--warning-soft, rgba(210, 153, 34, 0.15));
 		color: var(--warning-emphasis, #d29922);
 	}
 
@@ -1890,8 +1901,8 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.75rem;
-		background: var(--error-soft, rgba(248,81,73,0.15));
-		border: 1px solid var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
+		border: 1px solid var(--error-soft, rgba(248, 81, 73, 0.15));
 		border-radius: 6px;
 		color: var(--error-emphasis, #f85149);
 		font-size: 0.8125rem;

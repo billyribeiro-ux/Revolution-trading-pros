@@ -301,7 +301,6 @@
 
 <div class="admin-subscriptions">
 	<div class="admin-page-container">
-		
 		<!-- Header - Centered Style -->
 		<header class="page-header">
 			<h1>Subscription Management</h1>
@@ -438,7 +437,8 @@
 				<div class="filters-grid">
 					<div class="form-field">
 						<label for="search" class="form-label">Search</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							type="text"
 							id="search"
 							name="search"
@@ -528,9 +528,9 @@
 										<td><div class="table-secondary">{subscription.userId.slice(0, 8)}...</div></td>
 
 										<td>
-											<span class="status-badge" data-status={subscription.status}
-												>{subscription.status}</span
-											>
+											<span class="status-badge" data-status={subscription.status}>
+												{subscription.status}
+											</span>
 										</td>
 
 										<td class="table-secondary">{getIntervalLabel(subscription.interval)}</td>
@@ -625,9 +625,7 @@
 	<div class="modal-backdrop">
 		<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pause-modal-title">
 			<h3 id="pause-modal-title">Pause Subscription</h3>
-			<p class="modal-copy">
-				Are you sure you want to pause {selectedSubscription.productName}?
-			</p>
+			<p class="modal-copy">Are you sure you want to pause {selectedSubscription.productName}?</p>
 
 			<div class="modal-field">
 				<label for="pauseReason" class="form-label">
@@ -638,7 +636,8 @@
 					bind:value={pauseReason}
 					rows="3"
 					placeholder="Enter reason..."
-					class="form-control form-control--textarea form-control--warning"></textarea>
+					class="form-control form-control--textarea form-control--warning"
+				></textarea>
 			</div>
 
 			<div class="modal-actions">
@@ -669,9 +668,7 @@
 	<div class="modal-backdrop">
 		<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title">
 			<h3 id="cancel-modal-title">Cancel Subscription</h3>
-			<p class="modal-copy">
-				Are you sure you want to cancel {selectedSubscription.productName}?
-			</p>
+			<p class="modal-copy">Are you sure you want to cancel {selectedSubscription.productName}?</p>
 
 			<div class="modal-field">
 				<label for="cancelReason" class="form-label">
@@ -682,7 +679,8 @@
 					bind:value={cancelReason}
 					rows="3"
 					placeholder="Enter reason..."
-					class="form-control form-control--textarea form-control--danger"></textarea>
+					class="form-control form-control--textarea form-control--danger"
+				></textarea>
 			</div>
 
 			<div class="modal-field">
@@ -777,9 +775,6 @@
 	}
 
 	/* Background Effects - Animated Blobs */
-	
-
-	
 
 	/* Header - Centered Style */
 	.page-header {
@@ -819,7 +814,6 @@
 		cursor: pointer;
 		transition: all 0.3s;
 	}
-
 
 	.stats-grid {
 		display: grid;

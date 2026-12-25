@@ -201,9 +201,7 @@
 				{/if}
 
 				{#if data.confirmedAt && data.status === 'confirmed'}
-					<div class="confirmed-info">
-						Confirmed on {formatDate(data.confirmedAt)}
-					</div>
+					<div class="confirmed-info">Confirmed on {formatDate(data.confirmedAt)}</div>
 				{/if}
 			</div>
 		</div>

@@ -80,14 +80,18 @@
 				<span
 					class="text-[10px] font-medium"
 					style="color: var(--calc-text-secondary); font-family: var(--calc-font-mono);"
-					>{label}</span
 				>
+					{label}
+				</span>
 			</div>
 
 			<div class="flex items-center justify-between">
 				<span class="text-[10px]" style="color: var(--calc-text-muted);">Status:</span>
 				<span class="flex items-center gap-1 text-[10px]" style:color={dotColor}>
-					<span class="w-1.5 h-1.5 rounded-full" style:background={dotColor} aria-hidden="true"
+					<span
+						class="w-1.5 h-1.5 rounded-full"
+						style:background={dotColor}
+						aria-hidden="true"
 					></span>
 					{status}
 				</span>
@@ -98,8 +102,9 @@
 				<span
 					class="text-[10px]"
 					style="color: var(--calc-text-secondary); font-family: var(--calc-font-mono);"
-					>{cacheStats.memoryEntries}</span
 				>
+					{cacheStats.memoryEntries}
+				</span>
 			</div>
 
 			<div class="flex items-center justify-between">
@@ -107,8 +112,9 @@
 				<span
 					class="text-[10px]"
 					style="color: var(--calc-text-secondary); font-family: var(--calc-font-mono);"
-					>{(cacheStats.memoryBytes / 1024).toFixed(1)} KB</span
 				>
+					{(cacheStats.memoryBytes / 1024).toFixed(1)} KB
+				</span>
 			</div>
 
 			{#if marketData.lastError}

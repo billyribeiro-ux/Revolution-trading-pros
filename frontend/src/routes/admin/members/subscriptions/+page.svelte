@@ -275,8 +275,6 @@
 </svelte:head>
 
 <div class="admin-member-subscriptions">
-	
-
 	<div class="admin-page-container">
 		<!-- Header - CENTERED -->
 		<header class="page-header">
@@ -289,7 +287,8 @@
 	<div class="actions-row">
 		<div class="search-box">
 			<IconSearch size={18} />
-			<input autocomplete="email"
+			<input
+				autocomplete="email"
 				id="page-searchquery"
 				name="page-searchquery"
 				type="text"
@@ -476,9 +475,11 @@
 <ConfirmationModal
 	isOpen={showPauseModal}
 	title="Pause Subscription"
-	message={pendingPauseSub
-		? `Pause subscription for ${pendingPauseSub.customer?.name || pendingPauseSub.customer?.email}?`
-		: ''}
+	message={
+		pendingPauseSub
+			? `Pause subscription for ${pendingPauseSub.customer?.name || pendingPauseSub.customer?.email}?`
+			: ''
+	}
 	confirmText="Pause"
 	variant="warning"
 	onConfirm={confirmPause}
@@ -491,9 +492,11 @@
 <ConfirmationModal
 	isOpen={showCancelModal}
 	title="Cancel Subscription"
-	message={pendingCancelSub
-		? `Cancel subscription for ${pendingCancelSub.customer?.name || pendingCancelSub.customer?.email}? This cannot be undone.`
-		: ''}
+	message={
+		pendingCancelSub
+			? `Cancel subscription for ${pendingCancelSub.customer?.name || pendingCancelSub.customer?.email}? This cannot be undone.`
+			: ''
+	}
 	confirmText="Cancel Subscription"
 	variant="danger"
 	onConfirm={confirmCancel}

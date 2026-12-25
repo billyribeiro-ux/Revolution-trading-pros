@@ -338,9 +338,9 @@
 
 									<div class="billing-fields">
 										<div class="form-row form-row-first">
-											<label for="billing_first_name"
-												>First name <abbr class="required">*</abbr></label
-											>
+											<label for="billing_first_name">
+												First name <abbr class="required">*</abbr>
+											</label>
 											<input
 												type="text"
 												id="billing_first_name"
@@ -354,9 +354,9 @@
 										</div>
 
 										<div class="form-row form-row-last">
-											<label for="billing_last_name"
-												>Last name <abbr class="required">*</abbr></label
-											>
+											<label for="billing_last_name">
+												Last name <abbr class="required">*</abbr>
+											</label>
 											<input
 												type="text"
 												id="billing_last_name"
@@ -370,9 +370,9 @@
 										</div>
 
 										<div class="form-row form-row-wide">
-											<label for="billing_email"
-												>Email address <abbr class="required">*</abbr></label
-											>
+											<label for="billing_email">
+												Email address <abbr class="required">*</abbr>
+											</label>
 											<input
 												type="email"
 												id="billing_email"
@@ -387,9 +387,9 @@
 										</div>
 
 										<div class="form-row form-row-wide">
-											<label for="billing_phone"
-												>Phone <span class="optional">(optional)</span></label
-											>
+											<label for="billing_phone">
+												Phone <span class="optional">(optional)</span>
+											</label>
 											<input
 												type="tel"
 												id="billing_phone"
@@ -401,9 +401,9 @@
 										</div>
 
 										<div class="form-row form-row-wide">
-											<label for="billing_address_1"
-												>Street address <abbr class="required">*</abbr></label
-											>
+											<label for="billing_address_1">
+												Street address <abbr class="required">*</abbr>
+											</label>
 											<input
 												type="text"
 												id="billing_address_1"
@@ -418,9 +418,9 @@
 										</div>
 
 										<div class="form-row form-row-wide">
-											<label for="billing_address_2" class="screen-reader-text"
-												>Apartment, suite, unit, etc.</label
-											>
+											<label for="billing_address_2" class="screen-reader-text">
+												Apartment, suite, unit, etc.
+											</label>
 											<input
 												type="text"
 												id="billing_address_2"
@@ -542,9 +542,9 @@
 											<label for="payment_stripe">
 												<IconCreditCard size={24} />
 												<span class="method-title">Credit Card</span>
-												<span class="method-description"
-													>Pay securely with your credit or debit card</span
-												>
+												<span class="method-description">
+													Pay securely with your credit or debit card
+												</span>
 											</label>
 											<div class="card-icons">
 												<!-- width/height reserve space (CLS): card logos render at 24px tall
@@ -607,10 +607,10 @@
 
 									<div class="security-notice">
 										<IconLock size={18} />
-										<span
-											>Your payment information is encrypted and secure. We never store your card
-											details.</span
-										>
+										<span>
+											Your payment information is encrypted and secure. We never store your card
+											details.
+										</span>
 									</div>
 								</div>
 
@@ -662,9 +662,11 @@
 										<div class="product">
 											<div
 												class="product-image"
-												style:background-image={item.thumbnail || item.image
-													? `url(${item.thumbnail || item.image})`
-													: undefined}
+												style:background-image={
+													item.thumbnail || item.image
+														? `url(${item.thumbnail || item.image})`
+														: undefined
+												}
 											>
 												{#if !item.thumbnail && !item.image}
 													<div class="product-placeholder"></div>
@@ -724,7 +726,10 @@
 											<tr class="recurring-totals-header">
 												<th colspan="2">Recurring Totals</th>
 											</tr>
-											{#each cartStore.items.filter((i) => i.interval) as item (item.id + (item.interval || ''))}
+											{#each
+												cartStore.items.filter((i) => i.interval) as item (item.id +
+												(item.interval || ''))
+											}
 												<tr class="recurring-total">
 													<td colspan="2">
 														{formatPrice(item.price)}
@@ -829,13 +834,7 @@
 	.woocommerce-checkout {
 		background: var(--checkout-bg);
 		padding: 40px 0;
-		font-family:
-			'Open Sans',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			sans-serif;
+		font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 	}
 
 	.container {

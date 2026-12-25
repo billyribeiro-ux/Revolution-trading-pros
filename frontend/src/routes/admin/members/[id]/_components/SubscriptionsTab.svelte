@@ -38,11 +38,16 @@
 			Membership and entitlement records are separate from account restrictions. Catalogue prices
 			are not charged amounts; expiry dates are not promised next-payment dates.
 		</p>
-		{#if result && !loading && !error}{#if result.memberships.length === 0}<div class="empty-state">
+		{#if result && !loading && !error}
+			{#if result.memberships.length === 0}
+				<div class="empty-state">
 					<IconCreditCard size={48} />
 					<h4>No recorded memberships on this page</h4>
-				</div>{:else}<div class="rows">
-					{#each result.memberships as sub (sub.id)}<article class="card">
+				</div>
+			{:else}
+				<div class="rows">
+					{#each result.memberships as sub (sub.id)}
+						<article class="card">
 							<div class="card-header">
 								<div>
 									<h4>{sub.plan_name ?? `Plan #${sub.plan_id} (name not recorded)`}</h4>
@@ -93,18 +98,24 @@
 								</div>
 							</dl>
 							<p class="hint">{sub.unmeasured_reason}</p>
-							{#if sub.deleted_at}<p class="hint">
-									Deleted source record: {recordedInstant(sub.deleted_at)}
-								</p>{/if}
+							{#if sub.deleted_at}
+								<p class="hint">Deleted source record: {recordedInstant(sub.deleted_at)}</p>
+							{/if}
 							<div class="actions">
-								<button onclick={() => onExtend(sub)} disabled={busy || sub.deleted_at !== null}
-									><IconCalendar size={14} />Extend</button
-								><button onclick={() => onRevoke(sub.id)} disabled={busy || sub.deleted_at !== null}
-									><IconTrash size={14} />Revoke</button
+								<button onclick={() => onExtend(sub)} disabled={busy || sub.deleted_at !== null}>
+									<IconCalendar size={14} />Extend
+								</button><button
+									onclick={() => onRevoke(sub.id)}
+									disabled={busy || sub.deleted_at !== null}
 								>
+									<IconTrash size={14} />Revoke
+								</button>
 							</div>
-						</article>{/each}
-				</div>{/if}{/if}
+						</article>
+					{/each}
+				</div>
+			{/if}
+		{/if}
 	</div>
 	<HistoryControls
 		label="memberships"

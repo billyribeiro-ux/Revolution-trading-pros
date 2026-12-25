@@ -228,7 +228,7 @@
 					Enroll Now - $397
 					<IconBolt size={20} stroke={2} />
 				</a>
-				<a href="#curriculum" class="cta-button secondary"> View Curriculum </a>
+				<a href="#curriculum" class="cta-button secondary">View Curriculum</a>
 			</div>
 		</div>
 	</section>
@@ -334,7 +334,7 @@
 
 			<div class="features-grid">
 				{#each features as feature (feature.title)}
-					{@const FeatureIcon = feature.icon}
+					{const FeatureIcon = $derived(feature.icon)}
 					<div class="feature-card">
 						<div class="feature-icon">
 							<FeatureIcon size={28} stroke={1.5} />

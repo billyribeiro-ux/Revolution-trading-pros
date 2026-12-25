@@ -121,8 +121,10 @@
 					<button class="btn btn-primary btn-block">Add to Cart</button>
 					<a
 						href="/dashboard/day-trading-room/meet-the-traders/{trader.slug}/trader-store/{product.id}"
-						class="btn btn-outline btn-block">Learn More</a
+						class="btn btn-outline btn-block"
 					>
+						Learn More
+					</a>
 				</footer>
 			</article>
 		{/each}

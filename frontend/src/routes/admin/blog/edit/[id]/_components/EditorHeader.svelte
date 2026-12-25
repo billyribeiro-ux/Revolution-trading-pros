@@ -37,7 +37,7 @@
 		{#if saveSuccess}
 			<span class="save-success">{saveSuccess}</span>
 		{/if}
-		<button class="btn-secondary" onclick={onBack}> Cancel </button>
+		<button class="btn-secondary" onclick={onBack}>Cancel</button>
 		<button class="btn-secondary" onclick={onSaveDraft} disabled={saving}>
 			<IconDeviceFloppy size={18} />
 			{saving ? 'Saving...' : 'Save Draft'}

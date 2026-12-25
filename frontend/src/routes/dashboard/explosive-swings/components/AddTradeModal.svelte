@@ -413,7 +413,8 @@
 							bind:value={form.notes}
 							placeholder="Entry thesis, key levels, catalysts, position sizing..."
 							class="form-textarea"
-							rows="3"></textarea>
+							rows="3"
+						></textarea>
 					</div>
 				</div>
 

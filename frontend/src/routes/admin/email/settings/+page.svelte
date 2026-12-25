@@ -255,8 +255,10 @@
 				type="button"
 				class="btn-secondary"
 				onclick={() => void loadSettings()}
-				disabled={settingsLoading}>Retry SMTP settings</button
+				disabled={settingsLoading}
 			>
+				Retry SMTP settings
+			</button>
 		</div>
 	{:else if settingsLoading}
 		<p role="status">Loading SMTP settings...</p>
@@ -352,9 +354,9 @@
 						autocomplete="current-password"
 						type="password"
 						bind:value={settings.password}
-						placeholder={hasStoredPassword
-							? 'Leave blank to keep current password'
-							: 'Enter password'}
+						placeholder={
+							hasStoredPassword ? 'Leave blank to keep current password' : 'Enter password'
+						}
 					/>
 				</div>
 			</div>

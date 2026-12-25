@@ -179,7 +179,8 @@
 		<div class="search-box">
 			<IconSearch size={20} />
 			<label for="search-redirects" class="sr-only">Search redirects</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				type="text"
 				id="search-redirects"
 				name="search"
@@ -190,7 +191,7 @@
 
 		<div class="filter-tabs">
 			{#each filterTypes as type (type)}
-				{@const label = type === 'all' ? 'All' : type}
+				{const label = $derived(type === 'all' ? 'All' : type)}
 				<button type="button" class={getFilterTabClass(type)} onclick={() => (activeFilter = type)}>
 					{label}
 				</button>
@@ -221,9 +222,9 @@
 			<table>
 				<thead>
 					<tr>
-						<th class="select-column"
-							><input id="select-all-redirects" name="select-all" type="checkbox" /></th
-						>
+						<th class="select-column">
+							<input id="select-all-redirects" name="select-all" type="checkbox" />
+						</th>
 						<th>Source URL</th>
 						<th>Destination URL</th>
 						<th>Type</th>

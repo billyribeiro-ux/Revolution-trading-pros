@@ -55,9 +55,9 @@
 					style:width={`${(deviceBreakdown.desktop / (totalDevices || 1)) * 100}%`}
 				></div>
 			</div>
-			<span class="device-percent"
-				>{((deviceBreakdown.desktop / (totalDevices || 1)) * 100).toFixed(1)}%</span
-			>
+			<span class="device-percent">
+				{((deviceBreakdown.desktop / (totalDevices || 1)) * 100).toFixed(1)}%
+			</span>
 		</div>
 		<div class="device-row">
 			<div class="device-info">
@@ -70,9 +70,9 @@
 					style:width={`${(deviceBreakdown.mobile / (totalDevices || 1)) * 100}%`}
 				></div>
 			</div>
-			<span class="device-percent"
-				>{((deviceBreakdown.mobile / (totalDevices || 1)) * 100).toFixed(1)}%</span
-			>
+			<span class="device-percent">
+				{((deviceBreakdown.mobile / (totalDevices || 1)) * 100).toFixed(1)}%
+			</span>
 		</div>
 		<div class="device-row">
 			<div class="device-info">
@@ -85,9 +85,9 @@
 					style:width={`${(deviceBreakdown.tablet / (totalDevices || 1)) * 100}%`}
 				></div>
 			</div>
-			<span class="device-percent"
-				>{((deviceBreakdown.tablet / (totalDevices || 1)) * 100).toFixed(1)}%</span
-			>
+			<span class="device-percent">
+				{((deviceBreakdown.tablet / (totalDevices || 1)) * 100).toFixed(1)}%
+			</span>
 		</div>
 	</div>
 

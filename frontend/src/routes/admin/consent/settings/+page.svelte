@@ -385,9 +385,9 @@
 						<label class="setting-row toggle-row">
 							<div class="setting-info">
 								<span class="setting-label">Enable Consent System</span>
-								<span class="setting-description"
-									>Enable or disable the entire consent management system</span
-								>
+								<span class="setting-description">
+									Enable or disable the entire consent management system
+								</span>
 							</div>
 							<div class="toggle">
 								<input
@@ -403,9 +403,9 @@
 						<label class="setting-row toggle-row">
 							<div class="setting-info">
 								<span class="setting-label">Test Mode</span>
-								<span class="setting-description"
-									>Show the consent banner to logged-in admins only</span
-								>
+								<span class="setting-description">
+									Show the consent banner to logged-in admins only
+								</span>
 							</div>
 							<div class="toggle">
 								<input
@@ -423,11 +423,12 @@
 						<div class="setting-row">
 							<div class="setting-info">
 								<span class="setting-label">Consent Expiry (Days)</span>
-								<span class="setting-description"
-									>How long before consent expires and banner is shown again</span
-								>
+								<span class="setting-description">
+									How long before consent expires and banner is shown again
+								</span>
 							</div>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="page-settings-expire-days"
 								name="page-settings-expire-days"
 								type="number"
@@ -441,12 +442,13 @@
 						<div class="setting-row">
 							<div class="setting-info">
 								<span class="setting-label">Consent Version</span>
-								<span class="setting-description"
-									>Increment to invalidate existing consents when policy changes</span
-								>
+								<span class="setting-description">
+									Increment to invalidate existing consents when policy changes
+								</span>
 							</div>
 							<div class="version-input">
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="page-settings-consent-version"
 									name="page-settings-consent-version"
 									type="number"
@@ -455,18 +457,19 @@
 									min="1"
 									readonly
 								/>
-								<button class="btn btn-sm" onclick={incrementVersion}> Increment Version </button>
+								<button class="btn btn-sm" onclick={incrementVersion}>Increment Version</button>
 							</div>
 						</div>
 
 						<div class="setting-row">
 							<div class="setting-info">
 								<span class="setting-label">Policy Version</span>
-								<span class="setting-description"
-									>Version string for your privacy policy (e.g., 1.0.0)</span
-								>
+								<span class="setting-description">
+									Version string for your privacy policy (e.g., 1.0.0)
+								</span>
 							</div>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="page-settings-policy-version"
 								name="page-settings-policy-version"
 								type="text"
@@ -508,7 +511,12 @@
 								<span class="setting-label">Banner Position</span>
 								<span class="setting-description">Where to display the consent banner</span>
 							</div>
-							<select id="settings-settings-banner-position" name="settings_settings_banner_position" class="select" bind:value={settings.banner_position}>
+							<select
+								id="settings-settings-banner-position"
+								name="settings_settings_banner_position"
+								class="select"
+								bind:value={settings.banner_position}
+							>
 								<option value="bottom">Bottom</option>
 								<option value="top">Top</option>
 								<option value="center">Center (Modal)</option>
@@ -520,7 +528,12 @@
 								<span class="setting-label">Banner Layout</span>
 								<span class="setting-description">Choose the banner display style</span>
 							</div>
-							<select id="settings-settings-banner-layout" name="settings_settings_banner_layout" class="select" bind:value={settings.banner_layout}>
+							<select
+								id="settings-settings-banner-layout"
+								name="settings_settings_banner_layout"
+								class="select"
+								bind:value={settings.banner_layout}
+							>
 								<option value="bar">Full-width Bar</option>
 								<option value="popup">Popup Modal</option>
 								<option value="floating">Floating Card</option>
@@ -535,9 +548,9 @@
 						<label class="setting-row toggle-row">
 							<div class="setting-info">
 								<span class="setting-label">Show Reject Button</span>
-								<span class="setting-description"
-									>Display a "Reject All" button (required for GDPR compliance)</span
-								>
+								<span class="setting-description">
+									Display a "Reject All" button (required for GDPR compliance)
+								</span>
 							</div>
 							<div class="toggle">
 								<input
@@ -573,9 +586,9 @@
 						<label class="setting-row toggle-row">
 							<div class="setting-info">
 								<span class="setting-label">Close on Scroll</span>
-								<span class="setting-description"
-									>Automatically accept all cookies when user scrolls (not GDPR compliant)</span
-								>
+								<span class="setting-description">
+									Automatically accept all cookies when user scrolls (not GDPR compliant)
+								</span>
 							</div>
 							<div class="toggle">
 								<input
@@ -594,7 +607,8 @@
 									<span class="setting-label">Scroll Distance (px)</span>
 									<span class="setting-description">Pixels to scroll before accepting</span>
 								</div>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="page-settings-close-on-scroll-distance"
 									name="page-settings-close-on-scroll-distance"
 									type="number"
@@ -608,9 +622,7 @@
 					</div>
 
 					<div class="banner-preview-link">
-						<a href="/admin/consent/templates" class="btn btn-outline">
-							Customize Banner Design →
-						</a>
+						<a href="/admin/consent/templates" class="btn btn-outline">Customize Banner Design →</a>
 					</div>
 				</section>
 			{/if}
@@ -646,7 +658,11 @@
 						<div class="script-categories">
 							<div class="script-category">
 								<h3>Analytics Scripts</h3>
-								{#each scriptBlockingOptions.filter((s) => s.category === 'analytics') as script (script.label)}
+								{#each
+									scriptBlockingOptions.filter(
+										(s) => s.category === 'analytics'
+									) as script (script.label)
+								}
 									<label class="setting-row toggle-row compact">
 										<div class="setting-info">
 											<span class="setting-label">{script.label}</span>
@@ -667,7 +683,11 @@
 
 							<div class="script-category">
 								<h3>Marketing Scripts</h3>
-								{#each scriptBlockingOptions.filter((s) => s.category === 'marketing') as script (script.label)}
+								{#each
+									scriptBlockingOptions.filter(
+										(s) => s.category === 'marketing'
+									) as script (script.label)
+								}
 									<label class="setting-row toggle-row compact">
 										<div class="setting-info">
 											<span class="setting-label">{script.label}</span>
@@ -688,7 +708,11 @@
 
 							<div class="script-category">
 								<h3>Embedded Content</h3>
-								{#each scriptBlockingOptions.filter((s) => s.category === 'embedded_video') as script (script.label)}
+								{#each
+									scriptBlockingOptions.filter(
+										(s) => s.category === 'embedded_video'
+									) as script (script.label)
+								}
 									<label class="setting-row toggle-row compact">
 										<div class="setting-info">
 											<span class="setting-label">{script.label}</span>
@@ -790,9 +814,9 @@
 						<label class="setting-row toggle-row">
 							<div class="setting-info">
 								<span class="setting-label">Enable Geolocation</span>
-								<span class="setting-description"
-									>Apply different rules based on visitor country</span
-								>
+								<span class="setting-description">
+									Apply different rules based on visitor country
+								</span>
 							</div>
 							<div class="toggle">
 								<input
@@ -808,8 +832,9 @@
 						<label class="setting-row toggle-row">
 							<div class="setting-info">
 								<span class="setting-label">Default to Strict Mode</span>
-								<span class="setting-description">Require explicit consent for unknown regions</span
-								>
+								<span class="setting-description">
+									Require explicit consent for unknown regions
+								</span>
 							</div>
 							<div class="toggle">
 								<input
@@ -911,7 +936,8 @@
 									<span class="setting-label">Retention Period (Days)</span>
 									<span class="setting-description">How long to keep consent records</span>
 								</div>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="page-settings-proof-retention-days"
 									name="page-settings-proof-retention-days"
 									type="number"
@@ -925,9 +951,9 @@
 							<label class="setting-row toggle-row">
 								<div class="setting-info">
 									<span class="setting-label">Auto-Delete Expired Records</span>
-									<span class="setting-description"
-										>Automatically delete records older than retention period</span
-									>
+									<span class="setting-description">
+										Automatically delete records older than retention period
+									</span>
 								</div>
 								<div class="toggle">
 									<input
@@ -1500,14 +1526,13 @@
 		border-radius: 10px;
 		font-size: 0.875rem;
 		font-weight: 500;
-		
+
 		animation: slideIn 0.3s ease;
 		z-index: 100001;
 	}
 
 	.notification.error {
 		background: var(--error-base, #da3633);
-		
 	}
 
 	@keyframes slideIn {

@@ -62,8 +62,8 @@
 		/>
 
 		{#if edge.label}
-			{@const midX = (fromNode.position_x + 200 + toNode.position_x) / 2}
-			{@const midY = (fromNode.position_y + 40 + toNode.position_y + 40) / 2}
+			{const midX = $derived((fromNode.position_x + 200 + toNode.position_x) / 2)}
+			{const midY = $derived((fromNode.position_y + 40 + toNode.position_y + 40) / 2)}
 			<text x={midX} y={midY} text-anchor="middle" class="edge-label" fill={edgeColor}>
 				{edge.label}
 			</text>

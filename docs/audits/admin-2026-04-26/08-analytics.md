@@ -188,8 +188,8 @@ Same pattern at [`heatmaps/+page.svelte:49-52`](../../../frontend/src/routes/adm
 
 ```svelte
 {#if true}
-    {@const lcpRating = getVitalRating(coreWebVitals?.lcp_rating)}
-    <div class="vital-card">…</div>
+	{@const lcpRating = getVitalRating(coreWebVitals?.lcp_rating)}
+	<div class="vital-card">…</div>
 {/if}
 ```
 

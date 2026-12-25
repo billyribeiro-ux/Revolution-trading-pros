@@ -50,9 +50,7 @@
 			<IconChevronLeft size={20} aria-hidden="true" />
 		</button>
 
-		<span class="page-info">
-			Page {currentPage} of {totalPages}
-		</span>
+		<span class="page-info">Page {currentPage} of {totalPages}</span>
 
 		<button
 			class="btn-icon"

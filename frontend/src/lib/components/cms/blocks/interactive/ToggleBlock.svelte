@@ -117,7 +117,9 @@
 	{#if props.isEditing && props.isSelected}
 		<div class="toggle-settings">
 			<label class="setting-checkbox">
-				<input name="defaultOpen" id="toggleblock-defaultOpen"
+				<input
+					name="defaultOpen"
+					id="toggleblock-defaultOpen"
 					type="checkbox"
 					checked={defaultOpen}
 					onchange={(e) =>
@@ -126,14 +128,17 @@
 								...props.block.settings,
 								defaultOpen: (e.target as HTMLInputElement).checked
 							}
-						})}
+						})
+					}
 				/>
 				<span>Open by default</span>
 			</label>
 
 			<label class="setting-field">
 				<span>Icon style:</span>
-				<select name="iconStyle" id="toggleblock-iconStyle"
+				<select
+					name="iconStyle"
+					id="toggleblock-iconStyle"
 					value={iconStyle}
 					onchange={(e) =>
 						props.onUpdate({
@@ -141,7 +146,8 @@
 								...props.block.settings,
 								iconStyle: (e.target as HTMLSelectElement).value as 'chevron' | 'plusminus'
 							}
-						})}
+						})
+					}
 					aria-label="Toggle icon style"
 				>
 					<option value="chevron">Chevron</option>

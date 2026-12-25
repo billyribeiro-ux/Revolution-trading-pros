@@ -82,9 +82,9 @@
 			<IconSparkles size={18} aria-hidden="true" />
 			<span class="header-title">TL;DR</span>
 		</div>
-		<span class={['chevron', { rotated: isExpanded }]}
-			><IconChevronDown size={18} aria-hidden="true" /></span
-		>
+		<span class={['chevron', { rotated: isExpanded }]}>
+			<IconChevronDown size={18} aria-hidden="true" />
+		</span>
 	</button>
 
 	{#if isExpanded}
@@ -93,24 +93,33 @@
 				<div class="source-section">
 					<label>
 						<span class="label-text">Content to Summarize</span>
-						<textarea name="sourceContent" id="aisummaryblock-sourceContent"
+						<textarea
+							name="sourceContent"
+							id="aisummaryblock-sourceContent"
 							placeholder="Paste or type the content you want to summarize..."
 							value={sourceContent}
 							oninput={(e) =>
-								updateContent({ summarySource: (e.target as HTMLTextAreaElement).value })}
-							rows="4"></textarea>
+								updateContent({ summarySource: (e.target as HTMLTextAreaElement).value })
+							}
+							rows="4"
+						></textarea>
 					</label>
 
 					<div class="summary-controls">
 						<label class="length-select">
 							<span>Length:</span>
-							<select name="summaryLength" id="aisummaryblock-summaryLength"
+							<select
+								name="summaryLength"
+								id="aisummaryblock-summaryLength"
 								value={summaryLength}
 								onchange={(e) =>
 									updateContent({
 										summaryLength: (e.target as HTMLSelectElement).value as
-											'short' | 'medium' | 'long'
-									})}
+											| 'short'
+											| 'medium'
+											| 'long'
+									})
+								}
 							>
 								<option value="short">Short (~1 sentence)</option>
 								<option value="medium">Medium (~2-3 sentences)</option>
@@ -159,7 +168,8 @@
 						class="summary-text"
 						contenteditable={props.isEditing}
 						oninput={(e) =>
-							updateContent({ summaryOutput: (e.target as HTMLElement).textContent || '' })}
+							updateContent({ summaryOutput: (e.target as HTMLElement).textContent || '' })
+						}
 						onpaste={handlePaste}
 					>
 						{summaryOutput}

@@ -25,7 +25,8 @@
 			Coupon Code *
 			<span class="label-hint">Unique identifier</span>
 		</label>
-		<input autocomplete="off"
+		<input
+			autocomplete="off"
 			type="text"
 			id="code"
 			name="code"
@@ -51,11 +52,10 @@
 		</div>
 
 		<div class="form-group" data-field="value">
-			<label for="value">
-				{formData.type === 'percentage' ? 'Percentage' : 'Amount'} *
-			</label>
+			<label for="value">{formData.type === 'percentage' ? 'Percentage' : 'Amount'} *</label>
 			<div class="input-with-suffix">
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="number"
 					id="value"
 					name="value"

@@ -9,16 +9,16 @@ step), under 30 seconds on subsequent boots.
 
 ## Prerequisites
 
-| Tool           | Version                                                               | macOS install                                                                                   |
-| -------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Docker Desktop | ≥ 4.30                                                                | `brew install --cask docker`                                                                    |
-| Node.js        | 26.13.0 LTS (latest Active LTS "Lithium")                             | `nvm install 26 && nvm use 26`                                                                  |
-| pnpm           | 12.16.1 (pinned in `package.json#packageManager`)                     | `npm install -g corepack@0.36.0 && corepack enable && corepack prepare pnpm@12.16.1 --activate` |
-| Rust           | 1.99.1 (only for native cargo dev, not needed if you only use Docker) | `rustup install stable`                                                                         |
+| Tool           | Version                                                                | macOS install                                                                                   |
+| -------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Docker Desktop | ≥ 4.30                                                                 | `brew install --cask docker`                                                                    |
+| Node.js        | 26.15.1 LTS (latest Active LTS "Lithium")                              | `nvm install 26 && nvm use 26`                                                                  |
+| pnpm           | 12.30.1 (pinned in `package.json#packageManager`)                      | `npm install -g corepack@0.37.0 && corepack enable && corepack prepare pnpm@12.30.1 --activate` |
+| Rust           | 1.101.0 (only for native cargo dev, not needed if you only use Docker) | `rustup install 1.101.0`                                                                        |
 
 > **Node 26 does not bundle Corepack, and Corepack ≥ 0.34.5 is required for
-> pnpm 12.** Node ≥ 25 unbundled Corepack, so install `corepack@0.36.0`
-> (`npm install -g corepack@0.36.0`) before `corepack enable`. An older,
+> pnpm 12.** Node ≥ 25 unbundled Corepack, so install `corepack@0.37.0`
+> (`npm install -g corepack@0.37.0`) before `corepack enable`. An older,
 > globally installed Corepack (≤ 0.34.4) earlier on `PATH` cannot launch
 > pnpm ≥ 11 — it looks for a `bin/pnpm.cjs` that pnpm no longer ships (fixed in
 > Corepack 0.34.5, "fix bin path for v11"). Check with `corepack --version`.
@@ -118,6 +118,17 @@ docker compose down -v      # removes volumes too
 
 …then re-run [step 1](#1-bring-up-postgres--redis--the-api-container) onward.
 
+### Upgrading existing volumes
+
+Compose defaults to PostgreSQL 19.0. If you have PostgreSQL 18 data, set
+`POSTGRES_IMAGE_VERSION=18.7` in the root `.env` before starting Compose.
+Back up and migrate the cluster with `pg_upgrade` or a dump and restore
+before removing that setting. The image tag alone cannot upgrade the data.
+
+Back up `meili_data` before starting Meilisearch 1.60.2. Compose enables
+`MEILI_UPGRADE_DB`, which upgrades the volume in place on first start.
+Older versions cannot reopen the upgraded volume.
+
 ### Volumes created before 2026-10-09
 
 - **Postgres:** `docker-compose.yml` now mounts `postgres_data` at
@@ -126,9 +137,6 @@ docker compose down -v      # removes volumes too
   `/var/lib/postgresql/data` mount holds its data at the volume root, which the
   new layout will not start from. Wipe it (`pnpm dev:reset` or
   `docker compose down -v`) or `pg_upgrade` it into the new layout.
-- **Meilisearch:** the compose service sets `MEILI_UPGRADE_DB=true`, so an
-  existing v1.53 `meili_data` volume is upgraded in place on first start of
-  v1.54. The upgrade is one-way.
 
 ## Frontend env
 

@@ -325,9 +325,9 @@
 
 		<div class="question-card">
 			<div class="question-header">
-				<span class="points"
-					>{currentQuestion.points} point{currentQuestion.points !== 1 ? 's' : ''}</span
-				>
+				<span class="points">
+					{currentQuestion.points} point{currentQuestion.points !== 1 ? 's' : ''}
+				</span>
 				<span class="q-type">{currentQuestion.question_type.replace('_', ' ')}</span>
 			</div>
 			<h3 class="question-text">{currentQuestion.question_text}</h3>
@@ -359,7 +359,7 @@
 						{isSubmitting ? 'Submitting...' : 'Submit Quiz'}
 					</button>
 				{:else}
-					<button class="btn primary" onclick={nextQuestion}> Next </button>
+					<button class="btn primary" onclick={nextQuestion}>Next</button>
 				{/if}
 			</div>
 			<p class="answer-status">{answeredCount} of {totalQuestions} answered</p>
