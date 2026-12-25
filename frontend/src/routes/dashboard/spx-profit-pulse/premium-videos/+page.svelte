@@ -63,7 +63,9 @@
 	- Type imports from server load function
 	
 -->
-<svelte:head><title>SPX Profit Pulse Premium Videos - Revolution Trading Pros</title></svelte:head>
+<svelte:head>
+	<title>SPX Profit Pulse Premium Videos - Revolution Trading Pros</title>
+</svelte:head>
 
 <TradingRoomHeader
 	roomName="SPX Profit Pulse"
@@ -78,12 +80,14 @@
 			<!-- Dashboard Filters -->
 			<div class="dashboard-filters">
 				<div class="dashboard-filters__count">
-					Showing <span class="facetwp-counts"
-						>{pagination.page * pagination.perPage - pagination.perPage + 1}-{Math.min(
+					Showing
+					<span class="facetwp-counts">
+						{pagination.page * pagination.perPage - pagination.perPage + 1}-{Math.min(
 							pagination.page * pagination.perPage,
 							pagination.total
-						)} of {pagination.total}</span
-					>
+						)}
+						of {pagination.total}
+					</span>
 				</div>
 				<div class="dashboard-filters__search">
 					<form onsubmit={handleSearch}>
@@ -141,15 +145,23 @@
 				<!-- Pagination -->
 				{#if pagination.totalPages > 1}
 					<nav class="facetwp-pager" aria-label="Pagination">
-						{#each Array.from({ length: pagination.totalPages }, (_, i) => i + 1) as pageNum (pageNum)}
+						{#each
+							Array.from({ length: pagination.totalPages }, (_, i) => i + 1) as pageNum (pageNum)
+						}
 							{#if pageNum === pagination.page}
 								<a
 									class="facetwp-page active"
 									href={getPageUrl(pageNum)}
 									data-page={pageNum}
-									aria-current="page">{pageNum}</a
+									aria-current="page"
 								>
-							{:else if pageNum === 1 || pageNum === pagination.totalPages || Math.abs(pageNum - pagination.page) <= 2}
+									{pageNum}
+								</a>
+							{:else if
+								pageNum === 1 ||
+								pageNum === pagination.totalPages ||
+								Math.abs(pageNum - pagination.page) <= 2
+							}
 								<a class="facetwp-page" href={getPageUrl(pageNum)} data-page={pageNum}>{pageNum}</a>
 							{:else if Math.abs(pageNum - pagination.page) === 3}
 								<span class="facetwp-page-ellipsis">...</span>

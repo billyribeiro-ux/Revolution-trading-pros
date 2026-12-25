@@ -394,7 +394,7 @@
 
 				<div class="upload-items">
 					{#each batchStatus.uploads as item (item.id)}
-						{@const StatusIcon = getStatusIcon(item.status)}
+						{const StatusIcon = $derived(getStatusIcon(item.status))}
 						<div class={uploadItemClass(item.status)}>
 							<div class="item-icon" style:color={getStatusColor(item.status)}>
 								<StatusIcon size={20} class={item.status === 'uploading' ? 'spinning' : ''} />

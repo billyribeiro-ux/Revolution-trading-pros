@@ -119,8 +119,6 @@
 
 <div class="admin-consent">
 	<div class="admin-page-container">
-		
-
 		<header class="header">
 			<div class="header-content">
 				<h1>Consent Analytics Dashboard</h1>
@@ -158,23 +156,31 @@
 		<nav class="tabs">
 			<button
 				class={['tab', { active: activeTab === 'overview' }]}
-				onclick={() => (activeTab = 'overview')}>Overview</button
+				onclick={() => (activeTab = 'overview')}
 			>
+				Overview
+			</button>
 
 			<button
 				class={['tab', { active: activeTab === 'audit' }]}
-				onclick={() => (activeTab = 'audit')}>Audit Log</button
+				onclick={() => (activeTab = 'audit')}
 			>
+				Audit Log
+			</button>
 
 			<button
 				class={['tab', { active: activeTab === 'cookies' }]}
-				onclick={() => (activeTab = 'cookies')}>Cookies</button
+				onclick={() => (activeTab = 'cookies')}
 			>
+				Cookies
+			</button>
 
 			<button
 				class={['tab', { active: activeTab === 'ab-tests' }]}
-				onclick={() => (activeTab = 'ab-tests')}>A/B Tests</button
+				onclick={() => (activeTab = 'ab-tests')}
 			>
+				A/B Tests
+			</button>
 		</nav>
 
 		<!-- Overview Tab -->
@@ -520,7 +526,6 @@
 		padding: 0.375rem 0.75rem;
 		font-size: 0.8rem;
 	}
-
 
 	.quick-actions {
 		display: flex;

@@ -249,7 +249,7 @@
 
 			<!-- Tooltip -->
 			{#if hoveredIndex !== null}
-				{const point = data[hoveredIndex]}
+				{const point = $derived(data[hoveredIndex])}
 				<div class="tooltip" style:left={`${tooltipX}px`} style:top={`${tooltipY + 15}px`}>
 					<div class="tooltip-value">{formatPercent(point.drawdown_percent)}</div>
 					<div class="tooltip-date">{formatDate(point.date)}</div>

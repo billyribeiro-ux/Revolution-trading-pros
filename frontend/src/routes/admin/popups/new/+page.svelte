@@ -116,7 +116,7 @@
 							'name' in row &&
 							typeof row.id === 'number' &&
 							typeof row.name === 'string'
-						)
+					)
 					.map((row) => ({ id: String(row.id), name: row.name }));
 			}
 		} catch (e) {
@@ -494,8 +494,7 @@
 
 <div class="admin-popups-new">
 	<!-- Decorative background hooks retained for layout parity; visuals are page-scoped. -->
-	<div class="decorative-effects" aria-hidden="true">
-		</div>
+	<div class="decorative-effects" aria-hidden="true"></div>
 
 	<div class="admin-page-container">
 		<!-- Header -->
@@ -518,7 +517,7 @@
 
 		<div class="template-grid">
 			{#each templateChoices as template (template.id)}
-				{@const Icon = template.icon}
+				{const Icon = $derived(template.icon)}
 				<button
 					type="button"
 					onclick={() => applyTemplate(template.id)}
@@ -643,13 +642,14 @@
 					</div>
 
 					<div>
-						<label for="popup-content" class="field-label"> Content * </label>
+						<label for="popup-content" class="field-label">Content *</label>
 						<textarea
 							id="popup-content"
 							bind:value={formData['content']}
 							class={{ 'native-control': true, 'has-error': Boolean(errors['content']) }}
 							rows="4"
-							placeholder="Enter your message (HTML allowed)"></textarea>
+							placeholder="Enter your message (HTML allowed)"
+						></textarea>
 						{#if errors['content']}
 							<p class="field-error">{errors['content']}</p>
 						{/if}
@@ -684,7 +684,7 @@
 							bind:checked={formData.cta_new_tab}
 							class="checkbox-control"
 						/>
-						<label for="cta_new_tab" class="checkbox-label"> Open CTA link in new tab </label>
+						<label for="cta_new_tab" class="checkbox-label">Open CTA link in new tab</label>
 					</div>
 				</div>
 			</Card>
@@ -704,9 +704,7 @@
 								min="0"
 								step="1000"
 							/>
-							<p class="field-help">
-								Show popup after {(timedDelay / 1000).toFixed(0)} seconds
-							</p>
+							<p class="field-help">Show popup after {(timedDelay / 1000).toFixed(0)} seconds</p>
 						</div>
 					{:else if formData.type === 'scroll'}
 						<div>
@@ -718,9 +716,7 @@
 								min="0"
 								max="100"
 							/>
-							<p class="field-help">
-								Show popup when user scrolls {scrollDepth}% down the page
-							</p>
+							<p class="field-help">Show popup when user scrolls {scrollDepth}% down the page</p>
 						</div>
 					{:else if formData.type === 'click_trigger'}
 						<div>
@@ -796,7 +792,7 @@
 								/>
 							</div>
 							<div>
-								<label for="secondary-cta-action" class="field-label"> Action </label>
+								<label for="secondary-cta-action" class="field-label">Action</label>
 								<select
 									id="secondary-cta-action"
 									bind:value={secondaryCtaAction}
@@ -836,7 +832,7 @@
 							bind:checked={hasVideo}
 							class="checkbox-control"
 						/>
-						<label for="has_video" class="checkbox-label"> Include video in popup </label>
+						<label for="has_video" class="checkbox-label">Include video in popup</label>
 					</div>
 
 					{#if hasVideo}
@@ -858,7 +854,7 @@
 								bind:checked={videoAutoplay}
 								class="checkbox-control"
 							/>
-							<label for="video_autoplay" class="checkbox-label"> Autoplay video (muted) </label>
+							<label for="video_autoplay" class="checkbox-label">Autoplay video (muted)</label>
 						</div>
 					{/if}
 				</div>
@@ -880,12 +876,12 @@
 							bind:checked={hasForm}
 							class="checkbox-control"
 						/>
-						<label for="has_form" class="checkbox-label"> Include form in popup </label>
+						<label for="has_form" class="checkbox-label">Include form in popup</label>
 					</div>
 
 					{#if hasForm}
 						<div>
-							<label for="form-selector" class="field-label"> Select Form </label>
+							<label for="form-selector" class="field-label">Select Form</label>
 							{#if availableForms.length > 0}
 								<select id="form-selector" bind:value={selectedFormId} class="native-control">
 									<option value="">-- Select a form --</option>
@@ -895,9 +891,7 @@
 								</select>
 							{:else}
 								<div class="info-callout info-callout--warning">
-									<p>
-										No forms available. <a href="/admin/forms">Create a form</a> first.
-									</p>
+									<p>No forms available. <a href="/admin/forms">Create a form</a> first.</p>
 								</div>
 							{/if}
 						</div>
@@ -968,7 +962,7 @@
 								bind:checked={formData.show_close_button}
 								class="checkbox-control"
 							/>
-							<label for="show_close_button" class="checkbox-label"> Show close button (X) </label>
+							<label for="show_close_button" class="checkbox-label">Show close button (X)</label>
 						</div>
 
 						<div class="checkbox-row">
@@ -1051,26 +1045,28 @@
 
 				<div class="field-stack">
 					<div>
-						<label for="include-pages" class="field-label"> Include Pages </label>
+						<label for="include-pages" class="field-label">Include Pages</label>
 						<textarea
 							id="include-pages"
 							bind:value={includePages}
 							class="native-control"
 							rows="3"
-							placeholder="/pricing&#10;/products/*&#10;/checkout"></textarea>
+							placeholder="/pricing&#10;/products/*&#10;/checkout"
+						></textarea>
 						<p class="field-help">
 							One URL pattern per line. Use * as wildcard. Leave empty to show on all pages.
 						</p>
 					</div>
 
 					<div>
-						<label for="exclude-pages" class="field-label"> Exclude Pages </label>
+						<label for="exclude-pages" class="field-label">Exclude Pages</label>
 						<textarea
 							id="exclude-pages"
 							bind:value={excludePages}
 							class="native-control"
 							rows="3"
-							placeholder="/admin/*&#10;/login&#10;/register"></textarea>
+							placeholder="/admin/*&#10;/login&#10;/register"
+						></textarea>
 						<p class="field-help">Pages to exclude even if they match include patterns.</p>
 					</div>
 				</div>
@@ -1239,7 +1235,7 @@
 						<h3 class="subsection-heading">Button Effects</h3>
 						<div class="field-stack field-stack--compact">
 							<div>
-								<label for="button-shadow" class="field-label"> Button Shadow </label>
+								<label for="button-shadow" class="field-label">Button Shadow</label>
 								<select
 									id="button-shadow"
 									bind:value={formData.design.buttonShadow}
@@ -1249,23 +1245,26 @@
 									<option value="0 1px 2px 0 rgba(0, 0, 0, 0.05)">Subtle</option>
 									<option
 										value="0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)"
-										>Default</option
 									>
+										Default
+									</option>
 									<option
 										value="0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)"
-										>Medium</option
 									>
+										Medium
+									</option>
 									<option
 										value="0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)"
-										>Large</option
 									>
+										Large
+									</option>
 									<option value="0 25px 50px -12px rgba(0, 0, 0, 0.25)">Extra Large</option>
 								</select>
 								<p class="field-help">Shadow adds depth to the button</p>
 							</div>
 
 							<div>
-								<label for="button-padding" class="field-label"> Button Padding </label>
+								<label for="button-padding" class="field-label">Button Padding</label>
 								<select
 									id="button-padding"
 									bind:value={formData.design.buttonPadding}

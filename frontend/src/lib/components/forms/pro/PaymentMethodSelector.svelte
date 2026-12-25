@@ -78,7 +78,9 @@
 		return (props.value ?? '') === methodId;
 	}
 
-	function getMethodIconName(iconType: string): 'IconCreditCard' | 'IconBrandPaypal' | 'IconSquare' | 'IconWallet' {
+	function getMethodIconName(
+		iconType: string
+	): 'IconCreditCard' | 'IconBrandPaypal' | 'IconSquare' | 'IconWallet' {
 		switch (iconType) {
 			case 'paypal':
 				return 'IconBrandPaypal';

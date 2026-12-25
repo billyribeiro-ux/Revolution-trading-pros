@@ -261,12 +261,10 @@
 	.btn-primary {
 		background: var(--primary-500);
 		color: var(--bg-base);
-		
 	}
 
 	.btn-primary:hover:not(:disabled) {
 		background: var(--primary-400);
-		
 	}
 
 	.btn-primary:disabled {

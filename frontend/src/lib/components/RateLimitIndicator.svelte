@@ -181,9 +181,11 @@
 			toggle();
 		}}
 		title="API rate limits"
-		aria-label={hasConnectedServices
-			? `API rate limits, lowest remaining ${Math.round(lowestPercentage ?? 0)}%`
-			: 'API rate limits, no services connected'}
+		aria-label={
+			hasConnectedServices
+				? `API rate limits, lowest remaining ${Math.round(lowestPercentage ?? 0)}%`
+				: 'API rate limits, no services connected'
+		}
 		aria-haspopup="menu"
 		aria-expanded={isOpen}
 	>
@@ -198,8 +200,8 @@
 	</button>
 
 	{#if isOpen}
-		{const status = overallStatus}
-		{const StatusIcon = getStatusIcon(status)}
+		{const status = $derived(overallStatus)}
+		{const StatusIcon = $derived(getStatusIcon(status))}
 		<div
 			class="rate-limit-dropdown"
 			transition:scale={{ duration: 200, start: 0.95 }}
@@ -240,7 +242,7 @@
 						Connect external services like Stripe, SendGrid, or OpenAI to monitor their API rate
 						limits here.
 					</p>
-					<a href="/admin/connections" class="connect-btn"> Connect Services </a>
+					<a href="/admin/connections" class="connect-btn">Connect Services</a>
 				</div>
 			{:else}
 				<div class="limits-list">

@@ -160,7 +160,7 @@
 			</button>
 		{/if}
 
-		<button class="search-btn" onclick={onSearch} aria-label="Submit search"> Search </button>
+		<button class="search-btn" onclick={onSearch} aria-label="Submit search">Search</button>
 	</div>
 
 	<!-- Dropdown -->
@@ -184,7 +184,7 @@
 				<div class="dropdown-section">
 					<div class="section-header">
 						<span class="section-label">Recent Searches</span>
-						<button class="clear-history-btn" onclick={onClearHistory}> Clear </button>
+						<button class="clear-history-btn" onclick={onClearHistory}>Clear</button>
 					</div>
 					{#each searchHistory.slice(0, 5) as historyItem (historyItem)}
 						<button

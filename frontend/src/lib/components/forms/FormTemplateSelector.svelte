@@ -107,7 +107,7 @@
 			</div>
 		{:else}
 			{#each filteredTemplates as template (template.name)}
-				{@const TemplateIcon = templateIcons[template.icon]}
+				{const TemplateIcon = $derived(templateIcons[template.icon])}
 				<div
 					class="template-card"
 					role="button"

@@ -184,27 +184,26 @@
 				void loadData();
 			}}
 		>
-			<label
-				>Page URL <input
-					type="url"
-					bind:value={urlFilter}
-					placeholder="All observed pages"
-				/></label
-			>
-			<label
-				>Device <select bind:value={deviceFilter}
-					><option value="all">All devices</option><option value="desktop">Desktop</option><option
-						value="mobile">Mobile</option
-					><option value="unknown">Unknown</option></select
-				></label
-			>
-			<label
-				>Window <select bind:value={daysFilter}
-					><option value={7}>7 days</option><option value={28}>28 days</option><option value={90}
-						>90 days</option
-					></select
-				></label
-			>
+			<label>
+				Page URL <input type="url" bind:value={urlFilter} placeholder="All observed pages" />
+			</label>
+			<label>
+				Device
+				<select bind:value={deviceFilter}>
+					<option value="all">All devices</option>
+					<option value="desktop">Desktop</option>
+					<option value="mobile">Mobile</option>
+					<option value="unknown">Unknown</option>
+				</select>
+			</label>
+			<label>
+				Window
+				<select bind:value={daysFilter}>
+					<option value={7}>7 days</option>
+					<option value={28}>28 days</option>
+					<option value={90}>90 days</option>
+				</select>
+			</label>
 			<button class="btn-secondary" type="submit" disabled={loading}>Apply filters</button>
 		</form>
 		{#if loading}
@@ -235,9 +234,9 @@
 				<div class="vitals-grid">
 					<div class="vital-card">
 						<div class="vital-header">
-							<span class="vital-name">LCP</span><span
-								>{coreWebVitals?.sample_counts.LCP ?? 0} samples</span
-							>
+							<span class="vital-name">LCP</span><span>
+								{coreWebVitals?.sample_counts.LCP ?? 0} samples
+							</span>
 							<span class="vital-label">Largest Contentful Paint</span>
 						</div>
 						<div class="vital-value">{formatMs(coreWebVitals?.lcp)}</div>
@@ -250,9 +249,9 @@
 
 					<div class="vital-card">
 						<div class="vital-header">
-							<span class="vital-name">FID</span><span
-								>{coreWebVitals?.sample_counts.FID ?? 0} samples</span
-							>
+							<span class="vital-name">FID</span><span>
+								{coreWebVitals?.sample_counts.FID ?? 0} samples
+							</span>
 							<span class="vital-label">First Input Delay (legacy)</span>
 						</div>
 						<div class="vital-value">{formatMs(coreWebVitals?.fid)}</div>
@@ -265,9 +264,9 @@
 
 					<div class="vital-card">
 						<div class="vital-header">
-							<span class="vital-name">CLS</span><span
-								>{coreWebVitals?.sample_counts.CLS ?? 0} samples</span
-							>
+							<span class="vital-name">CLS</span><span>
+								{coreWebVitals?.sample_counts.CLS ?? 0} samples
+							</span>
 							<span class="vital-label">Cumulative Layout Shift</span>
 						</div>
 						<div class="vital-value">{coreWebVitals?.cls?.toFixed(3) ?? 'Unavailable'}</div>
@@ -280,9 +279,9 @@
 
 					<div class="vital-card">
 						<div class="vital-header">
-							<span class="vital-name">INP</span><span
-								>{coreWebVitals?.sample_counts.INP ?? 0} samples</span
-							>
+							<span class="vital-name">INP</span><span>
+								{coreWebVitals?.sample_counts.INP ?? 0} samples
+							</span>
 							<span class="vital-label">Interaction to Next Paint</span>
 						</div>
 						<div class="vital-value">{formatMs(coreWebVitals?.inp)}</div>
@@ -369,13 +368,15 @@
 						<h3>Database</h3>
 					</div>
 					<div class="metric-content">
-						{#if dashboard?.database.query_statistics_requirement}<p>
+						{#if dashboard?.database.query_statistics_requirement}
+							<p>
 								{dashboard.database.query_statistics_requirement}
-							</p>{/if}
+							</p>
+						{/if}
 						<div class="metric-stat">
-							<span class="stat-value"
-								>{dashboard?.database?.query_count?.toLocaleString() ?? 'Unavailable'}</span
-							>
+							<span class="stat-value">
+								{dashboard?.database?.query_count?.toLocaleString() ?? 'Unavailable'}
+							</span>
 							<span class="stat-label">Recorded Statement Calls</span>
 						</div>
 						<div class="metric-stat">
@@ -383,8 +384,9 @@
 							<span class="stat-label">Calls in Statements Averaging ≥100ms</span>
 						</div>
 						<div class="metric-stat">
-							<span class="stat-value">{dashboard?.database?.connection_pool ?? 'Unavailable'}</span
-							>
+							<span class="stat-value">
+								{dashboard?.database?.connection_pool ?? 'Unavailable'}
+							</span>
 							<span class="stat-label">Connection Pool</span>
 						</div>
 						<div class="metric-stat">

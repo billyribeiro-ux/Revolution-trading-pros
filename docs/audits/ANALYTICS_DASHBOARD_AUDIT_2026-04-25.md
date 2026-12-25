@@ -68,33 +68,36 @@ CSS-3D-only (no three.js — too heavy for KPIs). Tilt on hover via `perspective
 ```svelte
 <!-- frontend/src/lib/components/analytics/KpiCard3D.svelte -->
 <script lang="ts">
-    let { kpi, sparklineData = [] } = $props<{ kpi: Kpi; sparklineData?: number[] }>();
-    let rotationX = $state(0);
-    let rotationY = $state(0);
+	let { kpi, sparklineData = [] } = $props<{ kpi: Kpi; sparklineData?: number[] }>();
+	let rotationX = $state(0);
+	let rotationY = $state(0);
 
-    function onMouseMove(e: MouseEvent) {
-        const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
-        rotationX = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
-        rotationY = ((e.clientX - rect.left) / rect.width - 0.5) * -8;
-    }
-    function reset() { rotationX = 0; rotationY = 0; }
+	function onMouseMove(e: MouseEvent) {
+		const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+		rotationX = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
+		rotationY = ((e.clientX - rect.left) / rect.width - 0.5) * -8;
+	}
+	function reset() {
+		rotationX = 0;
+		rotationY = 0;
+	}
 </script>
 
 <div
-    class="card"
-    onmousemove={onMouseMove}
-    onmouseleave={reset}
-    style="transform: perspective(1000px) rotateX({rotationX}deg) rotateY({rotationY}deg);"
+	class="card"
+	onmousemove={onMouseMove}
+	onmouseleave={reset}
+	style="transform: perspective(1000px) rotateX({rotationX}deg) rotateY({rotationY}deg);"
 >
-    <!-- gradient light leak -->
-    <div class="leak" aria-hidden="true"></div>
-    <div class="content">
-        <h3>{kpi.name}</h3>
-        <div class="value">{kpi.formatted_value}</div>
-        {#if sparklineData.length > 1}
-            <Sparkline data={sparklineData} />
-        {/if}
-    </div>
+	<!-- gradient light leak -->
+	<div class="leak" aria-hidden="true"></div>
+	<div class="content">
+		<h3>{kpi.name}</h3>
+		<div class="value">{kpi.formatted_value}</div>
+		{#if sparklineData.length > 1}
+			<Sparkline data={sparklineData} />
+		{/if}
+	</div>
 </div>
 ```
 
@@ -143,19 +146,23 @@ Create `frontend/src/lib/components/Icon.svelte`:
 
 ```svelte
 <script lang="ts">
-    import * as TablerIcons from '$lib/icons';
-    let { name, size = 20, label = undefined } = $props<{
-        name: keyof typeof TablerIcons;
-        size?: number | string;
-        label?: string;
-    }>();
-    const Component = $derived(TablerIcons[name]);
+	import * as TablerIcons from '$lib/icons';
+	let {
+		name,
+		size = 20,
+		label = undefined
+	} = $props<{
+		name: keyof typeof TablerIcons;
+		size?: number | string;
+		label?: string;
+	}>();
+	const Component = $derived(TablerIcons[name]);
 </script>
 
 {#if label}
-    <Component {size} aria-label={label} />
+	<Component {size} aria-label={label} />
 {:else}
-    <Component {size} aria-hidden="true" />
+	<Component {size} aria-hidden="true" />
 {/if}
 ```
 

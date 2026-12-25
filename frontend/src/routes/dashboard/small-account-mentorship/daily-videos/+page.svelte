@@ -72,12 +72,14 @@
 	<!-- Dashboard Filters -->
 	<div class="dashboard-filters">
 		<div class="dashboard-filters__count">
-			Showing <span class="facetwp-counts"
-				>{pagination.page * pagination.perPage - pagination.perPage + 1}-{Math.min(
+			Showing
+			<span class="facetwp-counts">
+				{pagination.page * pagination.perPage - pagination.perPage + 1}-{Math.min(
 					pagination.page * pagination.perPage,
 					pagination.total
-				)} of {pagination.total}</span
-			>
+				)}
+				of {pagination.total}
+			</span>
 		</div>
 		<div class="dashboard-filters__search">
 			<form onsubmit={handleSearch}>
@@ -117,9 +119,9 @@
 										{video.title}
 									</a>
 								</h4>
-								<span class="article-card__meta"
-									><small>{video.date} with {video.trader}</small></span
-								><br />
+								<span class="article-card__meta">
+									<small>{video.date} with {video.trader}</small>
+								</span><br />
 								<div class="card-description">
 									<div class="u--hide-read-more u--squash">
 										<p>{video.excerpt}</p>
@@ -144,9 +146,15 @@
 							class="facetwp-page active"
 							href={getPageUrl(pageNum)}
 							data-page={pageNum}
-							aria-current="page">{pageNum}</a
+							aria-current="page"
 						>
-					{:else if pageNum === 1 || pageNum === pagination.totalPages || Math.abs(pageNum - pagination.page) <= 2}
+							{pageNum}
+						</a>
+					{:else if
+						pageNum === 1 ||
+						pageNum === pagination.totalPages ||
+						Math.abs(pageNum - pagination.page) <= 2
+					}
 						<a class="facetwp-page" href={getPageUrl(pageNum)} data-page={pageNum}>{pageNum}</a>
 					{:else if Math.abs(pageNum - pagination.page) === 3}
 						<span class="facetwp-page-ellipsis">...</span>

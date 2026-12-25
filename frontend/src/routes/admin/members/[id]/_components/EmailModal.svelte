@@ -47,7 +47,8 @@
 			<div class="modal-body">
 				<div class="form-group">
 					<label for="email-subject-detail">Subject</label>
-					<input autocomplete="email"
+					<input
+						autocomplete="email"
 						id="email-subject-detail"
 						name="email-subject-detail"
 						type="text"
@@ -63,7 +64,8 @@
 						value={body}
 						oninput={(e) => onBodyChange((e.target as HTMLTextAreaElement).value)}
 						rows="10"
-						placeholder="Email body..."></textarea>
+						placeholder="Email body..."
+					></textarea>
 				</div>
 			</div>
 			<div class="modal-footer">

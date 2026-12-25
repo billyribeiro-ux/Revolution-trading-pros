@@ -44,9 +44,7 @@
 	<div class="room-info">
 		{#if selectedRoom}
 			<span class="room-full-name" style:color={selectedRoom.color}>{selectedRoom.name}</span>
-			<span class="room-stats">
-				{activeSchedules} active / {totalSchedules} total
-			</span>
+			<span class="room-stats">{activeSchedules} active / {totalSchedules} total</span>
 		{/if}
 	</div>
 </div>

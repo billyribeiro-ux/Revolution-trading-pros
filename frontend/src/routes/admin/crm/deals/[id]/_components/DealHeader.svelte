@@ -91,13 +91,12 @@
 				Mark Lost
 			</button>
 		{/if}
-		{#if access.page(`/admin/crm/deals/${dealId}/edit`)}<a
-				href="/admin/crm/deals/{dealId}/edit"
-				class="btn-primary"
-			>
+		{#if access.page(`/admin/crm/deals/${dealId}/edit`)}
+			<a href="/admin/crm/deals/{dealId}/edit" class="btn-primary">
 				<IconEdit size={18} />
 				Edit Deal
-			</a>{/if}
+			</a>
+		{/if}
 		<button
 			class="btn-icon danger"
 			disabled={!access.can('DELETE', '/deals/{id}')}

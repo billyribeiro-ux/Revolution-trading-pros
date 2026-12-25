@@ -47,7 +47,6 @@
 			transparent 100%
 		);
 		border-radius: 2px;
-		
 	}
 
 	.drop-indicator-dot {
@@ -57,7 +56,7 @@
 		background: var(--primary-500, #e6b800);
 		border: 2px solid var(--bg-elevated, #161b22);
 		border-radius: 50%;
-		
+
 		animation: dropDotPulse 1s ease-in-out infinite;
 	}
 
@@ -86,7 +85,6 @@
 			animation: none;
 			transition: none;
 		}
-
 	}
 
 	/* Dark mode support */

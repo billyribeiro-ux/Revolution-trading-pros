@@ -1042,7 +1042,13 @@
 							</select>
 
 							<!-- Sort -->
-							<select id="asset-sort-by" name="asset_sort_by" class="filter-select" bind:value={sortBy} onchange={() => fetchAssets(true)}>
+							<select
+								id="asset-sort-by"
+								name="asset_sort_by"
+								class="filter-select"
+								bind:value={sortBy}
+								onchange={() => fetchAssets(true)}
+							>
 								<option value="created_at">Date Added</option>
 								<option value="filename">Name</option>
 								<option value="file_size">Size</option>
@@ -1365,7 +1371,12 @@
 										<div class="metadata-form" transition:slide={{ duration: 200 }}>
 											<div class="field">
 												<label for="meta-title">Title</label>
-												<input id="meta-title" name="meta_title" type="text" bind:value={metadataForm.title} />
+												<input
+													id="meta-title"
+													name="meta_title"
+													type="text"
+													bind:value={metadataForm.title}
+												/>
 											</div>
 											<div class="field">
 												<label for="meta-alt">Alt Text</label>
@@ -1379,7 +1390,11 @@
 											</div>
 											<div class="field">
 												<label for="meta-caption">Caption</label>
-												<textarea id="meta-caption" name="meta_caption" bind:value={metadataForm.caption}></textarea>
+												<textarea
+													id="meta-caption"
+													name="meta_caption"
+													bind:value={metadataForm.caption}
+												></textarea>
 											</div>
 											<div class="field">
 												<label for="meta-credits">Credits</label>
@@ -1411,7 +1426,12 @@
 											</div>
 											<div class="field">
 												<label for="meta-tags">Tags (comma separated)</label>
-												<input id="meta-tags" name="meta_tags" type="text" bind:value={metadataForm.tags} />
+												<input
+													id="meta-tags"
+													name="meta_tags"
+													type="text"
+													bind:value={metadataForm.tags}
+												/>
 											</div>
 											<button
 												class="save-btn"

@@ -498,7 +498,8 @@
 					id="description"
 					bind:value={description}
 					placeholder="Enter video description"
-					rows="4"></textarea>
+					rows="4"
+				></textarea>
 			</div>
 
 			<div class="form-row">
@@ -544,7 +545,12 @@
 					<span>Premium Content</span>
 				</label>
 				<label class="toggle-label" for="video-is-published">
-					<input type="checkbox" id="video-is-published" name="is_published" bind:checked={isPublished} />
+					<input
+						type="checkbox"
+						id="video-is-published"
+						name="is_published"
+						bind:checked={isPublished}
+					/>
 					<span>Publish Immediately</span>
 				</label>
 			</div>
@@ -554,9 +560,9 @@
 			{/if}
 
 			<div class="actions">
-				<button type="button" class="btn btn-secondary" onclick={() => (step = 'upload')}
-					>Back</button
-				>
+				<button type="button" class="btn btn-secondary" onclick={() => (step = 'upload')}>
+					Back
+				</button>
 				<button
 					type="button"
 					class="btn btn-primary"
@@ -815,7 +821,6 @@
 		background: var(--primary-500, #e6b800);
 		color: var(--bg-base, #0d1117);
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;

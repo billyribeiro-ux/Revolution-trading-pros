@@ -44,7 +44,7 @@
 			<span class="link-col rate-col">Click Rate</span>
 		</div>
 		{#each links as link, i (link.url)}
-			{@const clickRate = accepted > 0 ? (link.unique_clicks / accepted) * 100 : null}
+			{const clickRate = $derived(accepted > 0 ? (link.unique_clicks / accepted) * 100 : null)}
 			<div class="link-row" in:fly={{ x: -10, duration: 300, delay: 300 + i * 50 }}>
 				<span class="link-col url-col">
 					<span class="link-rank">{i + 1}</span>

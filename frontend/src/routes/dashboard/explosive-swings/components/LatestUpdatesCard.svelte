@@ -31,7 +31,7 @@
 			</svg>
 			Latest Updates
 		</h3>
-		<a href="/dashboard/explosive-swings/video-library" class="view-all-link"> View All </a>
+		<a href="/dashboard/explosive-swings/video-library" class="view-all-link">View All</a>
 	</div>
 
 	{#if isLoading}
@@ -59,9 +59,9 @@
 				>
 					<div
 						class={['update-thumb', { 'no-thumb': !update.thumbnailUrl }]}
-						style:background-image={update.thumbnailUrl
-							? `url('${update.thumbnailUrl}')`
-							: undefined}
+						style:background-image={
+							update.thumbnailUrl ? `url('${update.thumbnailUrl}')` : undefined
+						}
 					>
 						<div class="play-icon" aria-hidden="true">
 							<svg

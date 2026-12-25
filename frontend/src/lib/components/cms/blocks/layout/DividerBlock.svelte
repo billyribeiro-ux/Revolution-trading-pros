@@ -139,7 +139,8 @@
 			<div class="toolbar-row">
 				<div class="toolbar-group">
 					<label class="toolbar-label" for="divider-color">Color:</label>
-					<input name="dividerColor"
+					<input
+						name="dividerColor"
 						type="color"
 						id="divider-color"
 						class="color-picker"
@@ -152,7 +153,8 @@
 
 				<div class="toolbar-group">
 					<label class="toolbar-label" for="thickness-select">Thickness:</label>
-					<select name="thickness"
+					<select
+						name="thickness"
 						id="thickness-select"
 						class="select-input"
 						value={thickness}
@@ -190,9 +192,9 @@
 			style:width={widthValue}
 			style:border-top-style={dividerStyle}
 			style:border-top-color={dividerColor}
-			style:border-top-width={dividerStyle === 'double'
-				? `${parseInt(thickness) * 2}px`
-				: thickness}
+			style:border-top-width={
+				dividerStyle === 'double' ? `${parseInt(thickness) * 2}px` : thickness
+			}
 			aria-orientation="horizontal"
 		/>
 	</div>

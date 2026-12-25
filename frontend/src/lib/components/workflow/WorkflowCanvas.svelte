@@ -176,7 +176,7 @@
 
 		<!-- Connection line while dragging -->
 		{#if isConnecting && connectionStart !== null}
-			{@const startNode = nodes.find((n) => n.id === connectionStart)}
+			{const startNode = $derived(nodes.find((n) => n.id === connectionStart))}
 			{#if startNode}
 				<svg aria-hidden="true" class="connection-line">
 					<line
@@ -201,7 +201,7 @@
 		<button onclick={() => workflowCanvas.setZoom(zoom - 0.1)} aria-label="Zoom out">
 			<Icon name="IconZoomOut" size={20} />
 		</button>
-		<button onclick={() => workflowCanvas.setZoom(1)} aria-label="Reset zoom"> Reset </button>
+		<button onclick={() => workflowCanvas.setZoom(1)} aria-label="Reset zoom">Reset</button>
 		<span class="zoom-level">{Math.round(zoom * 100)}%</span>
 	</div>
 </div>

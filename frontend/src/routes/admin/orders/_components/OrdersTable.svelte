@@ -96,9 +96,9 @@
 							</span>
 						</td>
 						<td>
-							<span class="item-count"
-								>{order.item_count} item{order.item_count !== 1 ? 's' : ''}</span
-							>
+							<span class="item-count">
+								{order.item_count} item{order.item_count !== 1 ? 's' : ''}
+							</span>
 						</td>
 						<td>
 							<span class="order-total">{formatCurrency(order.total, order.currency)}</span>
@@ -122,10 +122,9 @@
 		{#if pagination}
 			<div class="pagination">
 				<div class="pagination-info">
-					Showing {(pagination.page - 1) * pagination.per_page + 1} to {Math.min(
-						pagination.page * pagination.per_page,
-						pagination.total
-					)} of {pagination.total} orders
+					Showing {(pagination.page - 1) * pagination.per_page + 1} to
+					{Math.min(pagination.page * pagination.per_page, pagination.total)} of
+					{pagination.total} orders
 				</div>
 				<div class="pagination-controls">
 					<button
@@ -135,9 +134,7 @@
 					>
 						<IconChevronLeft size={18} />
 					</button>
-					<span class="page-indicator">
-						Page {pagination.page} of {pagination.total_pages}
-					</span>
+					<span class="page-indicator">Page {pagination.page} of {pagination.total_pages}</span>
 					<button
 						class="page-btn"
 						disabled={pagination.page === pagination.total_pages}

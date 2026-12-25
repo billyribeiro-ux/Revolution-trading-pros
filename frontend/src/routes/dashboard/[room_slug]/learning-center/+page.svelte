@@ -92,7 +92,7 @@
 
 		<!-- Section Title -->
 		<section class="dashboard__content-section">
-			<h2 class="section-title">{roomName} Learning Center<span> | </span><span>Overview</span></h2>
+			<h2 class="section-title">{roomName} Learning Center<span>|</span><span>Overview</span></h2>
 			<p></p>
 		</section>
 

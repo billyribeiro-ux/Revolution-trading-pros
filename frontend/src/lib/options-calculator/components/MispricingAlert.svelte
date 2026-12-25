@@ -46,9 +46,7 @@
 
 {#if mispricings.length > 0}
 	<div class="mispricing-list">
-		<span class="mispricing-heading">
-			Mispricing Detected ({mispricings.length})
-		</span>
+		<span class="mispricing-heading">Mispricing Detected ({mispricings.length})</span>
 		{#each mispricings as mp, i (mp.option.symbol)}
 			{const contract = $derived(`${mp.option.type === 'call' ? 'C' : 'P'}${mp.option.strike}`)}
 			<div
@@ -73,10 +71,11 @@
 						<span
 							class="significance-badge"
 							title="Significant (over {SIGNIFICANT_MISPRICING_PCT}%)"
-							><span aria-hidden="true">!</span><span class="sr-only"
-								>Significant (over {SIGNIFICANT_MISPRICING_PCT}%)</span
-							></span
 						>
+							<span aria-hidden="true">!</span><span class="sr-only">
+								Significant (over {SIGNIFICANT_MISPRICING_PCT}%)
+							</span>
+						</span>
 					{/if}
 				</div>
 

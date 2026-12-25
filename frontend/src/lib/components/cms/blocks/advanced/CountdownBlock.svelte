@@ -153,7 +153,8 @@
 			contenteditable="true"
 			class="countdown-title"
 			oninput={(e) =>
-				updateContent({ countdownTitle: (e.target as HTMLElement).textContent || '' })}
+				updateContent({ countdownTitle: (e.target as HTMLElement).textContent || '' })
+			}
 			onpaste={handlePaste}
 		>
 			{title}
@@ -205,23 +206,29 @@
 				<div class="settings-row">
 					<label class="setting-field">
 						<span>Target Date & Time:</span>
-						<input name="targetDate" id="countdownblock-targetDate"
+						<input
+							name="targetDate"
+							id="countdownblock-targetDate"
 							type="datetime-local"
 							value={targetDate}
 							oninput={(e) =>
-								updateContent({ countdownTarget: (e.target as HTMLInputElement).value })}
+								updateContent({ countdownTarget: (e.target as HTMLInputElement).value })
+							}
 						/>
 					</label>
 				</div>
 				<div class="settings-row">
 					<label class="setting-field">
 						<span>Expired Message:</span>
-						<input name="expiredMessage" id="countdownblock-expiredMessage"
+						<input
+							name="expiredMessage"
+							id="countdownblock-expiredMessage"
 							type="text"
 							value={expiredMessage}
 							placeholder="Message when countdown ends"
 							oninput={(e) =>
-								updateContent({ countdownExpiredMessage: (e.target as HTMLInputElement).value })}
+								updateContent({ countdownExpiredMessage: (e.target as HTMLInputElement).value })
+							}
 						/>
 					</label>
 				</div>

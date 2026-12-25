@@ -117,8 +117,10 @@
 				onclick={decrement}
 				class="w-5 h-5 flex items-center justify-center rounded text-xs transition-colors motion-reduce:transition-none cursor-pointer"
 				style="background: var(--calc-surface-hover); color: var(--calc-text-secondary);"
-				aria-label="Decrease {label}">−</button
+				aria-label="Decrease {label}"
 			>
+				−
+			</button>
 
 			{#if isEditing}
 				<input
@@ -150,8 +152,10 @@
 				onclick={increment}
 				class="w-5 h-5 flex items-center justify-center rounded text-xs transition-colors motion-reduce:transition-none cursor-pointer"
 				style="background: var(--calc-surface-hover); color: var(--calc-text-secondary);"
-				aria-label="Increase {label}">+</button
+				aria-label="Increase {label}"
 			>
+				+
+			</button>
 		</div>
 	</div>
 

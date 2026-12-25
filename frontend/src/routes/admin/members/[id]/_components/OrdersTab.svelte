@@ -29,45 +29,60 @@
 <section class="panel" aria-label="Recorded order history">
 	<div class="panel-header">
 		<h3>Order History</h3>
-		<button onclick={onExport} disabled={busy || loading || !result || !!error}
-			><IconDownload size={16} />Export</button
-		>
+		<button onclick={onExport} disabled={busy || loading || !result || !!error}>
+			<IconDownload size={16} />Export
+		</button>
 	</div>
 	<div class="content">
 		<p class="hint">
 			Recorded order and refund amounts retain their own currency. Net recorded value does not
 			establish provider settlement or lifetime value.
 		</p>
-		{#if result && !loading && !error}{#if result.orders.length === 0}<div class="empty-state">
+		{#if result && !loading && !error}
+			{#if result.orders.length === 0}
+				<div class="empty-state">
 					<IconReceipt size={48} />
 					<h4>No recorded orders on this page</h4>
-				</div>{:else}<div class="table-scroll">
+				</div>
+			{:else}
+				<div class="table-scroll">
 					<table>
-						<thead
-							><tr
-								><th>Order</th><th>Recorded date</th><th>Status</th><th>Recorded total</th><th
-									>Recorded refund</th
-								><th>Net recorded amount</th><th>Actions</th></tr
-							></thead
-						><tbody
-							>{#each result.orders as order (order.id)}<tr
-									><td>{order.order_number ?? `Order #${order.id}`}</td><td
-										>{recordedWallClock(order.created_at)}</td
-									><td>{order.status ?? 'Not recorded'}</td><td
-										>{recordedUnits(order.total_units, order.currency)}</td
-									><td>{recordedUnits(order.refund_units, order.currency)}</td><td
-										>{recordedUnits(order.net_recorded_units, order.currency)}</td
-									><td
-										><button
+						<thead>
+							<tr>
+								<th>Order</th>
+								<th>Recorded date</th>
+								<th>Status</th>
+								<th>Recorded total</th>
+								<th>Recorded refund</th>
+								<th>Net recorded amount</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each result.orders as order (order.id)}
+								<tr>
+									<td>{order.order_number ?? `Order #${order.id}`}</td>
+									<td>{recordedWallClock(order.created_at)}</td>
+									<td>{order.status ?? 'Not recorded'}</td>
+									<td>{recordedUnits(order.total_units, order.currency)}</td>
+									<td>{recordedUnits(order.refund_units, order.currency)}</td>
+									<td>{recordedUnits(order.net_recorded_units, order.currency)}</td>
+									<td>
+										<button
 											aria-label={`View order ${order.order_number ?? order.id}`}
 											onclick={() => onView(order)}
-											disabled={busy}><IconExternalLink size={16} /></button
-										></td
-									></tr
-								>{/each}</tbody
-						>
+											disabled={busy}
+										>
+											<IconExternalLink size={16} />
+										</button>
+									</td>
+								</tr>
+							{/each}
+						</tbody>
 					</table>
-				</div>{/if}{/if}
+				</div>
+			{/if}
+		{/if}
 	</div>
 	<HistoryControls
 		label="orders"

@@ -91,8 +91,10 @@
 				contenteditable="true"
 				class="btn-text"
 				oninput={(e) => updateContent({ buttonText: (e.target as HTMLElement).textContent || '' })}
-				onpaste={handlePaste}>{buttonText}</span
+				onpaste={handlePaste}
 			>
+				{buttonText}
+			</span>
 		</a>
 	{:else}
 		<!-- View Mode: Actual Link -->
@@ -111,7 +113,9 @@
 		<div class="settings-row">
 			<label class="setting-field">
 				<span>URL:</span>
-				<input name="buttonUrl" id="buttonblock-buttonUrl"
+				<input
+					name="buttonUrl"
+					id="buttonblock-buttonUrl"
 					type="url"
 					placeholder="https://..."
 					value={buttonUrl}
@@ -123,10 +127,13 @@
 		<div class="settings-row">
 			<label class="setting-field">
 				<span>Style:</span>
-				<select name="buttonStyle" id="buttonblock-buttonStyle"
+				<select
+					name="buttonStyle"
+					id="buttonblock-buttonStyle"
 					value={buttonStyle}
 					onchange={(e) =>
-						updateContent({ buttonStyle: (e.target as HTMLSelectElement).value as ButtonStyle })}
+						updateContent({ buttonStyle: (e.target as HTMLSelectElement).value as ButtonStyle })
+					}
 				>
 					<option value="primary">Primary</option>
 					<option value="secondary">Secondary</option>
@@ -137,10 +144,13 @@
 
 			<label class="setting-field">
 				<span>Size:</span>
-				<select name="buttonSize" id="buttonblock-buttonSize"
+				<select
+					name="buttonSize"
+					id="buttonblock-buttonSize"
 					value={buttonSize}
 					onchange={(e) =>
-						updateContent({ buttonSize: (e.target as HTMLSelectElement).value as ButtonSize })}
+						updateContent({ buttonSize: (e.target as HTMLSelectElement).value as ButtonSize })
+					}
 				>
 					<option value="small">Small</option>
 					<option value="medium">Medium</option>
@@ -151,7 +161,9 @@
 
 		<div class="settings-row">
 			<label class="setting-checkbox">
-				<input name="fullWidth" id="buttonblock-fullWidth"
+				<input
+					name="fullWidth"
+					id="buttonblock-fullWidth"
 					type="checkbox"
 					checked={fullWidth}
 					onchange={(e) => updateSettings({ fullWidth: (e.target as HTMLInputElement).checked })}

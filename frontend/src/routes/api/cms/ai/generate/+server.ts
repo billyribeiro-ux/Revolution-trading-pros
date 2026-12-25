@@ -89,7 +89,8 @@ ${body.context ? `Context: ${body.context}` : ''}`;
 			return Response.json(
 				{
 					error: 'The AI model declined this request',
-					category: response.stop_details?.category ?? null
+					category:
+						response.stop_details?.type === 'refusal' ? response.stop_details.category : null
 				},
 				{ status: 422 }
 			);

@@ -51,7 +51,7 @@
 			role="alert"
 			style:--delay={`${index * 50}ms`}
 		>
-			{const IconComponent = getIcon(toast.type)}
+			{const IconComponent = $derived(getIcon(toast.type))}
 			<!-- Progress Bar for auto-dismiss -->
 			{#if toast.duration > 0}
 				<div class="toast-progress">

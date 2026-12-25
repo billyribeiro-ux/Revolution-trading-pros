@@ -4,6 +4,13 @@
 
 All notable changes to this project. Format roughly follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); we don't strictly adhere to SemVer because the product isn't a published library.
 
+## [Unreleased] — 2026-12-25 — Workspace and service upgrades
+
+- Updated Node.js to 26.15.1 LTS, pnpm to 12.30.1 and Rust to 1.101.0 across the workspace, CI and container builds.
+- Updated Svelte to 5.63.0, SvelteKit to 3.7.0, Vite+ to 1.12.0 and TypeScript to 7.1.2. Svelte checks use the TypeScript content mapper. ESLint keeps its own TypeScript 6 compiler API.
+- Kept the Pages deployment on `@sveltejs/adapter-cloudflare` 8.0.4 because later major versions require Workers.
+- Updated API dependencies and refreshed both lockfiles. Compose now defaults to PostgreSQL 19.0, Redis 8.12.2 and Meilisearch 1.60.2. [Check existing volumes before starting Compose](docs/development/LOCAL_DEV.md#upgrading-existing-volumes).
+
 ## [Unreleased] — 2026-11-08 — Docker media processor
 
 ### Added

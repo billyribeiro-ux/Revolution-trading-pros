@@ -232,7 +232,7 @@
 						<div class="empty-features">Add features below</div>
 					{/if}
 				</div>
-				<button class="subscribe-btn" disabled> Subscribe Now </button>
+				<button class="subscribe-btn" disabled>Subscribe Now</button>
 			</div>
 		</div>
 
@@ -243,7 +243,8 @@
 
 				<div class="form-group">
 					<label for="name">Plan Name *</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="name"
 						name="name"
 						type="text"
@@ -255,7 +256,8 @@
 
 				<div class="form-group">
 					<label for="slug">URL Slug</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="slug"
 						name="slug"
 						type="text"
@@ -272,7 +274,8 @@
 						id="description"
 						bind:value={membership.description}
 						placeholder="Describe the benefits of this membership plan..."
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 
 				<div class="form-row">
@@ -280,7 +283,8 @@
 						<label for="price">Price (USD) *</label>
 						<div class="price-input">
 							<span class="currency">$</span>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="price"
 								name="price"
 								type="number"
@@ -314,7 +318,8 @@
 					{#each membership.features as feature, index (index)}
 						<div class="feature-form">
 							<div class="feature-inputs">
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="page-feature-feature-name"
 									name="page-feature-feature-name"
 									type="text"
@@ -322,7 +327,8 @@
 									placeholder="Feature name"
 									class="feature-name-input"
 								/>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="page-feature-description"
 									name="page-feature-description"
 									type="text"
@@ -357,7 +363,7 @@
 				</div>
 
 				<div class="form-actions">
-					<button class="btn-secondary" onclick={() => goto('/admin/memberships')}> Cancel </button>
+					<button class="btn-secondary" onclick={() => goto('/admin/memberships')}>Cancel</button>
 					<button class="btn-primary" onclick={saveMembership} disabled={saving || !isFormValid}>
 						{#if saving}
 							Creating...
@@ -854,9 +860,7 @@
 	.btn-primary {
 		background: var(--warning-emphasis, #d29922);
 		color: #1e1b4b;
-		
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;

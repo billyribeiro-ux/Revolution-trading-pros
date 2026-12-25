@@ -174,14 +174,17 @@
 						class="callout-title"
 						data-placeholder="Add title (optional)..."
 						oninput={(e) => updateContent({ title: (e.target as HTMLElement).textContent || '' })}
-						onpaste={handlePaste}>{title}</strong
+						onpaste={handlePaste}
 					>
+						{title}
+					</strong>
 				{/if}
 				<p
 					contenteditable="true"
 					class="callout-description"
 					oninput={(e) =>
-						updateContent({ description: (e.target as HTMLElement).textContent || '' })}
+						updateContent({ description: (e.target as HTMLElement).textContent || '' })
+					}
 					onpaste={handlePaste}
 				>
 					{description}
@@ -213,10 +216,13 @@
 		<div class="callout-settings">
 			<label class="setting-field">
 				<span>Type:</span>
-				<select name="calloutType" id="calloutblock-calloutType"
+				<select
+					name="calloutType"
+					id="calloutblock-calloutType"
 					value={calloutType}
 					onchange={(e) =>
-						updateSettings({ type: (e.target as HTMLSelectElement).value as CalloutType })}
+						updateSettings({ type: (e.target as HTMLSelectElement).value as CalloutType })
+					}
 				>
 					<option value="info">Info (Blue)</option>
 					<option value="success">Success (Green)</option>
@@ -226,7 +232,9 @@
 			</label>
 
 			<label class="setting-checkbox">
-				<input name="dismissible" id="calloutblock-dismissible"
+				<input
+					name="dismissible"
+					id="calloutblock-dismissible"
 					type="checkbox"
 					checked={dismissible}
 					onchange={(e) => updateSettings({ dismissible: (e.target as HTMLInputElement).checked })}

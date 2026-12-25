@@ -365,16 +365,15 @@
 										<select
 											id="{id}-{index}-{field.name}"
 											class="repeater-item__input"
-											value={typeof item.data[field.name] === 'string' ||
-											typeof item.data[field.name] === 'number'
-												? (item.data[field.name] as string | number)
-												: ''}
+											value={
+												typeof item.data[field.name] === 'string' ||
+												typeof item.data[field.name] === 'number'
+													? (item.data[field.name] as string | number)
+													: ''
+											}
 											onchange={(e: Event) =>
-												updateField(
-													index,
-													field.name,
-													(e.currentTarget as HTMLSelectElement).value
-												)}
+												updateField(index, field.name, (e.currentTarget as HTMLSelectElement).value)
+											}
 											required={field.required}
 										>
 											<option value="">Select...</option>
@@ -386,10 +385,12 @@
 										<textarea
 											id="{id}-{index}-{field.name}"
 											class="repeater-item__input repeater-item__input--textarea"
-											value={typeof item.data[field.name] === 'string' ||
-											typeof item.data[field.name] === 'number'
-												? (item.data[field.name] as string | number)
-												: ''}
+											value={
+												typeof item.data[field.name] === 'string' ||
+												typeof item.data[field.name] === 'number'
+													? (item.data[field.name] as string | number)
+													: ''
+											}
 											placeholder={field.placeholder}
 											required={field.required}
 											oninput={(e: Event) =>
@@ -397,20 +398,25 @@
 													index,
 													field.name,
 													(e.currentTarget as HTMLTextAreaElement).value
-												)}></textarea>
+												)
+											}
+										></textarea>
 									{:else}
 										<input
 											type={field.type}
 											id="{id}-{index}-{field.name}"
 											class="repeater-item__input"
-											value={typeof item.data[field.name] === 'string' ||
-											typeof item.data[field.name] === 'number'
-												? (item.data[field.name] as string | number)
-												: ''}
+											value={
+												typeof item.data[field.name] === 'string' ||
+												typeof item.data[field.name] === 'number'
+													? (item.data[field.name] as string | number)
+													: ''
+											}
 											placeholder={field.placeholder}
 											required={field.required}
 											oninput={(e: Event) =>
-												updateField(index, field.name, (e.currentTarget as HTMLInputElement).value)}
+												updateField(index, field.name, (e.currentTarget as HTMLInputElement).value)
+											}
 										/>
 									{/if}
 								</div>

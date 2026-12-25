@@ -100,7 +100,7 @@
 			<thead>
 				<tr>
 					<th class="cohort-matrix__heading cohort-matrix__heading--sticky">Cohort</th>
-					<th class="cohort-matrix__heading cohort-matrix__heading--center"> Size </th>
+					<th class="cohort-matrix__heading cohort-matrix__heading--center">Size</th>
 					{#each periodNumbers as period (period)}
 						<th class="cohort-matrix__heading cohort-matrix__heading--period">
 							{period === 0 ? 'Day 0' : `Week ${period}`}
@@ -118,8 +118,8 @@
 							{(row.cohort_size ?? row.size ?? 0).toLocaleString()}
 						</td>
 						{#each periodNumbers as period (period)}
-							{@const periodData = getPeriodData(row, period)}
-							{@const retentionRate = getRetentionRate(periodData)}
+							{const periodData = $derived(getPeriodData(row, period))}
+							{const retentionRate = $derived(getRetentionRate(periodData))}
 							<td class="cohort-matrix__period">
 								{#if periodData !== null && retentionRate !== null}
 									<div

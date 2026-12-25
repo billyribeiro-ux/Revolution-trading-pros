@@ -199,7 +199,7 @@
 		<!-- Header with icon -->
 		<div class="flex items-start justify-between mb-4">
 			{#if icon}
-				{const IconComponent = icon}
+				{const IconComponent = $derived(icon)}
 				<div
 					class={['stat-icon w-12 h-12 rounded-xl flex items-center justify-center', colors.iconBg]}
 				>

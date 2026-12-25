@@ -79,7 +79,7 @@
 </script>
 
 {#if error}
-	{const Icon = IconComponent}
+	{const Icon = $derived(IconComponent)}
 	<div
 		class={[
 			'api-error',

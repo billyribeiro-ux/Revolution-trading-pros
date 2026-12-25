@@ -99,13 +99,13 @@
 								/>
 								Your browser does not support the video tag.
 							</video>
-							{#if videoUnavailable}<p role="status" class="recording-error">
-									This recording is temporarily unavailable. <button
-										type="button"
-										onclick={retryVideo}>Retry recording</button
-									>
-									or <a href="/contact">contact support</a>.
-								</p>{/if}
+							{#if videoUnavailable}
+								<p role="status" class="recording-error">
+									This recording is temporarily unavailable.
+									<button type="button" onclick={retryVideo}>Retry recording</button> or
+									<a href="/contact">contact support</a>.
+								</p>
+							{/if}
 						</div>
 					</div>
 				</div>
@@ -116,16 +116,20 @@
 		<section class="class-section" id="downloads-section">
 			<div class="section-inner">
 				<div id="downloads-box">
-					{#if authStore.isAuthenticated}<ClassDownloads
+					{#if authStore.isAuthenticated}
+						<ClassDownloads
 							courseSlug="quickstart-precision-trading-c"
 							title="Class Downloads"
 							maxHeight="400px"
-						/>{:else}<h2 class="downloads-heading">Class Downloads</h2>
+						/>
+					{:else}
+						<h2 class="downloads-heading">Class Downloads</h2>
 						<p class="downloads-access">
-							<a href="/login?redirect=/classes/quickstart-precision-trading-c"
-								>Sign in to access your class downloads</a
-							>.
-						</p>{/if}
+							<a href="/login?redirect=/classes/quickstart-precision-trading-c">
+								Sign in to access your class downloads
+							</a>.
+						</p>
+					{/if}
 				</div>
 			</div>
 		</section>

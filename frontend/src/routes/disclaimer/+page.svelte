@@ -5,8 +5,8 @@
 
 <InformationPage title="Risk Disclaimer" metadata={`Last updated: ${lastUpdated}`}>
 	<div class="document-callout document-callout--warning">
-		<strong>Trading involves substantial risk of loss.</strong> Please read this entire disclaimer carefully
-		before using any content, tools, or services provided by Revolution Trading Pros.
+		<strong>Trading involves substantial risk of loss.</strong> Please read this entire disclaimer
+		carefully before using any content, tools, or services provided by Revolution Trading Pros.
 	</div>
 
 	<h2>General Risk Warning</h2>
@@ -69,8 +69,7 @@
 
 	<h2>Contact</h2>
 	<p>
-		If you have questions about this disclaimer, please contact us at <a
-			href="mailto:legal@revolutiontradingpros.com">legal@revolutiontradingpros.com</a
-		>.
+		If you have questions about this disclaimer, please contact us at
+		<a href="mailto:legal@revolutiontradingpros.com">legal@revolutiontradingpros.com</a>.
 	</p>
 </InformationPage>

@@ -69,8 +69,9 @@
 					<IconClock size={24} aria-hidden="true" />
 				</div>
 				<div class="stat-info">
-					<span class="stat-value">{statistics ? (statistics.pending_optimization ?? 0) : '—'}</span
-					>
+					<span class="stat-value">
+						{statistics ? (statistics.pending_optimization ?? 0) : '—'}
+					</span>
 					<span class="stat-label">Pending</span>
 				</div>
 			</div>
@@ -90,9 +91,9 @@
 					<IconBolt size={24} aria-hidden="true" />
 				</div>
 				<div class="stat-info">
-					<span class="stat-value"
-						>{statistics ? formatBytes(statistics.total_savings_bytes) : '—'}</span
-					>
+					<span class="stat-value">
+						{statistics ? formatBytes(statistics.total_savings_bytes) : '—'}
+					</span>
 					<span class="stat-label">Total Savings</span>
 				</div>
 				<div class="stat-progress">

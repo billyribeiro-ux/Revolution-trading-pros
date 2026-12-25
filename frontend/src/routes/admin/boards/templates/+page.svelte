@@ -367,7 +367,7 @@
 		{:else}
 			<div class="templates-grid">
 				{#each filteredTemplates as template (template.id)}
-					{@const CategoryIcon = getCategoryIcon(template.category)}
+					{const CategoryIcon = $derived(getCategoryIcon(template.category))}
 					<article class="template-card">
 						<!-- Preview Header -->
 						<div class="template-preview">
@@ -460,7 +460,7 @@
 					<h3 class="custom-template-card__title">Create Custom Template</h3>
 					<p class="custom-template-card__text">Save any board as a template to reuse later</p>
 				</div>
-				<a href="/admin/boards" class="custom-template-card__link"> Go to Boards </a>
+				<a href="/admin/boards" class="custom-template-card__link">Go to Boards</a>
 			</div>
 		</div>
 	</div>

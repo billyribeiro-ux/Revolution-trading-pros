@@ -41,8 +41,8 @@
 
 <div class="weekly-grid">
 	{#each [1, 2, 3, 4, 5] as dayIndex (dayIndex)}
-		{@const daySchedules = schedulesByDay[dayIndex] || []}
-		{@const dayDate = weekDates[dayIndex]}
+		{const daySchedules = $derived(schedulesByDay[dayIndex] || [])}
+		{const dayDate = $derived(weekDates[dayIndex])}
 		<div class="day-column">
 			<div class="day-header">
 				<span class="day-name">{days[dayIndex]}</span>

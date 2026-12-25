@@ -15,9 +15,12 @@
 		alt: string;
 		blurhash?: string | null;
 		width?: number | string;
+		/** Image width in pixels when the container uses a responsive CSS width. */
+		intrinsicWidth?: number;
 		height?: number | string;
 		class?: string;
 		loading?: 'lazy' | 'eager';
+		fetchpriority?: 'high' | 'low' | 'auto';
 		decoding?: 'async' | 'sync' | 'auto';
 		sizes?: string;
 		srcset?: string;
@@ -143,8 +146,9 @@
 			{src}
 			{alt}
 			{loading}
+			fetchpriority={props.fetchpriority}
 			{decoding}
-			width={typeof width === 'number' ? width : undefined}
+			width={props.intrinsicWidth ?? (typeof width === 'number' ? width : undefined)}
 			height={typeof height === 'number' ? height : undefined}
 			sizes={generateSizes() || sizes}
 			srcset={generateSrcset(src, breakpoints) || srcset}

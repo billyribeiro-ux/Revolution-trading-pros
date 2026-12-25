@@ -321,9 +321,9 @@
 				{#if activeSection === 'basic'}
 					<div class="form-section">
 						<div class="form-group">
-							<label for="title" class="form-label"
-								>Course Title <span class="required">*</span></label
-							>
+							<label for="title" class="form-label">
+								Course Title <span class="required">*</span>
+							</label>
 							<input
 								id="title"
 								type="text"
@@ -358,7 +358,8 @@
 								placeholder="Full course description..."
 								bind:value={description}
 								disabled={isLoading}
-								rows="3"></textarea>
+								rows="3"
+							></textarea>
 						</div>
 
 						<div class="form-group">
@@ -369,7 +370,8 @@
 								placeholder="Short description for course cards..."
 								bind:value={cardDescription}
 								disabled={isLoading}
-								rows="2"></textarea>
+								rows="2"
+							></textarea>
 							<span class="form-hint">Brief description shown on course cards</span>
 						</div>
 
@@ -386,7 +388,13 @@
 					<div class="form-section">
 						<div class="form-group">
 							<label class="toggle-label" for="course-is-free">
-								<input type="checkbox" id="course-is-free" name="is_free" bind:checked={isFree} disabled={isLoading} />
+								<input
+									type="checkbox"
+									id="course-is-free"
+									name="is_free"
+									bind:checked={isFree}
+									disabled={isLoading}
+								/>
 								<span class="toggle-text">
 									<strong>Free Course</strong>
 									<span>Make this course available at no cost</span>
@@ -396,9 +404,9 @@
 
 						{#if !isFree}
 							<div class="form-group">
-								<label for="price" class="form-label"
-									>Price (USD) <span class="required">*</span></label
-								>
+								<label for="price" class="form-label">
+									Price (USD) <span class="required">*</span>
+								</label>
 								<div class="price-input-wrapper">
 									<span class="price-symbol">$</span>
 									<input
@@ -486,7 +494,8 @@
 								placeholder="Brief bio about the instructor..."
 								bind:value={instructorBio}
 								disabled={isLoading}
-								rows="4"></textarea>
+								rows="4"
+							></textarea>
 						</div>
 					</div>
 				{:else if activeSection === 'seo'}
@@ -512,7 +521,8 @@
 								placeholder="SEO description for search engines..."
 								bind:value={metaDescription}
 								disabled={isLoading}
-								rows="3"></textarea>
+								rows="3"
+							></textarea>
 							<span class="form-hint">{metaDescription.length}/160 characters</span>
 						</div>
 					</div>

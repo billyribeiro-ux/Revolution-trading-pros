@@ -88,7 +88,8 @@
 					</div>
 					<div class="form-group">
 						<label for="alert_ticker">Ticker *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="alert_ticker"
 							name="alert_ticker"
 							type="text"
@@ -101,7 +102,8 @@
 
 				<div class="form-group full-width">
 					<label for="alert_title">Title *</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="alert_title"
 						name="alert_title"
 						type="text"
@@ -116,7 +118,8 @@
 						id="alert_message"
 						bind:value={form.message}
 						placeholder="Entering NVDA at $142.50. First target $148, stop at $136..."
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 
 				<div class="form-group full-width">
@@ -125,7 +128,8 @@
 						id="alert_notes"
 						bind:value={form.notes}
 						placeholder="Entry based on breakout above $142 resistance with strong volume confirmation..."
-						rows="4"></textarea>
+						rows="4"
+					></textarea>
 				</div>
 
 				<!-- TOS Format Section -->
@@ -151,7 +155,8 @@
 							</div>
 							<div class="form-group">
 								<label for="quantity">Quantity</label>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="quantity"
 									name="quantity"
 									type="number"
@@ -173,7 +178,8 @@
 								</div>
 								<div class="form-group">
 									<label for="strike">Strike</label>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id="strike"
 										name="strike"
 										type="number"
@@ -184,7 +190,8 @@
 								</div>
 								<div class="form-group">
 									<label for="expiration">Expiration</label>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id="expiration"
 										name="expiration"
 										type="date"
@@ -216,7 +223,8 @@
 						<div class="form-row">
 							<div class="form-group">
 								<label for="limit_price">Limit Price</label>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="limit_price"
 									name="limit_price"
 									type="number"
@@ -227,7 +235,8 @@
 							</div>
 							<div class="form-group">
 								<label for="fill_price">Fill Price</label>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="fill_price"
 									name="fill_price"
 									type="number"
@@ -240,7 +249,8 @@
 
 						<div class="form-group full-width">
 							<label for="tos_string">TOS String (auto-generated or manual)</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="tos_string"
 								name="tos_string"
 								type="text"

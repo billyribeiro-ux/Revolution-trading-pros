@@ -41,7 +41,12 @@
 	// ═══════════════════════════════════════════════════════════════════════════
 
 	type VerificationStatus =
-		'loading' | 'success' | 'error' | 'expired' | 'no-token' | 'rate-limited';
+		| 'loading'
+		| 'success'
+		| 'error'
+		| 'expired'
+		| 'no-token'
+		| 'rate-limited';
 
 	let status = $state<VerificationStatus>('loading');
 	let errorMessage = $state('');
@@ -349,11 +354,9 @@
 					{#if redirectTimer}
 						<div class="redirect-notice" in:fly={{ y: 10, duration: 300 }}>
 							<IconClock size={16} aria-hidden="true" />
-							<span
-								>Redirecting in {autoRedirectSeconds} second{autoRedirectSeconds !== 1
-									? 's'
-									: ''}...</span
-							>
+							<span>
+								Redirecting in {autoRedirectSeconds} second{autoRedirectSeconds !== 1 ? 's' : ''}...
+							</span>
 							<button
 								onclick={cancelAutoRedirect}
 								class="inline-link"
@@ -381,7 +384,12 @@
 						</ul>
 					</div>
 				</div>
-			{:else if status === 'expired' || status === 'error' || status === 'no-token' || status === 'rate-limited'}
+			{:else if
+				status === 'expired' ||
+				status === 'error' ||
+				status === 'no-token' ||
+				status === 'rate-limited'
+			}
 				<div class="state-block" in:fade={{ duration: 300 }}>
 					<div
 						class={{
@@ -465,7 +473,7 @@
 									Resend Verification Email
 								{/if}
 							</button>
-							<a href="/login" class="outline-link"> Back to Login </a>
+							<a href="/login" class="outline-link">Back to Login</a>
 						</div>
 					{/if}
 				</div>
@@ -479,9 +487,7 @@
 				<a href="/support" class="support-link">Contact Support</a>
 			</p>
 			{#if status === 'success' && redirectTimer}
-				<p class="shortcut-copy">
-					Press <kbd class="keyboard-key">ESC</kbd> to cancel redirect
-				</p>
+				<p class="shortcut-copy">Press <kbd class="keyboard-key">ESC</kbd> to cancel redirect</p>
 			{/if}
 		</div>
 	</div>

@@ -361,9 +361,7 @@
 									</div>
 								</td>
 								<td>{formatTime(field.avg_time)}</td>
-								<td class={{ 'high-dropoff': field.drop_off_rate > 20 }}>
-									{field.drop_off_rate}%
-								</td>
+								<td class={{ 'high-dropoff': field.drop_off_rate > 20 }}>{field.drop_off_rate}%</td>
 							</tr>
 						{/each}
 					</tbody>
@@ -379,7 +377,9 @@
 				<div class="donut-chart">
 					{#each Object.entries(deviceBreakdown) as [device, percentage], i (device)}
 						<div class="donut-item">
-							<span class="donut-color" style:background={getChartColor(deviceChartColors, i)}
+							<span
+								class="donut-color"
+								style:background={getChartColor(deviceChartColors, i)}
 							></span>
 							<span class="donut-label">{device}</span>
 							<span class="donut-value">{percentage}%</span>
@@ -394,7 +394,9 @@
 				<div class="donut-chart">
 					{#each Object.entries(browserBreakdown) as [browser, percentage], i (browser)}
 						<div class="donut-item">
-							<span class="donut-color" style:background={getChartColor(breakdownChartColors, i)}
+							<span
+								class="donut-color"
+								style:background={getChartColor(breakdownChartColors, i)}
 							></span>
 							<span class="donut-label">{browser}</span>
 							<span class="donut-value">{percentage}%</span>
@@ -409,7 +411,9 @@
 				<div class="donut-chart">
 					{#each Object.entries(sourceBreakdown) as [source, percentage], i (source)}
 						<div class="donut-item">
-							<span class="donut-color" style:background={getChartColor(breakdownChartColors, i)}
+							<span
+								class="donut-color"
+								style:background={getChartColor(breakdownChartColors, i)}
 							></span>
 							<span class="donut-label">{source}</span>
 							<span class="donut-value">{percentage}%</span>

@@ -7,17 +7,15 @@
 	 *
 	 * ICT 11+ Patterns:
 	 * - Embla carousel with autoplay plugin
-	 * - Proper cleanup via onDestroy (prevents memory leaks)
+	 * - Attachment cleanup (prevents memory leaks)
 	 * - Accessible navigation dots with ARIA labels
 	 * - Touch-optimized for mobile devices
 	 *
 	 * @version 2.0.0 - ICT 11 Grade
 	 */
-	import { onDestroy } from 'svelte';
-	import emblaCarouselSvelte from 'embla-carousel-svelte';
+	import EmblaCarousel, { type EmblaCarouselType } from 'embla-carousel';
 	import Icon from '#lib/components/Icon.svelte';
 	import Autoplay from 'embla-carousel-autoplay';
-	import type { EmblaCarouselType } from 'embla-carousel';
 
 	interface Testimonial {
 		name: string;
@@ -62,7 +60,7 @@
 		}
 	];
 
-	let emblaApi: EmblaCarouselType;
+	let emblaApi: EmblaCarouselType | undefined;
 	let selectedIndex = $state(0);
 
 	const plugins = [
@@ -73,28 +71,25 @@
 		})
 	];
 
-	function onInit(event: CustomEvent<EmblaCarouselType>) {
-		emblaApi = event.detail;
-		emblaApi.on('select', () => {
-			selectedIndex = emblaApi.selectedScrollSnap();
+	function attachCarousel(element: HTMLDivElement) {
+		const api = EmblaCarousel(element, { loop: true }, plugins);
+		emblaApi = api;
+		api.on('select', () => {
+			selectedIndex = api.selectedScrollSnap();
 		});
+		return () => {
+			api.destroy();
+			emblaApi = undefined;
+		};
 	}
 
 	function scrollTo(index: number) {
 		emblaApi?.scrollTo(index);
 	}
-
-	onDestroy(() => {
-		emblaApi?.destroy();
-	});
 </script>
 
 <div class="testimonial-section">
-	<div
-		class="carousel-viewport"
-		use:emblaCarouselSvelte={{ plugins, options: { loop: true } }}
-		onemblaInit={onInit}
-	>
+	<div class="carousel-viewport" {@attach attachCarousel}>
 		<div class="carousel-container">
 			{#each testimonials as testimonial (testimonial.name)}
 				<div class="carousel-slide">
@@ -105,9 +100,7 @@
 						</div>
 
 						<!-- Quote Text -->
-						<blockquote class="testimonial-quote">
-							"{testimonial.quote}"
-						</blockquote>
+						<blockquote class="testimonial-quote">"{testimonial.quote}"</blockquote>
 
 						<!-- Author -->
 						<div class="testimonial-author">

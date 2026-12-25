@@ -215,7 +215,9 @@
 			<div class="platform-toggles">
 				{#each platforms as platform (platform.id)}
 					<label class="toggle-label">
-						<input name="checkbox_input" id="socialshareblock-checkbox_input"
+						<input
+							name="checkbox_input"
+							id="socialshareblock-checkbox_input"
 							type="checkbox"
 							checked={enabledPlatforms.includes(platform.id)}
 							onchange={() => togglePlatform(platform.id)}

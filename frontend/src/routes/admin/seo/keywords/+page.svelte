@@ -105,7 +105,8 @@
 		<div class="search-box">
 			<IconSearch size={20} />
 			<label for="search-keywords" class="sr-only">Search keywords</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				type="text"
 				id="search-keywords"
 				name="search-keywords"
@@ -168,7 +169,7 @@
 							</td>
 							<td>
 								{#if keyword.rank_change != null && keyword.rank_change !== 0}
-									{@const TrendIcon = getTrendIcon(keyword.rank_change)}
+									{const TrendIcon = $derived(getTrendIcon(keyword.rank_change))}
 									<div class={['trend', getTrendClass(keyword.rank_change)]}>
 										<TrendIcon size={16} />
 										{Math.abs(keyword.rank_change)}
@@ -234,9 +235,9 @@
 					<div class="opportunity-card">
 						<div class="opp-header">
 							<span class="rank-badge top-20">#{keyword.current_rank}</span>
-							<span class="competition-badge"
-								>{Math.round((keyword.competition ?? 0) * 100)}% comp.</span
-							>
+							<span class="competition-badge">
+								{Math.round((keyword.competition ?? 0) * 100)}% comp.
+							</span>
 						</div>
 						<div class="opp-keyword">{keyword.keyword}</div>
 						<div class="opp-volume">{keyword.search_volume?.toLocaleString()} searches/mo</div>

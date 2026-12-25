@@ -66,7 +66,7 @@
 
 	<div class="segment-list__items">
 		{#each sortedSegments as segment (segment.key)}
-			{@const SegmentIcon = iconMap[segment.icon || ''] ?? IconChartBar}
+			{const SegmentIcon = $derived(iconMap[segment.icon || ''] ?? IconChartBar)}
 			<button
 				class={{
 					'segment-list__item': true,
@@ -101,9 +101,7 @@
 					<div class="segment-list__count">
 						{formatNumber(segment.user_count)}
 					</div>
-					<div class="segment-list__percentage">
-						{segment.percentage.toFixed(1)}% of users
-					</div>
+					<div class="segment-list__percentage">{segment.percentage.toFixed(1)}% of users</div>
 				</div>
 
 				<!-- Progress bar -->

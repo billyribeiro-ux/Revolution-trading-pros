@@ -361,7 +361,8 @@
 						type="text"
 						value={address.address_line1}
 						oninput={(e: Event) =>
-							updateField('address_line1', (e.currentTarget as HTMLInputElement).value)}
+							updateField('address_line1', (e.currentTarget as HTMLInputElement).value)
+						}
 						placeholder="Street address"
 						class="sub-input"
 						readonly={!manualMode}
@@ -377,7 +378,8 @@
 						type="text"
 						value={address.address_line2}
 						oninput={(e: Event) =>
-							updateField('address_line2', (e.currentTarget as HTMLInputElement).value)}
+							updateField('address_line2', (e.currentTarget as HTMLInputElement).value)
+						}
 						placeholder="Apt, Suite, Unit, etc."
 						class="sub-input"
 						readonly={!manualMode}
@@ -405,7 +407,8 @@
 						type="text"
 						value={address.state}
 						oninput={(e: Event) =>
-							updateField('state', (e.currentTarget as HTMLInputElement).value)}
+							updateField('state', (e.currentTarget as HTMLInputElement).value)
+						}
 						placeholder="State"
 						class="sub-input"
 						readonly={!manualMode}
@@ -418,7 +421,8 @@
 						type="text"
 						value={address.postal_code}
 						oninput={(e: Event) =>
-							updateField('postal_code', (e.currentTarget as HTMLInputElement).value)}
+							updateField('postal_code', (e.currentTarget as HTMLInputElement).value)
+						}
 						placeholder="ZIP"
 						class="sub-input"
 						readonly={!manualMode}
@@ -434,7 +438,8 @@
 						type="text"
 						value={address.country}
 						oninput={(e: Event) =>
-							updateField('country', (e.currentTarget as HTMLInputElement).value)}
+							updateField('country', (e.currentTarget as HTMLInputElement).value)
+						}
 						placeholder="Country"
 						class="sub-input"
 						readonly={!manualMode}

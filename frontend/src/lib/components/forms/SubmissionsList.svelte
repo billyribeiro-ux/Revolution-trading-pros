@@ -267,15 +267,15 @@
 					<span class="selection-count">{selectedSubmissions.size} selected</span>
 					<button class="btn-bulk" onclick={() => handleBulkStatusUpdate('read')}>Mark Read</button>
 					<button class="btn-bulk" onclick={() => handleBulkStatusUpdate('starred')}>Star</button>
-					<button class="btn-bulk" onclick={() => handleBulkStatusUpdate('archived')}
-						>Archive</button
-					>
+					<button class="btn-bulk" onclick={() => handleBulkStatusUpdate('archived')}>
+						Archive
+					</button>
 					<button class="btn-bulk btn-danger" onclick={handleBulkDelete}>Delete</button>
 				</div>
 			{/if}
 		</div>
 
-		<button class="btn-export" onclick={handleExport}> Export CSV </button>
+		<button class="btn-export" onclick={handleExport}>Export CSV</button>
 	</div>
 
 	{#if loading}
@@ -322,12 +322,13 @@
 								<div class="field-data">
 									{#if submission.data}
 										{#each submission.data.slice(0, 3) as data (data.field_name)}
-											{@const preview =
+											{const preview = $derived(
 												typeof data.value === 'string'
 													? data.value
 													: data.value === null || data.value === undefined
 														? ''
-														: JSON.stringify(data.value)}
+														: JSON.stringify(data.value)
+											)}
 											<div class="field-item">
 												<strong>{data.field?.label || data.field_name}:</strong>
 												{preview.substring(0, 50)}{preview.length > 50 ? '...' : ''}
@@ -348,7 +349,8 @@
 											handleStatusChange(
 												submission,
 												(e.currentTarget as HTMLSelectElement).value as FormSubmission['status']
-											)}
+											)
+										}
 									>
 										<option value="unread">Unread</option>
 										<option value="read">Read</option>
@@ -381,9 +383,7 @@
 					Previous
 				</button>
 
-				<span class="page-info">
-					Page {currentPage} of {totalPages}
-				</span>
+				<span class="page-info">Page {currentPage} of {totalPages}</span>
 
 				<button
 					class="btn-page"

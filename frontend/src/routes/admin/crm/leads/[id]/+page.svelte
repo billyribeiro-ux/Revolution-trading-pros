@@ -384,7 +384,9 @@
 						</p>
 					{/if}
 					<div class="status-badges">
-						<select id="id-lead-status" name="id_lead_status"
+						<select
+							id="id-lead-status"
+							name="id_lead_status"
 							class={['status-select', getStatusClass(lead.status)]}
 							value={lead.status}
 							onchange={(e) => updateStatus((e.target as HTMLSelectElement).value)}
@@ -687,9 +689,7 @@
 											<p class="timeline-description">{event.description}</p>
 										{/if}
 										{#if event.created_by}
-											<span class="timeline-author">
-												by {event.created_by.name}
-											</span>
+											<span class="timeline-author">by {event.created_by.name}</span>
 										{/if}
 									</div>
 								</div>
@@ -770,14 +770,17 @@
 				</button>
 			</div>
 			<div class="modal-body">
-				<textarea id="id-newnotecontent" name="id_newnotecontent"
+				<textarea
+					id="id-newnotecontent"
+					name="id_newnotecontent"
 					class="note-input"
 					placeholder="Write your note here..."
 					bind:value={newNoteContent}
-					rows="5"></textarea>
+					rows="5"
+				></textarea>
 			</div>
 			<div class="modal-footer">
-				<button class="btn-secondary" onclick={() => (showAddNoteModal = false)}> Cancel </button>
+				<button class="btn-secondary" onclick={() => (showAddNoteModal = false)}>Cancel</button>
 				<button
 					class="btn-primary"
 					onclick={addNote}
@@ -819,12 +822,12 @@
 			</div>
 			<div class="modal-body">
 				<p class="confirm-text">
-					Convert <strong>{lead?.full_name}</strong> to a contact? The lead will be moved to your contacts
-					list with all associated data.
+					Convert <strong>{lead?.full_name}</strong> to a contact? The lead will be moved to your
+					contacts list with all associated data.
 				</p>
 			</div>
 			<div class="modal-footer">
-				<button class="btn-secondary" onclick={() => (showConvertModal = false)}> Cancel </button>
+				<button class="btn-secondary" onclick={() => (showConvertModal = false)}>Cancel</button>
 				<button class="btn-primary" onclick={convertToContact} disabled={actionLoading}>
 					{#if actionLoading}
 						Converting...
@@ -867,7 +870,7 @@
 				</p>
 			</div>
 			<div class="modal-footer">
-				<button class="btn-secondary" onclick={() => (showDeleteModal = false)}> Cancel </button>
+				<button class="btn-secondary" onclick={() => (showDeleteModal = false)}>Cancel</button>
 				<button class="btn-danger" onclick={deleteLead} disabled={actionLoading}>
 					{#if actionLoading}
 						Deleting...
@@ -1143,7 +1146,6 @@
 		text-decoration: none;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;
@@ -1812,7 +1814,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-danger:disabled {
 		opacity: 0.5;

@@ -512,14 +512,24 @@
 				<!-- Video Embed -->
 				{#if currentPopup.design?.video_url}
 					<div class="popup-video">
-						{#if currentPopup.design.video_url.includes('youtube.com') || currentPopup.design.video_url.includes('youtu.be')}
+						{#if
+							currentPopup.design.video_url.includes('youtube.com') ||
+							currentPopup.design.video_url.includes('youtu.be')
+						}
 							<iframe
 								src={getYoutubeEmbedUrl(
 									currentPopup.design.video_url,
 									currentPopup.design.video_autoplay
 								)}
 								frameborder="0"
-								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+								allow="
+									accelerometer;
+									autoplay;
+									clipboard-write;
+									encrypted-media;
+									gyroscope;
+									picture-in-picture;
+								"
 								allowfullscreen
 								title="Video"
 							></iframe>
@@ -599,7 +609,8 @@
 	{#if debug}
 		<div class="popup-debug">
 			<strong>Debug:</strong>
-			<pre>{JSON.stringify(
+			<pre>{
+				JSON.stringify(
 					{
 						id: currentPopup.id,
 						type: currentPopup.type,
@@ -609,7 +620,8 @@
 					},
 					null,
 					2
-				)}</pre>
+				)
+			}</pre>
 		</div>
 	{/if}
 {/if}

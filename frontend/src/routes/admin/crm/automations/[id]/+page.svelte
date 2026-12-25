@@ -460,15 +460,15 @@
 							</div>
 							<div class="node-content">
 								<span class="node-type">Trigger</span>
-								<span class="node-title"
-									>{triggerTypes[funnel.trigger_type] || funnel.trigger_type}</span
-								>
+								<span class="node-title">
+									{triggerTypes[funnel.trigger_type] || funnel.trigger_type}
+								</span>
 							</div>
 						</div>
 
 						<!-- Action Nodes -->
 						{#each actions as action, index (action.id)}
-							{@const ActionIcon = getActionIcon(action.action_type)}
+							{const ActionIcon = $derived(getActionIcon(action.action_type))}
 							<div class="workflow-connector">
 								<IconArrowRight size={16} />
 							</div>
@@ -477,9 +477,9 @@
 									<ActionIcon size={20} />
 								</div>
 								<div class="node-content">
-									<span class="node-type"
-										>{actionTypes[action.action_type] || action.action_type}</span
-									>
+									<span class="node-type">
+										{actionTypes[action.action_type] || action.action_type}
+									</span>
 									<span class="node-title">{action.title || `Step ${index + 1}`}</span>
 									{#if action.delay_seconds > 0}
 										<span class="node-delay">
@@ -759,7 +759,6 @@
 		transition: all 0.2s;
 		text-decoration: none;
 	}
-
 
 	.btn-secondary {
 		display: flex;

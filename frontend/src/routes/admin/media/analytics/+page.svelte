@@ -522,10 +522,9 @@
 					<div class="insight-content">
 						<h3>Fast Load Times</h3>
 						<p>
-							Optimized images load {(
-								((overview.totalOriginal / overview.totalOptimized) * 100) /
-								100
-							).toFixed(1)}x faster, improving Core Web Vitals significantly.
+							Optimized images load
+							{(((overview.totalOriginal / overview.totalOptimized) * 100) / 100).toFixed(1)}x
+							faster, improving Core Web Vitals significantly.
 						</p>
 					</div>
 				</div>
@@ -750,7 +749,6 @@
 		text-decoration: none;
 		transition: all 0.2s;
 	}
-
 
 	.not-connected-actions .btn-secondary {
 		display: inline-flex;

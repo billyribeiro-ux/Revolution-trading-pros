@@ -205,17 +205,17 @@
 										<form
 											method="post"
 											action="?/delete"
-											use:enhance={() => {
+											{@attach enhance(() => {
 												isSubmitting = true;
 												return async ({ update }) => {
 													await update();
 													isSubmitting = false;
 												};
-											}}
+											})}
 											onsubmit={(e) => confirmDelete(e, method)}
 										>
 											<input type="hidden" name="payment_method_id" value={method.id} />
-											<button type="submit" class="button" disabled={isSubmitting}> Delete </button>
+											<button type="submit" class="button" disabled={isSubmitting}>Delete</button>
 										</form>
 									{/if}
 								</td>

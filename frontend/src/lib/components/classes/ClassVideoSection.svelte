@@ -66,12 +66,13 @@
 		<source src={props.videoUrl} type="video/mp4" />
 		Your browser does not support the video tag.
 	</video>
-	{#if videoUnavailable}<p class="recording-error" role="status">
-			This recording is temporarily unavailable. <button type="button" onclick={retryVideo}
-				>Retry recording</button
-			>
-			or <a href="/contact">contact support</a>.
-		</p>{/if}
+	{#if videoUnavailable}
+		<p class="recording-error" role="status">
+			This recording is temporarily unavailable.
+			<button type="button" onclick={retryVideo}>Retry recording</button> or
+			<a href="/contact">contact support</a>.
+		</p>
+	{/if}
 </div>
 
 <style>

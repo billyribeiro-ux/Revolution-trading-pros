@@ -33,9 +33,11 @@
 				<MinusIcon class="ui-dropdown-menu-check-icon" />
 			{:else}
 				<CheckIcon
-					class={checked
-						? 'ui-dropdown-menu-check-icon'
-						: 'ui-dropdown-menu-check-icon ui-dropdown-menu-check-icon--hidden'}
+					class={
+						checked
+							? 'ui-dropdown-menu-check-icon'
+							: 'ui-dropdown-menu-check-icon ui-dropdown-menu-check-icon--hidden'
+					}
 				/>
 			{/if}
 		</span>

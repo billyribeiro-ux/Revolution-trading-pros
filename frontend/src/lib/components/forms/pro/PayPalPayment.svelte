@@ -184,9 +184,7 @@
 		</div>
 	{/if}
 
-	<div class="amount-display">
-		Total: <strong>{formatAmount(amount, currency)}</strong>
-	</div>
+	<div class="amount-display">Total: <strong>{formatAmount(amount, currency)}</strong></div>
 
 	{#if loading}
 		<div class="loading-state">

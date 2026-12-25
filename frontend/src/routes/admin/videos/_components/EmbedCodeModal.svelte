@@ -38,9 +38,9 @@
 					<IconCode size={24} />
 					Embed Code
 				</h2>
-				<button class="modal-close" onclick={onClose} type="button" aria-label="Close"
-					>&times;</button
-				>
+				<button class="modal-close" onclick={onClose} type="button" aria-label="Close">
+					&times;
+				</button>
 			</div>
 			<div class="modal-body">
 				<p class="embed-title"><strong>{data.title}</strong></p>
@@ -145,7 +145,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;

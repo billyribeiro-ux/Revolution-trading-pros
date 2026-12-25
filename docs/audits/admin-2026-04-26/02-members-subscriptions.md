@@ -46,11 +46,11 @@ Spot-checks for cross-cutting issues: [api/src/routes/admin_member_management.rs
 
 ```svelte
 {#if connectionLoading}
-    <div class="loading">…</div>
+	<div class="loading">…</div>
 {:else if !getIsPaymentConnected}
-    <ServiceConnectionStatus feature="payment" variant="card" showFeatures={true} />
+	<ServiceConnectionStatus feature="payment" variant="card" showFeatures={true} />
 {:else}
-    …all real content (stats, alerts, table, modals)…
+	…all real content (stats, alerts, table, modals)…
 {/if}
 ```
 
@@ -240,9 +240,7 @@ Reads `membership.name` + `slugManuallyEdited`, writes `membership.slug`. Same a
 [admin/members/+page.svelte:526-535](frontend/src/routes/admin/members/+page.svelte#L526)
 
 ```svelte
-stroke-dasharray="{(stats.subscriptions.active / stats.overview.total_members) *
-    100} 100"
-…
+stroke-dasharray="{(stats.subscriptions.active / stats.overview.total_members) * 100} 100" …
 {Math.round((stats.subscriptions.active / stats.overview.total_members) * 100)}%
 ```
 
@@ -357,8 +355,8 @@ Same pattern in [admin/members/segments/+page.svelte:622-697](frontend/src/route
 
 ```svelte
 Showing {(pagination.current_page - 1) * pagination.per_page + 1} to
-        {Math.min(pagination.current_page * pagination.per_page, pagination.total)} of
-        {pagination.total} members
+{Math.min(pagination.current_page * pagination.per_page, pagination.total)} of
+{pagination.total} members
 ```
 
 When `pagination.total === 0`, this renders "Showing 1 to 0 of 0 members". Same string in [admin/members/churned/+page.svelte:476-479](frontend/src/routes/admin/members/churned/+page.svelte#L476). Either gate the display behind `{#if pagination.total > 0}` or compute the start index as `pagination.total === 0 ? 0 : …`.
@@ -403,7 +401,7 @@ Same code in `selectAllMembers` ([line 151-158](frontend/src/routes/admin/member
 [admin/members/churned/+page.svelte:367-373](frontend/src/routes/admin/members/churned/+page.svelte#L367) and [389-395](frontend/src/routes/admin/members/churned/+page.svelte#L389): each rendered row has
 
 ```svelte
-<input id="page-checkbox" name="page-checkbox" type="checkbox" …>
+<input id="page-checkbox" name="page-checkbox" type="checkbox" … />
 ```
 
 — so for a 20-row table there are 21 elements with `id="page-checkbox"`. Same issue in [admin/memberships/+page.svelte:795](frontend/src/routes/admin/memberships/+page.svelte#L795) (`page-feature-feature-name` repeats per feature), [admin/memberships/+page.svelte:773](frontend/src/routes/admin/memberships/+page.svelte#L773) (`page-formdata-is-active` global), and [admin/members/segments/+page.svelte](frontend/src/routes/admin/members/segments/+page.svelte) (less audited but same lint pattern — generic `page-…` ids). Breaks `<label for=…>` association and Playwright selectors. Use `id="checkbox-{member.id}"`.

@@ -123,8 +123,10 @@
 							y={-ring.r - 2}
 							fill="var(--calc-text-muted)"
 							font-size="8px"
-							font-family="var(--calc-font-mono)">{(maxSens * ring.level).toFixed(2)}</text
+							font-family="var(--calc-font-mono)"
 						>
+							{(maxSens * ring.level).toFixed(2)}
+						</text>
 					{/each}
 
 					<!-- Axis lines and labels -->
@@ -145,8 +147,10 @@
 							dominant-baseline="middle"
 							fill="var(--calc-text-secondary)"
 							font-size="10px"
-							font-family="var(--calc-font-body)">{axis.label}</text
+							font-family="var(--calc-font-body)"
 						>
+							{axis.label}
+						</text>
 						<text
 							x={axis.labelX}
 							y={axis.labelY + 14}
@@ -154,8 +158,10 @@
 							fill="var(--calc-accent)"
 							font-size="11px"
 							font-family="var(--calc-font-mono)"
-							font-weight="600">{axis.icon}</text
+							font-weight="600"
 						>
+							{axis.icon}
+						</text>
 					{/each}
 
 					<!-- Sensitivity polygon: grows in on mount, then morphs between inputs -->

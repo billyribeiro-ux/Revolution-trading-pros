@@ -140,7 +140,7 @@
 					</div>
 
 					<div class="card-actions">
-						<button class="btn-secondary" onclick={() => editWorkflow(workflow.id)}> Edit </button>
+						<button class="btn-secondary" onclick={() => editWorkflow(workflow.id)}>Edit</button>
 						<button
 							class={['btn-toggle', { active: workflow.status === 'active' }]}
 							onclick={() => toggleStatus(workflow)}

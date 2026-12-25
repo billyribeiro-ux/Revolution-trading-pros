@@ -915,8 +915,10 @@
 				aria-label="Pause automatic slides"
 				aria-pressed={rotationPaused || prefersReducedMotion.current}
 				disabled={prefersReducedMotion.current}
-				onclick={() => (rotationPaused = !rotationPaused)}>Pause</button
+				onclick={() => (rotationPaused = !rotationPaused)}
 			>
+				Pause
+			</button>
 			{#each SLIDES as _, i (i)}
 				<button
 					type="button"

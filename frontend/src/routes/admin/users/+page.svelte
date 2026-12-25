@@ -87,8 +87,6 @@
 
 <div class="admin-users">
 	<div class="admin-page-container">
-		
-
 		<!-- Header - Centered Style -->
 		<header class="page-header">
 			<h1>Users Management</h1>
@@ -229,8 +227,6 @@
 		padding: 2rem;
 	}
 
-	
-
 	/* Page Header - CENTERED */
 	.page-header {
 		text-align: center;
@@ -275,7 +271,6 @@
 		background: var(--primary-500);
 		color: var(--bg-base);
 	}
-
 
 	.btn-secondary {
 		background: var(--bg-surface, #1c2128);

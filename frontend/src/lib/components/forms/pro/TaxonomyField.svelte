@@ -259,7 +259,11 @@
 						<div class="no-results">No {taxonomy} found</div>
 					{/if}
 
-					{#if allowCreate && searchQuery && !filteredTerms.find((t) => t.name.toLowerCase() === searchQuery.toLowerCase())}
+					{#if
+						allowCreate &&
+						searchQuery &&
+						!filteredTerms.find((t) => t.name.toLowerCase() === searchQuery.toLowerCase())
+					}
 						<div class="create-option">
 							<button
 								type="button"
@@ -294,9 +298,7 @@
 	{/if}
 
 	{#if maxSelections && multiple}
-		<p class="selection-count">
-			{selectedIds.length}/{maxSelections} selected
-		</p>
+		<p class="selection-count">{selectedIds.length}/{maxSelections} selected</p>
 	{/if}
 
 	{#if helpText && !error}

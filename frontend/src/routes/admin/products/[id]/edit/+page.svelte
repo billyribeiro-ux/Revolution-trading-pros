@@ -288,9 +288,7 @@
 		<div class="load-error">
 			<h3>Error Loading Product</h3>
 			<p>{loadError}</p>
-			<button class="btn-primary" onclick={() => goto('/admin/products')}>
-				Back to Products
-			</button>
+			<button class="btn-primary" onclick={() => goto('/admin/products')}>Back to Products</button>
 		</div>
 	{:else if loading}
 		<div class="loading">
@@ -554,7 +552,6 @@
 		background: var(--primary-500);
 		color: var(--bg-base, #0d1117);
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.6;

@@ -799,7 +799,8 @@
 							bind:value={form.description}
 							placeholder="Brief overview of this week's content..."
 							class="form-textarea"
-							rows="3"></textarea>
+							rows="3"
+						></textarea>
 					</div>
 
 					<div class="form-actions">

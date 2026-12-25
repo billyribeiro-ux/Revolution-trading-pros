@@ -162,7 +162,8 @@
 							onclick={(e) => e.stopPropagation()}
 							onkeydown={(e) => e.stopPropagation()}
 							oninput={(e) =>
-								updateTab(index, 'label', (e.target as HTMLElement).textContent || '')}
+								updateTab(index, 'label', (e.target as HTMLElement).textContent || '')
+							}
 							onpaste={handlePaste}
 						>
 							{tab.label}
@@ -219,7 +220,8 @@
 						aria-label="Tab content"
 						data-placeholder="Add content for this tab..."
 						oninput={(e) =>
-							updateTab(index, 'content', (e.target as HTMLElement).textContent || '')}
+							updateTab(index, 'content', (e.target as HTMLElement).textContent || '')
+						}
 						onpaste={handlePaste}
 					>
 						{tab.content}
@@ -236,7 +238,8 @@
 			<div class="setting-radio">
 				<span class="setting-label">Orientation:</span>
 				<label>
-					<input id="tabsblock-radio_input"
+					<input
+						id="tabsblock-radio_input"
 						type="radio"
 						name="orientation-{props.blockId}"
 						value="horizontal"
@@ -244,12 +247,14 @@
 						onchange={() =>
 							props.onUpdate({
 								settings: { ...props.block.settings, tabOrientation: 'horizontal' }
-							})}
+							})
+						}
 					/>
 					<span>Horizontal</span>
 				</label>
 				<label>
-					<input id="tabsblock-radio_input"
+					<input
+						id="tabsblock-radio_input"
 						type="radio"
 						name="orientation-{props.blockId}"
 						value="vertical"
@@ -257,7 +262,8 @@
 						onchange={() =>
 							props.onUpdate({
 								settings: { ...props.block.settings, tabOrientation: 'vertical' }
-							})}
+							})
+						}
 					/>
 					<span>Vertical</span>
 				</label>

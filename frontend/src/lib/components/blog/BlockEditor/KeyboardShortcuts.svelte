@@ -188,7 +188,7 @@
 		<div class="shortcuts-modal" role="document">
 			<div class="shortcuts-header">
 				<h2>Keyboard Shortcuts</h2>
-				<button class="close-btn" onclick={onClose} aria-label="Close"> ✕ </button>
+				<button class="close-btn" onclick={onClose} aria-label="Close">✕</button>
 			</div>
 
 			<div class="search-bar">
@@ -202,7 +202,7 @@
 					aria-label="Search keyboard shortcuts"
 				/>
 				{#if searchQuery}
-					<button class="clear-btn" onclick={() => (searchQuery = '')}> ✕ </button>
+					<button class="clear-btn" onclick={() => (searchQuery = '')}>✕</button>
 				{/if}
 			</div>
 

@@ -203,15 +203,41 @@ async fn vitals(state: &AppState, filters: &Filters) -> Result<Value, ApiError> 
 static HOST: LazyLock<Mutex<Option<(Instant, Value)>>> = LazyLock::new(|| Mutex::new(None));
 pub async fn refresh_host_measurements() -> Result<(), ApiError> {
     // OS disk probes can be slow. Never hold the snapshot lock while probing.
-    let value=tokio::task::spawn_blocking(|| {
-        let mut system=sysinfo::System::new();system.refresh_cpu_usage();
-        std::thread::sleep(sysinfo::MINIMUM_CPU_UPDATE_INTERVAL);system.refresh_cpu_usage();system.refresh_memory();
-        let disks=sysinfo::Disks::new_with_refreshed_list();
-        let disk=disks.list().iter().find(|disk|disk.mount_point()==std::path::Path::new("/"));
-        let memory=(system.total_memory()>0).then(||system.used_memory() as f64/system.total_memory() as f64*100.0);
-        let disk=disk.filter(|disk|disk.total_space()>0).map(|disk|(disk.total_space().saturating_sub(disk.available_space())) as f64/disk.total_space() as f64*100.0);
-        json!({"status":"available","cpu_usage":(!system.cpus().is_empty()).then(||system.global_cpu_usage()),"memory_usage":memory,"disk_usage":disk,"uptime":sysinfo::IS_SUPPORTED_SYSTEM.then(||format!("{}s",sysinfo::System::uptime())),"scope":"api_host","measured_at":Utc::now()})
-    }).await.map_err(|_|ApiError::internal_error("Unable to collect host measurements"))?;
+    let value = tokio::task::spawn_blocking(|| {
+        let mut system = sysinfo::System::new()
+            .map_err(|_| ApiError::internal_error("Host metrics unavailable"))?;
+        system.refresh_cpu_usage();
+        std::thread::sleep(sysinfo::MINIMUM_CPU_UPDATE_INTERVAL);
+        system.refresh_cpu_usage();
+        system.refresh_memory();
+        let disks = sysinfo::Disks::new_with_refreshed_list().ok();
+        let disk = disks
+            .as_ref()
+            .and_then(|disks| {
+                disks
+                    .iter()
+                    .find(|disk| disk.mount_point() == std::path::Path::new("/"))
+            })
+            .filter(|disk| disk.total_space() > 0)
+            .map(|disk| {
+                disk.total_space().saturating_sub(disk.available_space()) as f64
+                    / disk.total_space() as f64
+                    * 100.0
+            });
+        let memory = (system.total_memory() > 0)
+            .then(|| system.used_memory() as f64 / system.total_memory() as f64 * 100.0);
+        Ok::<_, ApiError>(json!({
+            "status": "available",
+            "cpu_usage": (!system.cpus().is_empty()).then(|| system.global_cpu_usage()),
+            "memory_usage": memory,
+            "disk_usage": disk,
+            "uptime": sysinfo::System::uptime().ok().map(|seconds| format!("{seconds}s")),
+            "scope": "api_host",
+            "measured_at": Utc::now()
+        }))
+    })
+    .await
+    .map_err(|_| ApiError::internal_error("Unable to collect host measurements"))??;
     *HOST
         .lock()
         .map_err(|_| ApiError::internal_error("Host measurement lock failed"))? =

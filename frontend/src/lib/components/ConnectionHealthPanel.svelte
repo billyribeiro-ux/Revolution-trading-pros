@@ -183,9 +183,7 @@
 					</div>
 					<div class="header-info">
 						<h2>Connection Health</h2>
-						<span class="connection-summary">
-							{connectedCount}/{totalCount} services connected
-						</span>
+						<span class="connection-summary">{connectedCount}/{totalCount} services connected</span>
 					</div>
 				</div>
 				<div class="header-actions">
@@ -243,12 +241,14 @@
 				{#if activeTab === 'overview'}
 					<div class="services-list" in:fade={{ duration: 150 }}>
 						{#each Object.entries(allConnectionStatuses) as [service, status] (service)}
-							{@const metrics = mockMetrics[service] || {
-								responseTime: 0,
-								uptime: 0,
-								errorRate: 0
-							}}
-							{@const StatusIcon = getStatusIcon(status)}
+							{const metrics = $derived(
+								mockMetrics[service] || {
+									responseTime: 0,
+									uptime: 0,
+									errorRate: 0
+								}
+							)}
+							{const StatusIcon = $derived(getStatusIcon(status))}
 							<div
 								class={[
 									'service-card',
@@ -306,11 +306,13 @@
 				{:else}
 					<div class="metrics-view" in:fade={{ duration: 150 }}>
 						{#each Object.entries(allConnectionStatuses) as [service, status] (service)}
-							{@const metrics = mockMetrics[service] || {
-								responseTime: 0,
-								uptime: 0,
-								errorRate: 0
-							}}
+							{const metrics = $derived(
+								mockMetrics[service] || {
+									responseTime: 0,
+									uptime: 0,
+									errorRate: 0
+								}
+							)}
 							<div class="metrics-card">
 								<div class="metrics-header">
 									<span class="service-name">{serviceLabels[service]}</span>

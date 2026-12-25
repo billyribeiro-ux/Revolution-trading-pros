@@ -169,8 +169,10 @@
 			type="button"
 			class="quote-button"
 			aria-label="{value.toFixed(2)} {field}, {formatStrike(quote.strike)} {quote.type}"
-			onclick={() => selectContract(quote)}>{value.toFixed(2)}</button
+			onclick={() => selectContract(quote)}
 		>
+			{value.toFixed(2)}
+		</button>
 	</td>
 {/snippet}
 
@@ -184,12 +186,12 @@
 		{@render priceCell(side.quote, 'bid', side.quote.bid, priceColor, background, kind === 'put')}
 		{@render priceCell(side.quote, 'ask', side.quote.ask, priceColor, background)}
 		{@render priceCell(side.quote, 'last', side.quote.lastPrice, 'var(--calc-text)', background)}
-		<td class="text-right px-2 py-1" style="color: var(--calc-text-muted);"
-			>{side.quote.volume.toLocaleString()}</td
-		>
-		<td class="text-right px-2 py-1" style="color: var(--calc-text-muted);"
-			>{side.quote.openInterest.toLocaleString()}</td
-		>
+		<td class="text-right px-2 py-1" style="color: var(--calc-text-muted);">
+			{side.quote.volume.toLocaleString()}
+		</td>
+		<td class="text-right px-2 py-1" style="color: var(--calc-text-muted);">
+			{side.quote.openInterest.toLocaleString()}
+		</td>
 		<td
 			class={['text-right px-2 py-1', kind === 'call' && 'border-r']}
 			style="color: var(--calc-accent); border-color: var(--calc-border);"
@@ -198,9 +200,9 @@
 			{#if side.mispricing}
 				<span
 					class="ml-0.5 text-[8px]"
-					style:color={side.mispricing.direction === 'underpriced'
-						? 'var(--calc-call)'
-						: 'var(--calc-put)'}
+					style:color={
+						side.mispricing.direction === 'underpriced' ? 'var(--calc-call)' : 'var(--calc-put)'
+					}
 				>
 					{mispricingBadge(side.mispricing)}
 				</span>
@@ -280,7 +282,9 @@
 		<div class="overflow-x-auto rounded-xl" style="border: 1px solid var(--calc-border);">
 			<table class="w-full text-[10px]" style="font-family: var(--calc-font-mono);">
 				<caption class="sr-only">
-					{ticker} options chain, expiring {formatExpiry(chain.expiration)}
+					{ticker}
+					options chain, expiring
+					{formatExpiry(chain.expiration)}
 				</caption>
 				<thead>
 					<tr style="background: var(--calc-surface);">
@@ -288,19 +292,25 @@
 							scope="col"
 							colspan="6"
 							class="text-center py-1.5 font-semibold border-b border-r"
-							style="color: var(--calc-call); border-color: var(--calc-border);">CALLS</th
+							style="color: var(--calc-call); border-color: var(--calc-border);"
 						>
+							CALLS
+						</th>
 						<th
 							scope="col"
 							class="text-center py-1.5 font-semibold border-b px-3"
-							style="color: var(--calc-text);">STRIKE</th
+							style="color: var(--calc-text);"
 						>
+							STRIKE
+						</th>
 						<th
 							scope="col"
 							colspan="6"
 							class="text-center py-1.5 font-semibold border-b border-l"
-							style="color: var(--calc-put); border-color: var(--calc-border);">PUTS</th
+							style="color: var(--calc-put); border-color: var(--calc-border);"
 						>
+							PUTS
+						</th>
 					</tr>
 					<tr style="background: var(--calc-surface);">
 						{#each QUOTE_COLUMNS as column, i (column)}
@@ -311,19 +321,25 @@
 									i === QUOTE_COLUMNS.length - 1 && 'border-r'
 								]}
 								style="color: var(--calc-text-muted); border-color: var(--calc-border);"
-								>{column}</th
 							>
+								{column}
+							</th>
 						{/each}
-						<th scope="col" class="text-center px-3 py-1 font-bold" style="color: var(--calc-text);"
-							>K</th
+						<th
+							scope="col"
+							class="text-center px-3 py-1 font-bold"
+							style="color: var(--calc-text);"
 						>
+							K
+						</th>
 						{#each QUOTE_COLUMNS as column, i (column)}
 							<th
 								scope="col"
 								class={['text-right px-2 py-1 font-medium', i === 0 && 'border-l']}
 								style="color: var(--calc-text-muted); border-color: var(--calc-border);"
-								>{column}</th
 							>
+								{column}
+							</th>
 						{/each}
 					</tr>
 				</thead>

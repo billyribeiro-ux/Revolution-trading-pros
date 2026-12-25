@@ -109,8 +109,15 @@
 	// Analytics services that can be connected - dynamically generated from FEATURE_SERVICES
 	const analyticsServices =
 		FEATURE_SERVICES['analytics']?.map((key) => {
-			const serviceConfig: Record<string, { name: string; icon: typeof IconChartBar; color: string }> = {
-				[SERVICE_KEYS.GOOGLE_ANALYTICS]: { name: 'Google Analytics', icon: IconChartBar, color: '#E6B800' },
+			const serviceConfig: Record<
+				string,
+				{ name: string; icon: typeof IconChartBar; color: string }
+			> = {
+				[SERVICE_KEYS.GOOGLE_ANALYTICS]: {
+					name: 'Google Analytics',
+					icon: IconChartBar,
+					color: '#E6B800'
+				},
 				[SERVICE_KEYS.MIXPANEL]: { name: 'Mixpanel', icon: IconTrendingUp, color: '#B38F00' },
 				[SERVICE_KEYS.AMPLITUDE]: { name: 'Amplitude', icon: IconTrendingDown, color: '#3b82f6' },
 				[SERVICE_KEYS.SEGMENT]: { name: 'Segment', icon: IconLink, color: '#10b981' },
@@ -226,7 +233,7 @@
 			{#if isConnected}
 				<nav class="tab-nav" in:fade={{ duration: 300, delay: 200 }}>
 					{#each tabs as tab (tab.id)}
-						{@const TabIcon = tab.icon}
+						{const TabIcon = $derived(tab.icon)}
 						<button
 							class={['tab-btn', { active: activeTab === tab.id }]}
 							onclick={() => (activeTab = tab.id)}
@@ -268,7 +275,7 @@
 						<h3>Available Analytics Services</h3>
 						<div class="services-grid">
 							{#each analyticsServices as service (service.key)}
-								{@const ServiceIcon = service.icon}
+								{const ServiceIcon = $derived(service.icon)}
 								<a
 									href="/admin/connections?connect={service.key}"
 									class="service-card"
@@ -331,7 +338,9 @@
 											</div>
 										</a>
 										<a href="/admin/analytics/reports" class="action-link">
-											<span class="action-icon"><IconTrendingUp size={24} aria-hidden="true" /></span>
+											<span class="action-icon">
+												<IconTrendingUp size={24} aria-hidden="true" />
+											</span>
 											<div class="action-text">
 												<strong>Reports</strong>
 												<span>Custom report builder</span>
@@ -415,7 +424,7 @@
 						<div class="tab-content">
 							<div class="tab-header">
 								<h2>Conversion Funnels</h2>
-								<a href="/admin/analytics/funnels/create" class="btn-primary"> Create Funnel </a>
+								<a href="/admin/analytics/funnels/create" class="btn-primary">Create Funnel</a>
 							</div>
 
 							{#if dashboardData.funnels && dashboardData.funnels.length > 0}
@@ -451,7 +460,7 @@
 										<option value="monthly">Monthly Cohorts</option>
 										<option value="daily">Daily Cohorts</option>
 									</select>
-									<a href="/admin/analytics/cohorts/create" class="btn-primary"> Create Cohort </a>
+									<a href="/admin/analytics/cohorts/create" class="btn-primary">Create Cohort</a>
 								</div>
 							</div>
 
@@ -480,7 +489,12 @@
 						<div class="tab-content">
 							<div class="tab-header">
 								<h2>Channel Attribution</h2>
-								<select id="analytics-attributionmodel" name="analytics_attributionmodel" bind:value={attributionModel} class="select-input">
+								<select
+									id="analytics-attributionmodel"
+									name="analytics_attributionmodel"
+									bind:value={attributionModel}
+									class="select-input"
+								>
 									<option value="first_touch">First Touch</option>
 									<option value="last_touch">Last Touch</option>
 									<option value="linear">Linear</option>
@@ -596,7 +610,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	/* Connection Status */
 	.connection-status {

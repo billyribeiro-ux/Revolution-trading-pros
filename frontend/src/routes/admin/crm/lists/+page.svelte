@@ -315,8 +315,10 @@
 			onclick={() => {
 				currentPage--;
 				void loadLists();
-			}}>Previous</button
+			}}
 		>
+			Previous
+		</button>
 		<span>Page {currentPage} of {totalPages}</span>
 		<button
 			class="btn-secondary"
@@ -324,8 +326,10 @@
 			onclick={() => {
 				currentPage++;
 				void loadLists();
-			}}>Next</button
+			}}
 		>
+			Next
+		</button>
 	</nav>
 </div>
 

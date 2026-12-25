@@ -41,7 +41,7 @@
 			</p>
 		</div>
 		<div class="modal-footer">
-			<button class="btn-secondary" onclick={onClose}> Cancel </button>
+			<button class="btn-secondary" onclick={onClose}>Cancel</button>
 			<button class="btn-danger" onclick={onConfirm}>
 				<IconTrash size={18} />
 				Delete Lead
@@ -170,5 +170,4 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 </style>

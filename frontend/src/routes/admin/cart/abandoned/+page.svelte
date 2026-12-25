@@ -481,7 +481,8 @@
 		<div class="toolbar">
 			<div class="search-box">
 				<IconSearch size={18} />
-				<input autocomplete="email"
+				<input
+					autocomplete="email"
 					id="page-searchquery"
 					name="page-searchquery"
 					type="text"
@@ -493,7 +494,12 @@
 
 			<div class="filter-group">
 				<IconFilter size={16} />
-				<select id="abandoned-cart-status-filter" name="status_filter" bind:value={statusFilter} onchange={() => handleStatusFilter(statusFilter)}>
+				<select
+					id="abandoned-cart-status-filter"
+					name="status_filter"
+					bind:value={statusFilter}
+					onchange={() => handleStatusFilter(statusFilter)}
+				>
 					<option value="">All Status</option>
 					<option value="pending">Pending</option>
 					<option value="email_sent">Email Sent</option>
@@ -616,10 +622,9 @@
 				<!-- Pagination -->
 				<div class="pagination">
 					<div class="pagination-info">
-						Showing {(pagination.current_page - 1) * pagination.per_page + 1} to {Math.min(
-							pagination.current_page * pagination.per_page,
-							pagination.total
-						)} of {pagination.total}
+						Showing {(pagination.current_page - 1) * pagination.per_page + 1} to
+						{Math.min(pagination.current_page * pagination.per_page, pagination.total)} of
+						{pagination.total}
 					</div>
 					<div class="pagination-controls">
 						<button
@@ -629,9 +634,9 @@
 						>
 							<IconChevronLeft size={18} />
 						</button>
-						<span class="page-indicator"
-							>Page {pagination.current_page} of {pagination.last_page}</span
-						>
+						<span class="page-indicator">
+							Page {pagination.current_page} of {pagination.last_page}
+						</span>
 						<button
 							class="page-btn"
 							disabled={pagination.current_page === pagination.last_page}
@@ -744,7 +749,8 @@
 						</div>
 						<div class="form-group">
 							<label for="discount-code">Discount Code</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="discount-code"
 								name="discount-code"
 								type="text"
@@ -759,7 +765,8 @@
 				{#if recoveryTemplate === 'custom'}
 					<div class="form-group">
 						<label for="custom-subject">Subject Line</label>
-						<input autocomplete="email"
+						<input
+							autocomplete="email"
 							id="custom-subject"
 							name="custom-subject"
 							type="text"
@@ -772,8 +779,11 @@
 						<textarea
 							id="custom-body"
 							rows="8"
-							placeholder={'Enter email body... Use {{name}}, {{cart_items}}, {{cart_total}} for personalization'}
-							bind:value={customBody}></textarea>
+							placeholder={
+								'Enter email body... Use {{name}}, {{cart_items}}, {{cart_total}} for personalization'
+							}
+							bind:value={customBody}
+						></textarea>
 					</div>
 				{/if}
 			</div>
@@ -843,7 +853,6 @@
 		align-items: center;
 		justify-content: center;
 		color: #ffffff;
-		
 	}
 
 	.header-title h1 {
@@ -1117,7 +1126,6 @@
 		text-align: left;
 	}
 
-
 	.action-card.reminder:hover {
 		border-color: rgba(88, 166, 255, 0.5);
 	}
@@ -1238,7 +1246,6 @@
 		color: #ffffff;
 		font-weight: 600;
 		cursor: pointer;
-		
 	}
 
 	/* Table */
@@ -1762,10 +1769,9 @@
 		color: #ffffff;
 		font-weight: 600;
 		cursor: pointer;
-		
+
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.6;

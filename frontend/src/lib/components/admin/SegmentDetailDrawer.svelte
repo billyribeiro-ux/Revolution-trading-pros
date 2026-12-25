@@ -209,9 +209,9 @@
 						{#if segment.isSystem}
 							<span class="system-badge">System</span>
 						{/if}
-						<span class="segment-type"
-							>{segment.type === 'smart' ? 'Smart Segment' : 'Static Segment'}</span
-						>
+						<span class="segment-type">
+							{segment.type === 'smart' ? 'Smart Segment' : 'Static Segment'}
+						</span>
 					</div>
 				</div>
 			</div>
@@ -225,49 +225,56 @@
 			<div class="stat">
 				<IconUsers size={20} />
 				<div class="stat-content">
-					<span class="stat-value"
-						>{segment.memberCount === null || segment.memberCount === undefined
+					<span class="stat-value">
+						{segment.memberCount === null || segment.memberCount === undefined
 							? '—'
-							: segment.memberCount.toLocaleString()}</span
-					>
+							: segment.memberCount.toLocaleString()}
+					</span>
 					<span class="stat-label">Members</span>
 				</div>
 			</div>
 			{#if segmentDataPromise}
-				{#await segmentDataPromise then data}
-					{#if data.analytics}
-						{@const analytics = data.analytics}
-						<div
-							class={[
-								'stat',
-								{
-									positive: (analytics.growth_30d ?? 0) > 0,
-									negative: (analytics.growth_30d ?? 0) < 0
-								}
-							]}
-						>
-							{#if analytics.growth_30d === null}
-								<IconClock size={20} />
-							{:else if analytics.growth_30d >= 0}
-								<IconTrendingUp size={20} />
-							{:else}
-								<IconTrendingDown size={20} />
-							{/if}
-							<div class="stat-content">
-								<span class="stat-value"
-									>{analytics.growth_30d === null
-										? '—'
-										: `${analytics.growth_30d > 0 ? '+' : ''}${analytics.growth_30d}%`}</span
-								>
-								<span
-									class="stat-label"
-									title="Compares captured counts for unchanged segment conditions; unavailable without a comparable30-day baseline"
-									>30d Growth</span
-								>
+				{#key segmentDataPromise}
+					<svelte:boundary>
+						{#snippet pending()}
+							<!-- Keep the optional growth metric hidden while loading. -->
+						{/snippet}
+						{const data = $derived(await segmentDataPromise)}
+						{#if data.analytics}
+							{const analytics = $derived(data.analytics)}
+							<div
+								class={[
+									'stat',
+									{
+										positive: (analytics.growth_30d ?? 0) > 0,
+										negative: (analytics.growth_30d ?? 0) < 0
+									}
+								]}
+							>
+								{#if analytics.growth_30d === null}
+									<IconClock size={20} />
+								{:else if analytics.growth_30d >= 0}
+									<IconTrendingUp size={20} />
+								{:else}
+									<IconTrendingDown size={20} />
+								{/if}
+								<div class="stat-content">
+									<span class="stat-value">
+										{analytics.growth_30d === null
+											? '—'
+											: `${analytics.growth_30d > 0 ? '+' : ''}${analytics.growth_30d}%`}
+									</span>
+									<span
+										class="stat-label"
+										title="Compares captured counts for unchanged segment conditions; unavailable without a comparable30-day baseline"
+									>
+										30d Growth
+									</span>
+								</div>
 							</div>
-						</div>
-					{/if}
-				{/await}
+						{/if}
+					</svelte:boundary>
+				{/key}
 			{/if}
 		</div>
 
@@ -326,172 +333,175 @@
 		<!-- Content -->
 		<div class="drawer-content">
 			{#if segmentDataPromise}
-				{#await segmentDataPromise}
-					<div class="loading-state">
-						<div class="loader"></div>
-						<p>Loading segment data...</p>
-					</div>
-				{:then data}
-					{#if data.error}
-						<div class="error-state">
-							<p>{data.error}</p>
-							<button onclick={reloadSegmentData}>
-								<IconRefresh size={16} />
-								Retry
-							</button>
-						</div>
-					{:else if activeTab === 'overview'}
-						<div class="tab-content">
-							<!-- Description -->
-							<section class="info-section">
-								<h3 class="section-title">Description</h3>
-								<p class="description">{segment.description || 'No description provided.'}</p>
-							</section>
+				{#key segmentDataPromise}
+					<svelte:boundary>
+						{#snippet pending()}
+							<div class="loading-state">
+								<div class="loader"></div>
+								<p>Loading segment data...</p>
+							</div>
+						{/snippet}
+						{#snippet failed(err)}
+							<div class="error-state">
+								<p>{err instanceof Error ? err.message : 'Failed to load segment data'}</p>
+								<button onclick={reloadSegmentData}>
+									<IconRefresh size={16} />
+									Retry
+								</button>
+							</div>
+						{/snippet}
+						{const data = $derived(await segmentDataPromise)}
+						{#if data.error}
+							<div class="error-state">
+								<p>{data.error}</p>
+								<button onclick={reloadSegmentData}>
+									<IconRefresh size={16} />
+									Retry
+								</button>
+							</div>
+						{:else if activeTab === 'overview'}
+							<div class="tab-content">
+								<!-- Description -->
+								<section class="info-section">
+									<h3 class="section-title">Description</h3>
+									<p class="description">{segment.description || 'No description provided.'}</p>
+								</section>
 
-							<!-- Conditions -->
-							<section class="info-section">
-								<h3 class="section-title">Conditions</h3>
-								<div class="conditions-list">
-									{#each segment.conditions as condition, i (i)}
-										<div class="condition-item">
-											{#if i > 0}
-												<span class="condition-connector">AND</span>
-											{/if}
-											<span class="condition-text">{formatCondition(condition)}</span>
-										</div>
-									{/each}
-									{#if segment.conditions.length === 0}
-										<p class="no-conditions">No conditions defined.</p>
-									{/if}
-								</div>
-							</section>
-
-							<!-- Metadata -->
-							<section class="info-section">
-								<h3 class="section-title">Details</h3>
-								<div class="metadata-grid">
-									<div class="metadata-item">
-										<IconCalendar size={16} />
-										<div>
-											<span class="meta-label">Last Updated</span>
-											<span class="meta-value">{formatDate(segment.lastUpdated)}</span>
-										</div>
-									</div>
-									<div class="metadata-item">
-										<IconClock size={16} />
-										<div>
-											<span class="meta-label">Type</span>
-											<span class="meta-value"
-												>{segment.type === 'smart' ? 'Auto-updating' : 'Manual'}</span
-											>
-										</div>
-									</div>
-								</div>
-							</section>
-						</div>
-					{:else if activeTab === 'members'}
-						<div class="tab-content">
-							<section class="info-section">
-								<div class="section-header">
-									<h3 class="section-title">Member Preview</h3>
-									<button class="view-all-btn" onclick={viewAllMembers}>
-										View All
-										<IconExternalLink size={14} />
-									</button>
-								</div>
-
-								<div class="members-list">
-									{#each data.memberPreviews as member (member.email)}
-										<div class="member-row">
-											<div class="member-avatar">
-												{getMemberInitials(member)}
+								<!-- Conditions -->
+								<section class="info-section">
+									<h3 class="section-title">Conditions</h3>
+									<div class="conditions-list">
+										{#each segment.conditions as condition, i (i)}
+											<div class="condition-item">
+												{#if i > 0}
+													<span class="condition-connector">AND</span>
+												{/if}
+												<span class="condition-text">{formatCondition(condition)}</span>
 											</div>
-											<div class="member-info">
-												<span class="member-name">{member.name}</span>
-												<span class="member-email">{member.email}</span>
+										{/each}
+										{#if segment.conditions.length === 0}
+											<p class="no-conditions">No conditions defined.</p>
+										{/if}
+									</div>
+								</section>
+
+								<!-- Metadata -->
+								<section class="info-section">
+									<h3 class="section-title">Details</h3>
+									<div class="metadata-grid">
+										<div class="metadata-item">
+											<IconCalendar size={16} />
+											<div>
+												<span class="meta-label">Last Updated</span>
+												<span class="meta-value">{formatDate(segment.lastUpdated)}</span>
 											</div>
-											<div class="member-stats">
-												<span class="member-spent">{formatCurrency(member.total_spent)}</span>
-												<span class={['member-status', { active: member.status === 'active' }]}>
-													{member.status}
+										</div>
+										<div class="metadata-item">
+											<IconClock size={16} />
+											<div>
+												<span class="meta-label">Type</span>
+												<span class="meta-value">
+													{segment.type === 'smart' ? 'Auto-updating' : 'Manual'}
 												</span>
 											</div>
 										</div>
-									{/each}
-									{#if data.memberPreviews.length === 0}
-										<p class="no-members">No members in this segment.</p>
-									{/if}
-								</div>
-							</section>
-						</div>
-					{:else if activeTab === 'analytics' && data.analytics}
-						{@const analytics = data.analytics}
-						<div class="tab-content">
-							<section class="info-section">
-								<h3 class="section-title">Segment Performance</h3>
-								<div class="analytics-grid">
-									<div class="analytics-card">
-										<span class="analytics-label">Avg. Spending</span>
-										<span class="analytics-value">{formatCurrency(analytics.avg_spending)}</span>
 									</div>
-									<div class="analytics-card">
-										<span class="analytics-label">Avg. Lifetime</span>
-										<span class="analytics-value"
-											>{analytics.avg_lifetime_days === null
-												? '—'
-												: `${analytics.avg_lifetime_days} days`}</span
-										>
+								</section>
+							</div>
+						{:else if activeTab === 'members'}
+							<div class="tab-content">
+								<section class="info-section">
+									<div class="section-header">
+										<h3 class="section-title">Member Preview</h3>
+										<button class="view-all-btn" onclick={viewAllMembers}>
+											View All
+											<IconExternalLink size={14} />
+										</button>
 									</div>
-									<div class="analytics-card">
-										<span
-											class="analytics-label"
-											title="Recorded open signals divided by accepted messages; signals do not establish human engagement"
-											>Email Open Rate</span
-										>
-										<span class="analytics-value"
-											>{analytics.email_open_rate === null
-												? '—'
-												: `${analytics.email_open_rate}%`}</span
-										>
-									</div>
-									<div class="analytics-card">
-										<span
-											class="analytics-label"
-											title="Share of matching members with positive completed USD spending"
-											>Conversion Rate</span
-										>
-										<span class="analytics-value"
-											>{analytics.conversion_rate === null
-												? '—'
-												: `${analytics.conversion_rate}%`}</span
-										>
-									</div>
-								</div>
-							</section>
 
-							<section class="info-section">
-								<h3 class="section-title">Top Products</h3>
-								<div class="products-list">
-									{#each analytics.top_products as product, i (i)}
-										<div class="product-row">
-											<span class="product-rank">#{i + 1}</span>
-											<span class="product-name">{product.name}</span>
-											<span class="product-count">{product.count.toLocaleString()}</span>
+									<div class="members-list">
+										{#each data.memberPreviews as member (member.email)}
+											<div class="member-row">
+												<div class="member-avatar">
+													{getMemberInitials(member)}
+												</div>
+												<div class="member-info">
+													<span class="member-name">{member.name}</span>
+													<span class="member-email">{member.email}</span>
+												</div>
+												<div class="member-stats">
+													<span class="member-spent">{formatCurrency(member.total_spent)}</span>
+													<span class={['member-status', { active: member.status === 'active' }]}>
+														{member.status}
+													</span>
+												</div>
+											</div>
+										{/each}
+										{#if data.memberPreviews.length === 0}
+											<p class="no-members">No members in this segment.</p>
+										{/if}
+									</div>
+								</section>
+							</div>
+						{:else if activeTab === 'analytics' && data.analytics}
+							{const analytics = $derived(data.analytics)}
+							<div class="tab-content">
+								<section class="info-section">
+									<h3 class="section-title">Segment Performance</h3>
+									<div class="analytics-grid">
+										<div class="analytics-card">
+											<span class="analytics-label">Avg. Spending</span>
+											<span class="analytics-value">{formatCurrency(analytics.avg_spending)}</span>
 										</div>
-									{/each}
-								</div>
-							</section>
-						</div>
-					{/if}
-				{:catch err}
-					<div class="error-state">
-						<p>{err instanceof Error ? err.message : 'Failed to load segment data'}</p>
-						<button onclick={reloadSegmentData}>
-							<IconRefresh size={16} />
-							Retry
-						</button>
-					</div>
-				{/await}
+										<div class="analytics-card">
+											<span class="analytics-label">Avg. Lifetime</span>
+											<span class="analytics-value">
+												{analytics.avg_lifetime_days === null
+													? '—'
+													: `${analytics.avg_lifetime_days} days`}
+											</span>
+										</div>
+										<div class="analytics-card">
+											<span
+												class="analytics-label"
+												title="Recorded open signals divided by accepted messages; signals do not establish human engagement"
+											>
+												Email Open Rate
+											</span>
+											<span class="analytics-value">
+												{analytics.email_open_rate === null ? '—' : `${analytics.email_open_rate}%`}
+											</span>
+										</div>
+										<div class="analytics-card">
+											<span
+												class="analytics-label"
+												title="Share of matching members with positive completed USD spending"
+											>
+												Conversion Rate
+											</span>
+											<span class="analytics-value">
+												{analytics.conversion_rate === null ? '—' : `${analytics.conversion_rate}%`}
+											</span>
+										</div>
+									</div>
+								</section>
+
+								<section class="info-section">
+									<h3 class="section-title">Top Products</h3>
+									<div class="products-list">
+										{#each analytics.top_products as product, i (i)}
+											<div class="product-row">
+												<span class="product-rank">#{i + 1}</span>
+												<span class="product-name">{product.name}</span>
+												<span class="product-count">{product.count.toLocaleString()}</span>
+											</div>
+										{/each}
+									</div>
+								</section>
+							</div>
+						{/if}
+					</svelte:boundary>
+				{/key}
 			{/if}
 		</div>
 

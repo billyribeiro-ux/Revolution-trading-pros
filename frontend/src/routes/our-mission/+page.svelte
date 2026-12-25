@@ -179,9 +179,10 @@
 
 						<div class="reality__prose">
 							<p>
-								It is a known statistic in the brokerage industry: <strong
-									>90% of retail traders lose 90% of their money in their first 90 days.</strong
-								>
+								It is a known statistic in the brokerage industry:
+								<strong>
+									90% of retail traders lose 90% of their money in their first 90 days.
+								</strong>
 							</p>
 							<p>
 								Why? Because they enter a battlefield against supercomputers, HFT algorithms, and
@@ -217,33 +218,33 @@
 										<tr>
 											<td class="compare-table__td compare-table__td--label">Focus</td>
 											<td class="compare-table__td compare-table__td--amateur">Profit (P&amp;L)</td>
-											<td class="compare-table__td compare-table__td--pro"
-												>Process &amp; Execution</td
-											>
+											<td class="compare-table__td compare-table__td--pro">
+												Process &amp; Execution
+											</td>
 										</tr>
 										<tr>
 											<td class="compare-table__td compare-table__td--label">Risk Mgmt</td>
-											<td class="compare-table__td compare-table__td--amateur"
-												>Arbitrary / Emotion</td
-											>
-											<td class="compare-table__td compare-table__td--pro"
-												>Fixed % (Kelly Criterion)</td
-											>
+											<td class="compare-table__td compare-table__td--amateur">
+												Arbitrary / Emotion
+											</td>
+											<td class="compare-table__td compare-table__td--pro">
+												Fixed % (Kelly Criterion)
+											</td>
 										</tr>
 										<tr>
 											<td class="compare-table__td compare-table__td--label">Data Source</td>
-											<td class="compare-table__td compare-table__td--amateur"
-												>Lagging Indicators (RSI)</td
-											>
-											<td class="compare-table__td compare-table__td--pro"
-												>Order Flow &amp; Volume</td
-											>
+											<td class="compare-table__td compare-table__td--amateur">
+												Lagging Indicators (RSI)
+											</td>
+											<td class="compare-table__td compare-table__td--pro">
+												Order Flow &amp; Volume
+											</td>
 										</tr>
 										<tr>
 											<td class="compare-table__td compare-table__td--label">Timeframe</td>
-											<td class="compare-table__td compare-table__td--amateur"
-												>Immediate Gratification</td
-											>
+											<td class="compare-table__td compare-table__td--amateur">
+												Immediate Gratification
+											</td>
 											<td class="compare-table__td compare-table__td--pro">Multi-Quarter Growth</td>
 										</tr>
 										<tr>
@@ -270,9 +271,7 @@
 					<div data-gsap class="ecosystem__eyebrow-wrap">
 						<span class="ecosystem__eyebrow">The Ecosystem</span>
 					</div>
-					<h2 data-gsap class="ecosystem__title">
-						Institutional Grade.<br />Retail Accessible.
-					</h2>
+					<h2 data-gsap class="ecosystem__title">Institutional Grade.<br />Retail Accessible.</h2>
 					<p data-gsap class="ecosystem__lede">
 						We built the environment we wished existed when we started. A sanctuary of data,
 						discipline, and truth.
@@ -281,7 +280,7 @@
 
 				<div class="pillars">
 					{#each pillars as pillar, _i (pillar.title)}
-						{@const PillarIcon = pillar.icon}
+						{const PillarIcon = $derived(pillar.icon)}
 						<div data-gsap class={['pillar', `pillar--${pillar.variant}`]}>
 							<div class="pillar__shadow" aria-hidden="true"></div>
 							<div class="pillar__card">
@@ -290,9 +289,7 @@
 								</div>
 								<h3 class="pillar__title">{pillar.title}</h3>
 								<p class="pillar__desc">{pillar.desc}</p>
-								<div class="pillar__cta">
-									Learn More <IconArrowRight size={16} stroke={2} />
-								</div>
+								<div class="pillar__cta">Learn More <IconArrowRight size={16} stroke={2} /></div>
 							</div>
 						</div>
 					{/each}
@@ -312,9 +309,7 @@
 						to bad advice. The internet is flooded with "gurus" renting Lamborghinis, selling the
 						dream of easy money.
 					</p>
-					<p>
-						<strong>Trading is not easy.</strong> It is the hardest way to make an easy living.
-					</p>
+					<p><strong>Trading is not easy.</strong> It is the hardest way to make an easy living.</p>
 					<p>
 						When I worked on the institutional side, I saw how the sausage was made. I saw the
 						algorithms designed to hunt retail stop losses. I saw the order flow that moves markets

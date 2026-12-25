@@ -34,7 +34,7 @@ export default [
 	// TS rules with project-aware parser — only src/** is in tsconfig.json.
 	// src/service-worker is excluded here rather than just overridden below:
 	// flat config *merges* languageOptions across matching blocks, so leaving it
-	// matched would keep `project: './tsconfig.json'` applied to a file that
+	// matched would keep the project service applied to a file that
 	// tsconfig.json deliberately excludes, and the parser errors out.
 	{
 		files: ['src/**/*.ts'],
@@ -42,7 +42,7 @@ export default [
 		languageOptions: {
 			parser: tsParser,
 			parserOptions: {
-				project: './tsconfig.json',
+				projectService: true,
 				extraFileExtensions: ['.svelte']
 			}
 		},
@@ -144,7 +144,7 @@ export default [
 		languageOptions: {
 			parserOptions: {
 				parser: tsParser,
-				project: './tsconfig.json',
+				projectService: true,
 				extraFileExtensions: ['.svelte'],
 				svelteFeatures: {
 					experimentalGenerics: true

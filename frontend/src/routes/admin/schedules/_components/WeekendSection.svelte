@@ -22,13 +22,11 @@
 <details class="weekend-section">
 	<summary>
 		<span>Weekend Schedule</span>
-		<span class="weekend-count">
-			{weekendCount} events
-		</span>
+		<span class="weekend-count">{weekendCount} events</span>
 	</summary>
 	<div class="weekend-grid">
 		{#each [6, 0] as dayIndex (dayIndex)}
-			{@const daySchedules = schedulesByDay[dayIndex] || []}
+			{const daySchedules = $derived(schedulesByDay[dayIndex] || [])}
 			<div class="day-column">
 				<div class="day-header">
 					<span class="day-name">{days[dayIndex]}</span>

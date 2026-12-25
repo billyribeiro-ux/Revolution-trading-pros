@@ -198,7 +198,8 @@
 					onclick={() => handleRowClick(row)}
 					onkeypress={(e: KeyboardEvent) => e.key === 'Enter' && handleRowClick(row)}
 					onkeydown={(e: KeyboardEvent) =>
-						e.key === ' ' && (e.preventDefault(), handleRowClick(row))}
+						e.key === ' ' && (e.preventDefault(), handleRowClick(row))
+					}
 					role="button"
 					tabindex="0"
 					aria-label={`Row ${index + 1}`}

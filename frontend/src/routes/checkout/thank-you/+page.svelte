@@ -198,8 +198,9 @@
 						</div>
 						{#if orderDetail.discount > 0}
 							<div class="typ-order-summary__row typ-order-summary__row--discount">
-								<span>Discount {orderDetail.coupon_code ? `(${orderDetail.coupon_code})` : ''}</span
-								>
+								<span>
+									Discount {orderDetail.coupon_code ? `(${orderDetail.coupon_code})` : ''}
+								</span>
 								<span>-{formatCurrency(orderDetail.discount, orderDetail.currency)}</span>
 							</div>
 						{/if}
@@ -250,9 +251,9 @@
 								<div class="typ-order-item__details">
 									<h4 class="typ-order-item__name">{item.name}</h4>
 									{#if item.product_type}
-										<span class="typ-order-item__type"
-											>{getProductTypeLabel(item.product_type)}</span
-										>
+										<span class="typ-order-item__type">
+											{getProductTypeLabel(item.product_type)}
+										</span>
 									{/if}
 									<div class="typ-order-item__meta">
 										<span>Qty: {item.quantity}</span>
@@ -263,7 +264,7 @@
 									<span class="typ-order-item__price">
 										{formatCurrency(item.total, orderDetail.currency)}
 									</span>
-									<a href={getAccessUrl(item)} class="typ-order-item__access"> Access Now </a>
+									<a href={getAccessUrl(item)} class="typ-order-item__access">Access Now</a>
 								</div>
 							</div>
 						{/each}
@@ -431,8 +432,8 @@
 				</div>
 			</div>
 			<div class="typ-next-steps__actions">
-				<a href="/account" class="btn btn-orange btn-lg"> Go to My Account </a>
-				<a href="/courses" class="btn btn-outline-light btn-lg"> Browse Courses </a>
+				<a href="/account" class="btn btn-orange btn-lg">Go to My Account</a>
+				<a href="/courses" class="btn btn-outline-light btn-lg">Browse Courses</a>
 			</div>
 		</section>
 

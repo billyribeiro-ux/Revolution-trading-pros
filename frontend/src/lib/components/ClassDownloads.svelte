@@ -210,9 +210,9 @@
 							<button type="button" class="sort-btn" onclick={() => toggleSort('name')}>
 								Name
 								{#if sortColumn === 'name'}
-									<span class="sort-indicator" aria-hidden="true"
-										>{sortDirection === 'asc' ? '▲' : '▼'}</span
-									>
+									<span class="sort-indicator" aria-hidden="true">
+										{sortDirection === 'asc' ? '▲' : '▼'}
+									</span>
 								{/if}
 							</button>
 						</th>
@@ -221,9 +221,9 @@
 								<button type="button" class="sort-btn" onclick={() => toggleSort('size')}>
 									Size
 									{#if sortColumn === 'size'}
-										<span class="sort-indicator" aria-hidden="true"
-											>{sortDirection === 'asc' ? '▲' : '▼'}</span
-										>
+										<span class="sort-indicator" aria-hidden="true">
+											{sortDirection === 'asc' ? '▲' : '▼'}
+										</span>
 									{/if}
 								</button>
 							</th>
@@ -233,9 +233,9 @@
 								<button type="button" class="sort-btn" onclick={() => toggleSort('date')}>
 									Modified
 									{#if sortColumn === 'date'}
-										<span class="sort-indicator" aria-hidden="true"
-											>{sortDirection === 'asc' ? '▲' : '▼'}</span
-										>
+										<span class="sort-indicator" aria-hidden="true">
+											{sortDirection === 'asc' ? '▲' : '▼'}
+										</span>
 									{/if}
 								</button>
 							</th>
@@ -250,9 +250,9 @@
 								<div class="empty-state-content">
 									<Icon name="IconFile" size={48} stroke={1.5} />
 									<span class="empty-message">Nothing to download</span>
-									<span class="empty-submessage"
-										>No files are currently available for this class</span
-									>
+									<span class="empty-submessage">
+										No files are currently available for this class
+									</span>
 								</div>
 							</td>
 						</tr>
@@ -298,13 +298,7 @@
 		background-color: #ffffff;
 		border-radius: 4px;
 		overflow: hidden;
-		font-family:
-			'Open Sans',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			sans-serif;
+		font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 	}
 
 	.downloads-header {

@@ -307,8 +307,6 @@
 
 <div class="seo-dashboard">
 	<div class="admin-page-container">
-		
-
 		<!-- Header Section -->
 		<header class="dashboard-header" in:fly={{ y: -20, duration: 500, delay: 100 }}>
 			<div class="header-content">
@@ -441,11 +439,13 @@
 					<h3>Connected Services</h3>
 					<div class="connected-services-list">
 						{#each seoServices as service (service.key)}
-							{@const status = getConnectionStatus(service.key)}
-							{@const ServiceIcon = service.icon}
+							{const status = $derived(getConnectionStatus(service.key))}
+							{const ServiceIcon = $derived(service.icon)}
 							{#if status?.isConnected}
 								<div class="connected-service">
-									<span class="service-icon-small"><ServiceIcon size={16} aria-hidden="true" /></span>
+									<span class="service-icon-small">
+										<ServiceIcon size={16} aria-hidden="true" />
+									</span>
 									<span class="service-name">{service.name}</span>
 									<IconCheck size={16} class="check-icon" />
 								</div>
@@ -465,7 +465,7 @@
 			<h2 class="sections-title">SEO Tools</h2>
 			<div class="sections-grid">
 				{#each sections as section, i (section.href)}
-					{@const SectionIcon = section.icon}
+					{const SectionIcon = $derived(section.icon)}
 					<a
 						href={section.href}
 						class="section-card"
@@ -518,8 +518,6 @@
 	   Animated Background
 	   ═══════════════════════════════════════════════════════════════════════════════ */
 
-	
-
 	/* ═══════════════════════════════════════════════════════════════════════════════
 	   Header
 	   ═══════════════════════════════════════════════════════════════════════════════ */
@@ -552,7 +550,6 @@
 		background: var(--primary-500);
 		border-radius: 16px;
 		color: var(--bg-base);
-		
 	}
 
 	.header-text h1 {

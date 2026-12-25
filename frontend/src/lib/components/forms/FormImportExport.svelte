@@ -302,11 +302,8 @@
 						<span class="spinner"></span>
 						Exporting...
 					{:else}
-						Export {exportType === 'form'
-							? 'Form'
-							: exportType === 'submissions'
-								? 'Submissions'
-								: 'All'}
+						Export
+						{exportType === 'form' ? 'Form' : exportType === 'submissions' ? 'Submissions' : 'All'}
 					{/if}
 				</button>
 
@@ -314,7 +311,7 @@
 				{#if formId}
 					<div class="template-section">
 						<p class="template-hint">Save this form as a reusable template</p>
-						<button class="btn-secondary" onclick={saveAsTemplate}> Save as Template </button>
+						<button class="btn-secondary" onclick={saveAsTemplate}>Save as Template</button>
 					</div>
 				{/if}
 			</div>

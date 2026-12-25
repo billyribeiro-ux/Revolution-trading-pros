@@ -195,9 +195,11 @@
 													<figure class="card-media">
 														<div
 															class="card-image"
-															style:background-image={item.thumbnail || item.image
-																? `url(${item.thumbnail || item.image})`
-																: undefined}
+															style:background-image={
+																item.thumbnail || item.image
+																	? `url(${item.thumbnail || item.image})`
+																	: undefined
+															}
 														>
 															{#if !item.thumbnail && !item.image}
 																<IconShoppingCart size={32} />
@@ -206,9 +208,7 @@
 													</figure>
 
 													<section class="card-body">
-														<h4 class="card-title">
-															{item.name}&nbsp;
-														</h4>
+														<h4 class="card-title">{item.name}&nbsp;</h4>
 														{#if item.interval}
 															<div class="card-description">
 																<span class="membership-tagline">
@@ -217,8 +217,8 @@
 																		{formatPrice(item.price)}
 																	</span>
 																	<span class="subscription-details">
-																		{getIntervalText(item.interval)}</span
-																	>
+																		{getIntervalText(item.interval)}
+																	</span>
 																</span>
 															</div>
 														{/if}
@@ -295,7 +295,10 @@
 																<tr class="recurring-totals">
 																	<th colspan="2">Recurring Totals</th>
 																</tr>
-																{#each cartStore.items.filter((i) => i.interval) as item (item.id + (item.interval || ''))}
+																{#each
+																	cartStore.items.filter((i) => i.interval) as item (item.id +
+																	(item.interval || ''))
+																}
 																	<tr class="cart-subtotal recurring-total">
 																		<th rowspan="1">Subtotal</th>
 																		<td data-title="Subtotal">
@@ -417,13 +420,7 @@
 	.rtp-cart {
 		background: var(--st-bg);
 		padding: 40px 0;
-		font-family:
-			'Open Sans',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			sans-serif;
+		font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 	}
 
 	.container {

@@ -279,7 +279,8 @@
 								name="edit_chapter_desc"
 								bind:value={editForm.description}
 								placeholder="Description (optional)"
-								rows="2"></textarea>
+								rows="2"
+							></textarea>
 							<div class="edit-actions">
 								<button
 									type="button"
@@ -386,7 +387,8 @@
 			<textarea
 				id="bulk-import-text"
 				placeholder="0:00 Introduction&#10;1:30 Main Topic&#10;5:45 Conclusion"
-				rows="4"></textarea>
+				rows="4"
+			></textarea>
 			<button
 				type="button"
 				class="btn-import"

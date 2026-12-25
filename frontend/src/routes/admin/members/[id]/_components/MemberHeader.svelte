@@ -37,43 +37,54 @@
 	<div class="header-content">
 		<div class="member-profile">
 			<div class="member-avatar">
-				{#if member.avatar}<img
+				{#if member.avatar}
+					<img
 						src={member.avatar}
 						alt={profileName(member)}
 						width="80"
 						height="80"
 						loading="lazy"
-					/>{:else}{profileInitials(member)}{/if}
+					/>
+				{:else}
+					{profileInitials(member)}
+				{/if}
 			</div>
 			<div class="member-info">
 				<h1>{profileName(member)}</h1>
 				<p>{member.email}</p>
 				<div class="facts">
-					<span>Membership cohort: {cohortLabel(member.status)}</span><span
-						>{accountActivityLabel(member.account.is_active)}</span
-					><span>Global role: {member.role ?? 'Not recorded'}</span>
+					<span>Membership cohort: {cohortLabel(member.status)}</span><span>
+						{accountActivityLabel(member.account.is_active)}
+					</span><span>Global role: {member.role ?? 'Not recorded'}</span>
 				</div>
-				{#if member.account.recorded_restriction}<p>
-						Recorded account status: {member.account.recorded_restriction}
-					</p>{/if}{#if member.account.reason || member.account.ban_reason}<p>
+				{#if member.account.recorded_restriction}
+					<p>Recorded account status: {member.account.recorded_restriction}</p>
+				{/if}
+				{#if member.account.reason || member.account.ban_reason}
+					<p>
 						{member.account.reason ?? member.account.ban_reason}
-					</p>{/if}{#if member.account.banned_until}<p>
-						Recorded restriction expiry: {recordedInstant(member.account.banned_until)}
-					</p>{/if}
+					</p>
+				{/if}
+				{#if member.account.banned_until}
+					<p>Recorded restriction expiry: {recordedInstant(member.account.banned_until)}</p>
+				{/if}
 				<div class="member-tags">
-					{#each tagRecords as tag (tag.id)}<span class="tag"
-							>{tag.name}<button
+					{#each tagRecords as tag (tag.id)}
+						<span class="tag">
+							{tag.name}<button
 								class="tag-remove"
 								aria-label={`Remove tag ${tag.name}`}
 								disabled={tagsBusy}
-								onclick={() => onRemoveTag(tag.id)}><IconX size={12} /></button
-							></span
-						>{/each}{#each unmatchedTags as tag (tag)}<span
-							class="tag"
-							title="No saved tag identity was supplied">{tag}</span
-						>{/each}<button class="tag-add" disabled={tagsBusy} onclick={onOpenTagModal}
-						><IconPlus size={14} />Add Tag</button
-					>
+								onclick={() => onRemoveTag(tag.id)}
+							>
+								<IconX size={12} />
+							</button>
+						</span>
+					{/each}{#each unmatchedTags as tag (tag)}
+						<span class="tag" title="No saved tag identity was supplied">{tag}</span>
+					{/each}<button class="tag-add" disabled={tagsBusy} onclick={onOpenTagModal}>
+						<IconPlus size={14} />Add Tag
+					</button>
 				</div>
 				{#if tagsError}<p role="alert">{tagsError}</p>{/if}
 			</div>
@@ -81,8 +92,10 @@
 		<div class="header-actions">
 			<button onclick={onOpenNoteModal}><IconFileText size={18} />Add Note</button><button
 				class="primary"
-				onclick={onOpenEmailModal}><IconMail size={18} />Send Email</button
+				onclick={onOpenEmailModal}
 			>
+				<IconMail size={18} />Send Email
+			</button>
 		</div>
 	</div>
 </div>

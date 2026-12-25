@@ -430,7 +430,10 @@
 
 						<!-- Ripple effect -->
 						{#if rippleActive}
-							<span class="button-ripple" style:left={`${rippleX}px`} style:top={`${rippleY}px`}
+							<span
+								class="button-ripple"
+								style:left={`${rippleX}px`}
+								style:top={`${rippleY}px`}
 							></span>
 						{/if}
 					</button>

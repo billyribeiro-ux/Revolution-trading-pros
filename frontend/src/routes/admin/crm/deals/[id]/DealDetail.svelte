@@ -336,17 +336,23 @@
 				class={['tab-panel', { active: activeTab === 'timeline' }]}
 				inert={activeTab !== 'timeline' ? true : undefined}
 			>
-				{#if access.can('GET', '/deals/{id}/timeline')}<TimelineTab {timeline} />{:else}<p>
-						Timeline read permission is required.
-					</p>{/if}
+				{#if access.can('GET', '/deals/{id}/timeline')}
+					<TimelineTab {timeline} />
+				{:else}
+					<p>Timeline read permission is required.</p>
+				{/if}
 				<nav aria-label="Timeline pages">
 					<button
 						disabled={loading || timelinePage <= 1}
-						onclick={() => changeTimeline(timelinePage - 1)}>Previous</button
-					><span>Page {timelinePage} of {timelinePages}</span><button
-						disabled={loading || timelinePage >= timelinePages}
-						onclick={() => changeTimeline(timelinePage + 1)}>Next</button
+						onclick={() => changeTimeline(timelinePage - 1)}
 					>
+						Previous
+					</button><span>Page {timelinePage} of {timelinePages}</span><button
+						disabled={loading || timelinePage >= timelinePages}
+						onclick={() => changeTimeline(timelinePage + 1)}
+					>
+						Next
+					</button>
 				</nav>
 			</div>
 
@@ -354,17 +360,20 @@
 				class={['tab-panel', { active: activeTab === 'notes' }]}
 				inert={activeTab !== 'notes' ? true : undefined}
 			>
-				{#if access.can('GET', '/deals/{id}/notes')}<NotesTab
-						{notes}
-						onOpenAdd={() => (showAddNoteModal = true)}
-					/>{:else}<p>Note read permission is required.</p>{/if}
+				{#if access.can('GET', '/deals/{id}/notes')}
+					<NotesTab {notes} onOpenAdd={() => (showAddNoteModal = true)} />
+				{:else}
+					<p>Note read permission is required.</p>
+				{/if}
 				<nav aria-label="Note pages">
-					<button disabled={loading || notePage <= 1} onclick={() => changeNotes(notePage - 1)}
-						>Previous</button
-					><span>Page {notePage} of {notePages}</span><button
+					<button disabled={loading || notePage <= 1} onclick={() => changeNotes(notePage - 1)}>
+						Previous
+					</button><span>Page {notePage} of {notePages}</span><button
 						disabled={loading || notePage >= notePages}
-						onclick={() => changeNotes(notePage + 1)}>Next</button
+						onclick={() => changeNotes(notePage + 1)}
 					>
+						Next
+					</button>
 				</nav>
 			</div>
 		</div>
@@ -429,9 +438,9 @@
 <ConfirmationModal
 	isOpen={showDeleteModal}
 	title="Delete Deal"
-	message={deal
-		? `Are you sure you want to delete "${deal.name}"? This action cannot be undone.`
-		: ''}
+	message={
+		deal ? `Are you sure you want to delete "${deal.name}"? This action cannot be undone.` : ''
+	}
 	confirmText="Delete"
 	variant="danger"
 	onConfirm={confirmDeleteDeal}

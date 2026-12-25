@@ -71,8 +71,11 @@
 	let generation = 0;
 	let searchTimer: ReturnType<typeof setTimeout> | undefined;
 	function searchChanged() {
-		currentPage = 1; clearTimeout(searchTimer);
-		searchTimer = setTimeout(() => { void loadSegments(); }, 300);
+		currentPage = 1;
+		clearTimeout(searchTimer);
+		searchTimer = setTimeout(() => {
+			void loadSegments();
+		}, 300);
 	}
 	onDestroy(() => clearTimeout(searchTimer));
 	let filterActive = $state<boolean | 'all'>('all');
@@ -95,14 +98,27 @@
 		error = '';
 
 		try {
-			type SegmentsRes = { data: DynamicSegment[]; meta: { total: number; total_pages: number; active_total: number } };
-			const response = await api.get<SegmentsRes>('/api/admin/crm/segments', { page: currentPage, per_page: 25, search: searchQuery || undefined, is_active: filterActive === 'all' ? undefined : filterActive });
+			type SegmentsRes = {
+				data: DynamicSegment[];
+				meta: { total: number; total_pages: number; active_total: number };
+			};
+			const response = await api.get<SegmentsRes>('/api/admin/crm/segments', {
+				page: currentPage,
+				per_page: 25,
+				search: searchQuery || undefined,
+				is_active: filterActive === 'all' ? undefined : filterActive
+			});
 			if (request !== generation) return;
 			segments = response.data;
 			totalPages = response.meta.total_pages;
-			stats = { total: response.meta.total, active: response.meta.active_total, totalContacts: segments.reduce((sum, segment) => sum + (segment.contacts_count ?? 0), 0) };
+			stats = {
+				total: response.meta.total,
+				active: response.meta.active_total,
+				totalContacts: segments.reduce((sum, segment) => sum + (segment.contacts_count ?? 0), 0)
+			};
 		} catch (err) {
-			if (request === generation) error = err instanceof Error ? err.message : 'Failed to load segments';
+			if (request === generation)
+				error = err instanceof Error ? err.message : 'Failed to load segments';
 		} finally {
 			if (request === generation) isLoading = false;
 		}
@@ -261,7 +277,11 @@
 			</div>
 			<div class="stat-content">
 				<span class="stat-value">
-					{segments.some((segment) => segment.validation_error) ? '—' : segments.length > 0 ? Math.round(stats.totalContacts / segments.length) : 0}
+					{segments.some((segment) => segment.validation_error)
+						? '—'
+						: segments.length > 0
+							? Math.round(stats.totalContacts / segments.length)
+							: 0}
 				</span>
 				<span class="stat-label">Avg per Visible Segment</span>
 			</div>
@@ -272,7 +292,8 @@
 	<div class="filters-bar">
 		<div class="search-box">
 			<IconSearch size={18} />
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				type="text"
 				id="search-segments"
 				name="search"
@@ -281,7 +302,17 @@
 				oninput={searchChanged}
 			/>
 		</div>
-		<select id="segments-filteractive" name="segments_filteractive" class="filter-select" bind:value={filterActive} onchange={() => { currentPage = 1; clearTimeout(searchTimer); void loadSegments(); }}>
+		<select
+			id="segments-filteractive"
+			name="segments_filteractive"
+			class="filter-select"
+			bind:value={filterActive}
+			onchange={() => {
+				currentPage = 1;
+				clearTimeout(searchTimer);
+				void loadSegments();
+			}}
+		>
 			<option value="all">All Segments</option>
 			<option value={true}>Active</option>
 			<option value={false}>Inactive</option>
@@ -332,7 +363,11 @@
 					<div class="segment-stats">
 						<div class="stat">
 							<IconUsers size={16} />
-							<span>{segment.validation_error ? 'Rules need attention' : `${formatNumber(segment.contacts_count)} contacts`}</span>
+							<span>
+								{segment.validation_error
+									? 'Rules need attention'
+									: `${formatNumber(segment.contacts_count)} contacts`}
+							</span>
 						</div>
 						<div class="stat">
 							<IconFilter size={16} />
@@ -374,7 +409,25 @@
 			{/each}
 		</div>
 	{/if}
-	<nav aria-label="Segment pagination"><button disabled={isLoading || currentPage <= 1} onclick={() => { currentPage--; void loadSegments(); }}>Previous</button><span>Page {currentPage} of {totalPages}</span><button disabled={isLoading || currentPage >= totalPages} onclick={() => { currentPage++; void loadSegments(); }}>Next</button></nav>
+	<nav aria-label="Segment pagination">
+		<button
+			disabled={isLoading || currentPage <= 1}
+			onclick={() => {
+				currentPage--;
+				void loadSegments();
+			}}
+		>
+			Previous
+		</button><span>Page {currentPage} of {totalPages}</span><button
+			disabled={isLoading || currentPage >= totalPages}
+			onclick={() => {
+				currentPage++;
+				void loadSegments();
+			}}
+		>
+			Next
+		</button>
+	</nav>
 </div>
 
 <ConfirmationModal
@@ -476,7 +529,6 @@
 		transition: all 0.2s;
 		text-decoration: none;
 	}
-
 
 	/* Stats Grid */
 	.stats-grid {

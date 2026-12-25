@@ -147,9 +147,9 @@
 	// ICT Level 7: Hydration-safe — mounted guard prevents class mismatch on SSR
 	let mounted = $state(false);
 	const showAdminToolbar = $derived(mounted && isAdminUser.current);
-	let ConsentUi = $state<typeof import('#lib/components/marketing/ConsentUI.svelte').default | null>(
-		null
-	);
+	let ConsentUi = $state<
+		typeof import('#lib/components/marketing/ConsentUI.svelte').default | null
+	>(null);
 	let consentUiLoading: Promise<void> | null = null;
 
 	function loadConsentUi(): void {

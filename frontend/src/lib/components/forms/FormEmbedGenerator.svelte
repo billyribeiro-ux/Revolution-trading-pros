@@ -185,7 +185,7 @@
 			<h3 class="section-label">Embed Type</h3>
 			<div class="embed-types">
 				{#each embedTypes as type (type.value)}
-				{@const TypeIcon = type.icon}
+					{const TypeIcon = $derived(type.icon)}
 					<button
 						class={{ 'type-option': true, selected: selectedType === type.value }}
 						onclick={() => selectEmbedType(type.value)}
@@ -331,7 +331,7 @@
 						/>
 					</div>
 				</div>
-				<button class="btn-regenerate small" onclick={generateShareLink}> Update Link </button>
+				<button class="btn-regenerate small" onclick={generateShareLink}>Update Link</button>
 			</details>
 
 			<div class="share-url-container">

@@ -144,20 +144,28 @@
 >
 	<header>
 		<h2 id="{uid}-title">Sequence test message</h2>
-		<button type="button" disabled={busy} onclick={onclose} aria-label="Close sequence test message"
-			>×</button
+		<button
+			type="button"
+			disabled={busy}
+			onclick={onclose}
+			aria-label="Close sequence test message"
 		>
+			×
+		</button>
 	</header>
 	<p>
 		Send one saved email to an explicit test recipient. Provider acceptance does not establish inbox
 		delivery. Tests do not enroll contacts or change sequence delivery metrics.
 	</p>
-	{#if loading}<p role="status">Loading saved sequence and test receipts…</p>
+	{#if loading}
+		<p role="status">Loading saved sequence and test receipts…</p>
 	{:else if sequence}
 		<h3>{sequence.title}</h3>
-		{#if sequence.definition_error}<p role="alert">
+		{#if sequence.definition_error}
+			<p role="alert">
 				Review the saved email definition before preparing a new test: {sequence.definition_error}
-			</p>{/if}
+			</p>
+		{/if}
 		<form
 			onsubmit={(event) => {
 				event.preventDefault();
@@ -168,10 +176,13 @@
 				id="{uid}-mail"
 				bind:value={emailId}
 				disabled={busy || intent !== null}
-				>{#each sequence.emails ?? [] as mail (mail.id)}<option value={mail.id}
-						>Email {mail.position + 1}: {mail.title} — {mail.email_subject}</option
-					>{/each}</select
 			>
+				{#each sequence.emails ?? [] as mail (mail.id)}
+					<option value={mail.id}>
+						Email {mail.position + 1}: {mail.title} — {mail.email_subject}
+					</option>
+				{/each}
+			</select>
 			<label for="{uid}-recipient">Test recipient</label><input
 				id="{uid}-recipient"
 				type="email"
@@ -180,7 +191,8 @@
 				bind:value={email}
 				disabled={busy || intent !== null}
 			/>
-			{#if intent}<p>
+			{#if intent}
+				<p>
 					Request: <code>{intent.request_id}</code>. Replaying this saved request reads its existing
 					outcome without another submission.
 				</p>
@@ -188,57 +200,81 @@
 					<button type="submit" disabled={busy}>Retry same request</button><button
 						type="button"
 						disabled={busy || !canPrepare}
-						onclick={another}>Prepare another test</button
+						onclick={another}
 					>
+						Prepare another test
+					</button>
 				</div>
-				{#if !canPrepare}<p>
-						Check saved receipts or retry the same request before preparing another test.
-					</p>{/if}
-			{:else}<button
+				{#if !canPrepare}
+					<p>Check saved receipts or retry the same request before preparing another test.</p>
+				{/if}
+			{:else}
+				<button
 					type="submit"
-					disabled={busy ||
+					disabled={
+						busy ||
 						!emailId ||
 						!!sequence.definition_error ||
 						unresolved ||
 						!!historyError ||
 						!access.can('POST', '/sequences/{id}/test') ||
-						!access.can('GET', '/sequences/{id}/tests')}>Send test message</button
-				>{/if}
+						!access.can('GET', '/sequences/{id}/tests')
+					}
+				>
+					Send test message
+				</button>
+			{/if}
 		</form>
 	{/if}
-	{#if error}<p role="alert">{error}</p>
-		{#if !sequence}<button type="button" disabled={busy || loading} onclick={() => void load()}
-				>Retry loading sequence</button
-			>{/if}{/if}
-	{#if access.can('GET', '/sequences/{id}/tests')}<section
-			aria-label="Saved sequence test receipts"
-		>
+	{#if error}
+		<p role="alert">{error}</p>
+		{#if !sequence}
+			<button type="button" disabled={busy || loading} onclick={() => void load()}>
+				Retry loading sequence
+			</button>
+		{/if}
+	{/if}
+	{#if access.can('GET', '/sequences/{id}/tests')}
+		<section aria-label="Saved sequence test receipts">
 			<div class="actions">
 				<h3>Saved test receipts</h3>
-				<button type="button" disabled={busy || loading} onclick={() => void check()}
-					>Check receipts</button
-				>
+				<button type="button" disabled={busy || loading} onclick={() => void check()}>
+					Check receipts
+				</button>
 			</div>
-			{#if historyError}<p role="alert">{historyError}</p>{:else if !loading && !requests.length}<p>
-					No recorded sequence tests.
-				</p>{/if}
-			{#each requests as request (request.request_id)}<article>
+			{#if historyError}
+				<p role="alert">{historyError}</p>
+			{:else if !loading && !requests.length}
+				<p>No recorded sequence tests.</p>
+			{/if}
+			{#each requests as request (request.request_id)}
+				<article>
 					<p>
 						Saved version {request.authoring_version} · email <code>{request.email_id}</code> ·
 						<time datetime={request.created_at}>{request.created_at}</time>
 					</p>
-					{#each request.submissions as receipt (receipt.id)}<p>
+					{#each request.submissions as receipt (receipt.id)}
+						<p>
 							{receipt.recipient}: <strong>{labels[receipt.status]}</strong> ({receipt.provider})
 						</p>
-						{#if receipt.provider_message_id}<p>
-								Provider receipt: <code>{receipt.provider_message_id}</code>
-							</p>{/if}{#if receipt.error}<p>{receipt.error}</p>{/if}{/each}<button
+						{#if receipt.provider_message_id}
+							<p>Provider receipt: <code>{receipt.provider_message_id}</code></p>
+						{/if}
+						{#if receipt.error}<p>{receipt.error}</p>{/if}
+					{/each}
+					<button
 						type="button"
 						disabled={busy || loading || !sequence}
-						onclick={() => void send(request)}>Read this request again</button
+						onclick={() => void send(request)}
 					>
-				</article>{/each}
-		</section>{:else}<p>Saved QA receipts require sequence management permission.</p>{/if}
+						Read this request again
+					</button>
+				</article>
+			{/each}
+		</section>
+	{:else}
+		<p>Saved QA receipts require sequence management permission.</p>
+	{/if}
 </dialog>
 
 <style>

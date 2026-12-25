@@ -162,8 +162,6 @@
 </svelte:head>
 
 <div class="admin-indicators">
-	
-
 	<div class="admin-page-container">
 		<header class="page-header">
 			<h1>Indicators</h1>
@@ -181,7 +179,8 @@
 			<div class="search-box">
 				<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: search -->
 				<IconSearch size={20} aria-hidden="true" />
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					id="search-indicators"
 					name="search-indicators"
 					type="text"
@@ -257,11 +256,11 @@
 									<div class="indicator-info">
 										<a href="/admin/indicators/{indicator.id}" class="name">{indicator.name}</a>
 										{#if indicator.description}
-											<span class="tagline"
-												>{indicator.description.slice(0, 60)}{indicator.description.length > 60
+											<span class="tagline">
+												{indicator.description.slice(0, 60)}{indicator.description.length > 60
 													? '...'
-													: ''}</span
-											>
+													: ''}
+											</span>
 										{/if}
 									</div>
 								</td>
@@ -406,7 +405,6 @@
 		cursor: pointer;
 		transition: all 0.2s ease;
 	}
-
 
 	.btn-secondary {
 		display: inline-flex;

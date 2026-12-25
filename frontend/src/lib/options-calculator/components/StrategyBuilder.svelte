@@ -58,9 +58,7 @@
 		<div class="title-group">
 			<IconChartBar size={16} style="color: var(--calc-accent);" aria-hidden="true" />
 			<h3 class="builder-title">Strategy Builder</h3>
-			<span class="leg-count">
-				{calc.strategyLegs.length} legs
-			</span>
+			<span class="leg-count">{calc.strategyLegs.length} legs</span>
 		</div>
 		<div class="header-actions">
 			<button

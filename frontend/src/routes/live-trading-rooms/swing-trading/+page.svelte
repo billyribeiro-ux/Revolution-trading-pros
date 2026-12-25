@@ -92,59 +92,58 @@
 				</h1>
 
 				<p data-gsap class="hero__lede">
-					Stop staring at the 1-minute chart. Get high-precision <strong
-						>multi-day swing alerts</strong
-					>
+					Stop staring at the 1-minute chart. Get high-precision
+					<strong>multi-day swing alerts</strong>
 					designed for traders who want freedom, not another 9-to-5 job.
 				</p>
 
 				<div data-gsap class="hero__cta-row">
 					<a href="#pricing" class="hero__cta hero__cta--primary group">
 						Start Trading Swings
-						<svg class="hero__cta-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg class="hero__cta-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M13 7l5 5m0 0l-5 5m5-5H6"
-							/></svg
-						>
+							/>
+						</svg>
 					</a>
-					<a href="#process" class="hero__cta hero__cta--ghost"> See How It Works </a>
+					<a href="#process" class="hero__cta hero__cta--ghost">See How It Works</a>
 				</div>
 
 				<div data-gsap class="hero__bullets">
 					<div class="hero__bullet">
-						<svg class="hero__bullet-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg class="hero__bullet-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-							/></svg
-						>
+							/>
+						</svg>
 						<span>Precise Entries</span>
 					</div>
 					<div class="hero__bullet">
-						<svg class="hero__bullet-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg class="hero__bullet-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-							/></svg
-						>
+							/>
+						</svg>
 						<span>3-7 Day Holds</span>
 					</div>
 					<div class="hero__bullet">
-						<svg class="hero__bullet-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg class="hero__bullet-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
-							/></svg
-						>
+							/>
+						</svg>
 						<span>SMS Alerts</span>
 					</div>
 				</div>
@@ -267,47 +266,67 @@
 					</div>
 					<ul class="compare-card__list compare-card__list--bold">
 						<li class="compare-card__item">
-							<svg class="compare-card__check" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-								><path
+							<svg
+								class="compare-card__check"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M5 13l4 4L19 7"
-								/></svg
-							>
+								/>
+							</svg>
 							Check charts once a day (evening)
 						</li>
 						<li class="compare-card__item">
-							<svg class="compare-card__check" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-								><path
+							<svg
+								class="compare-card__check"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M5 13l4 4L19 7"
-								/></svg
-							>
+								/>
+							</svg>
 							Calm, calculated decisions
 						</li>
 						<li class="compare-card__item">
-							<svg class="compare-card__check" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-								><path
+							<svg
+								class="compare-card__check"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M5 13l4 4L19 7"
-								/></svg
-							>
+								/>
+							</svg>
 							Catch the meat of the move (20%+)
 						</li>
 						<li class="compare-card__item">
-							<svg class="compare-card__check" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-								><path
+							<svg
+								class="compare-card__check"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M5 13l4 4L19 7"
-								/></svg
-							>
+								/>
+							</svg>
 							Keep your day job &amp; freedom
 						</li>
 					</ul>
@@ -326,53 +345,52 @@
 			<div class="process__grid">
 				<article data-gsap class="pill-card pill-card--emerald group">
 					<div class="pill-card__icon">
-						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-							/></svg
-						>
+							/>
+						</svg>
 					</div>
 					<h3 class="pill-card__title">Institutional Flow Analysis</h3>
 					<p class="pill-card__desc">
-						Retail traders guess. We track <strong>Dark Pool prints</strong> and unusual options flow
-						to identify where institutions are positioning billions of dollars before the price moves.
-						We ride the whale's wake.
+						Retail traders guess. We track <strong>Dark Pool prints</strong> and unusual options
+						flow to identify where institutions are positioning billions of dollars before the price
+						moves. We ride the whale's wake.
 					</p>
 				</article>
 
 				<article data-gsap class="pill-card pill-card--primary group">
 					<div class="pill-card__icon">
-						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
-							/></svg
-						>
+							/>
+						</svg>
 					</div>
 					<h3 class="pill-card__title">Multi-Channel Alerts</h3>
 					<p class="pill-card__desc">
-						You can't miss the entry. We send alerts via <strong
-							>SMS Text, Email, Push Notification, and Discord</strong
-						>
+						You can't miss the entry. We send alerts via
+						<strong>SMS Text, Email, Push Notification, and Discord</strong>
 						immediately when our criteria are met. You have a full window to enter the trade.
 					</p>
 				</article>
 
 				<article data-gsap class="pill-card pill-card--indigo group">
 					<div class="pill-card__icon">
-						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"
-							><path
+						<svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
 								stroke-width="2"
 								d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-							/></svg
-						>
+							/>
+						</svg>
 					</div>
 					<h3 class="pill-card__title">Risk-First Approach</h3>
 					<p class="pill-card__desc">
@@ -510,24 +528,30 @@
 						class={[
 							'pricing-toggle__btn',
 							selectedPlan === 'monthly' && 'pricing-toggle__btn--active'
-						]}>Monthly</button
+						]}
 					>
+						Monthly
+					</button>
 					<button
 						type="button"
 						onclick={() => (selectedPlan = 'quarterly')}
 						class={[
 							'pricing-toggle__btn',
 							selectedPlan === 'quarterly' && 'pricing-toggle__btn--active'
-						]}>Quarterly</button
+						]}
 					>
+						Quarterly
+					</button>
 					<button
 						type="button"
 						onclick={() => (selectedPlan = 'annual')}
 						class={[
 							'pricing-toggle__btn',
 							selectedPlan === 'annual' && 'pricing-toggle__btn--active'
-						]}>Annual</button
+						]}
 					>
+						Annual
+					</button>
 
 					<div
 						class={['pricing-toggle__indicator', `pricing-toggle__indicator--${selectedPlan}`]}
@@ -577,15 +601,16 @@
 							<span class="plan__tick plan__tick--bold">&#x2713;</span> 2-4 Premium Swings / Week
 						</li>
 						<li class="plan__feat">
-							<span class="plan__tick plan__tick--bold">&#x2713;</span> Instant SMS &amp; Email Alerts
+							<span class="plan__tick plan__tick--bold">&#x2713;</span> Instant SMS &amp; Email
+							Alerts
 						</li>
 						<li class="plan__feat">
 							<span class="plan__tick plan__tick--bold">&#x2713;</span> Private Discord Community
 						</li>
 					</ul>
-					<a href="/checkout/quarterly-swings" class="plan__cta plan__cta--primary"
-						>Join Quarterly</a
-					>
+					<a href="/checkout/quarterly-swings" class="plan__cta plan__cta--primary">
+						Join Quarterly
+					</a>
 				</div>
 
 				<div class={['plan plan--highlight', selectedPlan === 'annual' && 'plan--active']}>
@@ -617,14 +642,19 @@
 			<div class="pricing__footer">
 				<p class="pricing__secure-line">Secure checkout powered by Stripe. Cancel anytime.</p>
 				<div class="pricing__guarantee">
-					<svg class="pricing__guarantee-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-						><path
+					<svg
+						class="pricing__guarantee-icon"
+						fill="none"
+						stroke="currentColor"
+						viewBox="0 0 24 24"
+					>
+						<path
 							stroke-linecap="round"
 							stroke-linejoin="round"
 							stroke-width="2"
 							d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-						/></svg
-					>
+						/>
+					</svg>
 					<span>30-Day Money Back Guarantee. Zero risk to try.</span>
 				</div>
 			</div>
@@ -644,13 +674,14 @@
 								fill="none"
 								stroke="currentColor"
 								viewBox="0 0 24 24"
-								><path
+							>
+								<path
 									stroke-linecap="round"
 									stroke-linejoin="round"
 									stroke-width="2"
 									d="M19 9l-7 7-7-7"
-								/></svg
-							>
+								/>
+							</svg>
 						</button>
 						{#if openFaq === i}
 							<div transition:slide={{ duration: 300, easing: cubicOut }} class="faq__panel">
@@ -667,7 +698,8 @@
 		<div class="bell-cta__pattern" aria-hidden="true"></div>
 		<div class="bell-cta__inner">
 			<h2 class="bell-cta__title">
-				Stop Overtrading. <br /> Start Swinging.
+				Stop Overtrading. <br />
+				Start Swinging.
 			</h2>
 			<p class="bell-cta__lede">
 				Join the trading room that values your time as much as your capital.

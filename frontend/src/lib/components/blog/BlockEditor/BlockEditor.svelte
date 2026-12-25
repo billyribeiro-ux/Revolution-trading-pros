@@ -1659,12 +1659,14 @@
 							Arrow Down to reorder selected blocks. Drag blocks to reorder them visually.
 						</div>
 						{#each editorState.blocks as block, index (block.id)}
-							{@const isMultiSelected = editorState.selectedBlockIds.includes(block.id)}
-							{@const isDragTarget = editorState.draggedBlockIds.includes(block.id)}
-							{@const isDropBefore =
-								index === editorState.dropTargetIndex && editorState.dropPosition === 'before'}
-							{@const isDropAfter =
-								index === editorState.dropTargetIndex && editorState.dropPosition === 'after'}
+							{const isMultiSelected = $derived(editorState.selectedBlockIds.includes(block.id))}
+							{const isDragTarget = $derived(editorState.draggedBlockIds.includes(block.id))}
+							{const isDropBefore = $derived(
+								index === editorState.dropTargetIndex && editorState.dropPosition === 'before'
+							)}
+							{const isDropAfter = $derived(
+								index === editorState.dropTargetIndex && editorState.dropPosition === 'after'
+							)}
 							<div
 								class={[
 									'block-wrapper',
@@ -1717,7 +1719,11 @@
 								animate:flip={{ duration: 300, easing: quintOut }}
 							>
 								<!-- Block Toolbar (on hover/select) -->
-								{#if (block.id === editorState.selectedBlockId || block.id === editorState.hoveredBlockId) && editorState.viewMode === 'edit'}
+								{#if
+									(block.id === editorState.selectedBlockId ||
+										block.id === editorState.hoveredBlockId) &&
+									editorState.viewMode === 'edit'
+								}
 									<div class="block-toolbar" transition:fade={{ duration: 150 }}>
 										<button
 											type="button"
@@ -2221,7 +2227,7 @@
 	}
 
 	.block-tool.danger:hover {
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 		color: var(--error-emphasis, #f85149);
 	}
 
@@ -2378,7 +2384,7 @@
 		height: 4px;
 		background: var(--primary-500, #e6b800);
 		border-radius: 2px;
-		
+
 		animation: dropIndicatorPulse 1s ease-in-out infinite;
 	}
 
@@ -2392,7 +2398,7 @@
 		height: 4px;
 		background: var(--primary-500, #e6b800);
 		border-radius: 2px;
-		
+
 		animation: dropIndicatorPulse 1s ease-in-out infinite;
 	}
 

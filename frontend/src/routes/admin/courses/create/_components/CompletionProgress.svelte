@@ -19,9 +19,9 @@
 	</div>
 	<div class="progress-details">
 		<span class="progress-text">{percentage}% Complete</span>
-		<span class="progress-items"
-			>{completed}/{total} items • {moduleCount} modules • {durationHours}h</span
-		>
+		<span class="progress-items">
+			{completed}/{total} items • {moduleCount} modules • {durationHours}h
+		</span>
 	</div>
 </div>
 

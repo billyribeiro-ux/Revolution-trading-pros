@@ -1,0 +1,4 @@
+[migrate]
+# schema.sql and sqlx-seed.sql bootstrap fresh databases separately.
+# Preserve SQLx 0.9.0's behavior of embedding only numbered migrations.
+unrecognized-sql-files = "ignore"

@@ -296,7 +296,3 @@ describe('DEFAULT_BLURHASHES', () => {
 		});
 	});
 });
-
-// Use `vi` import to satisfy lint with an explicit no-op — kept for future
-// spy-based assertions on the `blurhash` package import.
-void vi;

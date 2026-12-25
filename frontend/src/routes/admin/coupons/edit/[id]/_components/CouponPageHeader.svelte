@@ -173,7 +173,6 @@
 		color: var(--bg-base, #0d1117);
 	}
 
-
 	.btn-ghost {
 		background: transparent;
 		color: var(--text-secondary, #8b949e);

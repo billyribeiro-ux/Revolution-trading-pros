@@ -113,7 +113,7 @@
 	{:else if error}
 		<div class="error-state">
 			<p>{error}</p>
-			<button class="btn-back" onclick={() => goto('/admin/forms')}> Back to Forms </button>
+			<button class="btn-back" onclick={() => goto('/admin/forms')}>Back to Forms</button>
 		</div>
 	{:else if form}
 		{#if showEmbedCode && form.status === 'published'}
@@ -197,9 +197,7 @@
 		font-size: 0.9375rem;
 		cursor: pointer;
 		transition: all 0.2s;
-		
 	}
-
 
 	.theme-section {
 		margin-bottom: 2rem;

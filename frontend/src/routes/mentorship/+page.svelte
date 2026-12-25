@@ -142,9 +142,9 @@
 						</ul>
 						<div class="scope-card__footer">
 							<p>
-								<span class="scope-card__warning">WARNING:</span> This service is not educational. It
-								is advisory. We assume the client possesses sophisticated knowledge of derivatives, margin
-								mechanics, and market microstructure.
+								<span class="scope-card__warning">WARNING:</span> This service is not educational.
+								It is advisory. We assume the client possesses sophisticated knowledge of
+								derivatives, margin mechanics, and market microstructure.
 							</p>
 						</div>
 					</div>
@@ -163,14 +163,13 @@
 								$10,000,000 to $100,000,000 is a liquidity problem.
 							</p>
 							<p>
-								At institutional size, your entry <em>is</em> the market. Alpha decays the moment you
-								execute. Without optimizing your participation rate, dark pool routing, and variance drag,
-								you are simply paying a "Size Tax" to HFT firms.
+								At institutional size, your entry <em>is</em> the market. Alpha decays the moment
+								you execute. Without optimizing your participation rate, dark pool routing, and
+								variance drag, you are simply paying a "Size Tax" to HFT firms.
 							</p>
 							<p class="ceiling__pullquote">
-								Revolution Trading Pros intervenes at this inflection point. We do not teach you <em
-									>how</em
-								> to trade. We engineer your business to scale without breaking.
+								Revolution Trading Pros intervenes at this inflection point. We do not teach you
+								<em>how</em> to trade. We engineer your business to scale without breaking.
 							</p>
 						</div>
 					</div>
@@ -179,9 +178,7 @@
 						<div data-gsap class="metric-tile gsap-reveal-item">
 							<div class="metric-tile__icon"><IconActivity size={32} stroke={1.2} /></div>
 							<div>
-								<div class="metric-tile__value">
-									-18<span class="metric-tile__unit">%</span>
-								</div>
+								<div class="metric-tile__value">-18<span class="metric-tile__unit">%</span></div>
 								<div class="metric-tile__label">Avg. Execution Drag</div>
 							</div>
 						</div>
@@ -380,8 +377,8 @@
 					</a>
 
 					<p class="cta__fine-print">
-						Due to high demand, applications are reviewed weekly. <br class="cta__br" /> We reserve the
-						right to decline engagements based on fit.
+						Due to high demand, applications are reviewed weekly. <br class="cta__br" />
+						We reserve the right to decline engagements based on fit.
 					</p>
 				</div>
 			</div>

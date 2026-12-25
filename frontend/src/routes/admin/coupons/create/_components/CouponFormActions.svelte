@@ -16,7 +16,7 @@
 </script>
 
 <div class="form-actions">
-	<button type="button" class="btn-cancel" onclick={onCancel}> Cancel </button>
+	<button type="button" class="btn-cancel" onclick={onCancel}>Cancel</button>
 	<button type="submit" class="btn-save" disabled={saving}>
 		{#if saving}
 			<IconRefresh size={20} class="spinning" />
@@ -70,7 +70,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-save:disabled {
 		opacity: 0.7;

@@ -132,10 +132,10 @@
 			<div class="field">
 				<label for="slug">Slug</label>
 				<input id="slug" type="text" bind:value={slug} placeholder="auto-generated if empty" />
-				<small
-					>The slug identifies this template in application messages. Saving content updates those
-					messages.</small
-				>
+				<small>
+					The slug identifies this template in application messages. Saving content updates those
+					messages.
+				</small>
 			</div>
 			<div class="field full">
 				<label for="subject">Subject</label>
@@ -161,7 +161,11 @@
 			</div>
 			<div class="field full">
 				<label for="variables">Variables (JSON)</label>
-				<textarea id="variables" rows="4" bind:value={variables} placeholder="Enter JSON variables"
+				<textarea
+					id="variables"
+					rows="4"
+					bind:value={variables}
+					placeholder="Enter JSON variables"
 				></textarea>
 			</div>
 			<div class="field">
@@ -171,9 +175,15 @@
 			</div>
 		</div>
 		<div class="actions">
-			<button type="button" class="btn-secondary" onclick={cancel} disabled={loading} title="Cancel"
-				><IconX size={18} /> Cancel</button
+			<button
+				type="button"
+				class="btn-secondary"
+				onclick={cancel}
+				disabled={loading}
+				title="Cancel"
 			>
+				<IconX size={18} /> Cancel
+			</button>
 			<button type="submit" class="btn-primary" disabled={loading} title="Save">
 				{#if loading}
 					Saving...

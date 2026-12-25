@@ -4,7 +4,12 @@
 	import { page } from '$app/state';
 	import { goto, afterNavigate } from '$app/navigation';
 	import { serviceMembersStore, emailStore } from '#lib/stores/members.svelte.js';
-	import { SERVICE_STATUSES, type ServiceStatus, type ServiceMemberRecord, type ServiceMemberFilters } from '#lib/api/member-statistics.js';
+	import {
+		SERVICE_STATUSES,
+		type ServiceStatus,
+		type ServiceMemberRecord,
+		type ServiceMemberFilters
+	} from '#lib/api/member-statistics.js';
 	// FIX-2026-04-26: replaced native alert() with toastStore.
 	import { toastStore } from '#lib/stores/toast.svelte.js';
 	import {
@@ -44,30 +49,59 @@
 	let emailSubject = $state('');
 	let emailBody = $state('');
 
-	onMount(() => { void emailStore.loadTemplates(); });
-	afterNavigate(() => { void loadFromUrl(); });
+	onMount(() => {
+		void emailStore.loadTemplates();
+	});
+	afterNavigate(() => {
+		void loadFromUrl();
+	});
 	async function loadFromUrl() {
 		routeError = null;
 		selectedMembers.clear();
 		try {
-			if (!Number.isSafeInteger(serviceId) || serviceId <= 0) throw new Error('Invalid membership plan identifier');
+			if (!Number.isSafeInteger(serviceId) || serviceId <= 0)
+				throw new Error('Invalid membership plan identifier');
 			const query = page.url.searchParams;
 			const status = query.get('status') || '';
-			if (status && !SERVICE_STATUSES.some((value) => value === status)) throw new Error('Invalid plan membership status');
-			const currentPage = Number(query.get('page') || 1), perPage = Number(query.get('per_page') || 25);
-			if (!Number.isSafeInteger(currentPage) || currentPage < 1 || currentPage > 10000 || !Number.isSafeInteger(perPage) || perPage < 1 || perPage > 100) throw new Error('Invalid service member pagination');
+			if (status && !SERVICE_STATUSES.some((value) => value === status))
+				throw new Error('Invalid plan membership status');
+			const currentPage = Number(query.get('page') || 1),
+				perPage = Number(query.get('per_page') || 25);
+			if (
+				!Number.isSafeInteger(currentPage) ||
+				currentPage < 1 ||
+				currentPage > 10000 ||
+				!Number.isSafeInteger(perPage) ||
+				perPage < 1 ||
+				perPage > 100
+			)
+				throw new Error('Invalid service member pagination');
 			searchQuery = query.get('search') || '';
 			statusFilter = SERVICE_STATUSES.find((value) => value === status) || '';
-			await serviceMembersStore.loadServiceMembers(serviceId, { search: searchQuery, status: statusFilter, page: currentPage, per_page: perPage });
-		} catch (error) { serviceMembersStore.reset(); routeError = error instanceof Error ? error.message : 'Unable to load service members'; }
+			await serviceMembersStore.loadServiceMembers(serviceId, {
+				search: searchQuery,
+				status: statusFilter,
+				page: currentPage,
+				per_page: perPage
+			});
+		} catch (error) {
+			serviceMembersStore.reset();
+			routeError = error instanceof Error ? error.message : 'Unable to load service members';
+		}
 	}
 	async function navigateFilters(filters: ServiceMemberFilters) {
 		const url = new URL(page.url.href);
-		for (const [key, value] of Object.entries(filters)) if (value === undefined || value === '') url.searchParams.delete(key); else url.searchParams.set(key, String(value));
+		for (const [key, value] of Object.entries(filters))
+			if (value === undefined || value === '') url.searchParams.delete(key);
+			else url.searchParams.set(key, String(value));
 		await goto(url, { reset: false });
 	}
-	async function handleSearch() { await navigateFilters({ search: searchQuery, status: statusFilter, page: 1 }); }
-	async function handleStatusFilter(status: ServiceStatus | '') { await navigateFilters({ search: searchQuery, status, page: 1 }); }
+	async function handleSearch() {
+		await navigateFilters({ search: searchQuery, status: statusFilter, page: 1 });
+	}
+	async function handleStatusFilter(status: ServiceStatus | '') {
+		await navigateFilters({ search: searchQuery, status, page: 1 });
+	}
 
 	function toggleMemberSelection(id: number) {
 		if (selectedMembers.has(id)) {
@@ -153,8 +187,6 @@
 	}
 </script>
 
-
-
 <div class="service-members-page">
 	<!-- Header -->
 	<div class="page-header">
@@ -207,20 +239,38 @@
 			</div>
 			<div class="stat-card">
 				<div class="stat-icon gold"><IconCurrencyDollar size={24} /></div>
-				<div class="stat-value">{formatCurrency(stats.whole_member_recorded_net_usd_order_value.net_cents / 100)}</div>
+				<div class="stat-value">
+					{formatCurrency(stats.whole_member_recorded_net_usd_order_value.net_cents / 100)}
+				</div>
 				<div class="stat-label">Whole-member net USD order value</div>
 			</div>
 		</div>
-		<p>{stats.other_members} members have scheduled, pending, past-due, paused or other local membership status. Counts and order value use the current search/status audience.</p>
-		<p>Order value is each selected member's qualifying recorded orders across all products; it is not revenue allocated to this service. {stats.whole_member_recorded_net_usd_order_value.limitations} {stats.whole_member_recorded_net_usd_order_value.excluded_non_usd_orders} non-USD and {stats.whole_member_recorded_net_usd_order_value.excluded_unknown_currency_orders} unknown-currency orders excluded.</p>
+		<p>
+			{stats.other_members} members have scheduled, pending, past-due, paused or other local
+			membership status. Counts and order value use the current search/status audience.
+		</p>
+		<p>
+			Order value is each selected member's qualifying recorded orders across all products; it is
+			not revenue allocated to this service.
+			{stats.whole_member_recorded_net_usd_order_value.limitations}
+			{stats.whole_member_recorded_net_usd_order_value.excluded_non_usd_orders} non-USD and
+			{stats.whole_member_recorded_net_usd_order_value.excluded_unknown_currency_orders}
+			unknown-currency orders excluded.
+		</p>
 	{/if}
-	{#if routeError || serviceMembersStore.state.error}<div role="alert"><p>{routeError || serviceMembersStore.state.error}</p><button onclick={() => void loadFromUrl()}>Retry service members</button></div>{/if}
+	{#if routeError || serviceMembersStore.state.error}
+		<div role="alert">
+			<p>{routeError || serviceMembersStore.state.error}</p>
+			<button onclick={() => void loadFromUrl()}>Retry service members</button>
+		</div>
+	{/if}
 
 	<!-- Toolbar -->
 	<div class="toolbar">
 		<div class="search-box">
 			<IconSearch size={18} />
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="page-searchquery"
 				name="page-searchquery"
 				type="text"
@@ -234,16 +284,36 @@
 
 		<div class="filter-group">
 			<IconFilter size={16} />
-			<select id="id-statusfilter" name="id_statusfilter" bind:value={statusFilter} onchange={() => void handleStatusFilter(statusFilter)}>
+			<select
+				id="id-statusfilter"
+				name="id_statusfilter"
+				bind:value={statusFilter}
+				onchange={() => void handleStatusFilter(statusFilter)}
+			>
 				<option value="">All plan statuses</option>
 				<option value="active">Active</option>
 				<option value="trial">Trial</option>
 				<option value="cancelled">Cancelled</option>
 				<option value="expired">Expired</option>
-				<option value="scheduled">Scheduled</option><option value="pending">Pending</option><option value="past_due">Past due</option><option value="paused">Paused</option><option value="other">Other</option>
+				<option value="scheduled">Scheduled</option>
+				<option value="pending">Pending</option>
+				<option value="past_due">Past due</option>
+				<option value="paused">Paused</option>
+				<option value="other">Other</option>
 			</select>
 		</div>
-		<label>Members per page <select aria-label="Members per page" value={serviceMembersStore.state.filters.per_page || 25} onchange={(event) => void navigateFilters({ per_page: Number(event.currentTarget.value), page: 1 })}>{#each [1, 10, 25, 50, 100] as size (size)}<option value={size}>{size}</option>{/each}</select></label>
+		<label>
+			Members per page
+			<select
+				aria-label="Members per page"
+				value={serviceMembersStore.state.filters.per_page || 25}
+				onchange={(event) =>
+					void navigateFilters({ per_page: Number(event.currentTarget.value), page: 1 })
+				}
+			>
+				{#each [1, 10, 25, 50, 100] as size (size)}<option value={size}>{size}</option>{/each}
+			</select>
+		</label>
 		<button onclick={() => void loadFromUrl()} disabled={loading}>Refresh service members</button>
 	</div>
 
@@ -254,7 +324,8 @@
 				<div class="loader"></div>
 				<p>Loading members...</p>
 			</div>
-		{:else if routeError || serviceMembersStore.state.error}<p>Member rows are unavailable until the request succeeds.</p>
+		{:else if routeError || serviceMembersStore.state.error}
+			<p>Member rows are unavailable until the request succeeds.</p>
 		{:else if members.length === 0}
 			<div class="empty-state">
 				<IconUsers size={64} stroke={1} />
@@ -350,10 +421,9 @@
 			{#if pagination}
 				<div class="pagination">
 					<div class="pagination-info">
-						Showing {(pagination.current_page - 1) * pagination.per_page + 1} to {Math.min(
-							pagination.current_page * pagination.per_page,
-							pagination.total
-						)} of {pagination.total}
+						Showing {(pagination.current_page - 1) * pagination.per_page + 1} to
+						{Math.min(pagination.current_page * pagination.per_page, pagination.total)} of
+						{pagination.total}
 					</div>
 					<div class="pagination-controls">
 						<button
@@ -362,20 +432,22 @@
 							onclick={() =>
 								void navigateFilters({
 									page: pagination.current_page - 1
-								})}
+								})
+							}
 						>
 							<IconChevronLeft size={18} />
 						</button>
-						<span class="page-indicator"
-							>Page {pagination.current_page} of {pagination.last_page}</span
-						>
+						<span class="page-indicator">
+							Page {pagination.current_page} of {pagination.last_page}
+						</span>
 						<button
 							class="page-btn"
 							disabled={pagination.current_page >= pagination.last_page}
 							onclick={() =>
 								void navigateFilters({
 									page: pagination.current_page + 1
-								})}
+								})
+							}
 						>
 							<IconChevronRight size={18} />
 						</button>
@@ -420,7 +492,8 @@
 
 				<div class="form-group">
 					<label for="email-subject">Subject</label>
-					<input autocomplete="email"
+					<input
+						autocomplete="email"
 						id="email-subject"
 						name="email-subject"
 						type="text"
@@ -431,7 +504,11 @@
 
 				<div class="form-group">
 					<label for="email-body">Body</label>
-					<textarea id="email-body" bind:value={emailBody} rows="10" placeholder="Email body..."
+					<textarea
+						id="email-body"
+						bind:value={emailBody}
+						rows="10"
+						placeholder="Email body..."
 					></textarea>
 				</div>
 			</div>

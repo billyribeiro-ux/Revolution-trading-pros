@@ -285,7 +285,7 @@
 				{:else if !compareRevisionB}
 					Select second revision to compare
 				{:else}
-					<button class="compare-action" onclick={handleCompare}> View Comparison </button>
+					<button class="compare-action" onclick={handleCompare}>View Comparison</button>
 				{/if}
 			</p>
 			{#if compareRevisionA || compareRevisionB}
@@ -315,10 +315,12 @@
 			</div>
 		{:else}
 			{#each filteredRevisions as revision, index (revision.id ?? revision)}
-				{@const diff = getDiff(revision)}
-				{@const isSelected = compareMode
-					? compareRevisionA?.id === revision.id || compareRevisionB?.id === revision.id
-					: selectedRevision?.id === revision.id}
+				{const diff = $derived(getDiff(revision))}
+				{const isSelected = $derived(
+					compareMode
+						? compareRevisionA?.id === revision.id || compareRevisionB?.id === revision.id
+						: selectedRevision?.id === revision.id
+				)}
 				<button
 					class={[
 						'revision-item',
@@ -407,12 +409,10 @@
 					{/if}
 
 					{#if selectedRevision}
-						{@const previewDiff = getDiff(selectedRevision)}
+						{const previewDiff = $derived(getDiff(selectedRevision))}
 						{#if previewDiff}
 							<div class="diff-summary">
-								<span class="diff-item added">
-									<strong>{previewDiff.added}</strong> added
-								</span>
+								<span class="diff-item added"><strong>{previewDiff.added}</strong> added</span>
 								<span class="diff-item removed">
 									<strong>{previewDiff.removed}</strong> removed
 								</span>
@@ -436,8 +436,8 @@
 					</div>
 
 					<div class="preview-footer">
-						<button class="cancel-btn" onclick={() => (showPreview = false)}> Cancel </button>
-						<button class="restore-btn" onclick={handleRestore}> Restore This Version </button>
+						<button class="cancel-btn" onclick={() => (showPreview = false)}>Cancel</button>
+						<button class="restore-btn" onclick={handleRestore}>Restore This Version</button>
 					</div>
 				</div>
 			</div>
@@ -446,7 +446,7 @@
 
 	<!-- Diff Viewer Modal -->
 	{#if showDiffView && compareRevisionA && compareRevisionB}
-		{@const detailedDiff = getDetailedDiff(compareRevisionA, compareRevisionB)}
+		{const detailedDiff = $derived(getDetailedDiff(compareRevisionA, compareRevisionB))}
 		<div
 			class="diff-overlay"
 			onclick={(e: MouseEvent) => {
@@ -472,15 +472,13 @@
 							{formatRelativeTime(compareRevisionB.createdAt)}
 						</span>
 					</div>
-					<button class="close-btn" onclick={() => (showDiffView = false)} aria-label="Close"
-						>✕</button
-					>
+					<button class="close-btn" onclick={() => (showDiffView = false)} aria-label="Close">
+						✕
+					</button>
 				</div>
 
 				<div class="diff-stats">
-					<span class="stat stat-added">
-						<strong>+{detailedDiff.added.length}</strong> added
-					</span>
+					<span class="stat stat-added"><strong>+{detailedDiff.added.length}</strong> added</span>
 					<span class="stat stat-removed">
 						<strong>-{detailedDiff.removed.length}</strong> removed
 					</span>
@@ -580,7 +578,11 @@
 						</details>
 					{/if}
 
-					{#if detailedDiff.added.length === 0 && detailedDiff.removed.length === 0 && detailedDiff.modified.length === 0}
+					{#if
+						detailedDiff.added.length === 0 &&
+						detailedDiff.removed.length === 0 &&
+						detailedDiff.modified.length === 0
+					}
 						<div class="no-changes">
 							<p>No differences found between these revisions.</p>
 						</div>
@@ -588,7 +590,7 @@
 				</div>
 
 				<div class="diff-footer">
-					<button class="cancel-btn" onclick={() => (showDiffView = false)}> Close </button>
+					<button class="cancel-btn" onclick={() => (showDiffView = false)}>Close</button>
 					<button
 						class="restore-btn"
 						onclick={() => {
@@ -702,7 +704,7 @@
 
 	.compare-banner {
 		padding: 0.75rem 1rem;
-		background: var(--info-soft, rgba(88,166,255,0.15));
+		background: var(--info-soft, rgba(88, 166, 255, 0.15));
 		border-bottom: 1px solid #bfdbfe;
 	}
 
@@ -784,12 +786,12 @@
 
 	.revision-item.selected {
 		border-color: var(--primary, var(--primary-500, #e6b800));
-		background: var(--info-soft, rgba(88,166,255,0.15));
+		background: var(--info-soft, rgba(88, 166, 255, 0.15));
 	}
 
 	.revision-item.compare-a {
 		border-color: #10b981;
-		background: var(--success-soft, rgba(63,185,80,0.15));
+		background: var(--success-soft, rgba(63, 185, 80, 0.15));
 	}
 
 	.revision-item.compare-b {
@@ -917,7 +919,8 @@
 		display: flex;
 		flex-direction: column;
 		overflow: hidden;
-		box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+		box-shadow:
+			0 20px 25px -5px rgba(0, 0, 0, 0.1),
 			0 10px 10px -5px rgba(0, 0, 0, 0.04);
 	}
 
@@ -1134,12 +1137,12 @@
 	}
 
 	.revision-label.revision-a {
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 		color: var(--error-emphasis, #f85149);
 	}
 
 	.revision-label.revision-b {
-		background: var(--success-soft, rgba(63,185,80,0.15));
+		background: var(--success-soft, rgba(63, 185, 80, 0.15));
 		color: #047857;
 	}
 
@@ -1198,12 +1201,12 @@
 	}
 
 	.removed-title {
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 		color: var(--error-emphasis, #f85149);
 	}
 
 	.added-title {
-		background: var(--success-soft, rgba(63,185,80,0.15));
+		background: var(--success-soft, rgba(63, 185, 80, 0.15));
 		color: #047857;
 	}
 
@@ -1250,22 +1253,22 @@
 	}
 
 	.diff-block.removed {
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 		border-left: 3px solid var(--error-emphasis, #f85149);
 	}
 
 	.diff-block.added {
-		background: var(--success-soft, rgba(63,185,80,0.15));
+		background: var(--success-soft, rgba(63, 185, 80, 0.15));
 		border-left: 3px solid #10b981;
 	}
 
 	.diff-block.before {
-		background: var(--error-soft, rgba(248,81,73,0.15));
-		border: 1px solid var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
+		border: 1px solid var(--error-soft, rgba(248, 81, 73, 0.15));
 	}
 
 	.diff-block.after {
-		background: var(--success-soft, rgba(63,185,80,0.15));
+		background: var(--success-soft, rgba(63, 185, 80, 0.15));
 		border: 1px solid #a7f3d0;
 	}
 

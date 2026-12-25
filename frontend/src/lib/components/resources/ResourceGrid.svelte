@@ -275,7 +275,8 @@
 	<!-- Results count -->
 	{#if total > 0 && !loading}
 		<p class="mb-4 text-sm text-gray-500 dark:text-gray-400">
-			Showing {(currentPage - 1) * perPage + 1} - {Math.min(currentPage * perPage, total)} of {total}
+			Showing {(currentPage - 1) * perPage + 1} - {Math.min(currentPage * perPage, total)} of
+			{total}
 			resources
 		</p>
 	{/if}
@@ -370,7 +371,7 @@
 
 				<!-- Page numbers -->
 				{#each Array(Math.min(5, totalPages)) as _, i (i)}
-					{const pageNum = currentPage <= 3 ? i + 1 : currentPage + i - 2}
+					{const pageNum = $derived(currentPage <= 3 ? i + 1 : currentPage + i - 2)}
 					{#if pageNum > 0 && pageNum <= totalPages}
 						<button
 							class={[

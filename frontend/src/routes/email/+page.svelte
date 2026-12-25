@@ -32,45 +32,84 @@
 		$state('campaigns');
 
 	let sequenceCatalog = $state<EmailSequence[]>([]);
-	let sequenceLoading = $state(false), sequenceError = $state('');
-	let sequenceSearch = $state(''), sequenceStatus = $state('');
-	let sequencePage = $state(1), sequenceTotal = $state(0), sequencePages = $state(1);
+	let sequenceLoading = $state(false),
+		sequenceError = $state('');
+	let sequenceSearch = $state(''),
+		sequenceStatus = $state('');
+	let sequencePage = $state(1),
+		sequenceTotal = $state(0),
+		sequencePages = $state(1);
 	let sequenceGeneration = 0;
-	let sequenceActionPending = $state<string | null>(null), sequenceActionError = $state('');
-	let sequenceNotice = $state(''), sequenceCopyId = $state<string | null>(null);
+	let sequenceActionPending = $state<string | null>(null),
+		sequenceActionError = $state('');
+	let sequenceNotice = $state(''),
+		sequenceCopyId = $state<string | null>(null);
 	let sequenceToDelete = $state<EmailSequence | null>(null);
 	let testSequenceId = $state<string | null>(null);
 	async function loadSequences(page = 1) {
 		const generation = ++sequenceGeneration;
-		sequenceLoading = true; sequenceError = '';
+		sequenceLoading = true;
+		sequenceError = '';
 		try {
-			const result = await emailApi.getSequences({ page, per_page: 20, status: sequenceStatus || undefined, search: sequenceSearch || undefined });
+			const result = await emailApi.getSequences({
+				page,
+				per_page: 20,
+				status: sequenceStatus || undefined,
+				search: sequenceSearch || undefined
+			});
 			if (generation !== sequenceGeneration) return;
-			if (result.page > result.last_page) { await loadSequences(result.last_page); return; }
-			sequenceCatalog = result.sequences; sequencePage = result.page; sequenceTotal = result.total; sequencePages = result.last_page;
-		} catch (cause) { if (generation === sequenceGeneration) { sequenceCatalog = []; sequenceError = cause instanceof Error ? cause.message : 'Saved sequences are unavailable'; } }
-		finally { if (generation === sequenceGeneration) sequenceLoading = false; }
+			if (result.page > result.last_page) {
+				await loadSequences(result.last_page);
+				return;
+			}
+			sequenceCatalog = result.sequences;
+			sequencePage = result.page;
+			sequenceTotal = result.total;
+			sequencePages = result.last_page;
+		} catch (cause) {
+			if (generation === sequenceGeneration) {
+				sequenceCatalog = [];
+				sequenceError = cause instanceof Error ? cause.message : 'Saved sequences are unavailable';
+			}
+		} finally {
+			if (generation === sequenceGeneration) sequenceLoading = false;
+		}
 	}
-	async function sequenceAction(sequence: EmailSequence, action: 'duplicate' | 'status' | 'delete') {
+	async function sequenceAction(
+		sequence: EmailSequence,
+		action: 'duplicate' | 'status' | 'delete'
+	) {
 		if (sequenceActionPending !== null) return;
-		sequenceActionPending = sequence.id; sequenceActionError = ''; sequenceNotice = ''; sequenceCopyId = null;
+		sequenceActionPending = sequence.id;
+		sequenceActionError = '';
+		sequenceNotice = '';
+		sequenceCopyId = null;
 		try {
 			if (action === 'duplicate') {
 				const result = await emailApi.duplicateSequence(sequence.id);
-				sequenceCopyId = result.sequence.id; sequenceNotice = 'Sequence duplicated as a separate draft.';
-				sequenceStatus = ''; await loadSequences(1);
+				sequenceCopyId = result.sequence.id;
+				sequenceNotice = 'Sequence duplicated as a separate draft.';
+				sequenceStatus = '';
+				await loadSequences(1);
 			} else if (action === 'status') {
 				const status = sequence.status === 'active' ? 'paused' : 'active';
 				await emailApi.updateSequence(sequence.id, { status }, sequence.authoring_version);
-				sequenceNotice = status === 'active' ? 'Saved sequence activated.' : 'Sequence paused. Existing in-flight submissions retain their actual receipts.';
+				sequenceNotice =
+					status === 'active'
+						? 'Saved sequence activated.'
+						: 'Sequence paused. Existing in-flight submissions retain their actual receipts.';
 				await loadSequences(sequencePage);
 			} else {
-				await emailApi.deleteSequence(sequence.id); sequenceToDelete = null;
+				await emailApi.deleteSequence(sequence.id);
+				sequenceToDelete = null;
 				sequenceNotice = 'Sequence archived. Existing enrollment history is retained.';
 				await loadSequences(sequencePage);
 			}
-		} catch (cause) { sequenceActionError = `The action was not confirmed. Refresh saved state before retrying: ${cause instanceof Error ? cause.message : 'Sequence operation unavailable'}`; }
-		finally { sequenceActionPending = null; }
+		} catch (cause) {
+			sequenceActionError = `The action was not confirmed. Refresh saved state before retrying: ${cause instanceof Error ? cause.message : 'Sequence operation unavailable'}`;
+		} finally {
+			sequenceActionPending = null;
+		}
 	}
 	let campaignCatalog = $state<EmailCampaign[]>([]);
 	let campaignLoading = $state(true),
@@ -232,9 +271,9 @@
 				<IconFileText size={18} />
 				Templates
 			</button>
-			<a class="btn-primary" href="/admin/email/campaigns?new=1"
-				><IconPlus size={18} />New Campaign</a
-			>
+			<a class="btn-primary" href="/admin/email/campaigns?new=1">
+				<IconPlus size={18} />New Campaign
+			</a>
 		</div>
 	</div>
 
@@ -243,17 +282,23 @@
 			id="email-analytics-period"
 			bind:value={analyticsPeriod}
 			onchange={(event) => loadAnalytics(event.currentTarget.value)}
-			><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option
-				value="90d">Last 90 days</option
-			><option value="365d">Last 365 days</option></select
-		><button class="btn-secondary" onclick={() => loadAnalytics()}>Refresh analytics</button>
+		>
+			<option value="7d">Last 7 days</option>
+			<option value="30d">Last 30 days</option>
+			<option value="90d">Last 90 days</option>
+			<option value="365d">Last 365 days</option>
+		</select><button class="btn-secondary" onclick={() => loadAnalytics()}>
+			Refresh analytics
+		</button>
 	</div>
 	{#if analyticsLoading}<p role="status">Loading recorded campaign analytics...</p>{/if}
-	{#if analyticsError}<p role="alert">
-			{analyticsError}<button class="btn-secondary" onclick={() => loadAnalytics()}
-				>Retry analytics</button
-			>
-		</p>{/if}
+	{#if analyticsError}
+		<p role="alert">
+			{analyticsError}<button class="btn-secondary" onclick={() => loadAnalytics()}>
+				Retry analytics
+			</button>
+		</p>
+	{/if}
 	<!-- Stats Overview -->
 	{#if analytics}
 		<div class="stats-grid">
@@ -352,7 +397,17 @@
 
 	<!-- Content -->
 	<div class="tab-content">
-		{#if selectedTab === 'templates' ? templateLoading : selectedTab === 'campaigns' ? campaignLoading : selectedTab === 'analytics' ? analyticsLoading : selectedTab === 'sequences' ? sequenceLoading : getIsEmailLoading()}
+		{#if
+			selectedTab === 'templates'
+				? templateLoading
+				: selectedTab === 'campaigns'
+					? campaignLoading
+					: selectedTab === 'analytics'
+						? analyticsLoading
+						: selectedTab === 'sequences'
+							? sequenceLoading
+							: getIsEmailLoading()
+		}
 			<div class="loading-state">
 				<div class="spinner"></div>
 				<p class="state-text state-text--spaced">Loading...</p>
@@ -361,9 +416,9 @@
 			<div class="campaigns-list">
 				<div class="list-header">
 					<h2 class="section-heading">Email Campaigns</h2>
-					<a class="btn-primary" href="/admin/email/campaigns?new=1"
-						><IconPlus size={18} />Create Campaign</a
-					>
+					<a class="btn-primary" href="/admin/email/campaigns?new=1">
+						<IconPlus size={18} />Create Campaign
+					</a>
 				</div>
 
 				<form
@@ -381,22 +436,37 @@
 					<label for="secondary-campaign-status">Campaign status</label><select
 						id="secondary-campaign-status"
 						bind:value={campaignStatus}
-						><option value="">All statuses</option
-						>{#each ['draft', 'scheduled', 'sending', 'sent', 'paused', 'failed', 'cancelled', 'archived'] as status (status)}<option
-								value={status}>{status}</option
-							>{/each}</select
 					>
+						<option value="">All statuses</option>
+						{#each
+							[
+								'draft',
+								'scheduled',
+								'sending',
+								'sent',
+								'paused',
+								'failed',
+								'cancelled',
+								'archived'
+							] as status (status)
+						}
+							<option value={status}>{status}</option>
+						{/each}
+					</select>
 					<button class="btn-secondary" type="submit">Search campaigns</button><button
 						class="btn-secondary"
 						type="button"
-						onclick={() => loadCampaigns(campaignPage)}>Refresh campaigns</button
+						onclick={() => loadCampaigns(campaignPage)}
 					>
+						Refresh campaigns
+					</button>
 				</form>
 				{#if campaignActionError}<p role="alert">{campaignActionError}</p>{/if}
-				{#if campaignError}<p role="alert">{campaignError}</p>
-					<button class="btn-secondary" onclick={() => loadCampaigns(campaignPage)}
-						>Retry campaigns</button
-					>
+				{#if campaignError}
+					<p role="alert">{campaignError}</p>
+					<button class="btn-secondary" onclick={() => loadCampaigns(campaignPage)}>
+						Retry campaigns
+					</button>
 				{:else if campaignCatalog.length > 0}
 					<div class="campaigns-grid">
 						{#each campaignCatalog as campaign (campaign.id)}
@@ -429,18 +499,21 @@
 								{/if}
 
 								<div class="campaign-actions">
-									<a class="action-btn" href={`/admin/email/campaigns/${campaign.id}/report`}
-										>View</a
-									>
-									{#if ['draft', 'paused', 'failed'].includes(campaign.status)}<a
-											class="action-btn"
-											href={`/admin/email/campaigns?edit=${campaign.id}`}>Edit</a
-										>{/if}
+									<a class="action-btn" href={`/admin/email/campaigns/${campaign.id}/report`}>
+										View
+									</a>
+									{#if ['draft', 'paused', 'failed'].includes(campaign.status)}
+										<a class="action-btn" href={`/admin/email/campaigns?edit=${campaign.id}`}>
+											Edit
+										</a>
+									{/if}
 									<button
 										class="action-btn"
 										disabled={campaignActionPending !== null}
-										onclick={() => duplicateCampaign(campaign.id)}>Duplicate</button
+										onclick={() => duplicateCampaign(campaign.id)}
 									>
+										Duplicate
+									</button>
 								</div>
 							</div>
 						{/each}
@@ -450,44 +523,89 @@
 						<IconMail size={64} class="empty-icon" />
 						<h3 class="empty-title">No campaigns yet</h3>
 						<p class="empty-copy">Create your first email campaign to get started</p>
-						<a class="btn-primary empty-action" href="/admin/email/campaigns?new=1"
-							><IconPlus size={18} />Create Campaign</a
-						>
+						<a class="btn-primary empty-action" href="/admin/email/campaigns?new=1">
+							<IconPlus size={18} />Create Campaign
+						</a>
 					</div>
 				{/if}
-				{#if campaignTotal > 0}<nav aria-label="Campaign pages">
+				{#if campaignTotal > 0}
+					<nav aria-label="Campaign pages">
 						<button
 							class="btn-secondary"
 							disabled={campaignPage <= 1}
-							onclick={() => loadCampaigns(campaignPage - 1)}>Previous campaigns</button
-						><span
-							>Page {campaignPage} of {Math.max(1, Math.ceil(campaignTotal / campaignPerPage))} · {campaignTotal}
-							campaigns</span
-						><button
+							onclick={() => loadCampaigns(campaignPage - 1)}
+						>
+							Previous campaigns
+						</button><span>
+							Page {campaignPage} of {Math.max(1, Math.ceil(campaignTotal / campaignPerPage))} ·
+							{campaignTotal} campaigns
+						</span><button
 							class="btn-secondary"
 							disabled={campaignPage * campaignPerPage >= campaignTotal}
-							onclick={() => loadCampaigns(campaignPage + 1)}>Next campaigns</button
+							onclick={() => loadCampaigns(campaignPage + 1)}
 						>
-					</nav>{/if}
+							Next campaigns
+						</button>
+					</nav>
+				{/if}
 			</div>
 		{:else if selectedTab === 'sequences'}
 			<div class="sequences-list">
 				<div class="list-header">
 					<h2 class="section-heading">Email Sequences</h2>
-					<a class="btn-primary" href="/admin/crm/sequences/new"><IconPlus size={18} />Create Sequence</a>
+					<a class="btn-primary" href="/admin/crm/sequences/new">
+						<IconPlus size={18} />Create Sequence
+					</a>
 				</div>
 
-				<form class="campaign-filters" onsubmit={(event) => { event.preventDefault(); void loadSequences(); }}>
-					<label for="sequence-search">Search sequences</label><input id="sequence-search" bind:value={sequenceSearch} maxlength={255} />
-					<label for="sequence-status">Sequence status</label><select id="sequence-status" bind:value={sequenceStatus}><option value="">All statuses</option><option value="draft">Draft</option><option value="active">Active</option><option value="paused">Paused</option><option value="completed">Completed</option></select><button class="btn-secondary" type="submit">Filter sequences</button>
+				<form
+					class="campaign-filters"
+					onsubmit={(event) => {
+						event.preventDefault();
+						void loadSequences();
+					}}
+				>
+					<label for="sequence-search">Search sequences</label><input
+						id="sequence-search"
+						bind:value={sequenceSearch}
+						maxlength={255}
+					/>
+					<label for="sequence-status">Sequence status</label><select
+						id="sequence-status"
+						bind:value={sequenceStatus}
+					>
+						<option value="">All statuses</option>
+						<option value="draft">Draft</option>
+						<option value="active">Active</option>
+						<option value="paused">Paused</option>
+						<option value="completed">Completed</option>
+					</select><button class="btn-secondary" type="submit">Filter sequences</button>
 				</form>
-				{#if sequenceActionError}<p role="alert">{sequenceActionError}</p><button class="btn-secondary" disabled={sequenceLoading || sequenceActionPending !== null} onclick={() => void loadSequences(sequencePage)}>Refresh saved sequences</button>{/if}
-				{#if sequenceNotice}<p role="status">{sequenceNotice}{#if sequenceCopyId} <a href="/admin/crm/sequences/{sequenceCopyId}/edit">Edit duplicated sequence</a>{/if}</p>{/if}
-				{#if sequenceLoading}<p role="status">Loading saved sequences…</p>
-				{:else if sequenceError}<p role="alert">{sequenceError}</p>
-					<button class="btn-secondary" onclick={() => loadSequences(sequencePage)}
-						>Retry sequences</button
-					>{:else if sequenceCatalog.length > 0}
+				{#if sequenceActionError}
+					<p role="alert">{sequenceActionError}</p>
+					<button
+						class="btn-secondary"
+						disabled={sequenceLoading || sequenceActionPending !== null}
+						onclick={() => void loadSequences(sequencePage)}
+					>
+						Refresh saved sequences
+					</button>
+				{/if}
+				{#if sequenceNotice}
+					<p role="status">
+						{sequenceNotice}{#if sequenceCopyId}
+							<a href="/admin/crm/sequences/{sequenceCopyId}/edit">Edit duplicated sequence</a>
+						{/if}
+					</p>
+				{/if}
+				{#if sequenceLoading}
+					<p role="status">Loading saved sequences…</p>
+				{:else if sequenceError}
+					<p role="alert">{sequenceError}</p>
+					<button class="btn-secondary" onclick={() => loadSequences(sequencePage)}>
+						Retry sequences
+					</button>
+				{:else if sequenceCatalog.length > 0}
 					<div class="sequences-grid">
 						{#each sequenceCatalog as sequence (sequence.id)}
 							<div class="sequence-card">
@@ -500,14 +618,23 @@
 
 								<p class="sequence-description">{sequence.description || 'No description'}</p>
 								{#if sequence.definition_error}<p role="alert">{sequence.definition_error}</p>{/if}
-								{#if sequence.trigger_error}<p role="alert">Trigger needs review: {sequence.trigger_error}.{#if sequence.trigger_type === 'legacy'} Stored value: <code>{sequence.historical_trigger_type}</code>.{/if} <a href="/admin/crm/sequences/{sequence.id}/edit">Review trigger</a></p>{/if}
+								{#if sequence.trigger_error}
+									<p role="alert">
+										Trigger needs review: {sequence.trigger_error}.{#if
+											sequence.trigger_type === 'legacy'
+										}
+											Stored value: <code>{sequence.historical_trigger_type}</code>.
+										{/if}
+										<a href="/admin/crm/sequences/{sequence.id}/edit">Review trigger</a>
+									</p>
+								{/if}
 
 								<div class="sequence-info">
 									<div class="info-item">
 										<span class="info-label">Emails</span>
-										<span class="info-value"
-											>{sequence.definition_error ? 'Needs review' : sequence.emails.length}</span
-										>
+										<span class="info-value">
+											{sequence.definition_error ? 'Needs review' : sequence.emails.length}
+										</span>
 									</div>
 									<div class="info-item">
 										<span class="info-label">Subscribers</span>
@@ -518,11 +645,46 @@
 								<div class="sequence-actions">
 									<a class="action-btn" href="/admin/crm/sequences/{sequence.id}">View</a>
 									<a class="action-btn" href="/admin/crm/sequences/{sequence.id}/edit">Edit</a>
-									<a class="action-btn" href="/admin/crm/sequences/{sequence.id}/subscribers">Subscribers</a>
-									<button class="action-btn" disabled={sequenceActionPending !== null} onclick={() => void sequenceAction(sequence, 'duplicate')}>Duplicate</button>
-									<button class="action-btn" disabled={sequenceActionPending !== null} onclick={() => void sequenceAction(sequence, 'status')}>{sequence.status === 'active' ? 'Pause' : 'Activate'}</button>
-									<button class="action-btn" disabled={sequenceActionPending !== null} onclick={() => { testSequenceId = sequence.id; }}>Test message</button>
-									<button class="action-btn" disabled={sequenceActionPending !== null || sequence.status === 'active'} title={sequence.status === 'active' ? 'Pause the sequence before deleting it' : 'Archive this sequence and preserve enrollment history'} onclick={() => { sequenceToDelete = sequence; }}>Delete</button>
+									<a class="action-btn" href="/admin/crm/sequences/{sequence.id}/subscribers">
+										Subscribers
+									</a>
+									<button
+										class="action-btn"
+										disabled={sequenceActionPending !== null}
+										onclick={() => void sequenceAction(sequence, 'duplicate')}
+									>
+										Duplicate
+									</button>
+									<button
+										class="action-btn"
+										disabled={sequenceActionPending !== null}
+										onclick={() => void sequenceAction(sequence, 'status')}
+									>
+										{sequence.status === 'active' ? 'Pause' : 'Activate'}
+									</button>
+									<button
+										class="action-btn"
+										disabled={sequenceActionPending !== null}
+										onclick={() => {
+											testSequenceId = sequence.id;
+										}}
+									>
+										Test message
+									</button>
+									<button
+										class="action-btn"
+										disabled={sequenceActionPending !== null || sequence.status === 'active'}
+										title={
+											sequence.status === 'active'
+												? 'Pause the sequence before deleting it'
+												: 'Archive this sequence and preserve enrollment history'
+										}
+										onclick={() => {
+											sequenceToDelete = sequence;
+										}}
+									>
+										Delete
+									</button>
 								</div>
 							</div>
 						{/each}
@@ -538,7 +700,23 @@
 						</a>
 					</div>
 				{/if}
-				{#if !sequenceLoading && !sequenceError}<nav aria-label="Sequence pages"><button onclick={() => void loadSequences(sequencePage - 1)} disabled={sequencePage <= 1 || sequenceActionPending !== null}>Previous page</button><span>{sequenceTotal} matching sequences · Page {sequencePage} of {sequencePages}</span><button onclick={() => void loadSequences(sequencePage + 1)} disabled={sequencePage >= sequencePages || sequenceActionPending !== null}>Next page</button></nav>{/if}
+				{#if !sequenceLoading && !sequenceError}
+					<nav aria-label="Sequence pages">
+						<button
+							onclick={() => void loadSequences(sequencePage - 1)}
+							disabled={sequencePage <= 1 || sequenceActionPending !== null}
+						>
+							Previous page
+						</button><span>
+							{sequenceTotal} matching sequences · Page {sequencePage} of {sequencePages}
+						</span><button
+							onclick={() => void loadSequences(sequencePage + 1)}
+							disabled={sequencePage >= sequencePages || sequenceActionPending !== null}
+						>
+							Next page
+						</button>
+					</nav>
+				{/if}
 			</div>
 		{:else if selectedTab === 'templates'}
 			<div class="templates-list">
@@ -564,9 +742,9 @@
 				{#if templateError}
 					<div role="alert" class="empty-state">
 						<p class="empty-copy">{templateError}</p>
-						<button class="btn-secondary" onclick={() => loadTemplates(templatePage)}
-							>Retry templates</button
-						>
+						<button class="btn-secondary" onclick={() => loadTemplates(templatePage)}>
+							Retry templates
+						</button>
 					</div>
 				{:else if templateCatalog.length > 0}
 					<div class="templates-grid">
@@ -601,11 +779,13 @@
 								<div class="template-actions">
 									<a
 										class="action-btn"
-										href={`/admin/email/campaigns?new=1&template=${template.id}`}>Use Template</a
+										href={`/admin/email/campaigns?new=1&template=${template.id}`}
 									>
-									<a class="action-btn" href={`/admin/email/templates/preview/${template.id}`}
-										>Preview</a
-									>
+										Use Template
+									</a>
+									<a class="action-btn" href={`/admin/email/templates/preview/${template.id}`}>
+										Preview
+									</a>
 								</div>
 							</div>
 						{/each}
@@ -625,14 +805,18 @@
 					<button
 						class="btn-secondary"
 						disabled={templatePage <= 1}
-						onclick={() => loadTemplates(templatePage - 1)}>Previous templates</button
+						onclick={() => loadTemplates(templatePage - 1)}
 					>
+						Previous templates
+					</button>
 					<span>Page {templatePage} · {templateTotal} templates</span>
 					<button
 						class="btn-secondary"
 						disabled={templatePage * templatePerPage >= templateTotal}
-						onclick={() => loadTemplates(templatePage + 1)}>Next templates</button
+						onclick={() => loadTemplates(templatePage + 1)}
 					>
+						Next templates
+					</button>
 				</nav>
 			</div>
 		{:else}
@@ -646,80 +830,115 @@
 				</p>
 				{#if analytics}
 					<p>
-						{new Date(analytics.window.start).toLocaleString()} – {new Date(
-							analytics.window.end
-						).toLocaleString()}
+						{new Date(analytics.window.start).toLocaleString()} –
+						{new Date(analytics.window.end).toLocaleString()}
 					</p>
 					<div class="analytics-panels">
 						<section>
 							<h3>Recorded signals by UTC date</h3>
-							{#if analytics.engagement_trend.length}<table>
-									<thead
-										><tr
-											><th scope="col">UTC date</th><th scope="col">Open signals</th><th scope="col"
-												>Click signals</th
-											></tr
-										></thead
-									><tbody
-										>{#each analytics.engagement_trend as point (point.date)}<tr
-												><td>{point.date}</td><td>{formatNumber(point.opens)}</td><td
-													>{formatNumber(point.clicks)}</td
-												></tr
-											>{/each}</tbody
-									>
-								</table>{:else}<p>No recorded signals in this period.</p>{/if}
+							{#if analytics.engagement_trend.length}
+								<table>
+									<thead>
+										<tr>
+											<th scope="col">UTC date</th>
+											<th scope="col">Open signals</th>
+											<th scope="col">Click signals</th>
+										</tr>
+									</thead>
+									<tbody>
+										{#each analytics.engagement_trend as point (point.date)}
+											<tr>
+												<td>{point.date}</td>
+												<td>{formatNumber(point.opens)}</td>
+												<td>{formatNumber(point.clicks)}</td>
+											</tr>
+										{/each}
+									</tbody>
+								</table>
+							{:else}
+								<p>No recorded signals in this period.</p>
+							{/if}
 						</section>
 						<section>
 							<h3>Campaigns with accepted messages</h3>
-							{#if analytics.top_campaigns.length}<table>
-									<thead
-										><tr
-											><th scope="col">Campaign</th><th scope="col">Accepted</th><th scope="col"
-												>Recipients with an open signal</th
-											><th scope="col">Open rate</th></tr
-										></thead
-									><tbody
-										>{#each analytics.top_campaigns as campaign (campaign.id)}<tr
-												><td
-													><a href={`/admin/email/campaigns/${campaign.id}/report`}
-														>{campaign.name}</a
-													></td
-												><td>{formatNumber(campaign.sent)}</td><td
-													>{formatNumber(campaign.opens)}</td
-												><td>{formatPercent(campaign.open_rate)}</td></tr
-											>{/each}</tbody
-									>
-								</table>{:else}<p>No messages accepted in this period.</p>{/if}
+							{#if analytics.top_campaigns.length}
+								<table>
+									<thead>
+										<tr>
+											<th scope="col">Campaign</th>
+											<th scope="col">Accepted</th>
+											<th scope="col">Recipients with an open signal</th>
+											<th scope="col">Open rate</th>
+										</tr>
+									</thead>
+									<tbody>
+										{#each analytics.top_campaigns as campaign (campaign.id)}
+											<tr>
+												<td>
+													<a href={`/admin/email/campaigns/${campaign.id}/report`}>
+														{campaign.name}
+													</a>
+												</td>
+												<td>{formatNumber(campaign.sent)}</td>
+												<td>{formatNumber(campaign.opens)}</td>
+												<td>{formatPercent(campaign.open_rate)}</td>
+											</tr>
+										{/each}
+									</tbody>
+								</table>
+							{:else}
+								<p>No messages accepted in this period.</p>
+							{/if}
 						</section>
 						<section>
 							<h3>Devices supplied with open observations</h3>
 							<table>
-								<thead><tr><th scope="col">Device</th><th scope="col">Observations</th></tr></thead
-								><tbody
-									>{#each Object.entries(analytics.device_breakdown) as [device, count] (device)}<tr
-											><td>{device}</td><td>{formatNumber(count)}</td></tr
-										>{/each}</tbody
-								>
+								<thead>
+									<tr>
+										<th scope="col">Device</th>
+										<th scope="col">Observations</th>
+									</tr>
+								</thead>
+								<tbody>
+									{#each Object.entries(analytics.device_breakdown) as [device, count] (device)}
+										<tr>
+											<td>{device}</td>
+											<td>{formatNumber(count)}</td>
+										</tr>
+									{/each}
+								</tbody>
 							</table>
 						</section>
 						<section>
 							<h3>Email client observations</h3>
-							{#if Object.keys(analytics.client_breakdown).length}<table>
-									<thead
-										><tr><th scope="col">Reported client</th><th scope="col">Observations</th></tr
-										></thead
-									><tbody
-										>{#each Object.entries(analytics.client_breakdown) as [client, count] (client)}<tr
-												><td>{client}</td><td>{formatNumber(count)}</td></tr
-											>{/each}</tbody
-									>
-								</table>{:else}<p>No email client observations supplied.</p>{/if}
+							{#if Object.keys(analytics.client_breakdown).length}
+								<table>
+									<thead>
+										<tr>
+											<th scope="col">Reported client</th>
+											<th scope="col">Observations</th>
+										</tr>
+									</thead>
+									<tbody>
+										{#each Object.entries(analytics.client_breakdown) as [client, count] (client)}
+											<tr>
+												<td>{client}</td>
+												<td>{formatNumber(count)}</td>
+											</tr>
+										{/each}
+									</tbody>
+								</table>
+							{:else}
+								<p>No email client observations supplied.</p>
+							{/if}
 							<p>
 								Other or unspecified client observations: {analytics.unlisted_client_observations}
 							</p>
 						</section>
 					</div>
-				{:else if !analyticsError}<p>No recorded analytics available.</p>{/if}
+				{:else if !analyticsError}
+					<p>No recorded analytics available.</p>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -732,10 +951,23 @@
 	confirmText="Delete"
 	variant="danger"
 	isLoading={sequenceActionPending !== null}
-	onConfirm={() => { if (sequenceToDelete) void sequenceAction(sequenceToDelete, 'delete'); }}
-	onCancel={() => { if (sequenceActionPending === null) sequenceToDelete = null; }}
+	onConfirm={() => {
+		if (sequenceToDelete) void sequenceAction(sequenceToDelete, 'delete');
+	}}
+	onCancel={() => {
+		if (sequenceActionPending === null) sequenceToDelete = null;
+	}}
 />
-{#if testSequenceId}{#key testSequenceId}<SequenceTestDialog sequenceId={testSequenceId} onclose={() => { testSequenceId = null; }} />{/key}{/if}
+{#if testSequenceId}
+	{#key testSequenceId}
+		<SequenceTestDialog
+			sequenceId={testSequenceId}
+			onclose={() => {
+				testSequenceId = null;
+			}}
+		/>
+	{/key}
+{/if}
 
 <style>
 	.catalog-filters,

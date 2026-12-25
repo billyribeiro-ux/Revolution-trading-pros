@@ -511,7 +511,14 @@
 							<p class="drop-text">Drag & drop video here</p>
 							<p class="drop-subtext">or</p>
 							<label class="btn-browse">
-								<input id="weeklyvideouploader-file" name="weeklyvideouploader_file" type="file" accept="video/*" onchange={handleFileSelect} hidden />
+								<input
+									id="weeklyvideouploader-file"
+									name="weeklyvideouploader_file"
+									type="file"
+									accept="video/*"
+									onchange={handleFileSelect}
+									hidden
+								/>
 								Browse Files
 							</label>
 						{/if}
@@ -528,7 +535,8 @@
 					<div class="url-input-group">
 						<label for="video_url">Video URL</label>
 						<div class="url-input-wrapper">
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="video_url"
 								name="video_url"
 								type="url"
@@ -559,7 +567,8 @@
 					<div class="form-row">
 						<div class="form-group">
 							<label for="week_of">Week Of *</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="week_of"
 								name="week_of"
 								type="date"
@@ -570,7 +579,8 @@
 						</div>
 						<div class="form-group">
 							<label for="week_title">Week Title</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="week_title"
 								name="week_title"
 								type="text"
@@ -583,7 +593,8 @@
 
 					<div class="form-group">
 						<label for="video_title">Video Title *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="video_title"
 							name="video_title"
 							type="text"
@@ -597,7 +608,8 @@
 					<div class="form-row">
 						<div class="form-group">
 							<label for="thumbnail_url">Thumbnail URL</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="thumbnail_url"
 								name="thumbnail_url"
 								type="url"
@@ -608,7 +620,8 @@
 						</div>
 						<div class="form-group">
 							<label for="duration">Duration</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="duration"
 								name="duration"
 								type="text"
@@ -626,7 +639,8 @@
 							bind:value={form.description}
 							placeholder="Brief overview of this week's content..."
 							class="form-textarea"
-							rows="3"></textarea>
+							rows="3"
+						></textarea>
 					</div>
 				</div>
 			</div>
@@ -640,9 +654,9 @@
 					<button class="btn-cancel" onclick={closeModal}>Cancel</button>
 					<button
 						class="btn-publish"
-						onclick={uploadMode === 'file' && uploadFile && !form.video_url
-							? uploadToBunny
-							: publishVideo}
+						onclick={
+							uploadMode === 'file' && uploadFile && !form.video_url ? uploadToBunny : publishVideo
+						}
 						disabled={(!isFormValid && !uploadFile) || isUploading}
 					>
 						{#if isUploading}

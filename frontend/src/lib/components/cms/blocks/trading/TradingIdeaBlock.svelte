@@ -61,12 +61,15 @@
 		</div>
 		<div class="trade-info">
 			{#if props.isEditing}
-				<input name="symbol" id="tradingideablock-symbol"
+				<input
+					name="symbol"
+					id="tradingideablock-symbol"
 					type="text"
 					class="symbol-input"
 					value={symbol}
 					oninput={(e) =>
-						updateContent({ tradeSymbol: (e.target as HTMLInputElement).value.toUpperCase() })}
+						updateContent({ tradeSymbol: (e.target as HTMLInputElement).value.toUpperCase() })
+					}
 				/>
 			{:else}
 				<span class="trade-symbol">{symbol}</span>
@@ -89,12 +92,15 @@
 			<div class="level-row entry-level">
 				<span class="level-label">Entry</span>
 				{#if props.isEditing}
-					<input name="entry" id="tradingideablock-entry"
+					<input
+						name="entry"
+						id="tradingideablock-entry"
 						type="number"
 						step="0.01"
 						value={entry}
 						oninput={(e) =>
-							updateContent({ tradeEntry: parseFloat((e.target as HTMLInputElement).value) })}
+							updateContent({ tradeEntry: parseFloat((e.target as HTMLInputElement).value) })
+						}
 					/>
 				{:else}
 					<span class="level-value">${entry.toFixed(2)}</span>
@@ -103,12 +109,15 @@
 			<div class="level-row stop-level">
 				<span class="level-label"><IconShieldCheck size={14} /> Stop Loss</span>
 				{#if props.isEditing}
-					<input name="stopLoss" id="tradingideablock-stopLoss"
+					<input
+						name="stopLoss"
+						id="tradingideablock-stopLoss"
 						type="number"
 						step="0.01"
 						value={stopLoss}
 						oninput={(e) =>
-							updateContent({ tradeStop: parseFloat((e.target as HTMLInputElement).value) })}
+							updateContent({ tradeStop: parseFloat((e.target as HTMLInputElement).value) })
+						}
 					/>
 				{:else}
 					<span class="level-value">${stopLoss.toFixed(2)}</span>
@@ -118,12 +127,15 @@
 			<div class="level-row target-level">
 				<span class="level-label"><IconTarget size={14} /> Target 1</span>
 				{#if props.isEditing}
-					<input name="target1" id="tradingideablock-target1"
+					<input
+						name="target1"
+						id="tradingideablock-target1"
 						type="number"
 						step="0.01"
 						value={target1}
 						oninput={(e) =>
-							updateContent({ tradeTarget1: parseFloat((e.target as HTMLInputElement).value) })}
+							updateContent({ tradeTarget1: parseFloat((e.target as HTMLInputElement).value) })
+						}
 					/>
 				{:else}
 					<span class="level-value">${target1.toFixed(2)}</span>
@@ -133,12 +145,15 @@
 			<div class="level-row target-level">
 				<span class="level-label"><IconTarget size={14} /> Target 2</span>
 				{#if props.isEditing}
-					<input name="target2" id="tradingideablock-target2"
+					<input
+						name="target2"
+						id="tradingideablock-target2"
 						type="number"
 						step="0.01"
 						value={target2}
 						oninput={(e) =>
-							updateContent({ tradeTarget2: parseFloat((e.target as HTMLInputElement).value) })}
+							updateContent({ tradeTarget2: parseFloat((e.target as HTMLInputElement).value) })
+						}
 					/>
 				{:else}
 					<span class="level-value">${target2.toFixed(2)}</span>
@@ -151,13 +166,16 @@
 			<div class="confidence-meter">
 				<span class="meta-label">Confidence</span>
 				{#if props.isEditing}
-					<input name="confidence" id="tradingideablock-confidence"
+					<input
+						name="confidence"
+						id="tradingideablock-confidence"
 						type="range"
 						min="0"
 						max="100"
 						value={confidence}
 						oninput={(e) =>
-							updateContent({ tradeConfidence: parseInt((e.target as HTMLInputElement).value) })}
+							updateContent({ tradeConfidence: parseInt((e.target as HTMLInputElement).value) })
+						}
 					/>
 				{/if}
 				<div class="confidence-bar">
@@ -168,10 +186,13 @@
 			<div class="timeframe">
 				<span class="meta-label">Timeframe</span>
 				{#if props.isEditing}
-					<select name="timeframe" id="tradingideablock-timeframe"
+					<select
+						name="timeframe"
+						id="tradingideablock-timeframe"
 						value={timeframe}
 						onchange={(e) =>
-							updateContent({ tradeTimeframe: (e.target as HTMLSelectElement).value })}
+							updateContent({ tradeTimeframe: (e.target as HTMLSelectElement).value })
+						}
 					>
 						<option>Scalp (minutes)</option>
 						<option>Day Trade</option>
@@ -186,31 +207,37 @@
 
 		{#if props.isEditing}
 			<div class="direction-toggle">
-				<label
-					><input id="tradingideablock-isLong"
+				<label>
+					<input
+						id="tradingideablock-isLong"
 						type="radio"
 						name="dir-{props.blockId}"
 						value="long"
 						checked={isLong}
 						onchange={() => updateContent({ tradeDirection: 'long' })}
-					/> Long</label
-				>
-				<label
-					><input id="tradingideablock-radio_input"
+					/>
+					Long
+				</label>
+				<label>
+					<input
+						id="tradingideablock-radio_input"
 						type="radio"
 						name="dir-{props.blockId}"
 						value="short"
 						checked={!isLong}
 						onchange={() => updateContent({ tradeDirection: 'short' })}
-					/> Short</label
-				>
+					/>
+					Short
+				</label>
 			</div>
 		{/if}
 
 		<div class="thesis-section">
 			<span class="meta-label">Trade Thesis</span>
 			{#if props.isEditing}
-				<textarea name="thesis" id="tradingideablock-thesis"
+				<textarea
+					name="thesis"
+					id="tradingideablock-thesis"
 					placeholder="Explain your trade reasoning..."
 					value={thesis}
 					oninput={(e) => updateContent({ tradeThesis: (e.target as HTMLTextAreaElement).value })}

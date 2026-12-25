@@ -245,11 +245,12 @@
 
 				<div class="categories-list">
 					{#each categories as category (category.id)}
-						{@const vendors = getVendorsForCategory(category.id)}
-						{@const isEnabled =
+						{const vendors = $derived(getVendorsForCategory(category.id))}
+						{const isEnabled = $derived(
 							category.id === 'necessary'
 								? true
-								: pendingConsent[category.id as keyof typeof pendingConsent]}
+								: pendingConsent[category.id as keyof typeof pendingConsent]
+						)}
 						<div class="category-item">
 							<div class="category-header">
 								<div class="category-info">

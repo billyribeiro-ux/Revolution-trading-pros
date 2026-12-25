@@ -496,7 +496,8 @@
 					<!-- Search -->
 					<div class="search-field">
 						<IconSearch class="search-icon" />
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="page-searchquery"
 							name="page-searchquery"
 							type="text"
@@ -523,9 +524,7 @@
 							</div>
 						{/each}
 						{#if members.length > 4}
-							<div class="member-avatar member-avatar--more">
-								+{members.length - 4}
-							</div>
+							<div class="member-avatar member-avatar--more">+{members.length - 4}</div>
 						{/if}
 						<button class="member-add-button" aria-label="Manage members">
 							<IconUsers class="small-icon" />
@@ -546,19 +545,34 @@
 			<!-- Filter Bar -->
 			{#if showFilters}
 				<div class="filter-bar">
-					<select id="filter-assignee" name="filter_assignee" bind:value={filterAssignee} class="filter-select">
+					<select
+						id="filter-assignee"
+						name="filter_assignee"
+						bind:value={filterAssignee}
+						class="filter-select"
+					>
 						<option value={null}>All assignees</option>
 						{#each members as member (member.user_id)}
 							<option value={member.user_id}>{member.name}</option>
 						{/each}
 					</select>
-					<select id="filter-label" name="filter_label" bind:value={filterLabel} class="filter-select">
+					<select
+						id="filter-label"
+						name="filter_label"
+						bind:value={filterLabel}
+						class="filter-select"
+					>
 						<option value={null}>All labels</option>
 						{#each labels as label (label.id)}
 							<option value={label.id}>{label.title}</option>
 						{/each}
 					</select>
-					<select id="filter-priority" name="filter_priority" bind:value={filterPriority} class="filter-select">
+					<select
+						id="filter-priority"
+						name="filter_priority"
+						bind:value={filterPriority}
+						class="filter-select"
+					>
 						<option value={null}>All priorities</option>
 						<option value="urgent">Urgent</option>
 						<option value="high">High</option>
@@ -611,10 +625,12 @@
 						<div
 							class="task-list"
 							ondragover={(e: DragEvent) =>
-								handleDragOver(e, stage.id, tasksByStage[stage.id]?.length || 0)}
+								handleDragOver(e, stage.id, tasksByStage[stage.id]?.length || 0)
+							}
 							ondragleave={handleDragLeave}
 							ondrop={(e: DragEvent) =>
-								handleDrop(e, stage.id, tasksByStage[stage.id]?.length || 0)}
+								handleDrop(e, stage.id, tasksByStage[stage.id]?.length || 0)
+							}
 							role="region"
 							aria-label="Task drop zone"
 						>
@@ -697,7 +713,9 @@
 											{#if task.assignees && task.assignees.length > 0}
 												<div class="mini-avatar-stack">
 													{#each task.assignees.slice(0, 2) as assigneeId (assigneeId)}
-														{@const assignee = members.find((m) => m.user_id === assigneeId)}
+														{const assignee = $derived(
+															members.find((m) => m.user_id === assigneeId)
+														)}
 														{#if assignee}
 															<div class="mini-avatar" title={assignee.name}>
 																{assignee.name.charAt(0).toUpperCase()}
@@ -712,7 +730,10 @@
 							{/each}
 
 							<!-- Drop zone indicator -->
-							{#if dragOverStage === stage.id && dragOverPosition === (tasksByStage[stage.id]?.length || 0)}
+							{#if
+								dragOverStage === stage.id &&
+								dragOverPosition === (tasksByStage[stage.id]?.length || 0)
+							}
 								<div class="drop-indicator"></div>
 							{/if}
 
@@ -735,7 +756,8 @@
 												showNewTaskInput = null;
 												newTaskTitle = '';
 											}
-										}}></textarea>
+										}}
+									></textarea>
 									<div class="composer-actions">
 										<div class="button-row">
 											<button
@@ -776,7 +798,8 @@
 				<div class="add-stage-column">
 					{#if showNewStageInput}
 						<div class="stage-composer">
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="page-newstagetitle"
 								name="page-newstagetitle"
 								type="text"
@@ -829,7 +852,8 @@
 				<div class="task-modal-header">
 					<div class="task-modal-title-area">
 						{#if editingTaskTitle}
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="page-text"
 								name="page-text"
 								type="text"
@@ -894,7 +918,8 @@
 									}}
 									rows="4"
 									class="form-control"
-									placeholder="Add a description..."></textarea>
+									placeholder="Add a description..."
+								></textarea>
 							{:else}
 								<div
 									onclick={() => (editingTaskDescription = true)}
@@ -930,9 +955,9 @@
 										<button
 											onclick={() => toggleSubtask(subtask)}
 											class={['subtask-check', { checked: subtask.is_completed }]}
-											aria-label={subtask.is_completed
-												? 'Mark subtask incomplete'
-												: 'Mark subtask complete'}
+											aria-label={
+												subtask.is_completed ? 'Mark subtask incomplete' : 'Mark subtask complete'
+											}
 										>
 											{#if subtask.is_completed}
 												<IconCheck class="tiny-icon" />
@@ -944,7 +969,8 @@
 									</div>
 								{/each}
 								<div class="inline-form">
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id="page-newsubtasktitle"
 										name="page-newsubtasktitle"
 										type="text"
@@ -981,9 +1007,9 @@
 										<div class="comment-body">
 											<div class="comment-header">
 												<span class="comment-author">{comment.author?.name || 'Unknown'}</span>
-												<span class="comment-time"
-													>{new Date(comment.created_at).toLocaleString()}</span
-												>
+												<span class="comment-time">
+													{new Date(comment.created_at).toLocaleString()}
+												</span>
 											</div>
 											<p class="comment-content">{comment.content}</p>
 										</div>
@@ -1000,7 +1026,8 @@
 											bind:value={newComment}
 											placeholder="Write a comment..."
 											rows="2"
-											class="form-control"></textarea>
+											class="form-control"
+										></textarea>
 										<button
 											onclick={addComment}
 											disabled={!newComment.trim()}
@@ -1047,7 +1074,7 @@
 							<h4 class="sidebar-label">Assignees</h4>
 							<div class="chip-list">
 								{#each selectedTask.assignees || [] as assigneeId (assigneeId)}
-									{@const assignee = members.find((m) => m.user_id === assigneeId)}
+									{const assignee = $derived(members.find((m) => m.user_id === assigneeId))}
 									{#if assignee}
 										<div class="assignee-chip">
 											<div class="mini-avatar">
@@ -1057,20 +1084,22 @@
 										</div>
 									{/if}
 								{/each}
-								<button class="chip-add-button"> + Add </button>
+								<button class="chip-add-button">+ Add</button>
 							</div>
 						</div>
 
 						<!-- Due Date -->
 						<div class="sidebar-section">
 							<h4 class="sidebar-label">Due Date</h4>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="page-date"
 								name="page-date"
 								type="date"
 								value={selectedTask.due_date?.split('T')[0] || ''}
 								onchange={(e: Event) =>
-									updateTask({ due_date: (e.currentTarget as HTMLInputElement).value })}
+									updateTask({ due_date: (e.currentTarget as HTMLInputElement).value })
+								}
 								class="form-control"
 							/>
 						</div>
@@ -1085,7 +1114,8 @@
 								onchange={(e: Event) =>
 									updateTask({
 										priority: (e.currentTarget as HTMLSelectElement).value as TaskPriority
-									})}
+									})
+								}
 								class="form-control"
 							>
 								<option value="none">None</option>
@@ -1105,15 +1135,13 @@
 										{label.title}
 									</span>
 								{/each}
-								<button class="label-add-button"> + Add </button>
+								<button class="label-add-button">+ Add</button>
 							</div>
 						</div>
 
 						<!-- Attachments -->
 						<div class="sidebar-section">
-							<h4 class="sidebar-label">
-								Attachments ({taskAttachments.length})
-							</h4>
+							<h4 class="sidebar-label">Attachments ({taskAttachments.length})</h4>
 							<div class="attachment-list">
 								{#each taskAttachments as attachment (attachment.id)}
 									<a href={attachment.url} target="_blank" class="attachment-link">
@@ -1642,7 +1670,6 @@
 			border-color 0.2s ease;
 	}
 
-
 	.task-card.dragging {
 		opacity: 0.5;
 	}
@@ -1896,7 +1923,6 @@
 	.task-modal {
 		width: min(100% - 2rem, 48rem);
 		border-radius: 0.75rem;
-		
 	}
 
 	.task-modal-header {
@@ -2318,11 +2344,11 @@
 		.task-modal-main {
 			border-right: 0;
 			border-bottom: 1px solid var(--border-default, #30363d);
-	}
+		}
 
 		.task-modal-main {
 			border-color: var(--border-default, #30363d);
-	}
+		}
 	}
 
 	@keyframes board-spin {

@@ -186,7 +186,11 @@
 		The button is purely visual; the actual focus management lives on the
 		modal below.
 	-->
-	<button type="button" class="viewer-backdrop" aria-label="Close viewer" onclick={handleClose}
+	<button
+		type="button"
+		class="viewer-backdrop"
+		aria-label="Close viewer"
+		onclick={handleClose}
 	></button>
 
 	<!-- Modal -->
@@ -268,7 +272,14 @@
 							<iframe
 								src={resource.embed_url}
 								class="media-frame"
-								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+								allow="
+									accelerometer;
+									autoplay;
+									clipboard-write;
+									encrypted-media;
+									gyroscope;
+									picture-in-picture;
+								"
 								allowfullscreen
 								title={resource.title}
 							></iframe>
@@ -277,7 +288,10 @@
 				{:else if isPdf}
 					<!-- PDF viewer -->
 					<div class="pdf-preview">
-						<iframe src={`${resource.file_url}#view=FitH`} class="pdf-frame" title={resource.title}
+						<iframe
+							src={`${resource.file_url}#view=FitH`}
+							class="pdf-frame"
+							title={resource.title}
 						></iframe>
 					</div>
 				{:else if isImage}

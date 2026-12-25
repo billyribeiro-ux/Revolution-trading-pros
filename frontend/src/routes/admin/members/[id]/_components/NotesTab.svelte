@@ -33,28 +33,38 @@
 	</div>
 	<div class="content">
 		<p class="hint">Saved internal notes and actual recorded authors.</p>
-		{#if result && !loading && !error}{#if result.notes.length === 0}<div class="empty-state">
+		{#if result && !loading && !error}
+			{#if result.notes.length === 0}
+				<div class="empty-state">
 					<IconFileText size={48} />
 					<h4>No saved notes on this page</h4>
-				</div>{:else}<div class="notes-list">
-					{#each result.notes as note (note.id)}<article class="note-item">
+				</div>
+			{:else}
+				<div class="notes-list">
+					{#each result.notes as note (note.id)}
+						<article class="note-item">
 							<p class="note-content">{note.content}</p>
 							<div class="note-meta">
-								<span
-									>{note.created_by_name ??
+								<span>
+									{note.created_by_name ??
 										(note.created_by
 											? `Author #${note.created_by} (name not recorded)`
-											: 'Author not recorded')}</span
-								><span>{recordedInstant(note.created_at)}</span>
+											: 'Author not recorded')}
+								</span><span>{recordedInstant(note.created_at)}</span>
 							</div>
 							<button
 								class="note-delete"
 								aria-label={`Delete note ${note.id}`}
 								disabled={busy}
-								onclick={() => onDeleteNote(note.id)}><IconTrash size={14} /></button
+								onclick={() => onDeleteNote(note.id)}
 							>
-						</article>{/each}
-				</div>{/if}{/if}
+								<IconTrash size={14} />
+							</button>
+						</article>
+					{/each}
+				</div>
+			{/if}
+		{/if}
 	</div>
 	<HistoryControls
 		label="notes"

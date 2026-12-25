@@ -445,11 +445,11 @@
 	- Subscriber statistics per plan
 	- Full Svelte 5 $state/$derived/$effect reactivity
 -->
-<svelte:head><title>Membership Plans | Admin Dashboard</title></svelte:head>
+<svelte:head>
+	<title>Membership Plans | Admin Dashboard</title>
+</svelte:head>
 
 <div class="admin-memberships">
-	
-
 	<div class="admin-page-container">
 		<!-- Page Header - Centered -->
 		<header class="page-header">
@@ -520,7 +520,8 @@
 		<div class="search-filter-bar">
 			<div class="search-box">
 				<IconSearch size={18} />
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					id="page-searchquery"
 					name="page-searchquery"
 					type="text"
@@ -630,17 +631,17 @@
 									</span>
 								</div>
 								<div class="plan-actions">
-									<button class="btn-icon" title="Preview" onclick={() => openPreviewModal(plan)}
-										><IconEye size={16} /></button
-									>
+									<button class="btn-icon" title="Preview" onclick={() => openPreviewModal(plan)}>
+										<IconEye size={16} />
+									</button>
 
-									<button class="btn-icon" title="Edit" onclick={() => openEditModal(plan)}
-										><IconEdit size={16} /></button
-									>
+									<button class="btn-icon" title="Edit" onclick={() => openEditModal(plan)}>
+										<IconEdit size={16} />
+									</button>
 
-									<button class="btn-icon" title="Duplicate" onclick={() => duplicatePlan(plan)}
-										><IconCopy size={16} /></button
-									>
+									<button class="btn-icon" title="Duplicate" onclick={() => duplicatePlan(plan)}>
+										<IconCopy size={16} />
+									</button>
 
 									<button
 										class="btn-icon danger"
@@ -675,7 +676,9 @@
 										</div>
 									{/each}
 									{#if (plan.features || []).length > 3}
-										<div class="feature-more">+{(plan.features || []).length - 3} more features</div>
+										<div class="feature-more">
+											+{(plan.features || []).length - 3} more features
+										</div>
 									{/if}
 								</div>
 							</div>
@@ -716,9 +719,9 @@
 			<div class="modal-header">
 				<h3 id="edit-modal-title"><IconEdit size={20} />Edit Membership Plan</h3>
 
-				<button class="modal-close" onclick={() => (showEditModal = false)}
-					><IconX size={20} /></button
-				>
+				<button class="modal-close" onclick={() => (showEditModal = false)}>
+					<IconX size={20} />
+				</button>
 			</div>
 			<div class="modal-body">
 				{#if formError}
@@ -727,7 +730,8 @@
 				<div class="form-grid">
 					<div class="form-group">
 						<label for="edit_name">Plan Name *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="edit_name"
 							name="edit_name"
 							type="text"
@@ -737,7 +741,8 @@
 					</div>
 					<div class="form-group">
 						<label for="edit_slug">URL Slug *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="edit_slug"
 							name="edit_slug"
 							type="text"
@@ -751,7 +756,8 @@
 					</div>
 					<div class="form-group">
 						<label for="edit_price">Price (USD) *</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="edit_price"
 							name="edit_price"
 							type="number"
@@ -796,7 +802,8 @@
 								     two `page-feature-*` ids used to repeat for every row, breaking
 								     <label for> association and Playwright selectors. -->
 								<div class="feature-row">
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id="feature-name-{index}"
 										name="feature-name-{index}"
 										type="text"
@@ -804,7 +811,8 @@
 										placeholder="Feature name"
 										class="feature-input"
 									/>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id="feature-description-{index}"
 										name="feature-description-{index}"
 										type="text"
@@ -864,18 +872,18 @@
 			<div class="modal-header">
 				<h3 id="delete-modal-title"><IconTrash size={20} />Delete Plan</h3>
 
-				<button class="modal-close" onclick={() => (showDeleteModal = false)}
-					><IconX size={20} /></button
-				>
+				<button class="modal-close" onclick={() => (showDeleteModal = false)}>
+					<IconX size={20} />
+				</button>
 			</div>
 			<div class="modal-body">
 				<p class="confirm-text">
 					Are you sure you want to delete <strong>{deletingPlan.name}</strong>?
 					{#if deletingPlan.subscriber_count && deletingPlan.subscriber_count > 0}
 						<br /><br />
-						<span class="warning-text"
-							>Warning: This plan has {deletingPlan.subscriber_count} active subscribers!</span
-						>
+						<span class="warning-text">
+							Warning: This plan has {deletingPlan.subscriber_count} active subscribers!
+						</span>
 					{/if}
 				</p>
 			</div>
@@ -904,9 +912,9 @@
 			<div class="modal-header">
 				<h3 id="preview-modal-title"><IconEye size={20} />Plan Preview</h3>
 
-				<button class="modal-close" onclick={() => (showPreviewModal = false)}
-					><IconX size={20} /></button
-				>
+				<button class="modal-close" onclick={() => (showPreviewModal = false)}>
+					<IconX size={20} />
+				</button>
 			</div>
 			<div class="modal-body preview-body">
 				<div class="preview-card">
@@ -929,7 +937,7 @@
 							</div>
 						{/each}
 					</div>
-					<button class="preview-btn" disabled> Subscribe Now </button>
+					<button class="preview-btn" disabled>Subscribe Now</button>
 				</div>
 			</div>
 		</div>

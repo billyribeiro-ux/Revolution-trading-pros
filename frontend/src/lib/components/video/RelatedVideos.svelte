@@ -91,66 +91,70 @@
  */
 -->
 
-{#await relatedVideos}
-	<section class={['related-videos', className]}>
-		<h3 class="related-videos__title">{title}</h3>
-		<div class="related-videos__loading">
-			<div class="related-videos__skeleton"></div>
-			<div class="related-videos__skeleton"></div>
-			<div class="related-videos__skeleton"></div>
-		</div>
-	</section>
-{:then videos}
-	{#if videos.length > 0}
-		<section
-			class={[
-				'related-videos',
-				className,
-				{ 'related-videos--horizontal': layout === 'horizontal' }
-			]}
-		>
-			<h3 class="related-videos__title">{title}</h3>
+{#key relatedVideos}
+	<svelte:boundary>
+		{#snippet pending()}
+			<section class={['related-videos', className]}>
+				<h3 class="related-videos__title">{title}</h3>
+				<div class="related-videos__loading">
+					<div class="related-videos__skeleton"></div>
+					<div class="related-videos__skeleton"></div>
+					<div class="related-videos__skeleton"></div>
+				</div>
+			</section>
+		{/snippet}
+		{const videos = $derived(await relatedVideos)}
+		{#if videos.length > 0}
+			<section
+				class={[
+					'related-videos',
+					className,
+					{ 'related-videos--horizontal': layout === 'horizontal' }
+				]}
+			>
+				<h3 class="related-videos__title">{title}</h3>
 
-			<div class="related-videos__list">
-				{#each videos as video (video.id)}
-					<a href="/dashboard/videos/{video.slug}" class="related-card">
-						<!-- Thumbnail -->
-						<div class="related-card__thumbnail">
-							{#if video.thumbnail_url}
-								<img
-									src={video.thumbnail_url}
-									alt={video.title}
-									loading="lazy"
-									width="120"
-									height="68"
-								/>
-							{:else}
-								<div class="related-card__placeholder">
-									<Icon name="IconPlayerPlay" size={24} />
-								</div>
-							{/if}
+				<div class="related-videos__list">
+					{#each videos as video (video.id)}
+						<a href="/dashboard/videos/{video.slug}" class="related-card">
+							<!-- Thumbnail -->
+							<div class="related-card__thumbnail">
+								{#if video.thumbnail_url}
+									<img
+										src={video.thumbnail_url}
+										alt={video.title}
+										loading="lazy"
+										width="120"
+										height="68"
+									/>
+								{:else}
+									<div class="related-card__placeholder">
+										<Icon name="IconPlayerPlay" size={24} />
+									</div>
+								{/if}
 
-							{#if video.formatted_duration}
-								<span class="related-card__duration">{video.formatted_duration}</span>
-							{/if}
-						</div>
+								{#if video.formatted_duration}
+									<span class="related-card__duration">{video.formatted_duration}</span>
+								{/if}
+							</div>
 
-						<!-- Info -->
-						<div class="related-card__info">
-							<h4 class="related-card__title">{video.title}</h4>
-							{#if videoPlaybackUnavailable(video)}<span>Video unavailable</span>{/if}
-							<p class="related-card__meta">
-								<span>{formatVideoViews(video.views_count)}</span>
-								<span class="related-card__dot"></span>
-								<span>{video.formatted_date ?? 'Date unavailable'}</span>
-							</p>
-						</div>
-					</a>
-				{/each}
-			</div>
-		</section>
-	{/if}
-{/await}
+							<!-- Info -->
+							<div class="related-card__info">
+								<h4 class="related-card__title">{video.title}</h4>
+								{#if videoPlaybackUnavailable(video)}<span>Video unavailable</span>{/if}
+								<p class="related-card__meta">
+									<span>{formatVideoViews(video.views_count)}</span>
+									<span class="related-card__dot"></span>
+									<span>{video.formatted_date ?? 'Date unavailable'}</span>
+								</p>
+							</div>
+						</a>
+					{/each}
+				</div>
+			</section>
+		{/if}
+	</svelte:boundary>
+{/key}
 
 <style>
 	/* ═══════════════════════════════════════════════════════════════════════════

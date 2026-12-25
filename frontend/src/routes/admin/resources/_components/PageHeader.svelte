@@ -19,9 +19,7 @@
 	<p class="subtitle">Manage videos, PDFs, documents, and images for each trading room</p>
 	<div class="header-actions">
 		{#if selectedCount > 0}
-			<button class="btn-warning" onclick={onBulk}>
-				Bulk Actions ({selectedCount})
-			</button>
+			<button class="btn-warning" onclick={onBulk}>Bulk Actions ({selectedCount})</button>
 		{/if}
 		<button class="btn-secondary" onclick={onRefresh} disabled={isLoading}>
 			<IconRefresh size={18} class={isLoading ? 'spinning' : ''} />
@@ -74,7 +72,6 @@
 		transition: all 0.2s;
 	}
 
-
 	.btn-primary:disabled {
 		opacity: 0.6;
 		cursor: not-allowed;
@@ -112,7 +109,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	/* Mobile */
 	@media (max-width: 639px) {

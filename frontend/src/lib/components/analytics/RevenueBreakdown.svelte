@@ -90,7 +90,7 @@
 		<div class="metric-card primary">
 			<div class="metric-label">Monthly Recurring Revenue</div>
 			<div class="metric-value">{formatCurrency(safeData.mrr)}</div>
-			{const TrendIcon = getTrendIcon(safeData.mrr_change)}
+			{const TrendIcon = $derived(getTrendIcon(safeData.mrr_change))}
 			<div
 				class={[
 					'metric-change',

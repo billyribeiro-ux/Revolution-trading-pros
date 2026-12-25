@@ -50,7 +50,9 @@
 			</div>
 		{/if}
 		{#if props.isEditing}
-			<input name="imageUrl" id="cardblock-imageUrl"
+			<input
+				name="imageUrl"
+				id="cardblock-imageUrl"
 				type="url"
 				class="image-input"
 				placeholder="Image URL..."
@@ -75,7 +77,8 @@
 				class="card-description"
 				data-placeholder="Add a description..."
 				oninput={(e) =>
-					updateContent({ cardDescription: (e.target as HTMLElement).textContent || '' })}
+					updateContent({ cardDescription: (e.target as HTMLElement).textContent || '' })
+				}
 				onpaste={handlePaste}
 			>
 				{description}
@@ -89,20 +92,26 @@
 
 		{#if props.isEditing}
 			<div class="button-edit">
-				<input name="buttonText" id="cardblock-buttonText"
+				<input
+					name="buttonText"
+					id="cardblock-buttonText"
 					type="text"
 					placeholder="Button text"
 					value={buttonText}
 					oninput={(e) => updateContent({ cardButtonText: (e.target as HTMLInputElement).value })}
 				/>
-				<input name="buttonUrl" id="cardblock-buttonUrl"
+				<input
+					name="buttonUrl"
+					id="cardblock-buttonUrl"
 					type="url"
 					placeholder="Button URL"
 					value={buttonUrl}
 					oninput={(e) => updateContent({ cardButtonUrl: (e.target as HTMLInputElement).value })}
 				/>
 				<label class="new-tab-check">
-					<input name="newTab" id="cardblock-newTab"
+					<input
+						name="newTab"
+						id="cardblock-newTab"
 						type="checkbox"
 						checked={newTab}
 						onchange={(e) =>
@@ -111,7 +120,8 @@
 									...props.block.settings,
 									cardNewTab: (e.target as HTMLInputElement).checked
 								}
-							})}
+							})
+						}
 					/>
 					New tab
 				</label>

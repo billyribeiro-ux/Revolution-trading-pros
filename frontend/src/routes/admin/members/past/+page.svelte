@@ -394,13 +394,13 @@
 			</div>
 			<h3>Failed to load dashboard</h3>
 			<p>{error}</p>
-			<button class="btn-primary" onclick={loadDashboard}> Try Again </button>
+			<button class="btn-primary" onclick={loadDashboard}>Try Again</button>
 		</div>
 	{:else}
 		<!-- Period Selector Cards -->
 		<div class="period-selector">
 			{#each Object.entries(TIME_PERIOD_LABELS) as [period, label] (period)}
-				{@const stats = overview?.periods[period as TimePeriod]}
+				{const stats = $derived(overview?.periods[period as TimePeriod])}
 				<button
 					class={['period-card', { active: selectedPeriod === period }]}
 					onclick={() => handlePeriodChange(period as TimePeriod)}
@@ -490,9 +490,10 @@
 		<div class="campaign-bar">
 			<div class="campaign-info">
 				<IconSparkles size={20} />
-				<span
-					>Ready to win back <strong>{periodStats?.total_count || 0}</strong> members from {periodLabel}?</span
-				>
+				<span>
+					Ready to win back <strong>{periodStats?.total_count || 0}</strong> members from
+					{periodLabel}?
+				</span>
 			</div>
 			<div class="campaign-actions">
 				<button class="campaign-btn free" onclick={() => openEmailModal('30_free')}>
@@ -514,7 +515,8 @@
 		<div class="toolbar">
 			<div class="search-box">
 				<IconSearch size={18} />
-				<input autocomplete="email"
+				<input
+					autocomplete="email"
 					id="page-searchquery"
 					name="page-searchquery"
 					type="text"
@@ -605,9 +607,7 @@
 									<span class="date">{formatDate(member.last_membership?.expired_at ?? null)}</span>
 								</td>
 								<td>
-									<span class="days-badge">
-										{member.last_membership?.days_since_expired || 0}d
-									</span>
+									<span class="days-badge">{member.last_membership?.days_since_expired || 0}d</span>
 								</td>
 								<td>
 									<span class="reason-text-cell">
@@ -622,10 +622,9 @@
 				<!-- Pagination -->
 				<div class="pagination">
 					<div class="pagination-info">
-						Showing {(pagination.current_page - 1) * pagination.per_page + 1} to {Math.min(
-							pagination.current_page * pagination.per_page,
-							pagination.total
-						)} of {pagination.total}
+						Showing {(pagination.current_page - 1) * pagination.per_page + 1} to
+						{Math.min(pagination.current_page * pagination.per_page, pagination.total)} of
+						{pagination.total}
 					</div>
 					<div class="pagination-controls">
 						<button
@@ -636,9 +635,9 @@
 						>
 							<IconChevronLeft size={18} />
 						</button>
-						<span class="page-indicator"
-							>Page {pagination.current_page} of {pagination.last_page}</span
-						>
+						<span class="page-indicator">
+							Page {pagination.current_page} of {pagination.last_page}
+						</span>
 						<button
 							class="page-btn"
 							disabled={pagination.current_page === pagination.last_page}
@@ -754,7 +753,8 @@
 				<!-- Offer Code -->
 				<div class="form-group">
 					<label for="offer-code">Offer Code (Optional)</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="offer-code"
 						name="offer-code"
 						type="text"
@@ -767,7 +767,8 @@
 				{#if emailTemplate === 'custom'}
 					<div class="form-group">
 						<label for="custom-subject">Subject Line</label>
-						<input autocomplete="email"
+						<input
+							autocomplete="email"
 							id="custom-subject"
 							name="custom-subject"
 							type="text"
@@ -781,7 +782,8 @@
 							id="custom-body"
 							rows="8"
 							placeholder="Enter email body... Use {'{{ name }}'} for personalization"
-							bind:value={customBody}></textarea>
+							bind:value={customBody}
+						></textarea>
 					</div>
 				{/if}
 			</div>
@@ -847,16 +849,17 @@
 
 				<div class="form-group">
 					<label for="survey-incentive">Incentive (Optional)</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="survey-incentive"
 						name="survey-incentive"
 						type="text"
 						placeholder="e.g., Complete the survey for 10% off your next month"
 						bind:value={surveyIncentive}
 					/>
-					<span class="form-hint"
-						>Offering an incentive can increase response rates by up to 30%</span
-					>
+					<span class="form-hint">
+						Offering an incentive can increase response rates by up to 30%
+					</span>
 				</div>
 			</div>
 
@@ -949,7 +952,6 @@
 		align-items: center;
 		justify-content: center;
 		color: var(--bg-base, #0d1117);
-		
 	}
 
 	.header-title h1 {
@@ -1411,7 +1413,6 @@
 		color: var(--bg-base);
 		font-weight: 600;
 		cursor: pointer;
-		
 	}
 
 	/* ═══════════════════════════════════════════════════════════════════════════
@@ -1871,10 +1872,9 @@
 		color: var(--bg-base);
 		font-weight: 600;
 		cursor: pointer;
-		
+
 		transition: var(--pm-transition);
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.6;

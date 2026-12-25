@@ -187,10 +187,12 @@
 						<div class="preview-image">
 							{#if item.file_type === 'image'}
 								<img
-									src={selectedVariant?.preview_url ||
+									src={
+										selectedVariant?.preview_url ||
 										selectedVariant?.url ||
 										item.preview_url ||
-										item.url}
+										item.url
+									}
 									alt={item.alt_text || item.filename}
 									width={selectedVariant?.width ?? item.width ?? undefined}
 									height={selectedVariant?.height ?? item.height ?? undefined}

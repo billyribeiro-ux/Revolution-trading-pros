@@ -166,7 +166,8 @@
 							id={approvalNoteId}
 							bind:value={noteText}
 							placeholder="Enter reason or instructions..."
-							rows="3"></textarea>
+							rows="3"
+						></textarea>
 						<div class="note-actions">
 							<button
 								type="button"
@@ -242,7 +243,7 @@
 			<h4 class="history-title">Approval History</h4>
 			<div class="history-timeline">
 				{#each logs as log (log.id)}
-					{@const logConfig = statusConfig[log.status]}
+					{const logConfig = $derived(statusConfig[log.status])}
 					<div class="history-item">
 						<div class="timeline-dot" style:background-color={logConfig.color}></div>
 						<div class="history-content">

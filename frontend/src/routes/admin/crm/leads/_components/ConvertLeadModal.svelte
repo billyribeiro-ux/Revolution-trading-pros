@@ -36,12 +36,12 @@
 		</div>
 		<div class="modal-body">
 			<p class="confirm-text">
-				Convert <strong>{lead.full_name}</strong> to a contact? The lead will be moved to your contacts
-				list with all associated data.
+				Convert <strong>{lead.full_name}</strong> to a contact? The lead will be moved to your
+				contacts list with all associated data.
 			</p>
 		</div>
 		<div class="modal-footer">
-			<button class="btn-secondary" onclick={onClose}> Cancel </button>
+			<button class="btn-secondary" onclick={onClose}>Cancel</button>
 			<button class="btn-primary" onclick={onConfirm}>
 				<IconArrowRight size={18} />
 				Convert Lead
@@ -170,7 +170,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;

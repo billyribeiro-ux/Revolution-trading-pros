@@ -102,30 +102,27 @@
 	URL: /admin/behavior
 -->
 
-
 <div class="admin-behavior">
 	<div class="admin-page-container">
-		
-
 		<!-- Header - Centered Style -->
 		<header class="page-header">
 			<h1>Behavior Tracking</h1>
 			<p class="subtitle">Analyze consented clicks, scrolls, and session activity</p>
-				<div class="header-actions">
-					<div class="period-selector">
-						{#each periodOptions as option (option.value)}
-							<button
-								class={getPeriodButtonClasses(option.value)}
-								onclick={() => changePeriod(option.value)}
-							>
-								{option.label}
-							</button>
-						{/each}
-					</div>
-					<button class="btn-refresh" onclick={loadData} disabled={isLoading}>
-						<IconRefresh size={18} class={isLoading ? 'spinning' : ''} />
-					</button>
+			<div class="header-actions">
+				<div class="period-selector">
+					{#each periodOptions as option (option.value)}
+						<button
+							class={getPeriodButtonClasses(option.value)}
+							onclick={() => changePeriod(option.value)}
+						>
+							{option.label}
+						</button>
+					{/each}
 				</div>
+				<button class="btn-refresh" onclick={loadData} disabled={isLoading}>
+					<IconRefresh size={18} class={isLoading ? 'spinning' : ''} />
+				</button>
+			</div>
 		</header>
 
 		{#if isLoading}
@@ -331,8 +328,6 @@
 		margin: 0 auto;
 		padding: 2rem;
 	}
-
-	
 
 	/* Page Header - CENTERED */
 	.page-header {

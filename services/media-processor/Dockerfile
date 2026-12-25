@@ -1,7 +1,7 @@
-FROM node:26.13.0-bookworm-slim AS build
+FROM node:26.15.1-bookworm-slim AS build
 
 WORKDIR /app
-RUN npm install --global pnpm@12.16.1
+RUN npm install --global pnpm@12.30.1
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY imagify/package.json imagify/tsconfig.json imagify/tsconfig.build.json ./imagify/
@@ -12,16 +12,16 @@ COPY imagify/src ./imagify/src
 COPY services/media-processor/src ./services/media-processor/src
 RUN pnpm --filter @revolution/imagify build
 
-FROM node:26.13.0-bookworm-slim AS runtime-deps
+FROM node:26.15.1-bookworm-slim AS runtime-deps
 
 WORKDIR /app
-RUN npm install --global pnpm@12.16.1
+RUN npm install --global pnpm@12.30.1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY imagify/package.json ./imagify/
 COPY services/media-processor/package.json ./services/media-processor/
 RUN pnpm install --frozen-lockfile --ignore-scripts --prod --filter @revolution/media-processor...
 
-FROM node:26.13.0-bookworm-slim
+FROM node:26.15.1-bookworm-slim
 
 ENV NODE_ENV=production
 WORKDIR /app

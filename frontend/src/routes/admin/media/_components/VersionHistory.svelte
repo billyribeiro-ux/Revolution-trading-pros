@@ -51,38 +51,54 @@
 <section class="version-history" aria-label="Version history">
 	<h3>Version history</h3>
 	<p class="hint">Restoring keeps the current file in history and creates a new revision.</p>
-	{#if error}<p role="alert">{error}</p>
-		<button onclick={() => reload++}>Retry</button>{/if}
+	{#if error}
+		<p role="alert">{error}</p>
+		<button onclick={() => reload++}>Retry</button>
+	{/if}
 	{#if mounted}
-		{#await history}
-			<p aria-busy="true">Loading versions…</p>
-		{:then result}
-			{#if result.versions.length === 0}<p>No versions recorded.</p>{/if}
-			{#each result.versions as version (version.id)}
-				<div class="version-row">
-					<div>
-						<strong>Version {version.version_number}</strong>
-						<p>{version.changes}</p>
-						<time datetime={version.created_at}
-							>{new Date(version.created_at).toLocaleString()}</time
-						>
+		{#key history}
+			<svelte:boundary>
+				{#snippet pending()}
+					<p aria-busy="true">Loading versions…</p>
+				{/snippet}
+				{#snippet failed(caught)}
+					<p role="alert">{caught instanceof Error ? caught.message : 'Unable to load versions'}</p>
+					<button onclick={() => reload++}>Retry</button>
+				{/snippet}
+				{const result = $derived(await history)}
+				{#if result.versions.length === 0}<p>No versions recorded.</p>{/if}
+				{#each result.versions as version (version.id)}
+					<div class="version-row">
+						<div>
+							<strong>Version {version.version_number}</strong>
+							<p>{version.changes}</p>
+							<time datetime={version.created_at}>
+								{new Date(version.created_at).toLocaleString()}
+							</time>
+						</div>
+						{#if version.version_number === revision}
+							<span>Current</span>
+						{:else}
+							<button disabled={restoring !== null} onclick={() => void restore(version)}>
+								{restoring === version.id ? 'Restoring…' : 'Restore'}
+							</button>
+						{/if}
 					</div>
-					{#if version.version_number === revision}<span>Current</span>
-					{:else}<button disabled={restoring !== null} onclick={() => void restore(version)}
-							>{restoring === version.id ? 'Restoring…' : 'Restore'}</button
-						>{/if}
-				</div>
-			{/each}
-			{#if result.meta.last_page > 1}<nav aria-label="Version pages">
-					<button disabled={page <= 1} onclick={() => page--}>Previous</button><span
-						>{page} / {result.meta.last_page}</span
-					><button disabled={page >= result.meta.last_page} onclick={() => page++}>Next</button>
-				</nav>{/if}
-		{:catch caught}
-			<p role="alert">{caught instanceof Error ? caught.message : 'Unable to load versions'}</p>
-			<button onclick={() => reload++}>Retry</button>
-		{/await}
-	{:else}<p>Loading versions…</p>{/if}
+				{/each}
+				{#if result.meta.last_page > 1}
+					<nav aria-label="Version pages">
+						<button disabled={page <= 1} onclick={() => page--}>Previous</button><span>
+							{page} / {result.meta.last_page}
+						</span><button disabled={page >= result.meta.last_page} onclick={() => page++}>
+							Next
+						</button>
+					</nav>
+				{/if}
+			</svelte:boundary>
+		{/key}
+	{:else}
+		<p>Loading versions…</p>
+	{/if}
 </section>
 
 <style>

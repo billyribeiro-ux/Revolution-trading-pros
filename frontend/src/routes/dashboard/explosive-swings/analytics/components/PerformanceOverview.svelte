@@ -183,7 +183,8 @@
 							>
 								<path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z" />
 								<path d="M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z" />
-								<path d="M7 21h10" /><path d="M12 3v18" />
+								<path d="M7 21h10" />
+								<path d="M12 3v18" />
 								<path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
 							</svg>
 						{:else if metric.icon === 'chart'}
@@ -198,7 +199,8 @@
 								stroke-linecap="round"
 								stroke-linejoin="round"
 							>
-								<path d="M3 3v18h18" /><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3" />
+								<path d="M3 3v18h18" />
+								<path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3" />
 							</svg>
 						{:else if metric.icon === 'trending-up'}
 							<svg
@@ -273,12 +275,9 @@
 								stroke-linecap="round"
 								stroke-linejoin="round"
 							>
-								<path d="M12 3v18" /><rect x="3" y="8" width="6" height="4" /><rect
-									x="15"
-									y="12"
-									width="6"
-									height="4"
-								/>
+								<path d="M12 3v18" />
+								<rect x="3" y="8" width="6" height="4" />
+								<rect x="15" y="12" width="6" height="4" />
 							</svg>
 						{:else if metric.icon === 'clock'}
 							<svg
@@ -292,7 +291,8 @@
 								stroke-linecap="round"
 								stroke-linejoin="round"
 							>
-								<circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+								<circle cx="12" cy="12" r="10" />
+								<polyline points="12 6 12 12 16 14" />
 							</svg>
 						{/if}
 					</div>
@@ -312,9 +312,9 @@
 				<div class={['streak-card', streakColor]}>
 					<span class="streak-label">Current Streak</span>
 					<span class="streak-value">{streakDisplay}</span>
-					<span class="streak-subtext"
-						>Max: {streakAnalysis.max_win_streak}W / {streakAnalysis.max_loss_streak}L</span
-					>
+					<span class="streak-subtext">
+						Max: {streakAnalysis.max_win_streak}W / {streakAnalysis.max_loss_streak}L
+					</span>
 				</div>
 			{/if}
 
@@ -322,9 +322,9 @@
 				<div class="alert-card">
 					<span class="alert-label">Alert Conversion</span>
 					<span class="alert-value">{alertEffectiveness.conversion_rate.toFixed(1)}%</span>
-					<span class="alert-subtext"
-						>{alertEffectiveness.alerts_with_trades} of {alertEffectiveness.total_alerts} alerts</span
-					>
+					<span class="alert-subtext">
+						{alertEffectiveness.alerts_with_trades} of {alertEffectiveness.total_alerts} alerts
+					</span>
 				</div>
 			{/if}
 		</div>

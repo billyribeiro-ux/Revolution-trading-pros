@@ -15,9 +15,9 @@
 <div class="selected-room-header" style:--room-color={room.color}>
 	<div class="selected-room-info">
 		<h2>{room.name}</h2>
-		<span class="room-type-badge"
-			>{room.type === 'trading_room' ? 'Trading Room' : 'Alert Service'}</span
-		>
+		<span class="room-type-badge">
+			{room.type === 'trading_room' ? 'Trading Room' : 'Alert Service'}
+		</span>
 	</div>
 	<div class="selected-room-stats">
 		<div class="stat">

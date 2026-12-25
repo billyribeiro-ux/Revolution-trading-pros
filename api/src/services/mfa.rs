@@ -1,7 +1,7 @@
 //! RFC TOTP primitives and retained wire types.
 //! Durable MFA workflows and one-use credential storage live in account_mfa.
 
-use base32::Alphabet;
+use base32::RFC4648_NOPAD;
 use chrono::{DateTime, Utc};
 use rand::RngExt;
 use serde::{Deserialize, Serialize};
@@ -49,7 +49,7 @@ pub struct MfaVerifyResult {
 pub fn generate_totp_secret() -> String {
     let mut rng = rand::rng();
     let secret: Vec<u8> = (0..20).map(|_| rng.random()).collect();
-    base32::encode(Alphabet::Rfc4648 { padding: false }, &secret)
+    RFC4648_NOPAD.encode(&secret)
 }
 
 /// Generate backup codes
@@ -75,8 +75,10 @@ pub fn generate_backup_codes() -> Vec<String> {
 
 /// Generate TOTP code for a given secret and time
 pub fn generate_totp(secret: &str, time: u64) -> Result<String, ApiError> {
-    let secret_bytes = base32::decode(Alphabet::Rfc4648 { padding: false }, secret)
-        .ok_or_else(|| ApiError::internal_error("Invalid TOTP secret"))?;
+    let secret_bytes = RFC4648_NOPAD
+        .with_ignore_case()
+        .decode(secret)
+        .map_err(|_| ApiError::internal_error("Invalid TOTP secret"))?;
 
     let counter = time / TOTP_PERIOD;
     let counter_bytes = counter.to_be_bytes();

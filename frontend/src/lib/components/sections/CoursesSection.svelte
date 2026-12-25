@@ -235,7 +235,7 @@
 							<div class="course-identity">
 								<div class="course-icon">
 									{#if course.icon}
-										{@const IconComponent = course.icon}
+										{const IconComponent = $derived(course.icon)}
 										<IconComponent class="course-icon-svg" size={28} />
 									{/if}
 								</div>

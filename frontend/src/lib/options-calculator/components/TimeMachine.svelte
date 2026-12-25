@@ -199,13 +199,16 @@
 	<div class="flex items-center justify-between">
 		<span
 			class="text-[9px]"
-			style="color: var(--calc-text-muted); font-family: var(--calc-font-mono);">Today</span
+			style="color: var(--calc-text-muted); font-family: var(--calc-font-mono);"
 		>
+			Today
+		</span>
 		<span
 			class="text-[9px]"
 			style="color: var(--calc-text-muted); font-family: var(--calc-font-mono);"
-			>Expiration ({calc.timeMachineMaxDays}d)</span
 		>
+			Expiration ({calc.timeMachineMaxDays}d)
+		</span>
 	</div>
 </div>
 

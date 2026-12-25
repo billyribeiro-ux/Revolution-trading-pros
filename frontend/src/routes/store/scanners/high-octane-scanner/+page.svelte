@@ -216,7 +216,7 @@
 			<div class="features-grid">
 				{#each product.features as feature (feature.title)}
 					<!-- Svelte 5: {@const} must be immediate child of {#each} -->
-					{@const Icon = feature.icon}
+					{const Icon = $derived(feature.icon)}
 					<div class="feature-card">
 						<div class="feature-icon">
 							<Icon size={32} />

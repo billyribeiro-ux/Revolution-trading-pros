@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import publicMediaPolicy from './src/lib/seo/public-media.json' with { type: 'json' };
 import { createCloudflareAdapter } from './config/cloudflare-adapter.js';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
@@ -195,6 +196,13 @@ export default defineConfig(({ mode, command }) => {
 			...(mode === 'development' ? [devtoolsJson()] : [])
 		]),
 		resolve: {
+			// Cloudflare runs the SDK with fetch. Use its neutral runtime entry so the
+			// Node re-exports don't create circular imports through unenv polyfills.
+			alias: {
+				'@anthropic-ai/sdk/internal/builtins/node': fileURLToPath(
+					new URL('./neutral.mjs', import.meta.resolve('@anthropic-ai/sdk/internal/builtins/node'))
+				)
+			},
 			// Force Svelte client bundle in tests (default resolves to server bundle
 			// which doesn't have mount/unmount needed by @testing-library/svelte)
 			conditions: ['browser']

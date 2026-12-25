@@ -31,7 +31,8 @@
 
 	{#each features as feature, index (index)}
 		<div class="feature-row">
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="feature-{index}"
 				name="feature-{index}"
 				type="text"

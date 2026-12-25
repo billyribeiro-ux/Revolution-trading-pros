@@ -293,7 +293,12 @@
 			<div class="settings-row">
 				<label class="setting-field">
 					<span>Preset:</span>
-					<select name="preset" id="riskdisclaimerblock-preset" value={preset} onchange={handlePresetChange}>
+					<select
+						name="preset"
+						id="riskdisclaimerblock-preset"
+						value={preset}
+						onchange={handlePresetChange}
+					>
 						<option value="general">General Risk</option>
 						<option value="trading">Trading Risk</option>
 						<option value="investment">Investment Advice</option>
@@ -303,7 +308,12 @@
 
 				<label class="setting-field">
 					<span>Style:</span>
-					<select name="style" id="riskdisclaimerblock-style" value={style} onchange={handleStyleChange}>
+					<select
+						name="style"
+						id="riskdisclaimerblock-style"
+						value={style}
+						onchange={handleStyleChange}
+					>
 						<option value="warning">Warning (Yellow)</option>
 						<option value="danger">Danger (Red)</option>
 						<option value="info">Info (Blue)</option>
@@ -311,7 +321,13 @@
 				</label>
 
 				<label class="setting-field checkbox-field">
-					<input name="requireAcknowledgment" id="riskdisclaimerblock-requireAcknowledgment" type="checkbox" checked={requireAcknowledgment} onchange={handleAckToggle} />
+					<input
+						name="requireAcknowledgment"
+						id="riskdisclaimerblock-requireAcknowledgment"
+						type="checkbox"
+						checked={requireAcknowledgment}
+						onchange={handleAckToggle}
+					/>
 					<span>Require acknowledgment</span>
 				</label>
 			</div>
@@ -319,22 +335,28 @@
 			<div class="settings-row text-fields">
 				<label class="setting-field full-width">
 					<span>Main Warning Text:</span>
-					<textarea name="text" id="riskdisclaimerblock-text"
+					<textarea
+						name="text"
+						id="riskdisclaimerblock-text"
 						value={text}
 						oninput={handleTextChange}
 						placeholder="Enter the main warning message..."
-						rows="2"></textarea>
+						rows="2"
+					></textarea>
 				</label>
 			</div>
 
 			<div class="settings-row text-fields">
 				<label class="setting-field full-width">
 					<span>Expanded Details (optional):</span>
-					<textarea name="expandedText" id="riskdisclaimerblock-expandedText"
+					<textarea
+						name="expandedText"
+						id="riskdisclaimerblock-expandedText"
 						value={expandedText}
 						oninput={handleExpandedTextChange}
 						placeholder="Enter detailed disclaimer text for the expandable section..."
-						rows="4"></textarea>
+						rows="4"
+					></textarea>
 				</label>
 			</div>
 		</div>
@@ -406,7 +428,7 @@
 								<IconSquare size={22} aria-hidden="true" />
 							{/if}
 						</button>
-						<span class="checkbox-label"> I understand and acknowledge the risks involved </span>
+						<span class="checkbox-label">I understand and acknowledge the risks involved</span>
 					</label>
 
 					{#if isAcknowledged}

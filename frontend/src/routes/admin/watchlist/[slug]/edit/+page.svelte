@@ -233,7 +233,8 @@
 					<div class="form-grid">
 						<div class="form-group">
 							<label for="title">Title *</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="title"
 								name="title"
 								type="text"
@@ -245,7 +246,8 @@
 
 						<div class="form-group">
 							<label for="trader">Trader *</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="trader"
 								name="trader"
 								type="text"
@@ -257,7 +259,14 @@
 
 						<div class="form-group">
 							<label for="weekOf">Week Of *</label>
-							<input autocomplete="off" id="weekOf" name="weekOf" type="date" bind:value={formData.weekOf} required />
+							<input
+								autocomplete="off"
+								id="weekOf"
+								name="weekOf"
+								type="date"
+								bind:value={formData.weekOf}
+								required
+							/>
 						</div>
 
 						<div class="form-group">
@@ -275,7 +284,8 @@
 								id="description"
 								bind:value={formData.description}
 								placeholder="Week of December 22, 2025."
-								rows="3"></textarea>
+								rows="3"
+							></textarea>
 						</div>
 					</div>
 				</section>
@@ -286,7 +296,8 @@
 					<div class="form-grid">
 						<div class="form-group full-width">
 							<label for="videoSrc">Video URL</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="videoSrc"
 								name="videoSrc"
 								type="url"
@@ -297,7 +308,8 @@
 
 						<div class="form-group">
 							<label for="videoPoster">Video Poster URL</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="videoPoster"
 								name="videoPoster"
 								type="url"
@@ -308,7 +320,8 @@
 
 						<div class="form-group">
 							<label for="traderImage">Trader Image URL</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="traderImage"
 								name="traderImage"
 								type="url"
@@ -319,7 +332,8 @@
 
 						<div class="form-group full-width">
 							<label for="spreadsheetSrc">Spreadsheet URL</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="spreadsheetSrc"
 								name="spreadsheetSrc"
 								type="url"
@@ -380,7 +394,7 @@
 				<button type="button" class="btn-cancel" onclick={() => (showDeleteModal = false)}>
 					Cancel
 				</button>
-				<button type="button" class="btn-delete" onclick={handleDelete}> Delete </button>
+				<button type="button" class="btn-delete" onclick={handleDelete}>Delete</button>
 			</div>
 		</div>
 	</div>
@@ -466,7 +480,6 @@
 		background: var(--primary-500, #e6b800);
 		color: var(--bg-base, #0d1117);
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.6;

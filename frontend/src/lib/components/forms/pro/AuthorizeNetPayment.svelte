@@ -314,9 +314,9 @@
 			<Icon name="IconCircleCheck" size={24} />
 			<div class="success-details">
 				<span class="success-title">Payment Method Saved</span>
-				<span class="card-details"
-					>{paymentToken.cardInfo.cardType} ending in {paymentToken.cardInfo.lastFour}</span
-				>
+				<span class="card-details">
+					{paymentToken.cardInfo.cardType} ending in {paymentToken.cardInfo.lastFour}
+				</span>
 			</div>
 			<button
 				type="button"

@@ -222,7 +222,8 @@
 				<div class="form-grid">
 					<div class="form-group">
 						<label for="trader">Trader Name <span class="required">*</span></label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="trader"
 							name="trader"
 							type="text"
@@ -235,7 +236,14 @@
 
 					<div class="form-group">
 						<label for="weekOf">Week Of <span class="required">*</span></label>
-						<input autocomplete="off" id="weekOf" name="weekOf" type="date" bind:value={weekOf} required />
+						<input
+							autocomplete="off"
+							id="weekOf"
+							name="weekOf"
+							type="date"
+							bind:value={weekOf}
+							required
+						/>
 						<small>Monday of the week this watchlist covers</small>
 					</div>
 
@@ -270,7 +278,8 @@
 							id="description"
 							bind:value={description}
 							placeholder={autoDescription || 'Optional description (auto-generated if left blank)'}
-							rows="2"></textarea>
+							rows="2"
+						></textarea>
 					</div>
 				</div>
 			</section>
@@ -284,7 +293,8 @@
 				<div class="form-grid">
 					<div class="form-group full-width">
 						<label for="videoUrl">Video URL <span class="required">*</span></label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="videoUrl"
 							name="videoUrl"
 							type="url"
@@ -297,7 +307,8 @@
 
 					<div class="form-group full-width">
 						<label for="posterUrl">Poster Image URL</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="posterUrl"
 							name="posterUrl"
 							type="url"
@@ -331,10 +342,11 @@
 				</div>
 				<div class="form-grid">
 					<div class="form-group full-width">
-						<label for="spreadsheetUrl"
-							>Default Spreadsheet URL <span class="required">*</span></label
-						>
-						<input autocomplete="off"
+						<label for="spreadsheetUrl">
+							Default Spreadsheet URL <span class="required">*</span>
+						</label>
+						<input
+							autocomplete="off"
 							id="spreadsheetUrl"
 							name="spreadsheetUrl"
 							type="url"
@@ -383,7 +395,8 @@
 					<div class="date-adder-row">
 						<div class="form-group">
 							<label for="newDate">Date Label</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								type="text"
 								id="newDate"
 								name="newDate"
@@ -394,7 +407,8 @@
 
 						<div class="form-group flex-grow">
 							<label for="newDateSpreadsheet">Spreadsheet URL</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								type="url"
 								id="newDateSpreadsheet"
 								name="newDateSpreadsheet"
@@ -498,7 +512,6 @@
 		background: var(--primary-500, #e6b800);
 		color: var(--bg-base, #0d1117);
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.6;

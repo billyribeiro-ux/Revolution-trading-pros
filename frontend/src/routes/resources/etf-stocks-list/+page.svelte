@@ -124,7 +124,15 @@
 		symbol: string;
 		icon: typeof IconCpu;
 		variant:
-			'blue' | 'pink' | 'orange' | 'green' | 'teal' | 'yellow' | 'slate' | 'purple' | 'indigo';
+			| 'blue'
+			| 'pink'
+			| 'orange'
+			| 'green'
+			| 'teal'
+			| 'yellow'
+			| 'slate'
+			| 'purple'
+			| 'indigo';
 		etfs: string[];
 	}> = [
 		{
@@ -320,8 +328,10 @@
 				<a
 					href="https://www.sec.gov/investor/alerts/etfs.pdf"
 					target="_blank"
-					rel="noopener noreferrer">SEC ETF Investor Bulletin</a
+					rel="noopener noreferrer"
 				>
+					SEC ETF Investor Bulletin
+				</a>
 			</p>
 		</div>
 	</section>

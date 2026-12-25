@@ -303,9 +303,9 @@
 													<div class="lesson-info">
 														<span class="lesson-title">{lesson.title}</span>
 														{#if lesson.duration_minutes}
-															<span class="lesson-meta"
-																>{formatDuration(lesson.duration_minutes)}</span
-															>
+															<span class="lesson-meta">
+																{formatDuration(lesson.duration_minutes)}
+															</span>
 														{/if}
 													</div>
 													{#if lesson.is_preview}

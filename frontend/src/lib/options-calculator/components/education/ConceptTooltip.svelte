@@ -74,8 +74,10 @@
 							background: var(--calc-accent-glow);
 							color: var(--calc-accent);
 							font-family: var(--calc-font-mono);
-						">{entry.symbol}</span
+						"
 					>
+						{entry.symbol}
+					</span>
 				{/if}
 				<h4
 					class="text-sm font-semibold"

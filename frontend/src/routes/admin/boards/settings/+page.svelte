@@ -303,7 +303,8 @@
 											class="color-input"
 											aria-label={`Stage ${index + 1} color`}
 										/>
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											id={`stage-title-${index}`}
 											name={`stage_title_${index}`}
 											type="text"
@@ -312,7 +313,12 @@
 											aria-label={`Stage ${index + 1} title`}
 										/>
 										<label class="checkbox-option" for={`stage-auto-complete-${index}`}>
-											<input type="checkbox" id={`stage-auto-complete-${index}`} name={`stage_auto_complete_${index}`} bind:checked={stage.auto_complete} />
+											<input
+												type="checkbox"
+												id={`stage-auto-complete-${index}`}
+												name={`stage_auto_complete_${index}`}
+												bind:checked={stage.auto_complete}
+											/>
 											<span>Auto-complete</span>
 										</label>
 										<button
@@ -336,7 +342,8 @@
 									class="color-input"
 									aria-label="New stage color"
 								/>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="new-stage-title"
 									name="new_stage_title"
 									type="text"
@@ -346,7 +353,12 @@
 									aria-label="New stage name"
 								/>
 								<label class="checkbox-option" for="new-stage-auto-complete">
-									<input type="checkbox" id="new-stage-auto-complete" name="new_stage_auto_complete" bind:checked={newStage.auto_complete} />
+									<input
+										type="checkbox"
+										id="new-stage-auto-complete"
+										name="new_stage_auto_complete"
+										bind:checked={newStage.auto_complete}
+									/>
 									<span>Auto-complete</span>
 								</label>
 								<button
@@ -374,7 +386,8 @@
 											class="color-input"
 											aria-label={`Label ${index + 1} color`}
 										/>
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											id={`label-title-${index}`}
 											name={`label_title_${index}`}
 											type="text"
@@ -406,7 +419,8 @@
 									class="color-input"
 									aria-label="New label color"
 								/>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="new-label-title"
 									name="new_label_title"
 									type="text"
@@ -450,7 +464,8 @@
 
 								<div class="field-group">
 									<label for="default-hourly-rate">Default Hourly Rate ($)</label>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										type="number"
 										id="default-hourly-rate"
 										name="default-hourly-rate"
@@ -463,7 +478,8 @@
 								<div class="field-grid">
 									<div class="field-group">
 										<label for="working-hours">Working Hours/Day</label>
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											type="number"
 											id="working-hours"
 											name="working-hours"
@@ -474,7 +490,8 @@
 									</div>
 									<div class="field-group">
 										<label for="working-days">Working Days/Week</label>
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											type="number"
 											id="working-days"
 											name="working-days"
@@ -508,7 +525,8 @@
 								{#if storageConfig && storageConfig.driver !== 'local'}
 									<div class="field-group">
 										<label for="bucket-name">Bucket Name</label>
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											type="text"
 											id="bucket-name"
 											name="bucket-name"
@@ -518,7 +536,8 @@
 
 									<div class="field-group">
 										<label for="region">Region</label>
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											type="text"
 											id="region"
 											name="region"
@@ -529,7 +548,8 @@
 
 									<div class="field-group">
 										<label for="endpoint">Endpoint (optional)</label>
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											type="text"
 											id="endpoint"
 											name="endpoint"

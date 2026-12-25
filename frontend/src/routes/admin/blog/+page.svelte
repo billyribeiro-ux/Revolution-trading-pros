@@ -300,7 +300,11 @@
 		}
 
 		// Never attempt insecure ws:// on https:// origin (avoids Mixed Content & CSP violations)
-		if (typeof window !== 'undefined' && window.location.protocol === 'https:' && configuredWsUrl.startsWith('ws:')) {
+		if (
+			typeof window !== 'undefined' &&
+			window.location.protocol === 'https:' &&
+			configuredWsUrl.startsWith('ws:')
+		) {
 			return;
 		}
 
@@ -832,8 +836,6 @@
 </svelte:head>
 
 <div class="admin-blog">
-	
-
 	<div class="admin-page-container">
 		<!-- Notifications -->
 		<NotificationsList {notifications} />
@@ -842,7 +844,8 @@
 		<header class="page-header">
 			<h1>Blog Posts</h1>
 			<p class="subtitle">
-				Create and manage blog posts • {posts.length} posts • Last updated: {new Date().toLocaleTimeString()}
+				Create and manage blog posts • {posts.length} posts • Last updated:
+				{new Date().toLocaleTimeString()}
 			</p>
 			<div class="header-actions">
 				<button
@@ -876,15 +879,15 @@
 					<div class="bulk-actions" transition:slide={{ duration: 200 }}>
 						<span class="bulk-count">{selectedPosts.size} selected</span>
 
-						<button class="btn-secondary" onclick={() => bulkChangeStatus('published')}
-							>Publish</button
-						>
+						<button class="btn-secondary" onclick={() => bulkChangeStatus('published')}>
+							Publish
+						</button>
 
 						<button class="btn-secondary" onclick={() => bulkChangeStatus('draft')}>Draft</button>
 
-						<button class="btn-secondary danger" onclick={bulkDelete}
-							><IconTrash size={18} />Delete</button
-						>
+						<button class="btn-secondary danger" onclick={bulkDelete}>
+							<IconTrash size={18} />Delete
+						</button>
 
 						<button
 							class="btn-ghost"
@@ -899,7 +902,8 @@
 				{:else}
 					<div class="search-box">
 						<IconSearch size={20} />
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="blog-search"
 							name="blog-search"
 							type="text"
@@ -914,7 +918,8 @@
 			<div class="controls-right">
 				<!-- Date Range -->
 				<div class="date-range">
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="blog-date-start"
 						name="blog-date-start"
 						type="date"
@@ -923,7 +928,8 @@
 						class="date-input"
 					/>
 					<span>to</span>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="blog-date-end"
 						name="blog-date-end"
 						type="date"
@@ -1001,13 +1007,20 @@
 
 				<!-- Actions -->
 				<div class="action-buttons">
-					<button class="btn-secondary" onclick={() => (showExportModal = true)}
-						><IconDownload size={18} />Export</button
-					>
+					<button class="btn-secondary" onclick={() => (showExportModal = true)}>
+						<IconDownload size={18} />Export
+					</button>
 					<label class="btn-secondary" for="blog-import-posts-file">
 						<IconUpload size={18} />
 						Import
-						<input id="blog-import-posts-file" name="import_posts_file" type="file" accept=".csv,.json" onchange={importPosts} hidden />
+						<input
+							id="blog-import-posts-file"
+							name="import_posts_file"
+							type="file"
+							accept=".csv,.json"
+							onchange={importPosts}
+							hidden
+						/>
 					</label>
 					<a href="/admin/blog/categories" class="btn-secondary">
 						<IconFilter size={18} />
@@ -1164,10 +1177,11 @@
 								{#if post.categories && post.categories.length > 0}
 									<div class="post-categories">
 										{#each (post.categories || []).slice(0, 3) as categoryId, i (i)}
-											{@const category =
+											{const category = $derived(
 												typeof categoryId === 'string'
 													? getPredefinedCategoryById(categoryId)
-													: categoryId}
+													: categoryId
+											)}
 											{#if category}
 												<span
 													class="category-badge"
@@ -1194,9 +1208,9 @@
 										Edit
 									</button>
 
-									<button class="action-btn" onclick={() => (previewPost = post)} title="Preview"
-										><IconEye size={18} /></button
-									>
+									<button class="action-btn" onclick={() => (previewPost = post)} title="Preview">
+										<IconEye size={18} />
+									</button>
 
 									<button
 										class="action-btn"
@@ -1228,13 +1242,13 @@
 													api/src/main.rs that polls posts WHERE status='scheduled'
 													AND scheduled_publish_at <= NOW() and flips them to 'published'.
 												-->
-												<button onclick={() => loadPostAnalytics(post)}
-													><IconChartBar size={16} />Analytics</button
-												>
+												<button onclick={() => loadPostAnalytics(post)}>
+													<IconChartBar size={16} />Analytics
+												</button>
 
-												<button onclick={() => window.open(`/blog/${post.slug}`, '_blank')}
-													><IconExternalLink size={16} />View Live</button
-												>
+												<button onclick={() => window.open(`/blog/${post.slug}`, '_blank')}>
+													<IconExternalLink size={16} />View Live
+												</button>
 
 												<hr />
 												<button class="danger" onclick={() => deletePost(post.id)}>
@@ -1269,8 +1283,9 @@
 								<th class="th-title">Title</th>
 								<th class="th-author table-mobile-optional">Author</th>
 								<th class="th-status">Status</th>
-								<th class="th-categories table-mobile-optional table-tablet-optional">Categories</th
-								>
+								<th class="th-categories table-mobile-optional table-tablet-optional">
+									Categories
+								</th>
 								<th class="th-views table-mobile-optional">Views</th>
 								<th class="th-seo table-mobile-optional table-tablet-optional">SEO</th>
 								<th class="th-published table-mobile-optional">Published</th>
@@ -1317,15 +1332,18 @@
 										{#if (post.categories?.length ?? 0) > 0}
 											<div class="table-category-tags">
 												{#each (post.categories || []).slice(0, 2) as categoryId, i (i)}
-													{@const category =
+													{const category = $derived(
 														typeof categoryId === 'string'
 															? getPredefinedCategoryById(categoryId)
-															: categoryId}
+															: categoryId
+													)}
 													{#if category}
 														<span
 															class="category-tag-table"
-															style:--tag-color={category.color || '#E6B800'}>{category.name}</span
+															style:--tag-color={category.color || '#E6B800'}
 														>
+															{category.name}
+														</span>
 													{/if}
 												{/each}
 												{#if (post.categories?.length ?? 0) > 2}
@@ -1344,9 +1362,9 @@
 										</div>
 									</td>
 
-									<td class="table-mobile-optional"
-										>{post.published_at ? formatDate(post.published_at) : '-'}</td
-									>
+									<td class="table-mobile-optional">
+										{post.published_at ? formatDate(post.published_at) : '-'}
+									</td>
 
 									<td class="td-actions">
 										<div class="table-actions">
@@ -1388,13 +1406,11 @@
 
 				<!-- Mobile Pagination (Simplified) -->
 				<div class="table-pagination">
-					<div class="pagination-info">
-						Showing {posts.length} posts
-					</div>
+					<div class="pagination-info">Showing {posts.length} posts</div>
 					<div class="pagination-controls">
-						<button class="pagination-btn" disabled> Previous </button>
+						<button class="pagination-btn" disabled>Previous</button>
 						<span class="pagination-current">1</span>
-						<button class="pagination-btn" disabled> Next </button>
+						<button class="pagination-btn" disabled>Next</button>
 					</div>
 				</div>
 			</div>
@@ -1552,9 +1568,7 @@
 	.btn-primary {
 		background: var(--primary-500);
 		color: var(--bg-base, #0d1117);
-		
 	}
-
 
 	.btn-secondary {
 		background: var(--bg-hover, #252b33);

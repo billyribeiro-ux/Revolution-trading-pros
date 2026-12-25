@@ -138,9 +138,8 @@
 						required
 					/>
 					<div class="hint">
-						The URL to redirect from. {form.is_regex
-							? 'Use regex pattern.'
-							: 'Use absolute path (e.g., /old-page).'}
+						The URL to redirect from.
+						{form.is_regex ? 'Use regex pattern.' : 'Use absolute path (e.g., /old-page).'}
 					</div>
 				</div>
 
@@ -184,7 +183,8 @@
 						id="notes"
 						bind:value={form.notes}
 						placeholder="Add notes about this redirect..."
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 
 				<div class="form-group">
@@ -197,7 +197,7 @@
 			</div>
 
 			<div class="modal-footer">
-				<button type="button" class="btn-secondary" onclick={cancel}> Cancel </button>
+				<button type="button" class="btn-secondary" onclick={cancel}>Cancel</button>
 				<button type="submit" class="btn-primary" disabled={saving}>
 					<IconDeviceFloppy size={18} />
 					{saving ? 'Saving...' : 'Save Redirect'}

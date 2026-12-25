@@ -69,9 +69,9 @@
 	>
 		<img src={defaultThumbnail} alt={video.title} loading="lazy" width="320" height="180" />
 		{#if showDuration}
-			<span class="article-card__duration"
-				>{video.formatted_duration ?? 'Duration unavailable'}</span
-			>
+			<span class="article-card__duration">
+				{video.formatted_duration ?? 'Duration unavailable'}
+			</span>
 		{/if}
 	</figure>
 

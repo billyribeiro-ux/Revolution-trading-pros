@@ -126,14 +126,12 @@
 	{#if isOpen}
 		<div
 			transition:fly={{ y: -5, duration: 150 }}
-			class="absolute right-0 mt-2 w-48 bg-slate-800 border border-slate-700/50
-				rounded-xl shadow-xl overflow-hidden z-50"
+			class="absolute right-0 mt-2 w-48 bg-slate-800 border border-slate-700/50 rounded-xl shadow-xl overflow-hidden z-50"
 		>
 			<div class="py-1">
 				<button
 					onclick={() => handleExport('csv')}
-					class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-slate-300
-						hover:bg-slate-700/50 hover:text-white transition-colors"
+					class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition-colors"
 				>
 					<IconCsv size={18} class="text-emerald-400" />
 					<span>Export as CSV</span>
@@ -141,8 +139,7 @@
 
 				<button
 					onclick={() => handleExport('pdf')}
-					class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-slate-300
-						hover:bg-slate-700/50 hover:text-white transition-colors"
+					class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition-colors"
 				>
 					<IconPdf size={18} class="text-red-400" />
 					<span>Export as PDF</span>
@@ -150,8 +147,7 @@
 
 				<button
 					onclick={() => handleExport('json')}
-					class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-slate-300
-						hover:bg-slate-700/50 hover:text-white transition-colors"
+					class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition-colors"
 				>
 					<IconJson size={18} class="text-blue-400" />
 					<span>Export as JSON</span>

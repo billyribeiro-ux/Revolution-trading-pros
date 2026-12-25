@@ -17,7 +17,8 @@
 			<IconCalendar size={16} />
 			Publish Date
 		</label>
-		<input autocomplete="off"
+		<input
+			autocomplete="off"
 			id="publish-date"
 			name="publish-date"
 			type="datetime-local"

@@ -1253,8 +1253,6 @@
 
 <div class="admin-videos">
 	<div class="admin-page-container">
-		
-
 		<!-- Success/Error Messages -->
 		<FormBanners {successMessage} {error} onDismissError={() => (error = '')} />
 
@@ -1357,7 +1355,8 @@
 			<div class="search-box">
 				<IconSearch size={18} />
 				<label for="search-videos" class="sr-only">Search videos or categories</label>
-				<input autocomplete="off"
+				<input
+					autocomplete="off"
 					type="text"
 					id="search-videos"
 					name="search-videos"
@@ -1492,9 +1491,9 @@
 								<button
 									class="select-all-btn"
 									onclick={toggleSelectAll}
-									title={selectedVideoIds.size === filteredVideos.length
-										? 'Deselect all'
-										: 'Select all'}
+									title={
+										selectedVideoIds.size === filteredVideos.length ? 'Deselect all' : 'Select all'
+									}
 								>
 									{#if selectedVideoIds.size === filteredVideos.length && filteredVideos.length > 0}
 										<IconCheckbox size={18} />
@@ -1551,7 +1550,7 @@
 								<td class="categories-cell">
 									<div class="category-tags">
 										{#each (video.categories || []).slice(0, 3) as categoryId (categoryId)}
-											{@const category = getCategoryById(categoryId)}
+											{const category = $derived(getCategoryById(categoryId))}
 											{#if category}
 												<span class="category-tag" style:--tag-color={category.color}>
 													{category.name}
@@ -1675,7 +1674,8 @@
 			showEditModal = false;
 		}}
 		onkeydown={(e: KeyboardEvent) =>
-			e.key === 'Escape' && ((showUploadModal = false), (showEditModal = false))}
+			e.key === 'Escape' && ((showUploadModal = false), (showEditModal = false))
+		}
 	>
 		<div
 			class="modal modal-large"
@@ -1694,8 +1694,10 @@
 						showEditModal = false;
 					}}
 					type="button"
-					aria-label="Close">&times;</button
+					aria-label="Close"
 				>
+					&times;
+				</button>
 			</div>
 			<div class="modal-body">
 				<!-- Room Selector (for new videos) -->
@@ -1720,7 +1722,8 @@
 				<!-- Video URL -->
 				<div class="form-group">
 					<label for="video-url">Video URL</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="url"
 						id="video-url"
 						name="video-url"
@@ -1739,7 +1742,8 @@
 				<!-- Title -->
 				<div class="form-group">
 					<label for="video-title">Title</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="text"
 						id="video-title"
 						name="video-title"
@@ -1755,7 +1759,8 @@
 						id="video-description"
 						rows="3"
 						placeholder="Brief description of the video content..."
-						bind:value={formData.description}></textarea>
+						bind:value={formData.description}
+					></textarea>
 				</div>
 
 				<!-- Categories Section -->
@@ -1783,7 +1788,7 @@
 						<div class="selected-categories">
 							<span class="selected-count">{formData.categories.length} selected:</span>
 							{#each formData.categories as categoryId (categoryId)}
-								{@const category = getCategoryById(categoryId)}
+								{const category = $derived(getCategoryById(categoryId))}
 								{#if category}
 									<span class="selected-tag" style:--tag-color={category.color}>
 										{category.name}
@@ -1814,14 +1819,21 @@
 					</div>
 					<div class="form-group">
 						<label for="video-date">Video Date</label>
-						<input autocomplete="off" type="date" id="video-date" name="video-date" bind:value={formData.video_date} />
+						<input
+							autocomplete="off"
+							type="date"
+							id="video-date"
+							name="video-date"
+							bind:value={formData.video_date}
+						/>
 					</div>
 				</div>
 
 				<!-- Thumbnail URL -->
 				<div class="form-group">
 					<label for="thumbnail-url">Thumbnail URL (optional)</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="url"
 						id="thumbnail-url"
 						name="thumbnail-url"
@@ -1859,8 +1871,10 @@
 						showUploadModal = false;
 						showEditModal = false;
 					}}
-					type="button">Cancel</button
+					type="button"
 				>
+					Cancel
+				</button>
 				<button
 					class="btn-primary"
 					onclick={() => void saveVideo()}
@@ -1908,7 +1922,8 @@
 		onkeydown={(e: KeyboardEvent) =>
 			e.key === 'Escape' &&
 			!isUploadingToBunny &&
-			((showBunnyUploadModal = false), (bunnyUploadFiles = []))}
+			((showBunnyUploadModal = false), (bunnyUploadFiles = []))
+		}
 	>
 		<div
 			class="modal modal-large"
@@ -1933,8 +1948,10 @@
 					}}
 					type="button"
 					aria-label="Close"
-					disabled={isUploadingToBunny}>&times;</button
+					disabled={isUploadingToBunny}
 				>
+					&times;
+				</button>
 			</div>
 			<div class="modal-body">
 				<div class="bunny-info">
@@ -1959,7 +1976,9 @@
 						<p class="text-muted">or</p>
 						<label class="btn-secondary">
 							Browse Files
-							<input id="videos-file" name="videos_file"
+							<input
+								id="videos-file"
+								name="videos_file"
 								type="file"
 								accept="video/*,.mp4,.mov,.webm"
 								multiple
@@ -2003,9 +2022,9 @@
 						{#if bunnyUploadStatus}
 							<div class="batch-status">
 								<span class="status-item completed">Completed: {bunnyUploadStatus.completed}</span>
-								<span class="status-item in-progress"
-									>In Progress: {bunnyUploadStatus.in_progress}</span
-								>
+								<span class="status-item in-progress">
+									In Progress: {bunnyUploadStatus.in_progress}
+								</span>
 								<span class="status-item pending">Pending: {bunnyUploadStatus.pending}</span>
 								{#if bunnyUploadStatus.failed > 0}
 									<span class="status-item failed">Failed: {bunnyUploadStatus.failed}</span>
@@ -2023,8 +2042,10 @@
 						bunnyUploadFiles = [];
 					}}
 					type="button"
-					disabled={isUploadingToBunny}>Cancel</button
+					disabled={isUploadingToBunny}
 				>
+					Cancel
+				</button>
 				<button
 					class="btn-bunny"
 					onclick={() => void startBunnyUpload()}
@@ -2065,9 +2086,9 @@
 					<IconTags size={24} />
 					Bulk Update Tags
 				</h2>
-				<button class="modal-close" onclick={closeBulkTagsModal} type="button" aria-label="Close"
-					>&times;</button
-				>
+				<button class="modal-close" onclick={closeBulkTagsModal} type="button" aria-label="Close">
+					&times;
+				</button>
 			</div>
 			<div class="modal-body">
 				<p class="bulk-info">
@@ -2146,8 +2167,9 @@
 				<button
 					class="btn-primary"
 					onclick={() => void bulkUpdateTags()}
-					disabled={isBulkActionLoading ||
-						(bulkTagsToAdd.length === 0 && bulkTagsToRemove.length === 0)}
+					disabled={
+						isBulkActionLoading || (bulkTagsToAdd.length === 0 && bulkTagsToRemove.length === 0)
+					}
 				>
 					{#if isBulkActionLoading}
 						<span class="btn-spinner"></span>
@@ -2176,9 +2198,9 @@
 <ConfirmationModal
 	isOpen={showDeleteModal}
 	title="Delete Video"
-	message={pendingDeleteVideo
-		? `Are you sure you want to delete "${pendingDeleteVideo.title}"?`
-		: ''}
+	message={
+		pendingDeleteVideo ? `Are you sure you want to delete "${pendingDeleteVideo.title}"?` : ''
+	}
 	confirmText="Delete"
 	variant="danger"
 	onConfirm={() => void confirmDeleteVideo()}
@@ -2230,7 +2252,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.6;
@@ -2950,7 +2971,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-bunny:disabled {
 		opacity: 0.6;

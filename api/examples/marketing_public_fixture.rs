@@ -69,7 +69,7 @@ async fn seed(api: &Router, pool: &sqlx::PgPool, secret: &str) -> anyhow::Result
         request(api, "POST", "/api/admin/posts", &token, json!({
             "title":format!("Marketing fixture article {n:02}"),
             "excerpt":"An isolated test article used to verify public rendering, pagination, and navigation against the actual API.",
-            "content_blocks":[], "featured_image":"https://marketing.example.test/image.png",
+            "content_blocks":[], "featured_image":"/revolution-trading-pros-mark.png",
             "status":"published", "published_at":date.naive_utc(), "indexable":true
         })).await?;
     }

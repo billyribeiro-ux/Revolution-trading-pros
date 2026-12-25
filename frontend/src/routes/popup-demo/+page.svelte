@@ -403,7 +403,7 @@
 			<button class="control-btn danger" onclick={clearHistory}>
 				Clear History (Reset Frequency)
 			</button>
-			<a href="/admin/popups/create" class="control-btn primary"> Create Custom Popup </a>
+			<a href="/admin/popups/create" class="control-btn primary">Create Custom Popup</a>
 		</div>
 
 		<!-- Demo Grid -->
@@ -447,9 +447,9 @@
 						<!-- Features -->
 						<div class="features">
 							{#if popup.buttons && popup.buttons.length > 0}
-								<span class="feature"
-									>✓ {popup.buttons.length} Button{popup.buttons.length > 1 ? 's' : ''}</span
-								>
+								<span class="feature">
+									✓ {popup.buttons.length} Button{popup.buttons.length > 1 ? 's' : ''}
+								</span>
 							{/if}
 							{#if popup.formFields && popup.formFields.length > 0}
 								<span class="feature">✓ Form ({popup.formFields.length} fields)</span>
@@ -460,7 +460,7 @@
 						</div>
 					</div>
 
-					<button class="test-btn" onclick={() => showPopup(popup)}> Test This Popup </button>
+					<button class="test-btn" onclick={() => showPopup(popup)}>Test This Popup</button>
 				</div>
 			{/each}
 		</div>
@@ -559,20 +559,21 @@
 			<ol>
 				<li><strong>Welcome Popup:</strong> Shows after 2 seconds delay (once per session)</li>
 				<li>
-					<strong>Exit Intent:</strong> Move your mouse cursor to the top of the browser window to trigger
+					<strong>Exit Intent:</strong> Move your mouse cursor to the top of the browser window to
+					trigger
 				</li>
 				<li>
 					<strong>Scroll Popup:</strong> Scroll down 50% of the page to trigger (once per week)
 				</li>
 				<li><strong>Small Notification:</strong> Appears after 5 seconds (compact size demo)</li>
 				<li>
-					<strong>Large Featured:</strong> Shows after 3 seconds, desktop only, new visitors only (once
-					per day)
+					<strong>Large Featured:</strong> Shows after 3 seconds, desktop only, new visitors only
+					(once per day)
 				</li>
 			</ol>
 			<p class="note">
-				<strong>Note:</strong> If popups don't show due to frequency limits, click "Clear History" to
-				reset.
+				<strong>Note:</strong> If popups don't show due to frequency limits, click "Clear History"
+				to reset.
 			</p>
 		</div>
 	</div>

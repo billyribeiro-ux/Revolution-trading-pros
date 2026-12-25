@@ -233,9 +233,9 @@
 				<p>Create and manage custom analytics reports</p>
 			</div>
 			{#if isAnalyticsConnected}
-				<button type="button" onclick={() => (showCreateModal = true)} class="create-button"
-					>Create Report</button
-				>
+				<button type="button" onclick={() => (showCreateModal = true)} class="create-button">
+					Create Report
+				</button>
 			{/if}
 		</div>
 
@@ -270,7 +270,7 @@
 			{:else if error}
 				<div class="error-card">
 					<p>{error}</p>
-					<button type="button" onclick={loadReports}> Retry </button>
+					<button type="button" onclick={loadReports}>Retry</button>
 				</div>
 			{:else if filteredReports.length === 0}
 				<div class="empty-card">
@@ -289,7 +289,7 @@
 				<!-- Reports Grid -->
 				<div class="reports-grid">
 					{#each filteredReports as report (report.id)}
-						{@const ReportIcon = typeIcons[report.type] ?? IconChartBar}
+						{const ReportIcon = $derived(typeIcons[report.type] ?? IconChartBar)}
 						<div class="report-card">
 							<div class="report-header">
 								<div class="report-title-row">
@@ -331,7 +331,7 @@
 								<a href="/admin/analytics/reports/{report.id}" class="primary-button report-link">
 									View Report
 								</a>
-								<button type="button" class="secondary-button"> Edit </button>
+								<button type="button" class="secondary-button">Edit</button>
 							</div>
 						</div>
 					{/each}
@@ -364,7 +364,8 @@
 				<div class="field-stack">
 					<div>
 						<label class="field-label" for="report-name">Name</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							type="text"
 							id="report-name"
 							name="report-name"
@@ -380,7 +381,8 @@
 							bind:value={newReport.description}
 							placeholder="Describe this report..."
 							rows={2}
-							class="field-control"></textarea>
+							class="field-control"
+						></textarea>
 					</div>
 					<div>
 						<label class="field-label" for="report-type">Type</label>
@@ -456,7 +458,8 @@
 								<label for="report-recipients" class="field-label">
 									Recipients (comma-separated)
 								</label>
-								<input autocomplete="email"
+								<input
+									autocomplete="email"
 									id="report-recipients"
 									name="report-recipients"
 									type="text"
@@ -471,9 +474,9 @@
 			</div>
 
 			<div class="modal-footer">
-				<button type="button" onclick={() => (showCreateModal = false)} class="secondary-button"
-					>Cancel</button
-				>
+				<button type="button" onclick={() => (showCreateModal = false)} class="secondary-button">
+					Cancel
+				</button>
 
 				<button
 					type="button"
@@ -555,7 +558,7 @@
 	.create-button {
 		border: 0;
 		background: #9333ea;
-		
+
 		color: #ffffff;
 		padding: 0.5rem 1rem;
 		font-size: 0.875rem;
@@ -693,7 +696,6 @@
 		padding: 1.5rem;
 		transition: box-shadow 0.2s ease;
 	}
-
 
 	.report-header {
 		align-items: flex-start;

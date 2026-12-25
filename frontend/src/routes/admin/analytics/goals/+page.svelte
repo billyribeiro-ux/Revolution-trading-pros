@@ -204,9 +204,9 @@
 				<div class="goals-header__actions">
 					<PeriodSelector value={selectedPeriod} onchange={handlePeriodChange} />
 
-					<button onclick={() => (showCreateModal = true)} class="primary-action"
-						>Create Goal</button
-					>
+					<button onclick={() => (showCreateModal = true)} class="primary-action">
+						Create Goal
+					</button>
 				</div>
 			{/if}
 		</header>
@@ -243,14 +243,23 @@
 
 			<!-- Filters -->
 			<div class="goal-filters">
-				{#each [{ value: 'all', label: 'All Goals' }, { value: 'active', label: 'Active' }, { value: 'paused', label: 'Paused' }, { value: 'completed', label: 'Completed' }] as filter (filter.value)}
+				{#each
+					[
+						{ value: 'all', label: 'All Goals' },
+						{ value: 'active', label: 'Active' },
+						{ value: 'paused', label: 'Paused' },
+						{ value: 'completed', label: 'Completed' }
+					] as filter (filter.value)
+				}
 					<button
 						onclick={() => (activeFilter = filter.value as typeof activeFilter)}
 						class={{
 							'goal-filter': true,
 							'is-active': activeFilter === filter.value
-						}}>{filter.label}</button
+						}}
 					>
+						{filter.label}
+					</button>
 				{/each}
 			</div>
 
@@ -369,7 +378,8 @@
 				<div class="form-stack">
 					<div class="form-field">
 						<label for="goal-name">Name</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="goal-name"
 							name="goal-name"
 							type="text"
@@ -385,7 +395,8 @@
 							bind:value={newGoal.description}
 							placeholder="Describe this goal..."
 							rows={2}
-							class="form-control form-control--textarea"></textarea>
+							class="form-control form-control--textarea"
+						></textarea>
 					</div>
 				</div>
 
@@ -421,7 +432,8 @@
 				{#if newGoal.type === 'event'}
 					<div class="form-field">
 						<label for="target-event">Target Event</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="target-event"
 							name="target-event"
 							type="text"
@@ -433,7 +445,8 @@
 				{:else if newGoal.type === 'pageview'}
 					<div class="form-field">
 						<label for="target-url">Target URL</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="target-url"
 							name="target-url"
 							type="text"
@@ -447,7 +460,8 @@
 						<label for="target-value">
 							{newGoal.type === 'revenue' ? 'Target Revenue ($)' : 'Target Duration (seconds)'}
 						</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="target-value"
 							name="target-value"
 							type="number"
@@ -462,9 +476,9 @@
 			<div class="goal-modal__footer">
 				<button onclick={() => (showCreateModal = false)} class="secondary-action">Cancel</button>
 
-				<button onclick={createGoal} disabled={!newGoal.name} class="primary-action"
-					>Create Goal</button
-				>
+				<button onclick={createGoal} disabled={!newGoal.name} class="primary-action">
+					Create Goal
+				</button>
 			</div>
 		</div>
 	</div>
@@ -506,7 +520,6 @@
 		place-items: center;
 		border-radius: 1rem;
 		background: var(--success-base, #2ea043);
-		
 	}
 
 	.goals-header h1 {
@@ -562,9 +575,7 @@
 	.primary-action {
 		background: var(--success-base, #2ea043);
 		color: #ffffff;
-		
 	}
-
 
 	.primary-action:disabled {
 		cursor: not-allowed;
@@ -617,7 +628,6 @@
 	.goal-modal {
 		border: 1px solid rgb(255 255 255 / 0.1);
 		background: rgb(255 255 255 / 0.05);
-		
 	}
 
 	.goals-stat {
@@ -667,7 +677,6 @@
 		border-color: rgb(255 255 255 / 0.28);
 		background: var(--bg-elevated, #161b22);
 		color: var(--info-emphasis, #58a6ff);
-		
 	}
 
 	.state-card {
@@ -717,12 +726,10 @@
 
 	.state-card__button--primary {
 		background: var(--success-base, #2ea043);
-		
 	}
 
 	.state-card__button--error {
 		background: var(--error-base, #da3633);
-		
 	}
 
 	.goals-grid {

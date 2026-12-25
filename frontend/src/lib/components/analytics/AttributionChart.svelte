@@ -60,8 +60,10 @@
 	<!-- Channel bars -->
 	<div class="attribution-chart__channels">
 		{#each channels as channel (channel.channel)}
-			{@const barWidth = totalRevenue > 0 ? (channel.attributed_revenue / totalRevenue) * 100 : 0}
-			{@const channelTone = channelTones[channel.channel] || 'unknown'}
+			{const barWidth = $derived(
+				totalRevenue > 0 ? (channel.attributed_revenue / totalRevenue) * 100 : 0
+			)}
+			{const channelTone = $derived(channelTones[channel.channel] || 'unknown')}
 			<div class="attribution-chart__channel">
 				<div class="attribution-chart__channel-header">
 					<div class="attribution-chart__channel-name">

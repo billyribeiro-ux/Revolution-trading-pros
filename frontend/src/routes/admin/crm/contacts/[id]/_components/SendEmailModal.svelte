@@ -39,7 +39,9 @@
 
 	let {
 		open,
-		canUseTemplates, canSend, canRefreshReceipt,
+		canUseTemplates,
+		canSend,
+		canRefreshReceipt,
 		locked,
 		error,
 		templateError,
@@ -95,77 +97,104 @@
 
 			<div class="modal-body email-form">
 				{#if error}<p role="alert">{error}</p>{/if}
-				{#if locked}<section aria-label="Message receipt">
+				{#if locked}
+					<section aria-label="Message receipt">
 						<p>
 							This message intent is frozen. Refresh its recorded outcome before deciding whether to
 							retry.
 						</p>
-						{#if receipt}<p>Request {receipt.request_id}</p>
-							{#each receipt.submissions as submission (submission.id)}<p>
-									<strong>{submission.status}</strong> — {submission.recipient}; subject {submission.subject};
-									provider {submission.provider}; reference {submission.provider_message_id ??
-										'Unavailable'}; accepted {submission.accepted_at ?? 'Not recorded'}.
+						{#if receipt}
+							<p>Request {receipt.request_id}</p>
+							{#each receipt.submissions as submission (submission.id)}
+								<p>
+									<strong>{submission.status}</strong> — {submission.recipient}; subject
+									{submission.subject}; provider {submission.provider}; reference
+									{submission.provider_message_id ?? 'Unavailable'}; accepted
+									{submission.accepted_at ?? 'Not recorded'}.
 								</p>
-								{#if submission.error}<p role="alert">
+								{#if submission.error}
+									<p role="alert">
 										{submission.error}
-									</p>{/if}{/each}{/if}{#each recovered as activity (activity.id)}<p>
+									</p>
+								{/if}
+							{/each}
+						{/if}
+						{#each recovered as activity (activity.id)}
+							<p>
 								Recorded outcome: {activity.status}; provider {activity.provider ?? 'Unknown'};
 								accepted {activity.accepted_at ?? 'Not recorded'}. {activity.error ?? ''}
-							</p>{/each}<button onclick={onRefreshReceipt} disabled={sending || !canRefreshReceipt}
-							>Refresh message outcome</button
-						><button onclick={onNewMessage} disabled={sending}>Compose new message</button>
-					</section>{/if}
-				{#if canUseTemplates}
-				<form
-					onsubmit={(event) => {
-						event.preventDefault();
-						onTemplateSearch();
-					}}
-				>
-					<label for="template-search">Search templates</label><input
-						id="template-search"
-						bind:value={templateSearch}
-						disabled={sending || locked || loadingTemplates}
-					/><button disabled={sending || locked || loadingTemplates}>Search templates</button>
-				</form>
-				{#if templateError}<p role="alert">{templateError}</p>{/if}
-				<nav aria-label="Template catalog pages">
-					<button
-						disabled={sending || locked || loadingTemplates || templatePage <= 1}
-						onclick={() => onTemplatePage(templatePage - 1)}>Previous templates</button
-					><span>Page {templatePage} of {templatePages}</span><button
-						disabled={sending || locked || loadingTemplates || templatePage >= templatePages}
-						onclick={() => onTemplatePage(templatePage + 1)}>Next templates</button
-					>
-				</nav>
-				<!-- Template Selector -->
-				<div class="form-group">
-					<label for="email-template" class="form-label">
-						<IconList size={16} />
-						Email Template
-						<span class="label-optional">(optional)</span>
-					</label>
-					<select
-						id="email-template"
-						class="form-select"
-						value={selectedTemplateId ?? ''}
-						onchange={(e) => onTemplateChange((e.target as HTMLSelectElement).value || null)}
-						disabled={loadingTemplates || sending || locked}
-					>
-						<option value="">
-							{loadingTemplates ? 'Loading templates...' : '-- Select a template --'}
-						</option>
-						{#each templates as template (template.id)}
-							<option value={template.id}>{template.name}</option>
+							</p>
 						{/each}
-					</select>
-					{#if templates.length === 0 && !loadingTemplates && !templateError}
-						<p class="form-hint">No templates available. You can compose a custom email below.</p>
+						<button onclick={onRefreshReceipt} disabled={sending || !canRefreshReceipt}>
+							Refresh message outcome
+						</button><button onclick={onNewMessage} disabled={sending}>Compose new message</button>
+					</section>
+				{/if}
+				{#if canUseTemplates}
+					<form
+						onsubmit={(event) => {
+							event.preventDefault();
+							onTemplateSearch();
+						}}
+					>
+						<label for="template-search">Search templates</label><input
+							id="template-search"
+							bind:value={templateSearch}
+							disabled={sending || locked || loadingTemplates}
+						/><button disabled={sending || locked || loadingTemplates}>Search templates</button>
+					</form>
+					{#if templateError}<p role="alert">{templateError}</p>{/if}
+					<nav aria-label="Template catalog pages">
+						<button
+							disabled={sending || locked || loadingTemplates || templatePage <= 1}
+							onclick={() => onTemplatePage(templatePage - 1)}
+						>
+							Previous templates
+						</button><span>Page {templatePage} of {templatePages}</span><button
+							disabled={sending || locked || loadingTemplates || templatePage >= templatePages}
+							onclick={() => onTemplatePage(templatePage + 1)}
+						>
+							Next templates
+						</button>
+					</nav>
+					<!-- Template Selector -->
+					<div class="form-group">
+						<label for="email-template" class="form-label">
+							<IconList size={16} />
+							Email Template
+							<span class="label-optional">(optional)</span>
+						</label>
+						<select
+							id="email-template"
+							class="form-select"
+							value={selectedTemplateId ?? ''}
+							onchange={(e) => onTemplateChange((e.target as HTMLSelectElement).value || null)}
+							disabled={loadingTemplates || sending || locked}
+						>
+							<option value="">
+								{loadingTemplates ? 'Loading templates...' : '-- Select a template --'}
+							</option>
+							{#each templates as template (template.id)}
+								<option value={template.id}>{template.name}</option>
+							{/each}
+						</select>
+						{#if templates.length === 0 && !loadingTemplates && !templateError}
+							<p class="form-hint">No templates available. You can compose a custom email below.</p>
+						{/if}
+					</div>
+				{:else}
+					<p class="form-hint">
+						Native template picker access is not permitted. You can compose a custom message below.
+					</p>
+					{#if selectedTemplateId !== null && !locked}
+						<button onclick={() => onTemplateChange(null)}>
+							Use custom message without native template reference
+						</button>
 					{/if}
-				</div>
-
-				{:else}<p class="form-hint">Native template picker access is not permitted. You can compose a custom message below.</p>{#if selectedTemplateId !== null && !locked}<button onclick={() => onTemplateChange(null)}>Use custom message without native template reference</button>{/if}{/if}
-				{#if !canSend}<p role="alert">Current CRM permissions do not allow submitting this message intent.</p>{/if}
+				{/if}
+				{#if !canSend}
+					<p role="alert">Current CRM permissions do not allow submitting this message intent.</p>
+				{/if}
 
 				<!-- Subject Line -->
 				<div class="form-group">
@@ -197,7 +226,8 @@
 						placeholder="Compose your email message here..."
 						bind:value={body}
 						rows="10"
-						disabled={sending || locked}></textarea>
+						disabled={sending || locked}
+					></textarea>
 					<p class="form-hint">
 						You can use basic text formatting. HTML tags will be preserved. Provider acceptance does
 						not establish delivery or human engagement.
@@ -210,11 +240,14 @@
 				<button
 					class="btn-primary send-btn"
 					onclick={onSend}
-					disabled={!canSend || sending ||
+					disabled={
+						!canSend ||
+						sending ||
 						!subject.trim() ||
 						!body.trim() ||
 						receipt?.submissions.some((item) => item.status === 'accepted') ||
-						recovered.some((item) => item.status === 'accepted')}
+						recovered.some((item) => item.status === 'accepted')
+					}
 				>
 					{#if sending}
 						<div class="btn-spinner"></div>

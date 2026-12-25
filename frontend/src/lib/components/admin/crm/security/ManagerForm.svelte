@@ -123,85 +123,105 @@
 		Assignments grant only the selected CRM capabilities. They do not change global account roles,
 		provide member administration, or grant native email access.
 	</p>
-	{#if error}<p role="alert">{error}</p>
-		<button onclick={() => void load()} disabled={busy}>Reload saved assignment</button
-		>{/if}{#if loading}<p role="status">Loading current records…</p>{:else}
-		{#if saved}<p>
-				Account: {saved.email} · Global role: {saved.global_role ?? 'Not recorded'} · Assignment version
-				{saved.version}.
-			</p>{:else}<form
+	{#if error}
+		<p role="alert">{error}</p>
+		<button onclick={() => void load()} disabled={busy}>Reload saved assignment</button>
+	{/if}
+	{#if loading}
+		<p role="status">Loading current records…</p>
+	{:else}
+		{#if saved}
+			<p>
+				Account: {saved.email} · Global role: {saved.global_role ?? 'Not recorded'} · Assignment
+				version {saved.version}.
+			</p>
+		{:else}
+			<form
 				onsubmit={(event) => {
 					event.preventDefault();
 					void search('users');
 				}}
 			>
-				<label>Search active users<input bind:value={userSearch} maxlength="500" /></label><button
-					>Search users</button
-				>
+				<label>Search active users<input bind:value={userSearch} maxlength="500" /></label><button>
+					Search users
+				</button>
 			</form>
 			<nav aria-label="User roster pages">
-				<button disabled={userPage <= 1 || busy} onclick={() => void search('users', userPage - 1)}
-					>Previous users</button
-				><span>Page {userPage} of {users?.meta.last_page ?? 1}</span><button
+				<button disabled={userPage <= 1 || busy} onclick={() => void search('users', userPage - 1)}>
+					Previous users
+				</button><span>Page {userPage} of {users?.meta.last_page ?? 1}</span><button
 					disabled={busy || userPage >= (users?.meta.last_page ?? 1)}
-					onclick={() => void search('users', userPage + 1)}>Next users</button
+					onclick={() => void search('users', userPage + 1)}
 				>
-			</nav>{/if}
+					Next users
+				</button>
+			</nav>
+		{/if}
 		<form
 			onsubmit={(event) => {
 				event.preventDefault();
 				void search('roles');
 			}}
 		>
-			<label>Search CRM roles<input bind:value={roleSearch} maxlength="500" /></label><button
-				>Search roles</button
-			>
+			<label>Search CRM roles<input bind:value={roleSearch} maxlength="500" /></label><button>
+				Search roles
+			</button>
 		</form>
 		<nav aria-label="Role picker pages">
-			<button disabled={rolePage <= 1 || busy} onclick={() => void search('roles', rolePage - 1)}
-				>Previous roles</button
-			><span>Page {rolePage} of {roles?.meta.last_page ?? 1}</span><button
+			<button disabled={rolePage <= 1 || busy} onclick={() => void search('roles', rolePage - 1)}>
+				Previous roles
+			</button><span>Page {rolePage} of {roles?.meta.last_page ?? 1}</span><button
 				disabled={busy || rolePage >= (roles?.meta.last_page ?? 1)}
-				onclick={() => void search('roles', rolePage + 1)}>Next roles</button
+				onclick={() => void search('roles', rolePage + 1)}
 			>
+				Next roles
+			</button>
 		</nav>
 		<form onsubmit={(event) => void save(event)}>
 			<fieldset disabled={busy}>
-				<legend>Current assignment</legend>{#if !saved}<label
-						>Active user<select
+				<legend>Current assignment</legend>
+				{#if !saved}
+					<label>
+						Active user<select
 							bind:value={userId}
 							required
 							onchange={() => {
 								selectedUser = userOptions.find((user) => user.id === userId) ?? null;
 							}}
-							><option value="">Choose an actual account</option
-							>{#each userOptions as user (user.id)}<option
-									value={user.id}
-									disabled={user.manager_id !== null}
-									>{user.email}{user.manager_id ? ' — already assigned' : ''}</option
-								>{/each}</select
-						></label
-					>{/if}<label
-					>CRM role<select
+						>
+							<option value="">Choose an actual account</option>
+							{#each userOptions as user (user.id)}
+								<option value={user.id} disabled={user.manager_id !== null}>
+									{user.email}{user.manager_id ? ' — already assigned' : ''}
+								</option>
+							{/each}
+						</select>
+					</label>
+				{/if}<label>
+					CRM role<select
 						bind:value={roleId}
 						required
 						onchange={() => {
 							selectedRole = roleOptions.find((role) => role.id === roleId) ?? null;
 						}}
-						><option value="">Choose a saved role</option
-						>{#each roleOptions as role (role.id)}<option value={role.id}
-								>{role.name}{role.is_default ? ' (default selection)' : ''}</option
-							>{/each}</select
-					></label
-				>
+					>
+						<option value="">Choose a saved role</option>
+						{#each roleOptions as role (role.id)}
+							<option value={role.id}>
+								{role.name}{role.is_default ? ' (default selection)' : ''}
+							</option>
+						{/each}
+					</select>
+				</label>
 				<p>
 					No role is assigned automatically. Review the role's module dependencies before saving.
 				</p>
-				<button disabled={!access.can(id ? 'PUT' : 'POST', id ? '/managers/{id}' : '/managers')}
-					>{busy ? 'Saving…' : 'Save CRM assignment'}</button
-				>
+				<button disabled={!access.can(id ? 'PUT' : 'POST', id ? '/managers/{id}' : '/managers')}>
+					{busy ? 'Saving…' : 'Save CRM assignment'}
+				</button>
 			</fieldset>
-		</form>{/if}
+		</form>
+	{/if}
 </section>
 
 <style>

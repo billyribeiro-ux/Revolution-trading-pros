@@ -46,7 +46,7 @@
 		</ul>
 	</div>
 
-	<button class="clear-btn" onclick={onClearSearch}> Clear Search </button>
+	<button class="clear-btn" onclick={onClearSearch}>Clear Search</button>
 </div>
 
 <style>

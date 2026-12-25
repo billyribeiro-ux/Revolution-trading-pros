@@ -498,15 +498,16 @@
 			</div>
 
 			<button class="btn-secondary" onclick={applyFilters}>Search</button>
-			<label
-				>Currency <input
+			<label>
+				Currency
+				<input
 					aria-label="Currency filter"
 					bind:value={currency}
 					maxlength={3}
 					size={3}
 					onchange={applyFilters}
-				/></label
-			>
+				/>
+			</label>
 			{#if pipelines.length > 0}
 				<select
 					id="deals-selectedpipeline"
@@ -562,8 +563,8 @@
 			<!-- Kanban Board -->
 			<div class="kanban-board">
 				{#each stages as stage (stage.id)}
-					{@const stageDeals = dealsByStage[stage.id] || []}
-					{@const stageValue = stageDeals.reduce((sum, d) => sum + d.amount, 0)}
+					{const stageDeals = $derived(dealsByStage[stage.id] || [])}
+					{const stageValue = $derived(stageDeals.reduce((sum, d) => sum + d.amount, 0))}
 					<!-- svelte-ignore a11y_no_static_element_interactions -->
 					<div
 						class={['kanban-column', { 'drag-over': dragOverStage === stage.id }]}
@@ -803,12 +804,16 @@
 			<button
 				class="btn-secondary"
 				disabled={currentPage <= 1 || isLoading}
-				onclick={() => void changePage(currentPage - 1)}>Previous</button
-			><span>Page {currentPage} of {totalPages} · {totalDeals} matching deals</span><button
+				onclick={() => void changePage(currentPage - 1)}
+			>
+				Previous
+			</button><span>Page {currentPage} of {totalPages} · {totalDeals} matching deals</span><button
 				class="btn-secondary"
 				disabled={currentPage >= totalPages || isLoading}
-				onclick={() => void changePage(currentPage + 1)}>Next</button
+				onclick={() => void changePage(currentPage + 1)}
 			>
+				Next
+			</button>
 		</nav>
 	</div>
 	<!-- End admin-page-container -->
@@ -853,7 +858,8 @@
 						id="win-details"
 						bind:value={winDetails}
 						placeholder="Add notes about how this deal was won..."
-						rows="4"></textarea>
+						rows="4"
+					></textarea>
 				</div>
 			</div>
 			<div class="modal-footer">
@@ -920,7 +926,8 @@
 						bind:value={lostReason}
 						placeholder="Why was this deal lost? (required)"
 						rows="4"
-						required></textarea>
+						required
+					></textarea>
 				</div>
 			</div>
 			<div class="modal-footer">
@@ -954,9 +961,11 @@
 <ConfirmationModal
 	isOpen={showDeleteModal}
 	title="Delete Deal"
-	message={pendingDeleteDeal
-		? `Delete "${pendingDeleteDeal.name}" and its recorded notes and stage history? This cannot be undone.`
-		: ''}
+	message={
+		pendingDeleteDeal
+			? `Delete "${pendingDeleteDeal.name}" and its recorded notes and stage history? This cannot be undone.`
+			: ''
+	}
 	confirmText="Delete"
 	variant="danger"
 	onConfirm={confirmDeleteDeal}

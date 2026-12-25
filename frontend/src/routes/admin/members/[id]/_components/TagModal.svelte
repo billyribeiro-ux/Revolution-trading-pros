@@ -64,7 +64,8 @@
 				<div class="custom-tag">
 					<span class="tags-label">Custom Tag</span>
 					<div class="custom-tag-input">
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="page-newtag"
 							name="page-newtag"
 							type="text"

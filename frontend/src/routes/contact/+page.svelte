@@ -12,7 +12,7 @@
 		<p>For help with your membership, courses, or trading tools, email our team.</p>
 		<p>
 			Email:
-			<a href="mailto:support@revolutiontradingpros.com"> support@revolutiontradingpros.com </a>
+			<a href="mailto:support@revolutiontradingpros.com">support@revolutiontradingpros.com</a>
 		</p>
 	</section>
 

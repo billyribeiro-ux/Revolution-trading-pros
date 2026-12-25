@@ -57,7 +57,6 @@
 		color: var(--bg-base, #0d1117);
 	}
 
-
 	.btn-primary:disabled {
 		opacity: 0.6;
 		cursor: not-allowed;

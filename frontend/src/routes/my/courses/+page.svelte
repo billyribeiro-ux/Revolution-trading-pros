@@ -128,8 +128,9 @@
 					fill="none"
 					stroke="currentColor"
 					stroke-width="1.5"
-					><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg
 				>
+					<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+				</svg>
 				<h3>No courses in progress</h3>
 				<p>Start a new course or continue one you've started</p>
 			{:else if activeTab === 'completed'}
@@ -141,10 +142,10 @@
 					fill="none"
 					stroke="currentColor"
 					stroke-width="1.5"
-					><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline
-						points="22 4 12 14.01 9 11.01"
-					/></svg
 				>
+					<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+					<polyline points="22 4 12 14.01 9 11.01" />
+				</svg>
 				<h3>No completed courses yet</h3>
 				<p>Keep learning to complete your first course</p>
 			{:else}
@@ -156,8 +157,9 @@
 					fill="none"
 					stroke="currentColor"
 					stroke-width="1.5"
-					><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" /></svg
 				>
+					<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+				</svg>
 				<h3>No enrolled courses</h3>
 				<p>Browse our catalog and enroll in a course to get started</p>
 				<a href="/classes" class="btn-primary">Browse Courses</a>
@@ -187,8 +189,10 @@
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
-								stroke-width="2"><path d="m9 18 6-6-6-6" /></svg
+								stroke-width="2"
 							>
+								<path d="m9 18 6-6-6-6" />
+							</svg>
 						</a>
 					</div>
 				</div>

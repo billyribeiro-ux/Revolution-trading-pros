@@ -326,7 +326,7 @@ pub fn create_jwt_authenticated(
     let token = encode(
         &Header::default(),
         &claims,
-        &EncodingKey::from_secret(secret.as_bytes()),
+        &EncodingKey::from_secret(secret.as_bytes())?,
     )?;
 
     Ok(token)
@@ -375,7 +375,7 @@ pub fn create_refresh_token_authenticated(
     let token = encode(
         &Header::default(),
         &claims,
-        &EncodingKey::from_secret(secret.as_bytes()),
+        &EncodingKey::from_secret(secret.as_bytes())?,
     )?;
 
     Ok(token)
@@ -405,7 +405,7 @@ pub fn verify_jwt(token: &str, secret: &str, expected_type: &str) -> Result<Clai
     let validation = Validation::new(JwtAlgorithm::HS256);
     let token_data = decode::<Claims>(
         token,
-        &DecodingKey::from_secret(secret.as_bytes()),
+        &DecodingKey::from_secret(secret.as_bytes())?,
         &validation,
     )?;
 

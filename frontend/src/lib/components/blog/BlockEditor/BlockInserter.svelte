@@ -295,8 +295,8 @@
 							{:else}
 								<div class="blocks-grid">
 									{#each filteredBlocks as type (type)}
-										{@const def = BLOCK_DEFINITIONS[type]}
-										{@const Icon = BLOCK_ICONS[type] || IconBox}
+										{const def = $derived(BLOCK_DEFINITIONS[type])}
+										{const Icon = $derived(BLOCK_ICONS[type] || IconBox)}
 										<button
 											type="button"
 											class={{ 'block-item': true, 'has-presets': hasPresets(type) }}
@@ -334,7 +334,8 @@
 											expanded: activeCategory === category.id
 										}}
 										onclick={() =>
-											(activeCategory = activeCategory === category.id ? null : category.id)}
+											(activeCategory = activeCategory === category.id ? null : category.id)
+										}
 									>
 										<div class="category-label" style:--cat-color={category.color}>
 											<span class="category-dot"></span>
@@ -346,8 +347,8 @@
 									{#if activeCategory === category.id || !activeCategory}
 										<div class="category-blocks" transition:fly={{ y: -10, duration: 200 }}>
 											{#each category.blocks as type (type)}
-												{@const def = BLOCK_DEFINITIONS[type]}
-												{@const Icon = BLOCK_ICONS[type] || IconBox}
+												{const def = $derived(BLOCK_DEFINITIONS[type])}
+												{const Icon = $derived(BLOCK_ICONS[type] || IconBox)}
 												<button
 													type="button"
 													class={{ 'block-item': true, 'has-presets': hasPresets(type) }}
@@ -384,7 +385,7 @@
 
 				<!-- Block Preview -->
 				{#if hoveredBlock}
-					{@const def = BLOCK_DEFINITIONS[hoveredBlock]}
+					{const def = $derived(BLOCK_DEFINITIONS[hoveredBlock])}
 					<div class="block-preview" transition:fade={{ duration: 100 }}>
 						<h4>{def.name}</h4>
 						<p>{def.description}</p>
@@ -409,15 +410,15 @@
 				</div>
 				<div class="blocks-grid compact">
 					{#each category.blocks as type (type)}
-						{@const def = BLOCK_DEFINITIONS[type]}
-						{@const Icon = BLOCK_ICONS[type] || IconBox}
+						{const def = $derived(BLOCK_DEFINITIONS[type])}
+						{const Icon = $derived(BLOCK_ICONS[type] || IconBox)}
 						<button
 							type="button"
 							class={{ 'block-btn': true, 'has-presets': hasPresets(type) }}
 							onclick={() => handleBlockClick(type)}
-							title={hasPresets(type)
-								? `${def.description} - Has presets available`
-								: def.description}
+							title={
+								hasPresets(type) ? `${def.description} - Has presets available` : def.description
+							}
 						>
 							<Icon size={18} />
 							<span>{def.name}</span>

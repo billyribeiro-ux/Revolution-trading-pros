@@ -127,9 +127,9 @@
 			aria-haspopup="listbox"
 			aria-autocomplete="list"
 			aria-controls={listboxId}
-			aria-activedescendant={listboxShown && selectedIndex >= 0
-				? optionId(selectedIndex)
-				: undefined}
+			aria-activedescendant={
+				listboxShown && selectedIndex >= 0 ? optionId(selectedIndex) : undefined
+			}
 		/>
 
 		{#if marketData.isSearching}
@@ -172,8 +172,9 @@
 				style:color={quote.change >= 0 ? 'var(--calc-call)' : 'var(--calc-put)'}
 				style:font-family="var(--calc-font-mono)"
 			>
-				{quote.change >= 0 ? '+' : ''}{quote.change.toFixed(2)}
-				({quote.changePercent >= 0 ? '+' : ''}{quote.changePercent.toFixed(2)}%)
+				{quote.change >= 0 ? '+' : ''}{quote.change.toFixed(2)} ({quote.changePercent >= 0
+					? '+'
+					: ''}{quote.changePercent.toFixed(2)}%)
 			</span>
 		</div>
 	{/if}

@@ -206,7 +206,8 @@
 					bind:value={content}
 					placeholder="Tell others what you thought about this course..."
 					rows="4"
-					maxlength="2000"></textarea>
+					maxlength="2000"
+				></textarea>
 			</div>
 
 			{#if error}
@@ -245,8 +246,10 @@
 
 			<div class="rating-distribution">
 				{#each ['5', '4', '3', '2', '1'] as starNum (starNum)}
-					{@const count = summary.rating_distribution[starNum] || 0}
-					{@const percent = summary.total_reviews > 0 ? (count / summary.total_reviews) * 100 : 0}
+					{const count = $derived(summary.rating_distribution[starNum] || 0)}
+					{const percent = $derived(
+						summary.total_reviews > 0 ? (count / summary.total_reviews) * 100 : 0
+					)}
 					<div class="distribution-row">
 						<span class="star-label">{starNum} star</span>
 						<div class="bar-container">

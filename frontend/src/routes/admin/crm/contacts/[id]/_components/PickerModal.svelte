@@ -84,10 +84,14 @@
 						disabled={busy || loading}
 					/><button disabled={busy || loading}>Search</button>
 				</form>
-				{#if loading}<p role="status">Loading catalog…</p>{:else if error}<p role="alert">
+				{#if loading}
+					<p role="status">Loading catalog…</p>
+				{:else if error}
+					<p role="alert">
 						{error}
 					</p>
-					<button onclick={onSearch}>Retry catalog</button>{:else if items.length === 0}
+					<button onclick={onSearch}>Retry catalog</button>
+				{:else if items.length === 0}
 					<p class="empty-text">{emptyText}</p>
 				{:else}
 					<div class="picker-options">
@@ -104,12 +108,14 @@
 					</div>
 				{/if}
 				<nav aria-label={`${kind} catalog pages`}>
-					<button disabled={busy || loading || page <= 1} onclick={() => onPage(page - 1)}
-						>Previous</button
-					><span>Page {page} of {pages}; {total} records</span><button
+					<button disabled={busy || loading || page <= 1} onclick={() => onPage(page - 1)}>
+						Previous
+					</button><span>Page {page} of {pages}; {total} records</span><button
 						disabled={busy || loading || page >= pages}
-						onclick={() => onPage(page + 1)}>Next</button
+						onclick={() => onPage(page + 1)}
 					>
+						Next
+					</button>
 				</nav>
 			</div>
 		</div>

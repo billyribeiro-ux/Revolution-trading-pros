@@ -221,8 +221,6 @@
 </svelte:head>
 
 <div class="admin-crm-smart-links">
-	
-
 	<div class="admin-page-container">
 		<!-- Header -->
 		<header class="page-header">
@@ -284,7 +282,8 @@
 	<div class="filters-bar">
 		<div class="search-box">
 			<IconSearch size={18} />
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				type="text"
 				id="search-smart-links"
 				name="search"
@@ -293,7 +292,13 @@
 				oninput={handleSearchInput}
 			/>
 		</div>
-		<select id="smart-links-string-filteractive" name="smart_links_string_filteractive" class="filter-select" value={String(filterActive)} onchange={handleFilterChange}>
+		<select
+			id="smart-links-string-filteractive"
+			name="smart_links_string_filteractive"
+			class="filter-select"
+			value={String(filterActive)}
+			onchange={handleFilterChange}
+		>
 			<option value="all">All Links</option>
 			<option value="true">Active</option>
 			<option value="false">Inactive</option>
@@ -517,7 +522,6 @@
 		transition: all 0.2s;
 		text-decoration: none;
 	}
-
 
 	.stats-grid {
 		display: grid;

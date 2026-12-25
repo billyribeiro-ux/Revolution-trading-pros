@@ -227,7 +227,8 @@
 						placeholder="Brief description of this module..."
 						bind:value={description}
 						disabled={isLoading}
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 
 				<div class="form-row">
@@ -269,7 +270,13 @@
 
 				<div class="form-group">
 					<label class="toggle-label" for="module-drip-enabled">
-						<input type="checkbox" id="module-drip-enabled" name="drip_enabled" bind:checked={dripEnabled} disabled={isLoading} />
+						<input
+							type="checkbox"
+							id="module-drip-enabled"
+							name="drip_enabled"
+							bind:checked={dripEnabled}
+							disabled={isLoading}
+						/>
 						<span class="toggle-text">
 							<strong>Content Dripping</strong>
 							<span>Release this module after a delay</span>
@@ -295,7 +302,8 @@
 							<span class="drip-suffix">days</span>
 						</div>
 						<span class="form-hint">
-							Students will unlock this module {dripDays === 0
+							Students will unlock this module
+							{dripDays === 0
 								? 'immediately'
 								: `${dripDays} day${dripDays > 1 ? 's' : ''} after enrolling`}
 						</span>

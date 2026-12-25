@@ -37,9 +37,8 @@
 				</button>
 			</div>
 			<div class="modal-body">
-				{#if error}<p role="alert">{error}</p>{/if}<label for="addnotemodal-content"
-					>Note content</label
-				><textarea
+				{#if error}<p role="alert">{error}</p>{/if}
+				<label for="addnotemodal-content">Note content</label><textarea
 					disabled={busy}
 					maxlength={10000}
 					id="addnotemodal-content"
@@ -47,15 +46,18 @@
 					class="note-input"
 					placeholder="Write your note here..."
 					bind:value={content}
-					rows="4"></textarea>
+					rows="4"
+				></textarea>
 			</div>
 			<div class="modal-footer">
 				<button
 					class="btn-secondary"
 					onclick={onClose}
 					disabled={busy}
-					aria-label="Close note dialog">Cancel</button
+					aria-label="Close note dialog"
 				>
+					Cancel
+				</button>
 				<button class="btn-primary" onclick={onSave} disabled={busy || !content.trim()}>
 					<IconCheck size={18} />
 					{busy ? 'Saving…' : 'Save Note'}

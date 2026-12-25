@@ -203,7 +203,7 @@
 							Drag to reorder widgets. Click the size button to cycle sizes.
 						</p>
 						{#each visibleWidgets as widget, index (widget.id)}
-							{@const WidgetIcon = iconMap[widget.icon] || IconChartLine}
+							{const WidgetIcon = $derived(iconMap[widget.icon] || IconChartLine)}
 							<div
 								class={{
 									'widget-item': true,
@@ -276,7 +276,7 @@
 						{:else}
 							<p class="helper-text">Click the eye icon to show a widget on your dashboard.</p>
 							{#each hiddenWidgets as widget (widget.id)}
-								{@const WidgetIcon = iconMap[widget.icon] || IconChartLine}
+								{const WidgetIcon = $derived(iconMap[widget.icon] || IconChartLine)}
 								<div class="widget-item hidden-item">
 									<div
 										class="widget-icon"
@@ -331,7 +331,7 @@
 						<div class="setting-group">
 							<div class="setting-label">Auto Refresh</div>
 							<div class="toggle-row">
-								<span class="toggle-description"> Automatically refresh widget data </span>
+								<span class="toggle-description">Automatically refresh widget data</span>
 								<button
 									class={{ 'toggle-switch': true, active: autoRefreshEnabled }}
 									onclick={() => widgetStore.toggleAutoRefresh()}
@@ -360,7 +360,7 @@
 
 			<!-- Footer -->
 			<div class="manager-footer">
-				<button class="done-btn" onclick={close}> Done </button>
+				<button class="done-btn" onclick={close}>Done</button>
 			</div>
 		</div>
 	</div>

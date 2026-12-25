@@ -158,7 +158,7 @@
 			style:--y={`${mouse.y}px`}
 		>
 			{#each features as feature, i (feature.id)}
-				{const IconComponent = feature.icon}
+				{const IconComponent = $derived(feature.icon)}
 				{#if isVisible}
 					<div
 						in:heavySlide={{ delay: 300 + i * 150 }}

@@ -353,8 +353,9 @@
 				<kbd
 					class="text-[9px] px-1.5 py-0.5 rounded"
 					style="background: var(--calc-surface-hover); color: var(--calc-text-muted); border: 1px solid var(--calc-border);"
-					>ESC</kbd
 				>
+					ESC
+				</kbd>
 			</div>
 
 			<!-- Results -->
@@ -365,8 +366,10 @@
 							<div id="{uid}-group-{group.category}" role="presentation" class="px-3 pt-2.5 pb-1">
 								<span
 									class="text-[9px] uppercase tracking-wider font-medium"
-									style="color: var(--calc-text-muted);">{group.category}</span
+									style="color: var(--calc-text-muted);"
 								>
+									{group.category}
+								</span>
 							</div>
 							{#each group.commands as command (command.id)}
 								{const active = $derived(command === activeCommand)}
@@ -391,8 +394,10 @@
 												color: var(--calc-text-muted);
 												border: 1px solid var(--calc-border);
 												font-family: var(--calc-font-mono);
-											">{command.shortcut}</kbd
+											"
 										>
+											{command.shortcut}
+										</kbd>
 									{/if}
 								</div>
 							{/each}

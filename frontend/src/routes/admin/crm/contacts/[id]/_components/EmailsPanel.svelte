@@ -20,8 +20,12 @@
 		Recorded provider outcomes and observation signals. These signals do not establish human
 		engagement.
 	</p>
-	{#if loading}<p role="status">Loading emails…</p>{:else if error}<p role="alert">{error}</p>
-		<button onclick={onRefresh}>Retry emails</button>{:else if emails.length === 0}
+	{#if loading}
+		<p role="status">Loading emails…</p>
+	{:else if error}
+		<p role="alert">{error}</p>
+		<button onclick={onRefresh}>Retry emails</button>
+	{:else if emails.length === 0}
 		<div class="empty-state">
 			<IconMail size={48} />
 			<h3>No recorded emails on this page</h3>
@@ -48,7 +52,8 @@
 							Scope: {email.scope.replaceAll('_', ' ')}. Provider: {email.provider ?? 'Unknown'}.
 							Reference: {email.provider_message_id ?? 'Unavailable'}.
 						</p>
-						{#if email.error}<p role="alert">{email.error}</p>{/if}{#if email.campaign_name}
+						{#if email.error}<p role="alert">{email.error}</p>{/if}
+						{#if email.campaign_name}
 							<span class="email-campaign">Campaign: {email.campaign_name}</span>
 						{/if}
 						<div class="email-meta">
@@ -65,15 +70,23 @@
 			{/each}
 		</div>
 	{/if}
-	{#if meta && !error}<nav aria-label="emails pages">
+	{#if meta && !error}
+		<nav aria-label="emails pages">
 			<button
 				disabled={loading || meta.current_page <= 1}
-				onclick={() => onPage(meta.current_page - 1)}>Previous</button
-			><span>Page {meta.current_page} of {meta.total_pages}; {meta.total} records</span><button
-				disabled={loading || meta.current_page >= meta.total_pages}
-				onclick={() => onPage(meta.current_page + 1)}>Next</button
+				onclick={() => onPage(meta.current_page - 1)}
 			>
-		</nav>{/if}
+				Previous
+			</button><span>
+				Page {meta.current_page} of {meta.total_pages}; {meta.total} records
+			</span><button
+				disabled={loading || meta.current_page >= meta.total_pages}
+				onclick={() => onPage(meta.current_page + 1)}
+			>
+				Next
+			</button>
+		</nav>
+	{/if}
 </div>
 
 <style>

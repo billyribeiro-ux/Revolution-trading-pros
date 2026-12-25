@@ -235,9 +235,7 @@
 	</div>
 
 	<!-- Keyboard hint -->
-	<p class="keyboard-hint">
-		<kbd>←</kbd> <kbd>→</kbd> Use arrow keys to adjust
-	</p>
+	<p class="keyboard-hint"><kbd>←</kbd> <kbd>→</kbd> Use arrow keys to adjust</p>
 </div>
 
 <style>

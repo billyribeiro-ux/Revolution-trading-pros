@@ -255,50 +255,51 @@
 
 	<!-- Stats -->
 	<!-- Always rendered (placeholders while loading) so the toolbar and table never shift. -->
-		<div class="stats-grid" aria-busy={!stats}>
-			<div class="stat-card">
-				<div class="stat-header">
-					<IconAlertTriangle size={24} />
-					<span class="stat-label">Total Churned</span>
-				</div>
-				<div class="stat-value">{stats?.total_churned ?? '—'}</div>
-				<div class="stat-sublabel">
-					<IconTrendingDown size={14} />
-					{stats?.churned_this_month ?? '—'} this month
-				</div>
+	<div class="stats-grid" aria-busy={!stats}>
+		<div class="stat-card">
+			<div class="stat-header">
+				<IconAlertTriangle size={24} />
+				<span class="stat-label">Total Churned</span>
 			</div>
-
-			<div class="stat-card recovery">
-				<div class="stat-header">
-					<IconCurrencyDollar size={24} />
-					<span class="stat-label">Recovery Potential</span>
-				</div>
-				<div class="stat-value">{stats ? formatCurrency(stats.potential_recovery_revenue) : '—'}</div>
-				<div class="stat-sublabel">
-					<IconSparkles size={14} />
-					Estimated monthly recovery
-				</div>
-			</div>
-
-			<div class="stat-card">
-				<div class="stat-header">
-					<IconAlertTriangle size={24} />
-					<span class="stat-label">Top Churn Reason</span>
-				</div>
-				<div class="stat-value churn-reason">
-					{stats ? stats.top_churn_reasons?.[0]?.reason?.replace(/"/g, '') || 'Unknown' : '—'}
-				</div>
-				<div class="stat-sublabel">
-					{stats ? (stats.top_churn_reasons?.[0]?.count ?? 0) : '—'} occurrences
-				</div>
+			<div class="stat-value">{stats?.total_churned ?? '—'}</div>
+			<div class="stat-sublabel">
+				<IconTrendingDown size={14} />
+				{stats?.churned_this_month ?? '—'} this month
 			</div>
 		</div>
+
+		<div class="stat-card recovery">
+			<div class="stat-header">
+				<IconCurrencyDollar size={24} />
+				<span class="stat-label">Recovery Potential</span>
+			</div>
+			<div class="stat-value">{stats ? formatCurrency(stats.potential_recovery_revenue) : '—'}</div>
+			<div class="stat-sublabel">
+				<IconSparkles size={14} />
+				Estimated monthly recovery
+			</div>
+		</div>
+
+		<div class="stat-card">
+			<div class="stat-header">
+				<IconAlertTriangle size={24} />
+				<span class="stat-label">Top Churn Reason</span>
+			</div>
+			<div class="stat-value churn-reason">
+				{stats ? stats.top_churn_reasons?.[0]?.reason?.replace(/"/g, '') || 'Unknown' : '—'}
+			</div>
+			<div class="stat-sublabel">
+				{stats ? (stats.top_churn_reasons?.[0]?.count ?? 0) : '—'} occurrences
+			</div>
+		</div>
+	</div>
 
 	<!-- Toolbar -->
 	<div class="toolbar">
 		<div class="search-box">
 			<IconSearch size={18} />
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="search-churned-members"
 				name="search-churned-members"
 				type="text"
@@ -311,7 +312,9 @@
 		<div class="filters">
 			<div class="filter-group">
 				<IconFilter size={16} />
-				<select id="churned-winbackpotential" name="churned_winbackpotential"
+				<select
+					id="churned-winbackpotential"
+					name="churned_winbackpotential"
 					bind:value={winbackPotential}
 					onchange={() => handlePotentialFilter(winbackPotential)}
 				>
@@ -324,7 +327,12 @@
 
 			<div class="filter-group">
 				<IconCalendar size={16} />
-				<select id="churned-churnedwithindays" name="churned_churnedwithindays" bind:value={churnedWithinDays} onchange={() => handleDaysFilter(churnedWithinDays)}>
+				<select
+					id="churned-churnedwithindays"
+					name="churned_churnedwithindays"
+					bind:value={churnedWithinDays}
+					onchange={() => handleDaysFilter(churnedWithinDays)}
+				>
 					<option value="">Any Time</option>
 					<option value="7">Last 7 days</option>
 					<option value="30">Last 30 days</option>
@@ -415,9 +423,9 @@
 								<span class="product-name">{member.last_product || '-'}</span>
 							</td>
 							<td>
-								<span class={['spending', getPotentialColor(member.total_spent)]}
-									>{formatCurrency(member.total_spent)}</span
-								>
+								<span class={['spending', getPotentialColor(member.total_spent)]}>
+									{formatCurrency(member.total_spent)}
+								</span>
 							</td>
 							<td>
 								<div class="churn-date">
@@ -473,12 +481,10 @@
 				<div class="pagination">
 					<div class="pagination-info">
 						<!-- FIX-2026-04-26 (audit 02 §P2-7): off-by-one on empty list. -->
-						Showing {pagination.total === 0
-							? 0
-							: (pagination.current_page - 1) * pagination.per_page + 1} to {Math.min(
-							pagination.current_page * pagination.per_page,
-							pagination.total
-						)} of {pagination.total}
+						Showing
+						{pagination.total === 0 ? 0 : (pagination.current_page - 1) * pagination.per_page + 1}
+						to {Math.min(pagination.current_page * pagination.per_page, pagination.total)} of
+						{pagination.total}
 					</div>
 					<div class="pagination-controls">
 						<button
@@ -488,9 +494,9 @@
 						>
 							<IconChevronLeft size={18} />
 						</button>
-						<span class="page-indicator"
-							>Page {pagination.current_page} of {pagination.last_page}</span
-						>
+						<span class="page-indicator">
+							Page {pagination.current_page} of {pagination.last_page}
+						</span>
 						<button
 							class="page-btn"
 							disabled={pagination.current_page === pagination.last_page}
@@ -570,7 +576,8 @@
 
 				<div class="form-group">
 					<label for="email-subject">Subject Line</label>
-					<input autocomplete="email"
+					<input
+						autocomplete="email"
 						id="email-subject"
 						name="email-subject"
 						type="text"
@@ -585,7 +592,8 @@
 						id="email-body"
 						bind:value={emailBody}
 						rows="12"
-						placeholder="Email body... Use {'{{ name }}'} for personalization"></textarea>
+						placeholder="Email body... Use {'{{ name }}'} for personalization"
+					></textarea>
 					<p class="form-hint">
 						Available variables: {'{{name}}'}, {'{{first_name}}'}, {'{{email}}'}
 					</p>
@@ -654,7 +662,6 @@
 		align-items: center;
 		justify-content: center;
 		color: #ffffff;
-		
 	}
 
 	.header-title h1 {
@@ -922,10 +929,9 @@
 		color: #ffffff;
 		font-weight: 600;
 		cursor: pointer;
-		
+
 		transition: all 0.2s;
 	}
-
 
 	/* Table */
 	.members-table-container {
@@ -1365,9 +1371,7 @@
 	.btn-primary {
 		background: #f43f5e;
 		color: #ffffff;
-		
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.6;

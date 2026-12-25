@@ -81,7 +81,6 @@
 		transition: all 0.2s;
 	}
 
-
 	.btn-primary:disabled {
 		opacity: 0.6;
 		cursor: not-allowed;

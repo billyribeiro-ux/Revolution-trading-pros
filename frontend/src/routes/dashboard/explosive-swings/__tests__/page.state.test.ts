@@ -17,7 +17,7 @@
  * - Modal state management
  */
 
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vite-plus/test';
+import { describe, it, expect, expectTypeOf, vi, beforeEach, afterEach } from 'vite-plus/test';
 import {
 	setupTestEnvironment,
 	createMockAlertsResponse,
@@ -883,13 +883,10 @@ describe('Type Safety', () => {
 	it('should return PageState type from createPageState', () => {
 		const state = createPageState();
 
-		// TypeScript compilation verifies these exist
-		void (state.selectedFilter satisfies 'all' | 'entry' | 'exit' | 'update');
-		void (state.currentPage satisfies number);
-		void (state.isAdmin satisfies boolean);
-		void (state.isLoadingAlerts satisfies boolean);
-		void (state.alertsError satisfies string | null);
-
-		expect(true).toBe(true); // Type checking is done at compile time
+		expectTypeOf(state.selectedFilter).toExtend<'all' | 'entry' | 'exit' | 'update'>();
+		expectTypeOf(state.currentPage).toBeNumber();
+		expectTypeOf(state.isAdmin).toBeBoolean();
+		expectTypeOf(state.isLoadingAlerts).toBeBoolean();
+		expectTypeOf(state.alertsError).toExtend<string | null>();
 	});
 });

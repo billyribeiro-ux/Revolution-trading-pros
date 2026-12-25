@@ -150,14 +150,16 @@
 			<p class="success-message">Thanks for subscribing!</p>
 			<p class="success-subtext">Check your inbox for a confirmation email.</p>
 			{#if props.isEditing}
-				<button type="button" class="reset-button" onclick={handleReset}> Reset Form </button>
+				<button type="button" class="reset-button" onclick={handleReset}>Reset Form</button>
 			{/if}
 		</div>
 	{:else}
 		<!-- Form State -->
 		<form class="newsletter-form" onsubmit={handleSubmit} novalidate>
 			<div class="form-group">
-				<input name="emailInput" id="newsletterblock-emailInput"
+				<input
+					name="emailInput"
+					id="newsletterblock-emailInput"
 					type="email"
 					value={emailInput}
 					oninput={handleEmailInput}
@@ -200,21 +202,27 @@
 			<div class="settings-grid">
 				<label class="setting-field">
 					<span class="setting-label">Placeholder Text:</span>
-					<input name="placeholder" id="newsletterblock-placeholder"
+					<input
+						name="placeholder"
+						id="newsletterblock-placeholder"
 						type="text"
 						value={placeholder}
 						oninput={(e) =>
-							updateContent({ newsletterPlaceholder: (e.target as HTMLInputElement).value })}
+							updateContent({ newsletterPlaceholder: (e.target as HTMLInputElement).value })
+						}
 						placeholder="Enter your email..."
 					/>
 				</label>
 				<label class="setting-field">
 					<span class="setting-label">Button Text:</span>
-					<input name="buttonText" id="newsletterblock-buttonText"
+					<input
+						name="buttonText"
+						id="newsletterblock-buttonText"
 						type="text"
 						value={buttonText}
 						oninput={(e) =>
-							updateContent({ newsletterButtonText: (e.target as HTMLInputElement).value })}
+							updateContent({ newsletterButtonText: (e.target as HTMLInputElement).value })
+						}
 						placeholder="Subscribe"
 					/>
 				</label>

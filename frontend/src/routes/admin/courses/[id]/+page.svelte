@@ -128,7 +128,9 @@
 
 		if (hasUnsavedChanges && !nav.willUnload) {
 			nav.cancel();
-			pendingNavigationUrl = nav.to?.url ? `${nav.to.url.pathname}${nav.to.url.search}${nav.to.url.hash}` : '/admin/courses';
+			pendingNavigationUrl = nav.to?.url
+				? `${nav.to.url.pathname}${nav.to.url.search}${nav.to.url.hash}`
+				: '/admin/courses';
 			showUnsavedChangesModal = true;
 		}
 	});

@@ -168,9 +168,9 @@
 				<div class="funnels-header__actions">
 					<PeriodSelector value={selectedPeriod} onchange={handlePeriodChange} />
 
-					<button onclick={() => (showCreateModal = true)} class="primary-action"
-						>Create Funnel</button
-					>
+					<button onclick={() => (showCreateModal = true)} class="primary-action">
+						Create Funnel
+					</button>
 				</div>
 			{/if}
 		</header>
@@ -225,9 +225,7 @@
 					>
 						<div class="funnel-card__header">
 							<h3>{funnel.name}</h3>
-							<span>
-								{funnel.overall_conversion.toFixed(1)}%
-							</span>
+							<span>{funnel.overall_conversion.toFixed(1)}%</span>
 						</div>
 						{#if funnel.description}
 							<p class="funnel-card__description">{funnel.description}</p>
@@ -277,22 +275,23 @@
 								</thead>
 								<tbody>
 									{#each selectedFunnel.steps as step, i (i)}
-										{@const firstStep = selectedFunnel.steps[0]}
-										{@const fromStart =
-											firstStep && firstStep.count > 0 ? (step.count / firstStep.count) * 100 : 0}
+										{const firstStep = $derived(selectedFunnel.steps[0])}
+										{const fromStart = $derived(
+											firstStep && firstStep.count > 0 ? (step.count / firstStep.count) * 100 : 0
+										)}
 
 										<tr>
-											<td
-												><div class="step-label">
+											<td>
+												<div class="step-label">
 													<span>{i + 1}</span><strong>{step.name}</strong>
-												</div></td
-											>
+												</div>
+											</td>
 											<td class="align-right table-value">{step.count.toLocaleString()}</td>
-											<td class="align-right"
-												><span class="table-value table-value--positive"
-													>{step.conversion_rate.toFixed(1)}%</span
-												></td
-											>
+											<td class="align-right">
+												<span class="table-value table-value--positive">
+													{step.conversion_rate.toFixed(1)}%
+												</span>
+											</td>
 
 											<td class="align-right">
 												{#if i > 0}
@@ -346,7 +345,8 @@
 				<div class="form-stack">
 					<div class="form-field">
 						<label for="funnel-name">Name</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="funnel-name"
 							name="funnel-name"
 							type="text"
@@ -362,7 +362,8 @@
 							bind:value={newFunnel.description}
 							placeholder="Describe this funnel..."
 							rows={2}
-							class="form-control form-control--textarea"></textarea>
+							class="form-control form-control--textarea"
+						></textarea>
 					</div>
 				</div>
 
@@ -370,7 +371,7 @@
 				<div>
 					<div class="steps-header">
 						<span>Funnel Steps</span>
-						<button onclick={addStep} class="steps-header__add"> + Add Step </button>
+						<button onclick={addStep} class="steps-header__add">+ Add Step</button>
 					</div>
 					<div class="steps-list">
 						{#each newFunnel.steps as step, index (index)}
@@ -378,7 +379,8 @@
 								<span class="step-row__number">
 									{index + 1}
 								</span>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id={`page-step-name-${index}`}
 									name={`page-step-name-${index}`}
 									type="text"
@@ -386,7 +388,8 @@
 									placeholder="Step name"
 									class="step-input"
 								/>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id={`page-step-event-name-${index}`}
 									name={`page-step-event-name-${index}`}
 									type="text"
@@ -483,7 +486,6 @@
 		height: 3rem;
 		border-radius: 1rem;
 		background: var(--primary-500, #e6b800);
-		
 	}
 
 	.funnels-header h1 {
@@ -525,7 +527,7 @@
 	.primary-action {
 		border-radius: 0.75rem;
 		background: var(--primary-500, #e6b800);
-		
+
 		color: var(--bg-base, #0d1117);
 		font-size: 0.875rem;
 		font-weight: 600;
@@ -535,7 +537,6 @@
 
 	.primary-action:hover:not(:disabled) {
 		background: #a78bfa;
-		
 	}
 
 	.primary-action:disabled,
@@ -624,7 +625,6 @@
 
 	.state-card__button--primary {
 		background: var(--primary-500, #e6b800);
-		
 	}
 
 	.state-card__button--primary:hover {

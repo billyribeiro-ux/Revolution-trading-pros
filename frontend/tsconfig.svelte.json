@@ -1,0 +1,6 @@
+{
+	// Only Svelte-aware checks run the external mapper. Oxlint reads tsconfig.json.
+	"extends": "./tsconfig.json",
+	"files": [],
+	"contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }]
+}

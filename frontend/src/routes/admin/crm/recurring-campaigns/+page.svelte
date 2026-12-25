@@ -150,7 +150,8 @@
 
 	function handleStatusChange(event: Event) {
 		selectedStatus = (event.currentTarget as HTMLSelectElement).value as
-			RecurringCampaignStatus | 'all';
+			| RecurringCampaignStatus
+			| 'all';
 		void loadCampaigns(searchQuery, selectedStatus);
 	}
 
@@ -234,7 +235,8 @@
 	<div class="filters-bar">
 		<div class="search-box">
 			<IconSearch size={18} />
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				type="text"
 				id="search-recurring-campaigns"
 				name="search"
@@ -243,7 +245,13 @@
 				oninput={handleSearchInput}
 			/>
 		</div>
-		<select id="recurring-campaigns-selectedstatus" name="recurring_campaigns_selectedstatus" class="filter-select" value={selectedStatus} onchange={handleStatusChange}>
+		<select
+			id="recurring-campaigns-selectedstatus"
+			name="recurring_campaigns_selectedstatus"
+			class="filter-select"
+			value={selectedStatus}
+			onchange={handleStatusChange}
+		>
 			{#each statusOptions as option (option.value)}
 				<option value={option.value}>{option.label}</option>
 			{/each}
@@ -447,7 +455,6 @@
 		transition: all 0.2s;
 		text-decoration: none;
 	}
-
 
 	.stats-grid {
 		display: grid;

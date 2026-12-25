@@ -50,9 +50,7 @@
 				</button>
 			</div>
 			<div class="modal-body">
-				<p class="grant-info">
-					Granting membership to: <strong>{memberName}</strong>
-				</p>
+				<p class="grant-info">Granting membership to: <strong>{memberName}</strong></p>
 				<div class="form-group">
 					<label for="grant-plan">Select Plan</label>
 					<select
@@ -71,7 +69,8 @@
 				</div>
 				<div class="form-group">
 					<label for="grant-expires">Expiration Date (optional)</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="grant-expires"
 						name="grant-expires"
 						type="date"

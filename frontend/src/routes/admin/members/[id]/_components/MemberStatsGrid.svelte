@@ -12,9 +12,10 @@
 			<div class="stat-value">{recordedUsdCents(profile.recorded_order_value.net_cents)}</div>
 			<div class="stat-label">Recorded net USD order value</div>
 			<p>
-				{profile.recorded_order_value.order_count} qualifying orders · {profile.recorded_order_value
-					.excluded_non_usd_orders} non-USD and {profile.recorded_order_value
-					.excluded_unknown_currency_orders} unknown-currency orders excluded.
+				{profile.recorded_order_value.order_count} qualifying orders ·
+				{profile.recorded_order_value.excluded_non_usd_orders} non-USD and
+				{profile.recorded_order_value.excluded_unknown_currency_orders} unknown-currency orders
+				excluded.
 			</p>
 		</div>
 	</div>

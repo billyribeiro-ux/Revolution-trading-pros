@@ -20,7 +20,7 @@
 	<span id="product-type-label" class="group-label">Product Type *</span>
 	<div class="type-selector" role="group" aria-labelledby="product-type-label">
 		{#each productTypes as type (type.value)}
-			{const Icon = type.icon}
+			{const Icon = $derived(type.icon)}
 			<button
 				type="button"
 				class={['type-option', { selected: selected === type.value }]}

@@ -124,9 +124,7 @@
 	<div class="responsive-preview__header">
 		<h3 class="responsive-preview__title">Responsive Variants</h3>
 		{#if originalSize > 0}
-			<span class="responsive-preview__original-size">
-				Original: {formatBytes(originalSize)}
-			</span>
+			<span class="responsive-preview__original-size">Original: {formatBytes(originalSize)}</span>
 		{/if}
 	</div>
 
@@ -174,12 +172,13 @@
 										'responsive-preview__savings',
 										{ 'responsive-preview__increase': getSavings(variant.size) < 0 }
 									]}
-									>{getSavings(variant.size) > 0
+								>
+									{getSavings(variant.size) > 0
 										? '−'
 										: getSavings(variant.size) < 0
 											? '+'
-											: ''}{Math.abs(getSavings(variant.size))}%</span
-								>
+											: ''}{Math.abs(getSavings(variant.size))}%
+								</span>
 							{/if}
 						</div>
 					{/if}
@@ -240,9 +239,9 @@
 				loading="lazy"
 			/>
 			<div class="responsive-preview__tooltip-meta">
-				<span class="responsive-preview__tooltip-dimensions"
-					>{hoveredVariant.width}x{hoveredVariant.height}</span
-				>
+				<span class="responsive-preview__tooltip-dimensions">
+					{hoveredVariant.width}x{hoveredVariant.height}
+				</span>
 				<span class="responsive-preview__tooltip-size">{formatBytes(hoveredVariant.size)}</span>
 			</div>
 		</div>

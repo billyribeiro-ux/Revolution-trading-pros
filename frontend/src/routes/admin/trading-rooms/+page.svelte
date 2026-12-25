@@ -68,8 +68,6 @@
 </svelte:head>
 
 <div class="admin-trading-rooms">
-	
-
 	<div class="admin-page-container">
 		<!-- Header -->
 		<header class="page-header">
@@ -91,9 +89,9 @@
 					</div>
 					<div class="room-info">
 						<h2>{room.name}</h2>
-						<span class="room-type"
-							>{room.type === 'alerts-only' ? 'Alert Service' : 'Trading Room'}</span
-						>
+						<span class="room-type">
+							{room.type === 'alerts-only' ? 'Alert Service' : 'Trading Room'}
+						</span>
 					</div>
 					<div class="room-features">
 						<div class="feature">
@@ -293,7 +291,6 @@
 
 	.action-card:hover {
 		border-color: var(--primary-500);
-		
 	}
 
 	.action-card :global(svg) {

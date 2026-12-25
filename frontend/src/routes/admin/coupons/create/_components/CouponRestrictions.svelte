@@ -83,13 +83,17 @@
 					<button
 						type="button"
 						class="btn-link"
-						onclick={() => onAction({ kind: 'select-all-products' })}>Select All</button
+						onclick={() => onAction({ kind: 'select-all-products' })}
 					>
+						Select All
+					</button>
 					<button
 						type="button"
 						class="btn-link"
-						onclick={() => onAction({ kind: 'clear-products' })}>Clear</button
+						onclick={() => onAction({ kind: 'clear-products' })}
 					>
+						Clear
+					</button>
 				</div>
 			</div>
 			<div class="checkbox-grid">
@@ -103,7 +107,9 @@
 				{:else}
 					{#each availableProducts as product (product.id)}
 						<label class="item-checkbox">
-							<input id="couponrestrictions-checkbox" name="couponrestrictions_checkbox"
+							<input
+								id="couponrestrictions-checkbox"
+								name="couponrestrictions_checkbox"
 								type="checkbox"
 								checked={selectedProducts.has(product.id)}
 								onchange={() => onAction({ kind: 'toggle-product', productId: product.id })}
@@ -124,11 +130,13 @@
 					<button
 						type="button"
 						class="btn-link"
-						onclick={() => onAction({ kind: 'select-all-plans' })}>Select All</button
+						onclick={() => onAction({ kind: 'select-all-plans' })}
 					>
-					<button type="button" class="btn-link" onclick={() => onAction({ kind: 'clear-plans' })}
-						>Clear</button
-					>
+						Select All
+					</button>
+					<button type="button" class="btn-link" onclick={() => onAction({ kind: 'clear-plans' })}>
+						Clear
+					</button>
 				</div>
 			</div>
 			<div class="checkbox-grid">
@@ -142,19 +150,21 @@
 				{:else}
 					{#each availablePlans as plan (plan.id)}
 						<label class="item-checkbox">
-							<input id="couponrestrictions-checkbox" name="couponrestrictions_checkbox"
+							<input
+								id="couponrestrictions-checkbox"
+								name="couponrestrictions_checkbox"
 								type="checkbox"
 								checked={selectedPlans.has(plan.id)}
 								onchange={() => onAction({ kind: 'toggle-plan', planId: plan.id })}
 							/>
 							<span class="item-name">{plan.name}</span>
-							<span class="item-price"
-								>${plan.price}/{plan.interval === 'monthly'
+							<span class="item-price">
+								${plan.price}/{plan.interval === 'monthly'
 									? 'mo'
 									: plan.interval === 'yearly'
 										? 'yr'
-										: 'lifetime'}</span
-							>
+										: 'lifetime'}
+							</span>
 						</label>
 					{/each}
 				{/if}

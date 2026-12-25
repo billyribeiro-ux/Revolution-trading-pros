@@ -92,7 +92,8 @@
 
 	// Format currency
 	function formatCurrency(amount: number | null | undefined, currency = 'USD'): string {
-		const safe = typeof amount === 'number' && Number.isFinite(amount) ? amount : Number(amount ?? 0) || 0;
+		const safe =
+			typeof amount === 'number' && Number.isFinite(amount) ? amount : Number(amount ?? 0) || 0;
 		return new Intl.NumberFormat('en-US', {
 			style: 'currency',
 			currency: currency || 'USD'
@@ -170,8 +171,6 @@
 </svelte:head>
 
 <div class="admin-orders">
-	
-
 	<div class="admin-page-container">
 		{#if errorMessage}
 			<ErrorBanner error={errorMessage} onretry={() => loadOrders()} />
@@ -239,8 +238,6 @@
 		margin: 0 auto;
 		padding: 2rem;
 	}
-
-
 
 	@media (max-width: 767.98px) {
 		.admin-page-container {

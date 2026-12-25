@@ -162,17 +162,14 @@
 							stroke="currentColor"
 							stroke-width="2"
 						>
-							<circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line
-								x1="12"
-								x2="12.01"
-								y1="16"
-								y2="16"
-							/>
+							<circle cx="12" cy="12" r="10" />
+							<line x1="12" x2="12" y1="8" y2="12" />
+							<line x1="12" x2="12.01" y1="16" y2="16" />
 						</svg>
 						<p>{error}</p>
-						<button class="btn btn-primary" onclick={() => window.location.reload()}
-							>Try Again</button
-						>
+						<button class="btn btn-primary" onclick={() => window.location.reload()}>
+							Try Again
+						</button>
 					</div>
 				</div>
 
@@ -191,9 +188,8 @@
 									stroke="currentColor"
 									stroke-width="1.5"
 								>
-									<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path
-										d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
-									/>
+									<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+									<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
 								</svg>
 								<h3>No Classes Yet</h3>
 								<p class="empty-state__message">
@@ -233,16 +229,17 @@
 																	style:width={`${enrollment.progress_percent}%`}
 																></div>
 															</div>
-															<span class="progress-text"
-																>{enrollment.progress_percent}% complete</span
-															>
+															<span class="progress-text">
+																{enrollment.progress_percent}% complete
+															</span>
 														</div>
 													</div>
 												{/if}
 												<section class="class-card__body">
 													<h4 class="class-card__title">
-														<a href="/classes/{enrollment.course.slug}">{enrollment.course.title}</a
-														>
+														<a href="/classes/{enrollment.course.slug}">
+															{enrollment.course.title}
+														</a>
 													</h4>
 													{#if enrollment.course.instructor_name}
 														<p class="class-card__instructor">
@@ -308,8 +305,9 @@
 												{/if}
 												<section class="class-card__body">
 													<h4 class="class-card__title">
-														<a href="/classes/{enrollment.course.slug}">{enrollment.course.title}</a
-														>
+														<a href="/classes/{enrollment.course.slug}">
+															{enrollment.course.title}
+														</a>
 													</h4>
 													{#if enrollment.course.instructor_name}
 														<p class="class-card__instructor">
@@ -320,8 +318,10 @@
 												<footer class="class-card__footer">
 													<a
 														class="btn btn-secondary btn-small"
-														href="/classes/{enrollment.course.slug}">Review</a
+														href="/classes/{enrollment.course.slug}"
 													>
+														Review
+													</a>
 													{#if enrollment.certificate_issued}
 														<a
 															class="btn btn-outline btn-small"
@@ -336,9 +336,8 @@
 																stroke="currentColor"
 																stroke-width="2"
 															>
-																<circle cx="12" cy="8" r="6" /><path
-																	d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"
-																/>
+																<circle cx="12" cy="8" r="6" />
+																<path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
 															</svg>
 															Certificate
 														</a>

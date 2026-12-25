@@ -110,7 +110,7 @@
 			<svg aria-hidden="true" {width} {height} class="chart-svg">
 				<!-- Grid lines -->
 				{#each [-1, -0.5, 0, 0.5, 1] as tick (tick)}
-					{const y = padding.top + chartHeight / 2 - (tick * chartHeight) / 2}
+					{const y = $derived(padding.top + chartHeight / 2 - (tick * chartHeight) / 2)}
 					<line
 						x1={padding.left}
 						y1={y}
@@ -132,9 +132,11 @@
 
 				<!-- Bars -->
 				{#each data as month, index (`${month.year}-${month.month}`)}
-					{const barHeight = Math.abs(month.pnl_percent / maxAbsValue) * (chartHeight / 2)}
-					{const barY = month.pnl_percent >= 0 ? scaleY(month.pnl_percent) : zeroY}
-					{const x = scaleX(index) - barWidth / 2}
+					{const barHeight = $derived(
+						Math.abs(month.pnl_percent / maxAbsValue) * (chartHeight / 2)
+					)}
+					{const barY = $derived(month.pnl_percent >= 0 ? scaleY(month.pnl_percent) : zeroY)}
+					{const x = $derived(scaleX(index) - barWidth / 2)}
 
 					<rect
 						{x}
@@ -164,7 +166,7 @@
 
 			<!-- Tooltip -->
 			{#if hoveredIndex !== null}
-				{const month = data[hoveredIndex]}
+				{const month = $derived(data[hoveredIndex])}
 				<div
 					class="tooltip"
 					style:left={`${scaleX(hoveredIndex)}px`}
@@ -191,9 +193,9 @@
 
 		<!-- Summary Stats -->
 		{#if data.length > 0}
-			{const positiveMonths = data.filter((m) => m.pnl_percent > 0).length}
-			{const negativeMonths = data.filter((m) => m.pnl_percent < 0).length}
-			{const avgReturn = data.reduce((acc, m) => acc + m.pnl_percent, 0) / data.length}
+			{const positiveMonths = $derived(data.filter((m) => m.pnl_percent > 0).length)}
+			{const negativeMonths = $derived(data.filter((m) => m.pnl_percent < 0).length)}
+			{const avgReturn = $derived(data.reduce((acc, m) => acc + m.pnl_percent, 0) / data.length)}
 
 			<div class="summary-row">
 				<div class="summary-stat">

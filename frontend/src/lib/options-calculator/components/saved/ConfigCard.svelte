@@ -33,13 +33,15 @@
 >
 	<!-- Header: name + date -->
 	<div class="flex items-center justify-between gap-2">
-		<span id="{uid}-name" class="text-xs font-semibold truncate" style="color: var(--calc-text);"
-			>{config.name}</span
-		>
+		<span id="{uid}-name" class="text-xs font-semibold truncate" style="color: var(--calc-text);">
+			{config.name}
+		</span>
 		<span
 			class="text-[9px] px-1.5 py-0.5 rounded flex-shrink-0"
-			style="background: var(--calc-surface-hover); color: var(--calc-text-muted);">{dateStr}</span
+			style="background: var(--calc-surface-hover); color: var(--calc-text-muted);"
 		>
+			{dateStr}
+		</span>
 	</div>
 
 	<!-- Badges: ticker, type, key inputs -->
@@ -48,15 +50,17 @@
 			<span
 				class="text-[9px] font-bold px-1.5 py-0.5 rounded"
 				style="background: var(--calc-accent-glow); color: var(--calc-accent);"
-				>{config.ticker}</span
 			>
+				{config.ticker}
+			</span>
 		{/if}
 		<span
 			class="text-[9px] font-medium px-1.5 py-0.5 rounded"
 			style:background={isCall ? 'var(--calc-call-bg)' : 'var(--calc-put-bg)'}
 			style:color={isCall ? 'var(--calc-call)' : 'var(--calc-put)'}
-			>{config.optionType.toUpperCase()}</span
 		>
+			{config.optionType.toUpperCase()}
+		</span>
 		<span
 			class="text-[9px]"
 			style="color: var(--calc-text-muted); font-family: var(--calc-font-mono);"
@@ -81,8 +85,9 @@
 				<span
 					class="text-[8px] px-1 py-0.5 rounded"
 					style="background: var(--calc-surface-hover); color: var(--calc-text-muted); border: 1px solid var(--calc-border);"
-					>{tag}</span
 				>
+					{tag}
+				</span>
 			{/each}
 		</div>
 	{/if}

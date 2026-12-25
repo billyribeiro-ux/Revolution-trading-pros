@@ -51,7 +51,7 @@
 <!-- Screen reader live region - announces new toasts -->
 <div class="fixed top-4 right-4 z-50 space-y-2" role="region" aria-label="Notifications">
 	{#each toastList as toast (toast.id)}
-		{const IconComponent = icons[toast.type]}
+		{const IconComponent = $derived(icons[toast.type])}
 		<div
 			class={[
 				'flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 shadow-lg min-w-[300px] max-w-md motion-safe:animate-slide-in motion-reduce:opacity-100',
@@ -77,8 +77,7 @@
 				<button
 					type="button"
 					onclick={() => removeToast(toast.id)}
-					class="flex-shrink-0 text-gray-500 hover:text-gray-700 transition-colors
-						rounded p-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+					class="flex-shrink-0 text-gray-500 hover:text-gray-700 transition-colors rounded p-1 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
 					aria-label="Dismiss notification"
 				>
 					<IconX size={16} aria-hidden="true" />

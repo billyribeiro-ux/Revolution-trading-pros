@@ -308,8 +308,6 @@
 </svelte:head>
 
 <div class="admin-coupon-create">
-	
-
 	<div class="admin-page-container">
 		<CouponPageHeader onCancel={cancel} />
 

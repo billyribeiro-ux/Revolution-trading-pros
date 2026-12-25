@@ -40,7 +40,8 @@
 
 		<div class="form-group">
 			<label for="img-title">Image Title</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="img-title"
 				name="img-title"
 				type="text"
@@ -51,7 +52,8 @@
 
 		<div class="form-group">
 			<label for="img-alt">Alt Text</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="img-alt"
 				name="img-alt"
 				type="text"
@@ -62,7 +64,8 @@
 
 		<div class="form-group">
 			<label for="img-caption">Caption</label>
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="img-caption"
 				name="img-caption"
 				type="text"
@@ -77,11 +80,20 @@
 				id="img-description"
 				bind:value={post.featured_image_description}
 				placeholder="Detailed description of the image"
-				rows="3"></textarea>
+				rows="3"
+			></textarea>
 		</div>
 	{:else}
 		<label class={{ 'upload-box': true, disabled: uploadingImage }}>
-			<input id="featuredimagepanel-file" name="featuredimagepanel_file" type="file" accept="image/*" onchange={onUpload} hidden disabled={uploadingImage} />
+			<input
+				id="featuredimagepanel-file"
+				name="featuredimagepanel_file"
+				type="file"
+				accept="image/*"
+				onchange={onUpload}
+				hidden
+				disabled={uploadingImage}
+			/>
 			<IconPhoto size={48} />
 			<span>Click to upload featured image</span>
 		</label>

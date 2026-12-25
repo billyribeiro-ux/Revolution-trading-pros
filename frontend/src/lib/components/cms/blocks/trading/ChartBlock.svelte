@@ -364,7 +364,12 @@
 				<div class="settings-group">
 					<label class="setting-field">
 						<span>Height:</span>
-						<select name="height" id="chartblock-height" value={height} onchange={handleHeightChange}>
+						<select
+							name="height"
+							id="chartblock-height"
+							value={height}
+							onchange={handleHeightChange}
+						>
 							{#each heightOptions as option (option.value)}
 								<option value={option.value}>{option.label}</option>
 							{/each}
@@ -377,7 +382,9 @@
 				<div class="settings-row embed-settings">
 					<label class="setting-field symbol-field">
 						<span>Symbol:</span>
-						<input name="symbol" id="chartblock-symbol"
+						<input
+							name="symbol"
+							id="chartblock-symbol"
 							type="text"
 							value={symbol}
 							oninput={handleSymbolChange}
@@ -389,7 +396,12 @@
 
 					<label class="setting-field">
 						<span>Interval:</span>
-						<select name="interval" id="chartblock-interval" value={interval} onchange={handleIntervalChange}>
+						<select
+							name="interval"
+							id="chartblock-interval"
+							value={interval}
+							onchange={handleIntervalChange}
+						>
 							{#each intervalOptions as option (option.value)}
 								<option value={option.value}>{option.label}</option>
 							{/each}
@@ -398,7 +410,12 @@
 
 					<label class="setting-field">
 						<span>Theme:</span>
-						<select name="themePreference" id="chartblock-themePreference" value={themePreference} onchange={handleThemeChange}>
+						<select
+							name="themePreference"
+							id="chartblock-themePreference"
+							value={themePreference}
+							onchange={handleThemeChange}
+						>
 							<option value="auto">Auto (sync)</option>
 							<option value="light">Light</option>
 							<option value="dark">Dark</option>
@@ -408,24 +425,26 @@
 
 				<div class="symbol-examples">
 					<span class="examples-label">Examples:</span>
-					<button type="button" onclick={() => updateContent({ chartSymbol: 'NASDAQ:AAPL' })}
-						>NASDAQ:AAPL</button
-					>
-					<button type="button" onclick={() => updateContent({ chartSymbol: 'NYSE:SPY' })}
-						>NYSE:SPY</button
-					>
-					<button type="button" onclick={() => updateContent({ chartSymbol: 'BINANCE:BTCUSDT' })}
-						>BINANCE:BTCUSDT</button
-					>
-					<button type="button" onclick={() => updateContent({ chartSymbol: 'FOREXCOM:EURUSD' })}
-						>FOREXCOM:EURUSD</button
-					>
+					<button type="button" onclick={() => updateContent({ chartSymbol: 'NASDAQ:AAPL' })}>
+						NASDAQ:AAPL
+					</button>
+					<button type="button" onclick={() => updateContent({ chartSymbol: 'NYSE:SPY' })}>
+						NYSE:SPY
+					</button>
+					<button type="button" onclick={() => updateContent({ chartSymbol: 'BINANCE:BTCUSDT' })}>
+						BINANCE:BTCUSDT
+					</button>
+					<button type="button" onclick={() => updateContent({ chartSymbol: 'FOREXCOM:EURUSD' })}>
+						FOREXCOM:EURUSD
+					</button>
 				</div>
 			{:else}
 				<div class="settings-row image-settings">
 					<label class="setting-field image-url-field">
 						<span>Image URL:</span>
-						<input name="imageUrl" id="chartblock-imageUrl"
+						<input
+							name="imageUrl"
+							id="chartblock-imageUrl"
 							type="url"
 							value={imageUrl}
 							oninput={handleImageUrlChange}
@@ -439,7 +458,9 @@
 				<div class="settings-row">
 					<label class="setting-field">
 						<span>Alt Text:</span>
-						<input name="imageAlt" id="chartblock-imageAlt"
+						<input
+							name="imageAlt"
+							id="chartblock-imageAlt"
 							type="text"
 							value={imageAlt}
 							oninput={handleImageAltChange}
@@ -449,7 +470,9 @@
 
 					<label class="setting-field">
 						<span>Caption:</span>
-						<input name="imageCaption" id="chartblock-imageCaption"
+						<input
+							name="imageCaption"
+							id="chartblock-imageCaption"
 							type="text"
 							value={imageCaption}
 							oninput={handleImageCaptionChange}
@@ -545,7 +568,12 @@
 		{/if}
 
 		<!-- Toolbar overlay -->
-		{#if !props.isEditing && showToolbar && !hasError && ((mode === 'embed' && isValidSymbol) || (mode === 'image' && imageUrl && isValidImageUrl))}
+		{#if
+			!props.isEditing &&
+			showToolbar &&
+			!hasError &&
+			((mode === 'embed' && isValidSymbol) || (mode === 'image' && imageUrl && isValidImageUrl))
+		}
 			<div class="chart-toolbar">
 				{#if allowFullscreen}
 					<button

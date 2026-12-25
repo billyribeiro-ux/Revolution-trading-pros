@@ -114,9 +114,9 @@
 										</td>
 										<td class="woocommerce-table__product-total product-total" data-title="Total">
 											<span class="woocommerce-Price-amount amount">
-												<bdi
-													><span class="woocommerce-Price-currencySymbol">$</span>{item.total}</bdi
-												>
+												<bdi>
+													<span class="woocommerce-Price-currencySymbol">$</span>{item.total}
+												</bdi>
 											</span>
 										</td>
 									</tr>
@@ -237,17 +237,21 @@
 												data-title="Total"
 											>
 												<span class="woocommerce-Price-amount amount">
-													<span class="woocommerce-Price-currencySymbol">$</span
-													>{subscription.total}
-												</span> / month
+													<span class="woocommerce-Price-currencySymbol">$</span>{
+														subscription.total
+													}
+												</span>
+												/ month
 											</td>
 											<td
 												class="subscription-actions order-actions woocommerce-orders-table__cell woocommerce-orders-table__cell-subscription-actions woocommerce-orders-table__cell-order-actions"
 											>
 												<a
 													href="/dashboard/account/view-subscription/{subscription.id}"
-													class="woocommerce-button button view">View</a
+													class="woocommerce-button button view"
 												>
+													View
+												</a>
 											</td>
 										</tr>
 									{/each}
@@ -339,13 +343,7 @@
 	/* WooCommerce Content */
 	.woocommerce {
 		background: transparent;
-		font-family:
-			'Open Sans',
-			-apple-system,
-			BlinkMacSystemFont,
-			'Segoe UI',
-			Roboto,
-			sans-serif;
+		font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 	}
 
 	.woocommerce-MyAccount-content {

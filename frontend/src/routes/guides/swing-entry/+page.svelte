@@ -44,7 +44,8 @@
 				<ul>
 					<li><strong>Established Trend:</strong> Stock must be in clear uptrend</li>
 					<li>
-						<strong>Support Levels:</strong> Identify key support zones (moving averages, prior highs)
+						<strong>Support Levels:</strong> Identify key support zones (moving averages, prior
+						highs)
 					</li>
 					<li><strong>Reversal Signals:</strong> Look for bullish candles at support</li>
 					<li><strong>Volume:</strong> Decreasing on pullback, increasing on bounce</li>
@@ -116,14 +117,18 @@
 				<a
 					href="https://www.sec.gov/investor/pubs/tradexec.htm"
 					target="_blank"
-					rel="noopener noreferrer">U.S. Securities and Exchange Commission (SEC)</a
+					rel="noopener noreferrer"
 				>
+					U.S. Securities and Exchange Commission (SEC)
+				</a>
 				and
 				<a
 					href="https://www.finra.org/investors/insights/order-types"
 					target="_blank"
-					rel="noopener noreferrer">FINRA Order Execution Standards</a
-				>.
+					rel="noopener noreferrer"
+				>
+					FINRA Order Execution Standards
+				</a>.
 			</p>
 		</section>
 	</div>

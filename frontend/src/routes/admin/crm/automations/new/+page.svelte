@@ -399,7 +399,8 @@
 
 				<div class="form-group">
 					<label for="title">Automation Title <span class="required">*</span></label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						id="title"
 						name="title"
 						type="text"
@@ -415,7 +416,8 @@
 						id="description"
 						placeholder="Describe what this automation does..."
 						bind:value={formData.description}
-						rows="3"></textarea>
+						rows="3"
+					></textarea>
 				</div>
 			</div>
 		{/if}
@@ -428,7 +430,7 @@
 
 				<div class="trigger-grid">
 					{#each triggerTypes as trigger (trigger.value)}
-						{@const TriggerIcon = trigger.icon}
+						{const TriggerIcon = $derived(trigger.icon)}
 						<button
 							class={['trigger-card', { selected: formData.trigger_type === trigger.value }]}
 							onclick={() => selectTrigger(trigger.value as TriggerType)}
@@ -473,7 +475,9 @@
 							{/each}
 						</select>
 					</div>
-				{:else if formData.trigger_type === 'list_applied' || formData.trigger_type === 'list_removed'}
+				{:else if
+					formData.trigger_type === 'list_applied' || formData.trigger_type === 'list_removed'
+				}
 					<div class="form-group">
 						<label for="list-select">Select List <span class="required">*</span></label>
 						<select id="list-select" bind:value={formData.trigger_settings.list_id}>
@@ -486,7 +490,8 @@
 				{:else if formData.trigger_type === 'form_submitted'}
 					<div class="form-group">
 						<label for="form-id">Form ID</label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="form-id"
 							name="form-id"
 							type="text"
@@ -497,7 +502,8 @@
 				{:else if formData.trigger_type === 'custom_event'}
 					<div class="form-group">
 						<label for="event-name">Event Name <span class="required">*</span></label>
-						<input autocomplete="off"
+						<input
+							autocomplete="off"
 							id="event-name"
 							name="event-name"
 							type="text"
@@ -561,7 +567,7 @@
 						<span class="review-label">Trigger</span>
 						<span class="review-value">
 							{#if selectedTriggerInfo}
-								{@const TriggerIcon = selectedTriggerInfo.icon}
+								{const TriggerIcon = $derived(selectedTriggerInfo.icon)}
 								<span class="trigger-badge">
 									<TriggerIcon size={16} />
 									{selectedTriggerInfo.label}
@@ -574,11 +580,13 @@
 							<span class="review-label">Trigger Settings</span>
 							<span class="review-value">
 								{#if formData.trigger_settings.tag_id}
-									Tag: {availableTags.find((t) => t.id === formData.trigger_settings.tag_id)
-										?.title || formData.trigger_settings.tag_id}
+									Tag:
+									{availableTags.find((t) => t.id === formData.trigger_settings.tag_id)?.title ||
+										formData.trigger_settings.tag_id}
 								{:else if formData.trigger_settings.list_id}
-									List: {availableLists.find((l) => l.id === formData.trigger_settings.list_id)
-										?.title || formData.trigger_settings.list_id}
+									List:
+									{availableLists.find((l) => l.id === formData.trigger_settings.list_id)?.title ||
+										formData.trigger_settings.list_id}
 								{:else if formData.trigger_settings.event_name}
 									Event: {formData.trigger_settings.event_name}
 								{/if}
@@ -1156,7 +1164,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;

@@ -151,14 +151,14 @@
 
 			<div class="upload-progress__actions">
 				{#if completedCount > 0}
-					<span class="upload-progress__badge upload-progress__badge--success"
-						>{completedCount} done</span
-					>
+					<span class="upload-progress__badge upload-progress__badge--success">
+						{completedCount} done
+					</span>
 				{/if}
 				{#if errorCount > 0}
-					<span class="upload-progress__badge upload-progress__badge--error"
-						>{errorCount} failed</span
-					>
+					<span class="upload-progress__badge upload-progress__badge--error">
+						{errorCount} failed
+					</span>
 				{/if}
 				<button
 					class="upload-progress__icon-button upload-progress__icon-button--neutral"
@@ -244,13 +244,13 @@
 						<!-- Optimization stats -->
 						{#if showStats && upload.status === 'complete' && upload.result?.stats}
 							<div class="upload-progress__stats" transition:fade>
-								<span class="upload-progress__original-size"
-									>{formatBytes(upload.result.stats.originalSize)}</span
-								>
+								<span class="upload-progress__original-size">
+									{formatBytes(upload.result.stats.originalSize)}
+								</span>
 								<Icon name="IconArrowRight" size={12} class="upload-progress__icon-muted" />
-								<span class="upload-progress__optimized-size"
-									>{formatBytes(upload.result.stats.optimizedSize)}</span
-								>
+								<span class="upload-progress__optimized-size">
+									{formatBytes(upload.result.stats.optimizedSize)}
+								</span>
 								<span class="upload-progress__savings">-{upload.result.stats.savingsPercent}%</span>
 							</div>
 						{/if}

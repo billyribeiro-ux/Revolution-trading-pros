@@ -523,7 +523,8 @@
 								id="description"
 								bind:value={videoForm.description}
 								placeholder="Complete breakdown of this week's top swing trade opportunities..."
-								rows="3"></textarea>
+								rows="3"
+							></textarea>
 						</div>
 
 						<!-- Video Preview -->
@@ -535,7 +536,14 @@
 										src={videoForm.video_url}
 										title="Video preview"
 										frameborder="0"
-										allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+										allow="
+											accelerometer;
+											autoplay;
+											clipboard-write;
+											encrypted-media;
+											gyroscope;
+											picture-in-picture;
+										"
 									></iframe>
 								</div>
 							</div>
@@ -616,7 +624,8 @@
 													type="text"
 													value={row.ticker}
 													oninput={(e) =>
-														updateRow(row.id, 'ticker', e.currentTarget.value.toUpperCase())}
+														updateRow(row.id, 'ticker', e.currentTarget.value.toUpperCase())
+													}
 													placeholder="NVDA"
 													maxlength="5"
 													class={[
@@ -764,7 +773,8 @@
 															oninput={(e) => updateRow(row.id, 'notes', e.currentTarget.value)}
 															placeholder="Add trade notes, analysis, or key levels..."
 															rows="2"
-															class="notes-textarea"></textarea>
+															class="notes-textarea"
+														></textarea>
 													</div>
 												</td>
 											</tr>
@@ -795,15 +805,13 @@
 			<!-- Modal Footer -->
 			<footer class="modal-footer">
 				<div class="footer-info">
-					<span class="week-display">
-						Week of {formatWeekDisplay(videoForm.week_of)}
-					</span>
+					<span class="week-display">Week of {formatWeekDisplay(videoForm.week_of)}</span>
 					<span class="entries-count">
 						{validTradePlanCount} trade plan {validTradePlanCount === 1 ? 'entry' : 'entries'}
 					</span>
 				</div>
 				<div class="footer-actions">
-					<button type="button" class="btn btn--secondary" onclick={handleClose}> Cancel </button>
+					<button type="button" class="btn btn--secondary" onclick={handleClose}>Cancel</button>
 					<button
 						type="button"
 						class="btn btn--primary"
@@ -904,11 +912,7 @@
 	}
 
 	.modal-header h2 {
-		font-family:
-			'Montserrat',
-			-apple-system,
-			BlinkMacSystemFont,
-			sans-serif;
+		font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 		font-size: 20px;
 		font-weight: 700;
 		color: #fff;

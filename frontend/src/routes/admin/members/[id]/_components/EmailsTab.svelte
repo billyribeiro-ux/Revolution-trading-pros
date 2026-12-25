@@ -34,13 +34,18 @@
 			Provider acceptance requires a stored acknowledgement. Queued or unknown outcomes do not
 			establish delivery; recorded opens and clicks can include automated activity.
 		</p>
-		{#if result && !loading && !error}<p class="hint">{result.coverage} {result.observations}</p>
-			{#if result.emails.length === 0}<div class="empty-state">
+		{#if result && !loading && !error}
+			<p class="hint">{result.coverage} {result.observations}</p>
+			{#if result.emails.length === 0}
+				<div class="empty-state">
 					<IconMail size={48} />
 					<h4>No linked email receipts on this page</h4>
 					<p>Absence of linked receipts does not establish that no email was sent.</p>
-				</div>{:else}<div class="rows">
-					{#each result.emails as email (email.id)}<article class="card">
+				</div>
+			{:else}
+				<div class="rows">
+					{#each result.emails as email (email.id)}
+						<article class="card">
 							<div class="card-header">
 								<h4>{email.subject}</h4>
 								<span class="status">{email.outcome}</span>
@@ -85,8 +90,11 @@
 								</div>
 							</dl>
 							{#if email.error}<p class="error">{email.error}</p>{/if}
-						</article>{/each}
-				</div>{/if}{/if}
+						</article>
+					{/each}
+				</div>
+			{/if}
+		{/if}
 	</div>
 	<HistoryControls
 		label="email receipts"

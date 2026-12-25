@@ -1048,218 +1048,88 @@
 </script>
 
 <div class="seo-analyzer">
-	{#await analysisPromise}
-		<div class="analyzing">
-			<div class="spinner"></div>
-			<span>Analyzing...</span>
-		</div>
-	{:then result}
-		{#if result}
-			{@const analysis = result.analysis}
-			{@const scoreColor = getScoreColor(analysis.score)}
-			{@const apiError = result.apiError}
-			{@const usedFallback = result.usedFallback}
-			<!-- API Error Banner (non-blocking) -->
-			{#if apiError && usedFallback}
-				<div class="api-fallback-notice">
-					<span class="notice-icon">i</span>
-					<span>Using client-side analysis</span>
+	{#key analysisPromise}
+		<svelte:boundary>
+			{#snippet pending()}
+				<div class="analyzing">
+					<div class="spinner"></div>
+					<span>Analyzing...</span>
 				</div>
-			{/if}
+			{/snippet}
+			{const result = $derived(await analysisPromise)}
+			{#if result}
+				{const analysis = $derived(result.analysis)}
+				{const scoreColor = $derived(getScoreColor(analysis.score))}
+				{const apiError = $derived(result.apiError)}
+				{const usedFallback = $derived(result.usedFallback)}
+				<!-- API Error Banner (non-blocking) -->
+				{#if apiError && usedFallback}
+					<div class="api-fallback-notice">
+						<span class="notice-icon">i</span>
+						<span>Using client-side analysis</span>
+					</div>
+				{/if}
 
-			<!-- Overall Score -->
-			<div class="score-section">
-				<div class="score-circle" style:--score-color={scoreColor}>
-					<svg aria-hidden="true" viewBox="0 0 100 100">
-						<circle class="score-bg" cx="50" cy="50" r="45" />
-						<circle
-							class="score-progress"
-							cx="50"
-							cy="50"
-							r="45"
-							stroke-dasharray="{analysis.score * 2.83} 283"
-							style:stroke={scoreColor}
-						/>
-					</svg>
-					<div class="score-value">
-						<span class="score-number">{analysis.score}</span>
-						<span class="score-label">SEO Score</span>
-						{#if analysis.grade}
-							<span class="score-grade" style:color={scoreColor}>{analysis.grade}</span>
+				<!-- Overall Score -->
+				<div class="score-section">
+					<div class="score-circle" style:--score-color={scoreColor}>
+						<svg aria-hidden="true" viewBox="0 0 100 100">
+							<circle class="score-bg" cx="50" cy="50" r="45" />
+							<circle
+								class="score-progress"
+								cx="50"
+								cy="50"
+								r="45"
+								stroke-dasharray="{analysis.score * 2.83} 283"
+								style:stroke={scoreColor}
+							/>
+						</svg>
+						<div class="score-value">
+							<span class="score-number">{analysis.score}</span>
+							<span class="score-label">SEO Score</span>
+							{#if analysis.grade}
+								<span class="score-grade" style:color={scoreColor}>{analysis.grade}</span>
+							{/if}
+						</div>
+					</div>
+					<div class="score-summary">
+						<div class="summary-item">
+							<span class="summary-label">Words</span>
+							<span class="summary-value">{analysis.wordCount}</span>
+						</div>
+						<div class="summary-item">
+							<span class="summary-label">Reading Time</span>
+							<span class="summary-value">{analysis.readingTime} min</span>
+						</div>
+						<div class="summary-item">
+							<span class="summary-label">Readability</span>
+							<span class="summary-value">{analysis.readabilityScore}</span>
+						</div>
+						{#if focusKeyword}
+							<div class="summary-item">
+								<span class="summary-label">Keyword Density</span>
+								<span class="summary-value">{analysis.keywordDensity.toFixed(1)}%</span>
+							</div>
 						{/if}
 					</div>
 				</div>
-				<div class="score-summary">
-					<div class="summary-item">
-						<span class="summary-label">Words</span>
-						<span class="summary-value">{analysis.wordCount}</span>
-					</div>
-					<div class="summary-item">
-						<span class="summary-label">Reading Time</span>
-						<span class="summary-value">{analysis.readingTime} min</span>
-					</div>
-					<div class="summary-item">
-						<span class="summary-label">Readability</span>
-						<span class="summary-value">{analysis.readabilityScore}</span>
-					</div>
-					{#if focusKeyword}
-						<div class="summary-item">
-							<span class="summary-label">Keyword Density</span>
-							<span class="summary-value">{analysis.keywordDensity.toFixed(1)}%</span>
-						</div>
-					{/if}
-				</div>
-			</div>
 
-			<!-- Analysis Categories -->
-			<div class="categories">
-				<!-- Title Analysis -->
-				<div class="category">
-					<button class="category-header" onclick={() => toggleCategory('title')}>
-						<div class="category-info">
-							<span class="category-name">Title</span>
-							<span class="category-score" style:color={getScoreColor(analysis.titleScore || 0)}>
-								{analysis.titleScore || 0}%
-							</span>
-						</div>
-						<span class={['chevron', { expanded: expandedCategories.has('title') }]}>v</span>
-					</button>
-					{#if expandedCategories.has('title')}
-						<div class="category-content">
-							{#each getIssuesByCategory(analysis, 'title') as issue (issue.message)}
-								<div class={['issue', issue.type]}>
-									<span class="issue-icon">{getIssueIcon(issue.type)}</span>
-									<span class="issue-message">{issue.message}</span>
-								</div>
-							{/each}
-						</div>
-					{/if}
-				</div>
-
-				<!-- Meta Description Analysis -->
-				<div class="category">
-					<button class="category-header" onclick={() => toggleCategory('meta')}>
-						<div class="category-info">
-							<span class="category-name">Meta Description</span>
-							<span class="category-score" style:color={getScoreColor(analysis.metaScore || 0)}>
-								{analysis.metaScore || 0}%
-							</span>
-						</div>
-						<span class={['chevron', { expanded: expandedCategories.has('meta') }]}>v</span>
-					</button>
-					{#if expandedCategories.has('meta')}
-						<div class="category-content">
-							{#each getIssuesByCategory(analysis, 'meta') as issue (issue.message)}
-								<div class={['issue', issue.type]}>
-									<span class="issue-icon">{getIssueIcon(issue.type)}</span>
-									<span class="issue-message">{issue.message}</span>
-								</div>
-							{/each}
-						</div>
-					{/if}
-				</div>
-
-				<!-- Content Analysis -->
-				<div class="category">
-					<button class="category-header" onclick={() => toggleCategory('content')}>
-						<div class="category-info">
-							<span class="category-name">Content</span>
-							<span class="category-score" style:color={getScoreColor(analysis.contentScore || 0)}>
-								{analysis.contentScore || 0}%
-							</span>
-						</div>
-						<span class={['chevron', { expanded: expandedCategories.has('content') }]}>v</span>
-					</button>
-					{#if expandedCategories.has('content')}
-						<div class="category-content">
-							{#each getIssuesByCategory(analysis, 'content') as issue (issue.message)}
-								<div class={['issue', issue.type]}>
-									<span class="issue-icon">{getIssueIcon(issue.type)}</span>
-									<span class="issue-message">{issue.message}</span>
-								</div>
-							{/each}
-						</div>
-					{/if}
-				</div>
-
-				<!-- Readability Analysis -->
-				<div class="category">
-					<button class="category-header" onclick={() => toggleCategory('readability')}>
-						<div class="category-info">
-							<span class="category-name">Readability</span>
-							<span
-								class="category-score"
-								style:color={getScoreColor(analysis.readabilityGrade || 0)}
-							>
-								{analysis.readabilityGrade || 0}%
-							</span>
-						</div>
-						<span class={['chevron', { expanded: expandedCategories.has('readability') }]}>v</span>
-					</button>
-					{#if expandedCategories.has('readability')}
-						<div class="category-content">
-							{#each getIssuesByCategory(analysis, 'readability') as issue (issue.message)}
-								<div class={['issue', issue.type]}>
-									<span class="issue-icon">{getIssueIcon(issue.type)}</span>
-									<span class="issue-message">{issue.message}</span>
-								</div>
-							{/each}
-						</div>
-					{/if}
-				</div>
-
-				<!-- Keyword Analysis -->
-				<div class="category">
-					<button class="category-header" onclick={() => toggleCategory('keyword')}>
-						<div class="category-info">
-							<span class="category-name">Keywords</span>
-						</div>
-						<span class={['chevron', { expanded: expandedCategories.has('keyword') }]}>v</span>
-					</button>
-					{#if expandedCategories.has('keyword')}
-						<div class="category-content">
-							{#each getIssuesByCategory(analysis, 'keyword') as issue (issue.message)}
-								<div class={['issue', issue.type]}>
-									<span class="issue-icon">{getIssueIcon(issue.type)}</span>
-									<span class="issue-message">{issue.message}</span>
-								</div>
-							{/each}
-						</div>
-					{/if}
-				</div>
-
-				<!-- Structure Analysis -->
-				<div class="category">
-					<button class="category-header" onclick={() => toggleCategory('structure')}>
-						<div class="category-info">
-							<span class="category-name">Structure</span>
-						</div>
-						<span class={['chevron', { expanded: expandedCategories.has('structure') }]}>v</span>
-					</button>
-					{#if expandedCategories.has('structure')}
-						<div class="category-content">
-							{#each getIssuesByCategory(analysis, 'structure') as issue (issue.message)}
-								<div class={['issue', issue.type]}>
-									<span class="issue-icon">{getIssueIcon(issue.type)}</span>
-									<span class="issue-message">{issue.message}</span>
-								</div>
-							{/each}
-						</div>
-					{/if}
-				</div>
-
-				<!-- URL Slug Analysis -->
-				{#if slug}
+				<!-- Analysis Categories -->
+				<div class="categories">
+					<!-- Title Analysis -->
 					<div class="category">
-						<button class="category-header" onclick={() => toggleCategory('slug')}>
+						<button class="category-header" onclick={() => toggleCategory('title')}>
 							<div class="category-info">
-								<span class="category-name">URL Slug</span>
+								<span class="category-name">Title</span>
+								<span class="category-score" style:color={getScoreColor(analysis.titleScore || 0)}>
+									{analysis.titleScore || 0}%
+								</span>
 							</div>
-							<span class={['chevron', { expanded: expandedCategories.has('slug') }]}>v</span>
+							<span class={['chevron', { expanded: expandedCategories.has('title') }]}>v</span>
 						</button>
-						{#if expandedCategories.has('slug')}
+						{#if expandedCategories.has('title')}
 							<div class="category-content">
-								{#each getIssuesByCategory(analysis, 'slug') as issue (issue.message)}
+								{#each getIssuesByCategory(analysis, 'title') as issue (issue.message)}
 									<div class={['issue', issue.type]}>
 										<span class="issue-icon">{getIssueIcon(issue.type)}</span>
 										<span class="issue-message">{issue.message}</span>
@@ -1268,26 +1138,165 @@
 							</div>
 						{/if}
 					</div>
-				{/if}
-			</div>
 
-			<!-- Suggestions -->
-			{#if analysis.suggestions.length > 0}
-				<div class="suggestions">
-					<h4>Improvement Suggestions</h4>
-					<ul>
-						{#each analysis.suggestions as suggestion (suggestion)}
-							<li>{suggestion}</li>
-						{/each}
-					</ul>
+					<!-- Meta Description Analysis -->
+					<div class="category">
+						<button class="category-header" onclick={() => toggleCategory('meta')}>
+							<div class="category-info">
+								<span class="category-name">Meta Description</span>
+								<span class="category-score" style:color={getScoreColor(analysis.metaScore || 0)}>
+									{analysis.metaScore || 0}%
+								</span>
+							</div>
+							<span class={['chevron', { expanded: expandedCategories.has('meta') }]}>v</span>
+						</button>
+						{#if expandedCategories.has('meta')}
+							<div class="category-content">
+								{#each getIssuesByCategory(analysis, 'meta') as issue (issue.message)}
+									<div class={['issue', issue.type]}>
+										<span class="issue-icon">{getIssueIcon(issue.type)}</span>
+										<span class="issue-message">{issue.message}</span>
+									</div>
+								{/each}
+							</div>
+						{/if}
+					</div>
+
+					<!-- Content Analysis -->
+					<div class="category">
+						<button class="category-header" onclick={() => toggleCategory('content')}>
+							<div class="category-info">
+								<span class="category-name">Content</span>
+								<span
+									class="category-score"
+									style:color={getScoreColor(analysis.contentScore || 0)}
+								>
+									{analysis.contentScore || 0}%
+								</span>
+							</div>
+							<span class={['chevron', { expanded: expandedCategories.has('content') }]}>v</span>
+						</button>
+						{#if expandedCategories.has('content')}
+							<div class="category-content">
+								{#each getIssuesByCategory(analysis, 'content') as issue (issue.message)}
+									<div class={['issue', issue.type]}>
+										<span class="issue-icon">{getIssueIcon(issue.type)}</span>
+										<span class="issue-message">{issue.message}</span>
+									</div>
+								{/each}
+							</div>
+						{/if}
+					</div>
+
+					<!-- Readability Analysis -->
+					<div class="category">
+						<button class="category-header" onclick={() => toggleCategory('readability')}>
+							<div class="category-info">
+								<span class="category-name">Readability</span>
+								<span
+									class="category-score"
+									style:color={getScoreColor(analysis.readabilityGrade || 0)}
+								>
+									{analysis.readabilityGrade || 0}%
+								</span>
+							</div>
+							<span class={['chevron', { expanded: expandedCategories.has('readability') }]}>
+								v
+							</span>
+						</button>
+						{#if expandedCategories.has('readability')}
+							<div class="category-content">
+								{#each getIssuesByCategory(analysis, 'readability') as issue (issue.message)}
+									<div class={['issue', issue.type]}>
+										<span class="issue-icon">{getIssueIcon(issue.type)}</span>
+										<span class="issue-message">{issue.message}</span>
+									</div>
+								{/each}
+							</div>
+						{/if}
+					</div>
+
+					<!-- Keyword Analysis -->
+					<div class="category">
+						<button class="category-header" onclick={() => toggleCategory('keyword')}>
+							<div class="category-info">
+								<span class="category-name">Keywords</span>
+							</div>
+							<span class={['chevron', { expanded: expandedCategories.has('keyword') }]}>v</span>
+						</button>
+						{#if expandedCategories.has('keyword')}
+							<div class="category-content">
+								{#each getIssuesByCategory(analysis, 'keyword') as issue (issue.message)}
+									<div class={['issue', issue.type]}>
+										<span class="issue-icon">{getIssueIcon(issue.type)}</span>
+										<span class="issue-message">{issue.message}</span>
+									</div>
+								{/each}
+							</div>
+						{/if}
+					</div>
+
+					<!-- Structure Analysis -->
+					<div class="category">
+						<button class="category-header" onclick={() => toggleCategory('structure')}>
+							<div class="category-info">
+								<span class="category-name">Structure</span>
+							</div>
+							<span class={['chevron', { expanded: expandedCategories.has('structure') }]}>v</span>
+						</button>
+						{#if expandedCategories.has('structure')}
+							<div class="category-content">
+								{#each getIssuesByCategory(analysis, 'structure') as issue (issue.message)}
+									<div class={['issue', issue.type]}>
+										<span class="issue-icon">{getIssueIcon(issue.type)}</span>
+										<span class="issue-message">{issue.message}</span>
+									</div>
+								{/each}
+							</div>
+						{/if}
+					</div>
+
+					<!-- URL Slug Analysis -->
+					{#if slug}
+						<div class="category">
+							<button class="category-header" onclick={() => toggleCategory('slug')}>
+								<div class="category-info">
+									<span class="category-name">URL Slug</span>
+								</div>
+								<span class={['chevron', { expanded: expandedCategories.has('slug') }]}>v</span>
+							</button>
+							{#if expandedCategories.has('slug')}
+								<div class="category-content">
+									{#each getIssuesByCategory(analysis, 'slug') as issue (issue.message)}
+										<div class={['issue', issue.type]}>
+											<span class="issue-icon">{getIssueIcon(issue.type)}</span>
+											<span class="issue-message">{issue.message}</span>
+										</div>
+									{/each}
+								</div>
+							{/if}
+						</div>
+					{/if}
+				</div>
+
+				<!-- Suggestions -->
+				{#if analysis.suggestions.length > 0}
+					<div class="suggestions">
+						<h4>Improvement Suggestions</h4>
+						<ul>
+							{#each analysis.suggestions as suggestion (suggestion)}
+								<li>{suggestion}</li>
+							{/each}
+						</ul>
+					</div>
+				{/if}
+			{:else}
+				<div class="empty-state">
+					<p>Start writing to see SEO analysis</p>
 				</div>
 			{/if}
-		{:else}
-			<div class="empty-state">
-				<p>Start writing to see SEO analysis</p>
-			</div>
-		{/if}
-	{/await}
+		</svelte:boundary>
+	{/key}
 </div>
 
 <style>
@@ -1325,7 +1334,7 @@
 		gap: 0.5rem;
 		padding: 0.5rem 0.75rem;
 		margin-bottom: 1rem;
-		background: var(--warning-soft, rgba(210,153,34,0.15));
+		background: var(--warning-soft, rgba(210, 153, 34, 0.15));
 		border-radius: 0.375rem;
 		font-size: 0.75rem;
 		color: var(--warning-emphasis, #d29922);
@@ -1516,7 +1525,7 @@
 	}
 
 	.issue.error .issue-icon {
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 		color: var(--error-emphasis, #f85149);
 	}
 
@@ -1526,12 +1535,12 @@
 	}
 
 	.issue.success .issue-icon {
-		background: var(--success-soft, rgba(63,185,80,0.15));
+		background: var(--success-soft, rgba(63, 185, 80, 0.15));
 		color: var(--success-emphasis, #3fb950);
 	}
 
 	.issue.info .issue-icon {
-		background: var(--info-soft, rgba(88,166,255,0.15));
+		background: var(--info-soft, rgba(88, 166, 255, 0.15));
 		color: var(--primary-500, #e6b800);
 	}
 
@@ -1556,7 +1565,7 @@
 	.suggestions {
 		margin-top: 1.5rem;
 		padding: 1rem;
-		background: var(--info-soft, rgba(88,166,255,0.15));
+		background: var(--info-soft, rgba(88, 166, 255, 0.15));
 		border-radius: 0.5rem;
 	}
 

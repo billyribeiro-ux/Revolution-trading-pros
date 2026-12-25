@@ -112,7 +112,12 @@
 	const message = (cause: unknown) =>
 		apiErrorMessage(cause, 'The contact service could not confirm the operation');
 	async function loadContact() {
-		if (!rights.contact) { contact = null; loading = false; error = denied; return; }
+		if (!rights.contact) {
+			contact = null;
+			loading = false;
+			error = denied;
+			return;
+		}
 		const generation = ++generations.contact;
 		loading = true;
 		error = '';
@@ -126,7 +131,12 @@
 		}
 	}
 	async function loadTimeline(page = 1) {
-		if (!rights.timeline) { timeline = null; timelineLoading = false; timelineError = denied; return; }
+		if (!rights.timeline) {
+			timeline = null;
+			timelineLoading = false;
+			timelineError = denied;
+			return;
+		}
 		const generation = ++generations.timeline;
 		timelineLoading = true;
 		timelineError = '';
@@ -140,7 +150,12 @@
 		}
 	}
 	async function loadNotes(page = 1) {
-		if (!rights.notes) { notes = null; notesLoading = false; notesError = denied; return; }
+		if (!rights.notes) {
+			notes = null;
+			notesLoading = false;
+			notesError = denied;
+			return;
+		}
 		const generation = ++generations.notes;
 		notesLoading = true;
 		notesError = '';
@@ -154,7 +169,12 @@
 		}
 	}
 	async function loadEmails(page = 1) {
-		if (!rights.emails) { emails = null; emailsLoading = false; emailsError = denied; return; }
+		if (!rights.emails) {
+			emails = null;
+			emailsLoading = false;
+			emailsError = denied;
+			return;
+		}
 		const generation = ++generations.emails;
 		emailsLoading = true;
 		emailsError = '';
@@ -168,7 +188,12 @@
 		}
 	}
 	async function loadTags() {
-		if (!rights.tags) { tags = []; tagsLoading = false; tagsError = denied; return; }
+		if (!rights.tags) {
+			tags = [];
+			tagsLoading = false;
+			tagsError = denied;
+			return;
+		}
 		const generation = ++generations.tags;
 		tagsLoading = true;
 		tagsError = '';
@@ -182,7 +207,12 @@
 		}
 	}
 	async function loadLists(page = 1) {
-		if (!rights.lists) { lists = null; listsLoading = false; listsError = denied; return; }
+		if (!rights.lists) {
+			lists = null;
+			listsLoading = false;
+			listsError = denied;
+			return;
+		}
 		const generation = ++generations.lists;
 		listsLoading = true;
 		listsError = '';
@@ -207,7 +237,10 @@
 	}
 	async function recalculate() {
 		if (busy || recalculating) return;
-		if (!rights.recalculate) { notice = denied; return; }
+		if (!rights.recalculate) {
+			notice = denied;
+			return;
+		}
 		recalculating = true;
 		notice = '';
 		try {
@@ -224,7 +257,12 @@
 	}
 	async function loadOptions(page = 1) {
 		if (!picker) return;
-		if (!(picker === 'tag' ? rights.tagOptions : rights.listOptions)) { options = null; optionLoading = false; optionError = denied; return; }
+		if (!(picker === 'tag' ? rights.tagOptions : rights.listOptions)) {
+			options = null;
+			optionLoading = false;
+			optionError = denied;
+			return;
+		}
 		const kind = picker,
 			generation = ++generations.options;
 		optionLoading = true;
@@ -243,15 +281,31 @@
 		}
 	}
 	function openPicker(kind: 'tag' | 'list') {
-		if (!(kind === 'tag' ? rights.addTag && rights.tagOptions : rights.addList && rights.listOptions)) { notice = denied; return; }
+		if (
+			!(kind === 'tag' ? rights.addTag && rights.tagOptions : rights.addList && rights.listOptions)
+		) {
+			notice = denied;
+			return;
+		}
 		picker = kind;
 		options = null;
 		optionSearch = '';
 		void loadOptions();
 	}
 	async function changeMembership(kind: 'tag' | 'list', id: string, action: 'add' | 'remove') {
-		const permitted = kind === 'tag' ? (action === 'add' ? rights.addTag : rights.removeTag) : (action === 'add' ? rights.addList : rights.removeList);
-		if (!permitted) { notice = denied; optionError = denied; return; }
+		const permitted =
+			kind === 'tag'
+				? action === 'add'
+					? rights.addTag
+					: rights.removeTag
+				: action === 'add'
+					? rights.addList
+					: rights.removeList;
+		if (!permitted) {
+			notice = denied;
+			optionError = denied;
+			return;
+		}
 		if (busy) return;
 		busy = true;
 		notice = '';
@@ -273,7 +327,10 @@
 	}
 	async function saveNote() {
 		if (busy || !noteContent.trim()) return;
-		if (!rights.note) { noteError = denied; return; }
+		if (!rights.note) {
+			noteError = denied;
+			return;
+		}
 		busy = true;
 		noteError = '';
 		try {
@@ -291,7 +348,10 @@
 	}
 	async function removeContact() {
 		if (busy) return;
-		if (!rights.delete) { notice = denied; return; }
+		if (!rights.delete) {
+			notice = denied;
+			return;
+		}
 		busy = true;
 		notice = '';
 		try {
@@ -307,12 +367,21 @@
 		}
 	}
 	async function loadTemplates(page = 1) {
-		if (!rights.templates) { templates = []; templateLoading = false; templateError = 'Native template access is not permitted. You can compose a custom message.'; return; }
+		if (!rights.templates) {
+			templates = [];
+			templateLoading = false;
+			templateError = 'Native template access is not permitted. You can compose a custom message.';
+			return;
+		}
 		const generation = ++generations.templates;
 		templateLoading = true;
 		templateError = '';
 		try {
-			const value = await getCrmNativeTemplatePicker({ search: templateSearch, page, per_page: 25 });
+			const value = await getCrmNativeTemplatePicker({
+				search: templateSearch,
+				page,
+				per_page: 25
+			});
 			if (disposed || generation !== generations.templates) return;
 			templates = value.data.map((template) => ({
 				id: template.id,
@@ -341,13 +410,19 @@
 		if (!body.trim()) body = template.body_html;
 	}
 	function openEmail() {
-		if (!rights.send) { notice = denied; return; }
+		if (!rights.send) {
+			notice = denied;
+			return;
+		}
 		emailOpen = true;
 		if (!intent && rights.templates) void loadTemplates();
 	}
 	function newMessage() {
 		if (sending) return;
-		if (!rights.send) { messageError = denied; return; }
+		if (!rights.send) {
+			messageError = denied;
+			return;
+		}
 		intent = null;
 		receipt = null;
 		recovered = [];
@@ -360,7 +435,10 @@
 	}
 	async function sendMessage() {
 		if (sending || !contact || !subject.trim() || !body.trim()) return;
-		if (!rights.send || ((intent?.template_id || selectedTemplateId) && !rights.templates)) { messageError = denied; return; }
+		if (!rights.send || ((intent?.template_id || selectedTemplateId) && !rights.templates)) {
+			messageError = denied;
+			return;
+		}
 		sending = true;
 		messageError = '';
 		try {
@@ -384,7 +462,10 @@
 	}
 	async function refreshMessage() {
 		if (!intent || sending) return;
-		if (!rights.emails) { messageError = denied; return; }
+		if (!rights.emails) {
+			messageError = denied;
+			return;
+		}
 		sending = true;
 		messageError = '';
 		try {
@@ -414,10 +495,16 @@
 <div class="profile">
 	<a href={back}>← Back to contacts</a>
 	{#if notice}<p role="status">{notice}</p>{/if}
-	{#if !rights.contact}<p>{denied}</p>{:else if loading && !contact}<p role="status">Loading contact…</p>{:else if error}<p role="alert">
+	{#if !rights.contact}
+		<p>{denied}</p>
+	{:else if loading && !contact}
+		<p role="status">Loading contact…</p>
+	{:else if error}
+		<p role="alert">
 			{error}
 		</p>
-		<button onclick={() => void loadContact()}>Retry contact</button>{:else if contact}
+		<button onclick={() => void loadContact()}>Retry contact</button>
+	{:else if contact}
 		<ContactHeader
 			{contact}
 			{contactId}
@@ -430,27 +517,42 @@
 				confirmDelete = true;
 			}}
 		/>
-		<ContactStatsGrid {contact} {recalculating} canRecalculate={rights.recalculate} onRecalculate={() => void recalculate()} />
-		{#if confirmDelete}<section aria-label="Confirm contact deletion">
+		<ContactStatsGrid
+			{contact}
+			{recalculating}
+			canRecalculate={rights.recalculate}
+			onRecalculate={() => void recalculate()}
+		/>
+		{#if confirmDelete}
+			<section aria-label="Confirm contact deletion">
 				<p>Delete {contact.email} and its recorded contact links?</p>
-				<button disabled={busy || !rights.delete} onclick={() => void removeContact()}>Confirm delete contact</button
-				><button
+				<button disabled={busy || !rights.delete} onclick={() => void removeContact()}>
+					Confirm delete contact
+				</button><button
 					disabled={busy}
 					onclick={() => {
 						confirmDelete = false;
-					}}>Cancel deletion</button
+					}}
 				>
-			</section>{/if}
+					Cancel deletion
+				</button>
+			</section>
+		{/if}
 		<nav class="tabs" aria-label="Contact sections">
-			{#each ['overview', 'emails', 'notes', 'activity'] as tab (tab)}<button
+			{#each ['overview', 'emails', 'notes', 'activity'] as tab (tab)}
+				<button
 					class={{ active: activeTab === tab }}
 					onclick={() => {
 						if (tab === 'overview' || tab === 'emails' || tab === 'notes' || tab === 'activity')
 							activeTab = tab;
-					}}>{tab[0].toUpperCase() + tab.slice(1)}</button
-				>{/each}
+					}}
+				>
+					{tab[0].toUpperCase() + tab.slice(1)}
+				</button>
+			{/each}
 		</nav>
-		{#if activeTab === 'overview'}<OverviewPanel
+		{#if activeTab === 'overview'}
+			<OverviewPanel
 				{contact}
 				{tags}
 				{lists}
@@ -473,8 +575,10 @@
 				onRefreshLists={() => void loadLists()}
 				onListsPage={(page) => void loadLists(page)}
 			/>
-		{:else if activeTab === 'emails' && !rights.emails}<p>Contact email history is not permitted.</p>
-		{:else if activeTab === 'emails'}<EmailsPanel
+		{:else if activeTab === 'emails' && !rights.emails}
+			<p>Contact email history is not permitted.</p>
+		{:else if activeTab === 'emails'}
+			<EmailsPanel
 				emails={emails?.data ?? []}
 				error={emailsError}
 				loading={emailsLoading}
@@ -482,8 +586,10 @@
 				onPage={(page) => void loadEmails(page)}
 				onRefresh={() => void loadEmails()}
 			/>
-		{:else if activeTab === 'notes' && !rights.notes}<p>Contact notes are not permitted.</p>
-		{:else if activeTab === 'notes'}<NotesPanel
+		{:else if activeTab === 'notes' && !rights.notes}
+			<p>Contact notes are not permitted.</p>
+		{:else if activeTab === 'notes'}
+			<NotesPanel
 				canAddNote={rights.note}
 				notes={notes?.data ?? []}
 				error={notesError}
@@ -497,21 +603,30 @@
 					noteError = '';
 				}}
 			/>
-		{:else if !rights.timeline}<p>Contact activity is not permitted.</p>{:else}<ActivityPanel
+		{:else if !rights.timeline}
+			<p>Contact activity is not permitted.</p>
+		{:else}
+			<ActivityPanel
 				timeline={timeline?.data ?? []}
 				error={timelineError}
 				loading={timelineLoading}
 				meta={timeline?.meta ?? null}
 				onPage={(page) => void loadTimeline(page)}
 				onRefresh={() => void loadTimeline()}
-			/>{#if timeline}<p>
+			/>{#if timeline}
+				<p>
 					Timeline coverage: {timeline.coverage.sources.join(', ')}. Unlinked address history and
 					human engagement are not measured.
-				</p>{/if}{/if}
+				</p>
+			{/if}
+		{/if}
 	{/if}
 </div>
 <PickerModal
-	open={picker !== null && (picker === 'tag' ? rights.addTag && rights.tagOptions : rights.addList && rights.listOptions)}
+	open={
+		picker !== null &&
+		(picker === 'tag' ? rights.addTag && rights.tagOptions : rights.addList && rights.listOptions)
+	}
 	kind={picker ?? 'tag'}
 	items={options?.data.map((item) => ({ id: item.id, name: item.title })) ?? []}
 	{busy}

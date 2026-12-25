@@ -281,8 +281,8 @@
 				<div class="nav-section-title" aria-hidden={rail}>{section.title}</div>
 			{/if}
 			{#each section.items as item (item.href)}
-				{@const Icon = item.icon}
-				{@const active = item.href === bestActiveHref}
+				{const Icon = $derived(item.icon)}
+				{const active = $derived(item.href === bestActiveHref)}
 				<a
 					href={item.href}
 					class={{ 'nav-item': true, active }}
@@ -339,7 +339,11 @@
 
 <!-- Mobile Overlay -->
 {#if props.isOpen}
-	<button type="button" class="sidebar-overlay" onclick={closeSidebar} aria-label="Close sidebar"
+	<button
+		type="button"
+		class="sidebar-overlay"
+		onclick={closeSidebar}
+		aria-label="Close sidebar"
 	></button>
 {/if}
 

@@ -161,7 +161,7 @@
 		</div>
 	{:else}
 		<div class="posts-grid">
-			{#each posts as post (post.id)}
+			{#each posts as post, index (post.id)}
 				<a
 					href="/blog/{post.slug}"
 					class="post-card"
@@ -175,8 +175,10 @@
 								alt={post.title}
 								blurhash={post.featured_image_blurhash || post.blurhash}
 								autoSrcset={post.featured_image.startsWith('/api/media/image/')}
-								width="100%"
-								height="200px"
+								intrinsicWidth={384}
+								height={200}
+								loading={index < 6 ? 'eager' : 'lazy'}
+								fetchpriority={index === 0 ? 'high' : 'auto'}
 							/>
 							<div class="image-overlay"></div>
 						{:else}
@@ -281,9 +283,7 @@
 					</a>
 				{/if}
 
-				<span class="page-info" aria-live="polite">
-					Page {currentPage} of {lastPage}
-				</span>
+				<span class="page-info" aria-live="polite">Page {currentPage} of {lastPage}</span>
 
 				{#if hasNextPage}
 					<a class="btn-pagination" href="/blog?page={currentPage + 1}" aria-label="Next page">

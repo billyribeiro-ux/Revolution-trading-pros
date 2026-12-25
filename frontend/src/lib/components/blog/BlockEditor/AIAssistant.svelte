@@ -651,7 +651,7 @@
 		<span class="quick-label">Quick actions:</span>
 		<div class="quick-buttons">
 			{#each quickActions as action (action.id)}
-				{@const Icon = action.icon}
+				{const Icon = $derived(action.icon)}
 				<button
 					type="button"
 					class="quick-btn"
@@ -717,7 +717,8 @@
 						bind:value={prompt}
 						placeholder="Describe what you want to write about..."
 						rows="3"
-						disabled={isGenerating}></textarea>
+						disabled={isGenerating}
+					></textarea>
 				</div>
 
 				<div class="options-row">
@@ -731,7 +732,12 @@
 					</div>
 					<div class="option-group">
 						<label for="ai-length-select">Length</label>
-						<select id="ai-length-select" name="ai_length" bind:value={length} disabled={isGenerating}>
+						<select
+							id="ai-length-select"
+							name="ai_length"
+							bind:value={length}
+							disabled={isGenerating}
+						>
 							<option value="short">Short (~100 words)</option>
 							<option value="medium">Medium (~200 words)</option>
 							<option value="long">Long (~400 words)</option>
@@ -761,7 +767,8 @@
 						bind:value={prompt}
 						placeholder="Paste the text you want to improve..."
 						rows="6"
-						disabled={isGenerating}></textarea>
+						disabled={isGenerating}
+					></textarea>
 				</div>
 				<p class="help-text">AI will enhance clarity, fix grammar, and improve readability.</p>
 			</div>
@@ -774,12 +781,18 @@
 						bind:value={prompt}
 						placeholder="Paste the text you want to translate..."
 						rows="6"
-						disabled={isGenerating}></textarea>
+						disabled={isGenerating}
+					></textarea>
 				</div>
 				<div class="options-row">
 					<div class="option-group full">
 						<label for="ai-language-select">Translate to</label>
-						<select id="ai-language-select" name="ai_language" bind:value={targetLanguage} disabled={isGenerating}>
+						<select
+							id="ai-language-select"
+							name="ai_language"
+							bind:value={targetLanguage}
+							disabled={isGenerating}
+						>
 							{#each languages as lang (lang.code)}
 								<option value={lang.code}>{lang.name}</option>
 							{/each}
@@ -796,7 +809,8 @@
 						bind:value={prompt}
 						placeholder="Paste the text you want to summarize..."
 						rows="6"
-						disabled={isGenerating}></textarea>
+						disabled={isGenerating}
+					></textarea>
 				</div>
 				<p class="help-text">AI will create a concise summary with key takeaways.</p>
 			</div>
@@ -931,7 +945,7 @@
 	}
 
 	.rate-limit-badge.warning {
-		background: var(--warning-soft, rgba(210,153,34,0.15));
+		background: var(--warning-soft, rgba(210, 153, 34, 0.15));
 		border-color: #fcd34d;
 		color: var(--warning-emphasis, #d29922);
 	}
@@ -941,7 +955,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.75rem;
-		background: var(--warning-soft, rgba(210,153,34,0.15));
+		background: var(--warning-soft, rgba(210, 153, 34, 0.15));
 		border: 1px solid #fcd34d;
 		border-radius: 8px;
 		color: var(--warning-emphasis, #d29922);
@@ -1134,7 +1148,6 @@
 		transition: all 0.15s;
 	}
 
-
 	.generate-btn:disabled {
 		opacity: 0.6;
 		cursor: not-allowed;
@@ -1180,8 +1193,8 @@
 		align-items: center;
 		gap: 0.5rem;
 		padding: 0.75rem;
-		background: var(--error-soft, rgba(248,81,73,0.15));
-		border: 1px solid var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
+		border: 1px solid var(--error-soft, rgba(248, 81, 73, 0.15));
 		border-radius: 8px;
 		color: var(--error-emphasis, #f85149);
 		font-size: 0.8125rem;

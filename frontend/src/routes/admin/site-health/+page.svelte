@@ -174,9 +174,9 @@
 					id: String(val?.id ?? key),
 					name: String(val?.name ?? key.replace(/_/g, ' ')),
 					description: String(val?.description ?? ''),
-					status: ((val?.status as HealthCheck['status']) ?? 'good'),
+					status: (val?.status as HealthCheck['status']) ?? 'good',
 					message: String(val?.message ?? val?.status ?? 'OK'),
-					category: ((val?.category as HealthCheck['category']) ?? 'server'),
+					category: (val?.category as HealthCheck['category']) ?? 'server',
 					lastChecked: val?.lastChecked ? new Date(String(val.lastChecked)) : new Date()
 				})
 			);
@@ -188,10 +188,12 @@
 			performance: {
 				responseTime:
 					((apiData['performance'] as Record<string, unknown>)?.['response_time'] as
-						number | null) ?? null,
+						| number
+						| null) ?? null,
 				memoryUsage:
 					((apiData['performance'] as Record<string, unknown>)?.['memory_usage'] as
-						number | null) ?? null,
+						| number
+						| null) ?? null,
 				cpuUsage:
 					((apiData['performance'] as Record<string, unknown>)?.['cpu_usage'] as number | null) ??
 					null,
@@ -427,8 +429,6 @@
 </svelte:head>
 
 <div class="admin-site-health">
-	
-
 	<div class="admin-page-container">
 		<!-- Header Section - Centered -->
 		<header class="page-header" in:fly={{ y: -20, duration: 500, delay: 100 }}>
@@ -521,23 +521,23 @@
 					{#if healthData}
 						<div class="stat-item good">
 							<IconCircleCheck size={20} />
-							<span class="stat-value"
-								>{healthData.checks.filter((c) => c.status === 'good').length}</span
-							>
+							<span class="stat-value">
+								{healthData.checks.filter((c) => c.status === 'good').length}
+							</span>
 							<span class="stat-label">Passed</span>
 						</div>
 						<div class="stat-item warning">
 							<IconAlertTriangle size={20} />
-							<span class="stat-value"
-								>{healthData.checks.filter((c) => c.status === 'warning').length}</span
-							>
+							<span class="stat-value">
+								{healthData.checks.filter((c) => c.status === 'warning').length}
+							</span>
 							<span class="stat-label">Warnings</span>
 						</div>
 						<div class="stat-item critical">
 							<IconCircleX size={20} />
-							<span class="stat-value"
-								>{healthData.checks.filter((c) => c.status === 'critical').length}</span
-							>
+							<span class="stat-value">
+								{healthData.checks.filter((c) => c.status === 'critical').length}
+							</span>
 							<span class="stat-label">Critical</span>
 						</div>
 					{:else}
@@ -554,7 +554,7 @@
 			<div class="tabs-section" in:fly={{ y: 20, duration: 500, delay: 200 }}>
 				<div class="tabs">
 					{#each tabs as tab (tab.id)}
-						{@const TabIcon = tab.icon}
+						{const TabIcon = $derived(tab.icon)}
 						<button class={getTabClass(tab.id)} onclick={() => (activeTab = tab.id)}>
 							<TabIcon size={18} />
 							<span>{tab.label}</span>
@@ -583,9 +583,9 @@
 								{#if healthData?.performance.responseTime !== null}
 									<div class="metric">
 										<span class="metric-label">Response Time</span>
-										<span class="metric-value"
-											>{formatMs(healthData?.performance.responseTime ?? 0)}</span
-										>
+										<span class="metric-value">
+											{formatMs(healthData?.performance.responseTime ?? 0)}
+										</span>
 									</div>
 								{/if}
 								{#if healthData?.performance.memoryUsage !== null}
@@ -594,7 +594,10 @@
 										<span class="metric-value">{healthData?.performance.memoryUsage ?? 0}%</span>
 									</div>
 								{/if}
-								{#if healthData?.performance.responseTime === null && healthData?.performance.memoryUsage === null}
+								{#if
+									healthData?.performance.responseTime === null &&
+									healthData?.performance.memoryUsage === null
+								}
 									<p class="no-data">Run tests to see performance metrics</p>
 								{/if}
 							</div>
@@ -782,7 +785,7 @@
 							<h3>All Health Checks</h3>
 							<div class="checks-list">
 								{#each healthData.checks as check, i (check.id)}
-									{@const StatusIcon = getStatusIcon(check.status)}
+									{const StatusIcon = $derived(getStatusIcon(check.status))}
 									<div
 										class={getCheckItemClass(check.status)}
 										in:fly={{ y: 10, duration: 300, delay: 50 * i }}
@@ -815,7 +818,10 @@
 					<!-- Performance Tab -->
 					<div class="detail-section">
 						<h3>Performance Metrics</h3>
-						{#if healthData?.performance.responseTime !== null || healthData?.performance.memoryUsage !== null}
+						{#if
+							healthData?.performance.responseTime !== null ||
+							healthData?.performance.memoryUsage !== null
+						}
 							<div class="metrics-grid">
 								{#if healthData?.performance.responseTime !== null}
 									<div class="metric-card">
@@ -824,9 +830,9 @@
 										</div>
 										<div class="metric-content">
 											<span class="metric-label">Response Time</span>
-											<span class="metric-value large"
-												>{formatMs(healthData?.performance.responseTime ?? 0)}</span
-											>
+											<span class="metric-value large">
+												{formatMs(healthData?.performance.responseTime ?? 0)}
+											</span>
 										</div>
 									</div>
 								{/if}
@@ -837,9 +843,9 @@
 										</div>
 										<div class="metric-content">
 											<span class="metric-label">Memory Usage</span>
-											<span class="metric-value large"
-												>{healthData?.performance.memoryUsage ?? 0}%</span
-											>
+											<span class="metric-value large">
+												{healthData?.performance.memoryUsage ?? 0}%
+											</span>
 											<div class="metric-bar">
 												<div
 													class="metric-progress"
@@ -856,9 +862,9 @@
 										</div>
 										<div class="metric-content">
 											<span class="metric-label">CPU Usage</span>
-											<span class="metric-value large"
-												>{healthData?.performance.cpuUsage ?? 0}%</span
-											>
+											<span class="metric-value large">
+												{healthData?.performance.cpuUsage ?? 0}%
+											</span>
 											<div class="metric-bar">
 												<div
 													class="metric-progress"
@@ -875,9 +881,9 @@
 										</div>
 										<div class="metric-content">
 											<span class="metric-label">Disk Usage</span>
-											<span class="metric-value large"
-												>{healthData?.performance.diskUsage ?? 0}%</span
-											>
+											<span class="metric-value large">
+												{healthData?.performance.diskUsage ?? 0}%
+											</span>
 											<div class="metric-bar">
 												<div
 													class="metric-progress"
@@ -918,13 +924,13 @@
 									</div>
 									<div class="metric-content">
 										<span class="metric-label">SSL Certificate</span>
-										<span class="metric-value large"
-											>{healthData?.security.sslValid ? 'Valid' : 'Invalid'}</span
-										>
+										<span class="metric-value large">
+											{healthData?.security.sslValid ? 'Valid' : 'Invalid'}
+										</span>
 										{#if healthData?.security.sslExpiry}
-											<span class="metric-detail"
-												>Expires: {healthData?.security.sslExpiry.toLocaleDateString()}</span
-											>
+											<span class="metric-detail">
+												Expires: {healthData?.security.sslExpiry.toLocaleDateString()}
+											</span>
 										{/if}
 									</div>
 									<div class="metric-status">
@@ -942,9 +948,9 @@
 										</div>
 										<div class="metric-content">
 											<span class="metric-label">Security Headers</span>
-											<span class="metric-value large"
-												>{healthData?.security.headersScore ?? 0}%</span
-											>
+											<span class="metric-value large">
+												{healthData?.security.headersScore ?? 0}%
+											</span>
 											<div class="metric-bar">
 												<div
 													class="metric-progress"
@@ -969,8 +975,10 @@
 											class={getMetricValueClass({
 												large: true,
 												good: (healthData?.security.vulnerabilities ?? 0) === 0
-											})}>{healthData?.security.vulnerabilities ?? 0}</span
+											})}
 										>
+											{healthData?.security.vulnerabilities ?? 0}
+										</span>
 									</div>
 									{#if (healthData?.security.vulnerabilities ?? 0) === 0}
 										<div class="metric-status good">
@@ -1021,9 +1029,9 @@
 										</div>
 										<div class="metric-content">
 											<span class="metric-label">Query Response</span>
-											<span class="metric-value large"
-												>{formatMs(healthData.database.responseTime)}</span
-											>
+											<span class="metric-value large">
+												{formatMs(healthData.database.responseTime)}
+											</span>
 										</div>
 									</div>
 								{/if}
@@ -1942,7 +1950,6 @@
 		cursor: pointer;
 		transition: all 0.2s ease;
 	}
-
 
 	.run-tests-btn:disabled {
 		opacity: 0.5;

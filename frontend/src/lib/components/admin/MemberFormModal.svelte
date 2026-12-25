@@ -76,7 +76,7 @@
 	let name = $state(seedIsEdit ? seedMember?.name || '' : '');
 	let email = $state(seedIsEdit ? seedMember?.email || '' : '');
 	let password = $state('');
-	let role = $state(seedIsEdit ? seedMember?.role ?? '' : 'user');
+	let role = $state(seedIsEdit ? (seedMember?.role ?? '') : 'user');
 	let sendWelcomeEmail = $state(true);
 
 	// FORM STATE - Extended Profile
@@ -414,7 +414,8 @@
 							</button>
 						</div>
 						<p class="password-warning">
-							<IconAlertTriangle size={16} aria-hidden="true" /> This password will not be shown again. Make sure to save it securely.
+							<IconAlertTriangle size={16} aria-hidden="true" /> This password will not be shown
+							again. Make sure to save it securely.
 						</p>
 						<button type="button" class="btn-primary" onclick={closeAndClear}>Done</button>
 					</div>
@@ -422,7 +423,7 @@
 					<!-- Section Navigation -->
 					<div class="section-nav">
 						{#each sections as section (section.id)}
-							{@const SectionIcon = section.icon}
+							{const SectionIcon = $derived(section.icon)}
 							<button
 								type="button"
 								class={['section-tab', { active: activeSection === section.id }]}
@@ -515,12 +516,13 @@
 										<div class="status-indicator">
 											<span
 												class="status-dot"
-												style:background={accountStatuses.find((s) => s.value === accountStatus)
-													?.color}
+												style:background={
+													accountStatuses.find((s) => s.value === accountStatus)?.color
+												}
 											></span>
-											<span class="status-text"
-												>{accountStatuses.find((s) => s.value === accountStatus)?.label}</span
-											>
+											<span class="status-text">
+												{accountStatuses.find((s) => s.value === accountStatus)?.label}
+											</span>
 										</div>
 									</div>
 
@@ -538,9 +540,9 @@
 												id="password"
 												type={showPassword ? 'text' : 'password'}
 												class="form-input"
-												placeholder={mode === 'create'
-													? 'Auto-generated if empty'
-													: 'Enter new password'}
+												placeholder={
+													mode === 'create' ? 'Auto-generated if empty' : 'Enter new password'
+												}
 												bind:value={password}
 												disabled={isLoading}
 												autocomplete="new-password"
@@ -663,7 +665,8 @@
 											bind:value={bio}
 											disabled={isLoading}
 											maxlength="500"
-											rows="4"></textarea>
+											rows="4"
+										></textarea>
 									</div>
 								</div>
 							</div>
@@ -807,7 +810,13 @@
 											</div>
 										</div>
 										<label class="toggle-switch" for="member-enable-2fa">
-											<input type="checkbox" id="member-enable-2fa" name="enable_two_factor" bind:checked={enableTwoFactor} disabled={isLoading} />
+											<input
+												type="checkbox"
+												id="member-enable-2fa"
+												name="enable_two_factor"
+												bind:checked={enableTwoFactor}
+												disabled={isLoading}
+											/>
 											<span class="toggle-slider"></span>
 										</label>
 									</div>
@@ -834,14 +843,22 @@
 
 									<div class="preference-card">
 										<div class="preference-header">
-											<span class="preference-icon"><IconDeviceMobile size={24} aria-hidden="true" /></span>
+											<span class="preference-icon">
+												<IconDeviceMobile size={24} aria-hidden="true" />
+											</span>
 											<div class="preference-info">
 												<h4>SMS Notifications</h4>
 												<p>Receive alerts via text message</p>
 											</div>
 										</div>
 										<label class="toggle-switch" for="member-sms-notifications">
-											<input type="checkbox" id="member-sms-notifications" name="sms_notifications" bind:checked={smsNotifications} disabled={isLoading} />
+											<input
+												type="checkbox"
+												id="member-sms-notifications"
+												name="sms_notifications"
+												bind:checked={smsNotifications}
+												disabled={isLoading}
+											/>
 											<span class="toggle-slider"></span>
 										</label>
 									</div>
@@ -855,7 +872,13 @@
 											</div>
 										</div>
 										<label class="toggle-switch" for="member-marketing-emails">
-											<input type="checkbox" id="member-marketing-emails" name="marketing_emails" bind:checked={marketingEmails} disabled={isLoading} />
+											<input
+												type="checkbox"
+												id="member-marketing-emails"
+												name="marketing_emails"
+												bind:checked={marketingEmails}
+												disabled={isLoading}
+											/>
 											<span class="toggle-slider"></span>
 										</label>
 									</div>
@@ -883,7 +906,8 @@
 										bind:value={adminNotes}
 										disabled={isLoading}
 										maxlength="2000"
-										rows="8"></textarea>
+										rows="8"
+									></textarea>
 									<span class="field-hint">
 										These notes are for internal use only and will not be shared with the member.
 									</span>
@@ -933,7 +957,10 @@
 		border-radius: var(--radius-xl);
 		padding: 3px;
 		background: rgba(230, 184, 0, 0.4);
-		box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 30px 80px -20px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+		box-shadow:
+			0 0 0 1px rgba(0, 0, 0, 0.5),
+			0 30px 80px -20px rgba(0, 0, 0, 0.8),
+			inset 0 1px 0 rgba(255, 255, 255, 0.05);
 		animation: frameSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 		max-height: 90vh;
 	}
@@ -1099,8 +1126,6 @@
 		overflow-y: auto;
 		flex: 1;
 	}
-
-	
 
 	.section-header {
 		margin-bottom: var(--space-6);

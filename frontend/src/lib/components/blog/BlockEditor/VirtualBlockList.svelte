@@ -696,7 +696,8 @@
 				tabindex={selectedBlockId === block.id ? 0 : -1}
 				onclick={() => handleBlockClick(block.id)}
 				onkeydown={(e: KeyboardEvent) =>
-					(e.key === 'Enter' || e.key === ' ') && handleBlockClick(block.id)}
+					(e.key === 'Enter' || e.key === ' ') && handleBlockClick(block.id)
+				}
 				ondragstart={(e) => handleDragStart(e, block.id, index)}
 				ondragover={(e) => handleDragOver(e, index)}
 				ondragend={handleDragEnd}
@@ -808,9 +809,9 @@
 		<div class="performance-overlay">
 			<div class="perf-stat">
 				<span class="perf-label">Visible:</span>
-				<span class="perf-value"
-					>{performanceMetrics.visibleCount}/{performanceMetrics.totalBlocks}</span
-				>
+				<span class="perf-value">
+					{performanceMetrics.visibleCount}/{performanceMetrics.totalBlocks}
+				</span>
 			</div>
 			<div class="perf-stat">
 				<span class="perf-label">Render:</span>
@@ -818,9 +819,9 @@
 			</div>
 			<div class="perf-stat">
 				<span class="perf-label">FPS:</span>
-				<span class={['perf-value', { 'perf-warning': performanceMetrics.fps < 30 }]}
-					>{performanceMetrics.fps}</span
-				>
+				<span class={['perf-value', { 'perf-warning': performanceMetrics.fps < 30 }]}>
+					{performanceMetrics.fps}
+				</span>
 			</div>
 			<div class="perf-stat">
 				<span class="perf-label">Measured:</span>
@@ -902,7 +903,8 @@
 		background: var(--bg-elevated, #161b22);
 		border: 1px solid var(--border-default, #30363d);
 		border-radius: 8px;
-		box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+		box-shadow:
+			0 4px 6px -1px rgba(0, 0, 0, 0.1),
 			0 2px 4px -2px rgba(0, 0, 0, 0.1);
 		z-index: 10;
 		opacity: 0;
@@ -943,7 +945,7 @@
 	}
 
 	.toolbar-btn-danger:hover:not(:disabled) {
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 		color: var(--error-emphasis, #f85149);
 	}
 
@@ -974,7 +976,12 @@
 		left: 0;
 		right: 0;
 		height: 3px;
-		background: linear-gradient(90deg, var(--primary-500, #e6b800) 0%, var(--primary-500, #e6b800) 50%, var(--primary-500, #e6b800) 100%);
+		background: linear-gradient(
+			90deg,
+			var(--primary-500, #e6b800) 0%,
+			var(--primary-500, #e6b800) 50%,
+			var(--primary-500, #e6b800) 100%
+		);
 		border-radius: 2px;
 		z-index: 20;
 		animation: pulse-drop 1s ease-in-out infinite;

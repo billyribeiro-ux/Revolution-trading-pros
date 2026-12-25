@@ -251,7 +251,15 @@
 											src={safeEmbedUrl}
 											title={weeklyContent.videoTitle}
 											frameborder="0"
-											allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+											allow="
+												accelerometer;
+												autoplay;
+												clipboard-write;
+												encrypted-media;
+												gyroscope;
+												picture-in-picture;
+												fullscreen;
+											"
 										></iframe>
 									{:else}
 										<div class="video-error">
@@ -555,11 +563,7 @@
 	}
 
 	.hero-header-compact h1 {
-		font-family:
-			'Montserrat',
-			-apple-system,
-			BlinkMacSystemFont,
-			sans-serif;
+		font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 		font-size: 17px;
 		font-weight: 700;
 		color: var(--color-bg-card);
@@ -964,11 +968,7 @@
 	}
 
 	.video-info h2 {
-		font-family:
-			'Montserrat',
-			-apple-system,
-			BlinkMacSystemFont,
-			sans-serif;
+		font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 		font-size: 28px;
 		font-weight: 700;
 		line-height: 1.2;

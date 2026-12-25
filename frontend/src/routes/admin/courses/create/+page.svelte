@@ -1841,9 +1841,9 @@
 			class="btn-primary"
 			onclick={() => void publishCourse()}
 			disabled={saving || completionStatus.percentage < 30}
-			title={completionStatus.percentage < 30
-				? 'Complete at least 30% to publish'
-				: 'Publish course'}
+			title={
+				completionStatus.percentage < 30 ? 'Complete at least 30% to publish' : 'Publish course'
+			}
 		>
 			{#if saving}
 				<IconRefresh size={18} class="spinning" />
@@ -1968,7 +1968,8 @@
 									<IconSparkles size={14} />
 								</button>
 							</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="name"
 								name="name"
 								type="text"
@@ -1987,7 +1988,8 @@
 								<label for="slug">URL Slug</label>
 								<div class="input-group">
 									<span class="input-prefix">/courses/</span>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id="slug"
 										name="slug"
 										type="text"
@@ -2009,8 +2011,9 @@
 						</div>
 
 						<div class="form-group">
-							<label for="short-desc"> Short Description (Tagline) </label>
-							<input autocomplete="off"
+							<label for="short-desc">Short Description (Tagline)</label>
+							<input
+								autocomplete="off"
 								id="short-desc"
 								name="short-desc"
 								type="text"
@@ -2036,7 +2039,8 @@
 								id="description"
 								bind:value={course.description}
 								placeholder="Provide a detailed overview of what students will learn..."
-								rows="10"></textarea>
+								rows="10"
+							></textarea>
 							<p class="help-text">
 								Aim for 200+ words. Include outcomes, who it's for, and what makes it unique.
 							</p>
@@ -2067,7 +2071,8 @@
 							<div class="form-row">
 								<div class="form-group">
 									<label for="start-date">Start Date</label>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id="start-date"
 										name="start-date"
 										type="date"
@@ -2077,7 +2082,13 @@
 
 								<div class="form-group">
 									<label for="end-date">End Date</label>
-									<input autocomplete="off" id="end-date" name="end-date" type="date" bind:value={course.end_date} />
+									<input
+										autocomplete="off"
+										id="end-date"
+										name="end-date"
+										type="date"
+										bind:value={course.end_date}
+									/>
 								</div>
 							</div>
 						{/if}
@@ -2101,7 +2112,8 @@
 							{#each course.outcomes as _, i (i)}
 								<div class="list-item">
 									<IconCheck size={16} />
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id={`course-outcome-${i}`}
 										name={`course-outcome-${i}`}
 										type="text"
@@ -2137,7 +2149,8 @@
 							{#each course.prerequisites as _, i (i)}
 								<div class="list-item">
 									<IconAlertCircle size={16} />
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id={`course-prerequisite-${i}`}
 										name={`course-prerequisite-${i}`}
 										type="text"
@@ -2169,7 +2182,8 @@
 							{#each course.target_audience as _, i (i)}
 								<div class="list-item">
 									<IconUsers size={16} />
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id={`course-target-audience-${i}`}
 										name={`course-target-audience-${i}`}
 										type="text"
@@ -2180,7 +2194,8 @@
 										onclick={() =>
 											(course.target_audience = course.target_audience.filter(
 												(_, idx) => idx !== i
-											))}
+											))
+										}
 									>
 										<IconX size={16} />
 									</button>
@@ -2245,7 +2260,8 @@
 								<div class="module-header">
 									<IconGripVertical size={20} class="drag-handle" />
 									<span class="module-number">Module {moduleIndex + 1}</span>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id={`module-title-${module.id}`}
 										name={`module-title-${module.id}`}
 										type="text"
@@ -2277,7 +2293,8 @@
 											bind:value={module.description}
 											placeholder="Brief module description..."
 											class="module-description"
-											rows="2"></textarea>
+											rows="2"
+										></textarea>
 
 										<div class="lessons-container">
 											{#each module.lessons as lesson, lessonIndex (lesson.id)}
@@ -2293,7 +2310,12 @@
 												>
 													<IconGripVertical size={16} class="lesson-drag" />
 													<span class="lesson-number">{lessonIndex + 1}</span>
-													<select id={`lesson-type-${lesson.id}`} name={`lesson_type_${lesson.id}`} bind:value={lesson.type} class="lesson-type">
+													<select
+														id={`lesson-type-${lesson.id}`}
+														name={`lesson_type_${lesson.id}`}
+														bind:value={lesson.type}
+														class="lesson-type"
+													>
 														<option value="video">Video</option>
 														<option value="text">Text</option>
 														<option value="quiz">Quiz</option>
@@ -2301,7 +2323,8 @@
 														<option value="live">Live Session</option>
 														<option value="download">Resource</option>
 													</select>
-													<input autocomplete="off"
+													<input
+														autocomplete="off"
 														id={`lesson-title-${lesson.id}`}
 														name={`lesson-title-${lesson.id}`}
 														type="text"
@@ -2309,7 +2332,8 @@
 														placeholder="Lesson title..."
 														class="lesson-title"
 													/>
-													<input autocomplete="off"
+													<input
+														autocomplete="off"
 														id={`lesson-duration-${lesson.id}`}
 														name={`lesson-duration-${lesson.id}`}
 														type="number"
@@ -2361,7 +2385,8 @@
 												<IconClock size={14} />
 												Total: {module.duration_minutes} minutes ({Math.round(
 													(module.duration_minutes / 60) * 10
-												) / 10} hours)
+												) / 10}
+												hours)
 											</span>
 										</div>
 									</div>
@@ -2384,7 +2409,10 @@
 							{#each course.modules as module, i (i)}
 								<div class="drip-item">
 									<span class="module-name">{module.title || `Module ${i + 1}`}</span>
-									<select id={`module-drip-${module.id || i}`} name={`module_drip_${module.id || i}`}>
+									<select
+										id={`module-drip-${module.id || i}`}
+										name={`module_drip_${module.id || i}`}
+									>
 										<option value="0">Available immediately</option>
 										<option value="7">After 1 week</option>
 										<option value="14">After 2 weeks</option>
@@ -2478,7 +2506,8 @@
 									<label for="price">Price ({course.currency})</label>
 									<div class="price-input">
 										<span class="currency">$</span>
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											id="price"
 											name="price"
 											type="number"
@@ -2507,7 +2536,8 @@
 								{#if course.pricing_model === 'payment-plan'}
 									<div class="form-group">
 										<label for="installments">Number of Installments</label>
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											id="installments"
 											name="installments"
 											type="number"
@@ -2542,7 +2572,8 @@
 								<div class="form-row">
 									<div class="form-group">
 										<label for="early-bird-discount">Discount %</label>
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											id="early-bird-discount"
 											name="early-bird-discount"
 											type="number"
@@ -2559,7 +2590,8 @@
 									</div>
 									<div class="form-group">
 										<label for="early-bird-expires">Expires On</label>
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											id="early-bird-expires"
 											name="early-bird-expires"
 											type="datetime-local"
@@ -2579,7 +2611,12 @@
 						<div class="bonus-list">
 							{#each course.bonuses as bonus (bonus.id)}
 								<div class="bonus-item">
-									<select id={`bonus-icon-${bonus.id}`} name={`bonus_icon_${bonus.id}`} bind:value={bonus.icon} class="bonus-icon">
+									<select
+										id={`bonus-icon-${bonus.id}`}
+										name={`bonus_icon_${bonus.id}`}
+										bind:value={bonus.icon}
+										class="bonus-icon"
+									>
 										<option value="books">Books</option>
 										<option value="target">Target</option>
 										<option value="diamond">Diamond</option>
@@ -2587,14 +2624,20 @@
 										<option value="chart-bar">Chart</option>
 										<option value="gift">Gift</option>
 									</select>
-									<select id={`bonus-type-${bonus.id}`} name={`bonus_type_${bonus.id}`} bind:value={bonus.type} class="bonus-type">
+									<select
+										id={`bonus-type-${bonus.id}`}
+										name={`bonus_type_${bonus.id}`}
+										bind:value={bonus.type}
+										class="bonus-type"
+									>
 										<option value="pdf">PDF Guide</option>
 										<option value="video">Video</option>
 										<option value="template">Template</option>
 										<option value="access">Access</option>
 										<option value="consultation">Consultation</option>
 									</select>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id={`bonus-title-${bonus.id}`}
 										name={`bonus-title-${bonus.id}`}
 										type="text"
@@ -2602,7 +2645,8 @@
 										placeholder="Bonus title..."
 										class="bonus-title"
 									/>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id={`bonus-value-${bonus.id}`}
 										name={`bonus-value-${bonus.id}`}
 										type="number"
@@ -2658,7 +2702,8 @@
 						{#if course.affiliate_enabled}
 							<div class="form-group">
 								<label for="affiliate-commission">Commission Rate (%)</label>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="affiliate-commission"
 									name="affiliate-commission"
 									type="number"
@@ -2671,7 +2716,8 @@
 									Affiliates earn ${(
 										((course.price || 0) * course.affiliate_commission) /
 										100
-									).toFixed(2)} per sale
+									).toFixed(2)}
+									per sale
 								</p>
 							</div>
 						{/if}
@@ -2759,7 +2805,8 @@
 									<div class="divider">OR</div>
 
 									<div class="video-url">
-										<input autocomplete="off"
+										<input
+											autocomplete="off"
 											id="page-paste-youtube-vimeo-or-wisti"
 											name="page-paste-youtube-vimeo-or-wisti"
 											type="url"
@@ -2823,7 +2870,8 @@
 
 						<div class="form-group">
 							<label for="meta-title">Meta Title</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="meta-title"
 								name="meta-title"
 								type="text"
@@ -2841,7 +2889,8 @@
 								bind:value={course.meta_description}
 								placeholder="Compelling description for search results..."
 								rows="3"
-								maxlength="160"></textarea>
+								maxlength="160"
+							></textarea>
 							<span class="char-count">{course.meta_description.length}/160</span>
 						</div>
 
@@ -2856,7 +2905,8 @@
 										</button>
 									</span>
 								{/each}
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="keywords-input"
 									name="keywords-input"
 									type="text"
@@ -2941,7 +2991,8 @@
 							<div class="form-row">
 								<div class="form-group">
 									<label for="utm-source">Source</label>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id="utm-source"
 										name="utm-source"
 										type="text"
@@ -2951,7 +3002,8 @@
 								</div>
 								<div class="form-group">
 									<label for="utm-medium">Medium</label>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id="utm-medium"
 										name="utm-medium"
 										type="text"
@@ -2961,7 +3013,8 @@
 								</div>
 								<div class="form-group">
 									<label for="utm-campaign">Campaign</label>
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id="utm-campaign"
 										name="utm-campaign"
 										type="text"
@@ -3091,7 +3144,8 @@
 						<div class="form-row">
 							<div class="form-group">
 								<label for="enrollment-limit">Enrollment Limit</label>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="enrollment-limit"
 									name="enrollment-limit"
 									type="number"
@@ -3104,7 +3158,8 @@
 
 							<div class="form-group">
 								<label for="completion-threshold">Completion Threshold (%)</label>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="completion-threshold"
 									name="completion-threshold"
 									type="number"
@@ -3120,7 +3175,8 @@
 						<div class="form-row">
 							<div class="form-group">
 								<label for="max-attempts">Max Quiz Attempts</label>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="max-attempts"
 									name="max-attempts"
 									type="number"
@@ -3132,7 +3188,8 @@
 
 							<div class="form-group">
 								<label for="passing-score">Passing Score (%)</label>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="passing-score"
 									name="passing-score"
 									type="number"
@@ -3152,7 +3209,8 @@
 							{#each course.tools_required as _, i (i)}
 								<div class="list-item">
 									<IconSettings size={16} />
-									<input autocomplete="off"
+									<input
+										autocomplete="off"
 										id={`course-tool-required-${i}`}
 										name={`course-tool-required-${i}`}
 										type="text"
@@ -3161,7 +3219,8 @@
 									/>
 									<button
 										onclick={() =>
-											(course.tools_required = course.tools_required.filter((_, idx) => idx !== i))}
+											(course.tools_required = course.tools_required.filter((_, idx) => idx !== i))
+										}
 									>
 										<IconX size={16} />
 									</button>

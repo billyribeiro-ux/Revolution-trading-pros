@@ -184,7 +184,7 @@
 			<button type="button" class="btn-icon" onclick={copyToClipboard} title="Copy CSS Variables">
 				<Icon name="IconCopy" size={16} />
 			</button>
-			<button type="button" class="btn-reset" onclick={resetToDefaults}> Reset to Defaults </button>
+			<button type="button" class="btn-reset" onclick={resetToDefaults}>Reset to Defaults</button>
 		</div>
 	</div>
 
@@ -221,7 +221,8 @@
 						type="color"
 						value={settings.containerBg || '#ffffff'}
 						oninput={(e: Event) =>
-							updateSetting('containerBg', (e.target as HTMLInputElement).value)}
+							updateSetting('containerBg', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -231,7 +232,8 @@
 						type="text"
 						value={settings.containerPadding || '1.5rem'}
 						oninput={(e: Event) =>
-							updateSetting('containerPadding', (e.target as HTMLInputElement).value)}
+							updateSetting('containerPadding', (e.target as HTMLInputElement).value)
+						}
 						placeholder="1.5rem"
 					/>
 				</div>
@@ -242,7 +244,8 @@
 						type="text"
 						value={settings.containerBorderRadius || '0.5rem'}
 						oninput={(e: Event) =>
-							updateSetting('containerBorderRadius', (e.target as HTMLInputElement).value)}
+							updateSetting('containerBorderRadius', (e.target as HTMLInputElement).value)
+						}
 						placeholder="0.5rem"
 					/>
 				</div>
@@ -253,7 +256,8 @@
 						type="color"
 						value={settings.containerBorderColor || '#e5e7eb'}
 						oninput={(e: Event) =>
-							updateSetting('containerBorderColor', (e.target as HTMLInputElement).value)}
+							updateSetting('containerBorderColor', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -263,7 +267,8 @@
 						type="text"
 						value={settings.containerBorderWidth || '1px'}
 						oninput={(e: Event) =>
-							updateSetting('containerBorderWidth', (e.target as HTMLInputElement).value)}
+							updateSetting('containerBorderWidth', (e.target as HTMLInputElement).value)
+						}
 						placeholder="1px"
 					/>
 				</div>
@@ -276,7 +281,8 @@
 							updateSetting(
 								'containerShadow',
 								(e.target as HTMLSelectElement).value as StyleSettings['containerShadow']
-							)}
+							)
+						}
 					>
 						<option value="none">None</option>
 						<option value="sm">Small</option>
@@ -304,7 +310,8 @@
 						type="color"
 						value={settings.inputTextColor || '#374151'}
 						oninput={(e: Event) =>
-							updateSetting('inputTextColor', (e.target as HTMLInputElement).value)}
+							updateSetting('inputTextColor', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -314,7 +321,8 @@
 						type="color"
 						value={settings.inputBorderColor || '#d1d5db'}
 						oninput={(e: Event) =>
-							updateSetting('inputBorderColor', (e.target as HTMLInputElement).value)}
+							updateSetting('inputBorderColor', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -324,7 +332,8 @@
 						type="color"
 						value={settings.inputFocusBorderColor || '#3b82f6'}
 						oninput={(e: Event) =>
-							updateSetting('inputFocusBorderColor', (e.target as HTMLInputElement).value)}
+							updateSetting('inputFocusBorderColor', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -334,7 +343,8 @@
 						type="color"
 						value={settings.inputPlaceholderColor || '#9ca3af'}
 						oninput={(e: Event) =>
-							updateSetting('inputPlaceholderColor', (e.target as HTMLInputElement).value)}
+							updateSetting('inputPlaceholderColor', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -344,7 +354,8 @@
 						type="text"
 						value={settings.inputBorderRadius || '0.375rem'}
 						oninput={(e: Event) =>
-							updateSetting('inputBorderRadius', (e.target as HTMLInputElement).value)}
+							updateSetting('inputBorderRadius', (e.target as HTMLInputElement).value)
+						}
 						placeholder="0.375rem"
 					/>
 				</div>
@@ -355,7 +366,8 @@
 						type="text"
 						value={settings.inputPadding || '0.625rem 0.75rem'}
 						oninput={(e: Event) =>
-							updateSetting('inputPadding', (e.target as HTMLInputElement).value)}
+							updateSetting('inputPadding', (e.target as HTMLInputElement).value)
+						}
 						placeholder="0.625rem 0.75rem"
 					/>
 				</div>
@@ -366,7 +378,8 @@
 						type="text"
 						value={settings.inputFontSize || '0.9375rem'}
 						oninput={(e: Event) =>
-							updateSetting('inputFontSize', (e.target as HTMLInputElement).value)}
+							updateSetting('inputFontSize', (e.target as HTMLInputElement).value)
+						}
 						placeholder="0.9375rem"
 					/>
 				</div>
@@ -377,7 +390,8 @@
 						type="color"
 						value={settings.labelColor || '#374151'}
 						oninput={(e: Event) =>
-							updateSetting('labelColor', (e.target as HTMLInputElement).value)}
+							updateSetting('labelColor', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -387,7 +401,8 @@
 						type="text"
 						value={settings.labelFontSize || '0.875rem'}
 						oninput={(e: Event) =>
-							updateSetting('labelFontSize', (e.target as HTMLInputElement).value)}
+							updateSetting('labelFontSize', (e.target as HTMLInputElement).value)
+						}
 						placeholder="0.875rem"
 					/>
 				</div>
@@ -410,7 +425,8 @@
 						type="color"
 						value={settings.buttonTextColor || '#ffffff'}
 						oninput={(e: Event) =>
-							updateSetting('buttonTextColor', (e.target as HTMLInputElement).value)}
+							updateSetting('buttonTextColor', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -420,7 +436,8 @@
 						type="color"
 						value={settings.buttonHoverBg || '#2563eb'}
 						oninput={(e: Event) =>
-							updateSetting('buttonHoverBg', (e.target as HTMLInputElement).value)}
+							updateSetting('buttonHoverBg', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -430,7 +447,8 @@
 						type="text"
 						value={settings.buttonBorderRadius || '0.5rem'}
 						oninput={(e: Event) =>
-							updateSetting('buttonBorderRadius', (e.target as HTMLInputElement).value)}
+							updateSetting('buttonBorderRadius', (e.target as HTMLInputElement).value)
+						}
 						placeholder="0.5rem"
 					/>
 				</div>
@@ -441,7 +459,8 @@
 						type="text"
 						value={settings.buttonPadding || '0.75rem 1.5rem'}
 						oninput={(e: Event) =>
-							updateSetting('buttonPadding', (e.target as HTMLInputElement).value)}
+							updateSetting('buttonPadding', (e.target as HTMLInputElement).value)
+						}
 						placeholder="0.75rem 1.5rem"
 					/>
 				</div>
@@ -452,7 +471,8 @@
 						type="text"
 						value={settings.buttonFontSize || '1rem'}
 						oninput={(e: Event) =>
-							updateSetting('buttonFontSize', (e.target as HTMLInputElement).value)}
+							updateSetting('buttonFontSize', (e.target as HTMLInputElement).value)
+						}
 						placeholder="1rem"
 					/>
 				</div>
@@ -462,7 +482,8 @@
 						id="button-font-weight"
 						value={settings.buttonFontWeight || '600'}
 						onchange={(e: Event) =>
-							updateSetting('buttonFontWeight', (e.target as HTMLSelectElement).value)}
+							updateSetting('buttonFontWeight', (e.target as HTMLSelectElement).value)
+						}
 					>
 						<option value="400">Normal</option>
 						<option value="500">Medium</option>
@@ -479,7 +500,8 @@
 							updateSetting(
 								'buttonWidth',
 								(e.target as HTMLSelectElement).value as StyleSettings['buttonWidth']
-							)}
+							)
+						}
 					>
 						<option value="auto">Auto</option>
 						<option value="full">Full Width</option>
@@ -494,7 +516,8 @@
 						id="font-family"
 						value={settings.fontFamily || 'inherit'}
 						onchange={(e: Event) =>
-							updateSetting('fontFamily', (e.target as HTMLSelectElement).value)}
+							updateSetting('fontFamily', (e.target as HTMLSelectElement).value)
+						}
 					>
 						{#each fontFamilies as font (font.value)}
 							<option value={font.value}>{font.label}</option>
@@ -508,7 +531,8 @@
 						type="color"
 						value={settings.errorColor || '#dc2626'}
 						oninput={(e: Event) =>
-							updateSetting('errorColor', (e.target as HTMLInputElement).value)}
+							updateSetting('errorColor', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -518,7 +542,8 @@
 						type="color"
 						value={settings.errorBgColor || '#fef2f2'}
 						oninput={(e: Event) =>
-							updateSetting('errorBgColor', (e.target as HTMLInputElement).value)}
+							updateSetting('errorBgColor', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -528,7 +553,8 @@
 						type="color"
 						value={settings.successColor || '#166534'}
 						oninput={(e: Event) =>
-							updateSetting('successColor', (e.target as HTMLInputElement).value)}
+							updateSetting('successColor', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -538,7 +564,8 @@
 						type="color"
 						value={settings.successBgColor || '#dcfce7'}
 						oninput={(e: Event) =>
-							updateSetting('successBgColor', (e.target as HTMLInputElement).value)}
+							updateSetting('successBgColor', (e.target as HTMLInputElement).value)
+						}
 					/>
 				</div>
 				<div class="setting-row">
@@ -558,7 +585,8 @@
 						type="text"
 						value={settings.sectionGap || '2rem'}
 						oninput={(e: Event) =>
-							updateSetting('sectionGap', (e.target as HTMLInputElement).value)}
+							updateSetting('sectionGap', (e.target as HTMLInputElement).value)
+						}
 						placeholder="2rem"
 					/>
 				</div>

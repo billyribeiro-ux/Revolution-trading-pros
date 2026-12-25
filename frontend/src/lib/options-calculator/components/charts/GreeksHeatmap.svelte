@@ -215,8 +215,10 @@
 						text-anchor="middle"
 						fill="var(--calc-text-muted)"
 						font-size="11px"
-						font-family="var(--calc-font-body)">Strike Price</text
+						font-family="var(--calc-font-body)"
 					>
+						Strike Price
+					</text>
 					<text
 						transform="rotate(-90)"
 						x={-innerH / 2}
@@ -224,8 +226,10 @@
 						text-anchor="middle"
 						fill="var(--calc-text-muted)"
 						font-size="11px"
-						font-family="var(--calc-font-body)">Days to Expiry</text
+						font-family="var(--calc-font-body)"
 					>
+						Days to Expiry
+					</text>
 
 					<!-- Colour legend -->
 					{#each matrix.legend as band (band.step)}
@@ -242,26 +246,29 @@
 						y="10"
 						fill="var(--calc-text-muted)"
 						font-size="9px"
-						font-family="var(--calc-font-mono)">+{matrix.absMax.toFixed(4)}</text
+						font-family="var(--calc-font-mono)"
 					>
+						+{matrix.absMax.toFixed(4)}
+					</text>
 					<text
 						x={chart.innerW + 20 + LEGEND_WIDTH + 4}
 						y={innerH}
 						fill="var(--calc-text-muted)"
 						font-size="9px"
-						font-family="var(--calc-font-mono)">-{matrix.absMax.toFixed(4)}</text
+						font-family="var(--calc-font-mono)"
 					>
+						-{matrix.absMax.toFixed(4)}
+					</text>
 				</g>
 			{/if}
 		</svg>
 
 		<!-- Text alternative for the colour grid: the range and the current position. -->
 		<p class="sr-only">
-			{greekLabel} ranges from {(-matrix.absMax).toFixed(4)} to {matrix.absMax.toFixed(4)} across strikes
-			${matrix.strikeLow.toFixed(0)} to ${matrix.strikeHigh.toFixed(0)} and up to {(
-				matrix.expiryMax * 365
-			).toFixed(0)}
-			days to expiry; at the current strike and expiry it is {currentValue.toFixed(4)}.
+			{greekLabel} ranges from {(-matrix.absMax).toFixed(4)} to {matrix.absMax.toFixed(4)} across
+			strikes ${matrix.strikeLow.toFixed(0)} to ${matrix.strikeHigh.toFixed(0)} and up to
+			{(matrix.expiryMax * 365).toFixed(0)} days to expiry; at the current strike and expiry it is
+			{currentValue.toFixed(4)}.
 		</p>
 
 		{#if hover && hoveredCell}

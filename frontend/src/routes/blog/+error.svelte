@@ -238,8 +238,8 @@
 					Browse Posts
 				</button>
 			{:else}
-				<button type="button" class="btn btn-primary" onclick={goToBlog}> Return to Blog </button>
-				<button type="button" class="btn btn-secondary" onclick={goBack}> Go Back </button>
+				<button type="button" class="btn btn-primary" onclick={goToBlog}>Return to Blog</button>
+				<button type="button" class="btn btn-secondary" onclick={goBack}>Go Back</button>
 			{/if}
 		</div>
 

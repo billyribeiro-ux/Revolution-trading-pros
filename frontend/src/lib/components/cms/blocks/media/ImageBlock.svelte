@@ -440,7 +440,7 @@
 		<!-- Alt Text Editor (Edit Mode & Selected) -->
 		{#if props.isEditing && props.isSelected}
 			<div class="image-block__alt-editor">
-				<label class="image-block__alt-label" for={descriptionId}> Alt text (accessibility) </label>
+				<label class="image-block__alt-label" for={descriptionId}>Alt text (accessibility)</label>
 				<input
 					id={descriptionId}
 					name="image_alt"
@@ -595,7 +595,13 @@
 		>
 			<IconX size={24} aria-hidden="true" />
 		</button>
-		<img src={sanitizedURL} alt={imageAlt} class="image-block__lightbox-image" loading="eager" decoding="async" />
+		<img
+			src={sanitizedURL}
+			alt={imageAlt}
+			class="image-block__lightbox-image"
+			loading="eager"
+			decoding="async"
+		/>
 		{#if caption}
 			<p class="image-block__lightbox-caption">{caption}</p>
 		{/if}

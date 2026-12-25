@@ -97,8 +97,10 @@
 			<label
 				for="{uid}-skew"
 				class="text-[10px]"
-				style="color: var(--calc-text-muted); font-family: var(--calc-font-body);">Skew:</label
+				style="color: var(--calc-text-muted); font-family: var(--calc-font-body);"
 			>
+				Skew:
+			</label>
 			<input
 				id="{uid}-skew"
 				type="range"
@@ -112,15 +114,18 @@
 			<span
 				class="text-xs"
 				style="color: var(--calc-text-secondary); font-family: var(--calc-font-mono);"
-				>{skew.toFixed(2)}</span
 			>
+				{skew.toFixed(2)}
+			</span>
 		</div>
 		<div class="flex items-center gap-2">
 			<label
 				for="{uid}-kurtosis"
 				class="text-[10px]"
-				style="color: var(--calc-text-muted); font-family: var(--calc-font-body);">Kurtosis:</label
+				style="color: var(--calc-text-muted); font-family: var(--calc-font-body);"
 			>
+				Kurtosis:
+			</label>
 			<input
 				id="{uid}-kurtosis"
 				type="range"
@@ -134,8 +139,9 @@
 			<span
 				class="text-xs"
 				style="color: var(--calc-text-secondary); font-family: var(--calc-font-mono);"
-				>{kurtosis.toFixed(2)}</span
 			>
+				{kurtosis.toFixed(2)}
+			</span>
 		</div>
 		<span class="text-[10px] italic" style="color: var(--calc-text-muted);">
 			Synthetic smile: IV(K) = ATM + skew*(K/S-1) + kurt*(K/S-1)²
@@ -182,8 +188,10 @@
 						y={chart.atm.y - 8}
 						fill="var(--calc-accent)"
 						font-size="10px"
-						font-family="var(--calc-font-mono)">ATM {atmLabel}</text
+						font-family="var(--calc-font-mono)"
 					>
+						ATM {atmLabel}
+					</text>
 
 					<!-- Current strike marker -->
 					{#if chart.current}
@@ -201,8 +209,9 @@
 							fill="var(--calc-warning)"
 							font-size="9px"
 							font-family="var(--calc-font-mono)"
-							>K=${calc.strikePrice.toFixed(0)} IV={(chart.current.iv * 100).toFixed(1)}%</text
 						>
+							K=${calc.strikePrice.toFixed(0)} IV={(chart.current.iv * 100).toFixed(1)}%
+						</text>
 					{/if}
 
 					<!-- Axes -->
@@ -231,8 +240,10 @@
 						text-anchor="middle"
 						fill="var(--calc-text-muted)"
 						font-size="11px"
-						font-family="var(--calc-font-body)">Strike Price</text
+						font-family="var(--calc-font-body)"
 					>
+						Strike Price
+					</text>
 					<text
 						transform="rotate(-90)"
 						x={-innerH / 2}
@@ -240,8 +251,10 @@
 						text-anchor="middle"
 						fill="var(--calc-text-muted)"
 						font-size="11px"
-						font-family="var(--calc-font-body)">Implied Volatility</text
+						font-family="var(--calc-font-body)"
 					>
+						Implied Volatility
+					</text>
 				</g>
 			{/if}
 		</svg>

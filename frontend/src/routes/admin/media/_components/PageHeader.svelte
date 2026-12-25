@@ -39,7 +39,8 @@
 	</p>
 	<div class="header-actions">
 		<div class="search-box">
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="page-searchquery"
 				name="page-searchquery"
 				type="text"

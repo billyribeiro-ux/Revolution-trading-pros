@@ -224,9 +224,9 @@
 
 			<!-- Duration Badge -->
 			{#if showDuration}
-				<span class="video-card__duration"
-					>{video.formatted_duration ?? 'Duration unavailable'}</span
-				>
+				<span class="video-card__duration">
+					{video.formatted_duration ?? 'Duration unavailable'}
+				</span>
 			{/if}
 
 			<!-- Play Icon Overlay -->

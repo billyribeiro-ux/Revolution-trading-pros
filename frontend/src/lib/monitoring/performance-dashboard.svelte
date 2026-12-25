@@ -127,9 +127,9 @@
 
 			<div class="metric">
 				<span class="metric-label">Render</span>
-				<span class={['metric-value', getInverseStatusColor(renderTime, { good: 8, warn: 16 })]}
-					>{renderTime}ms</span
-				>
+				<span class={['metric-value', getInverseStatusColor(renderTime, { good: 8, warn: 16 })]}>
+					{renderTime}ms
+				</span>
 			</div>
 
 			<div class="metric">
@@ -142,8 +142,9 @@
 					<span class="metric-label">Memory</span>
 					<span
 						class={['metric-value', getInverseStatusColor(memory.percent, { good: 50, warn: 75 })]}
-						>{memory.used}MB</span
 					>
+						{memory.used}MB
+					</span>
 				</div>
 			{/if}
 

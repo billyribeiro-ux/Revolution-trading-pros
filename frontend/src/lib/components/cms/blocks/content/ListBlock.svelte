@@ -258,7 +258,9 @@
 		<div class="list-block__items">
 			{#each checklistItems as item, index (item.id)}
 				<label class={checkItemClass(item.checked)}>
-					<input name="checked" id="listblock-checked"
+					<input
+						name="checked"
+						id="listblock-checked"
 						type="checkbox"
 						checked={item.checked}
 						onchange={() => toggleCheckItem(item.id)}
@@ -275,7 +277,8 @@
 						contenteditable={props.isEditing}
 						class={checkTextClass(item.text)}
 						oninput={(e) =>
-							updateCheckItemText(item.id, (e.target as HTMLElement).textContent || '')}
+							updateCheckItemText(item.id, (e.target as HTMLElement).textContent || '')
+						}
 						onkeydown={(e) => handleCheckKeyDown(e, item.id, index)}
 						onpaste={handlePaste}
 						data-placeholder="List item..."

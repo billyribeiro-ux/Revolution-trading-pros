@@ -328,10 +328,10 @@ The interval keeps firing while the tab is in the background. There's no `docume
 
 ```svelte
 <iframe
-    src="https://iframe.mediadelivery.net/embed/{lesson.bunny_video_guid}"
-    title={lesson.title}
-    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen
+	src="https://iframe.mediadelivery.net/embed/{lesson.bunny_video_guid}"
+	title={lesson.title}
+	allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+	allowfullscreen
 ></iframe>
 ```
 

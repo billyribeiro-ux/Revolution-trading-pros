@@ -603,14 +603,16 @@
 	aria-label="Member profile"
 	{@attach profileAttachment}
 >
-	{#if core.loading}<p role="status">Loading recorded member profile…</p>{:else if core.error}<div
-			role="alert"
-		>
+	{#if core.loading}
+		<p role="status">Loading recorded member profile…</p>
+	{:else if core.error}
+		<div role="alert">
 			<h2>Member profile unavailable</h2>
 			<p>{core.error}</p>
 			<button onclick={() => loadProfile()}>Retry member profile</button>
-		</div>{:else if core.result}
-		{@const profile = core.result}
+		</div>
+	{:else if core.result}
+		{const profile = $derived(core.result)}
 		<MemberHeader
 			member={profile.member}
 			tagRecords={profile.member.tag_records}
@@ -627,28 +629,37 @@
 		<div class="account-actions">
 			<button onclick={edit}>Edit Member</button><button
 				disabled={actionBusy}
-				onclick={() => openModeration('ban')}>Ban</button
-			><button disabled={actionBusy} onclick={() => openModeration('suspend')}>Suspend</button
-			><button disabled={actionBusy} onclick={() => openModeration('unban')}
-				>Unban / Reactivate</button
-			><button disabled={core.loading || actionBusy} onclick={() => loadProfile()}
-				>Refresh profile</button
+				onclick={() => openModeration('ban')}
 			>
+				Ban
+			</button><button disabled={actionBusy} onclick={() => openModeration('suspend')}>
+				Suspend
+			</button><button disabled={actionBusy} onclick={() => openModeration('unban')}>
+				Unban / Reactivate
+			</button><button disabled={core.loading || actionBusy} onclick={() => loadProfile()}>
+				Refresh profile
+			</button>
 		</div>
 		<MemberStatsGrid {profile} />
 		{#if actionMessage}<p role="status" class="receipt">{actionMessage}</p>{/if}
 		{#if actionError}<p role="alert">{actionError}</p>{/if}
-		{#if actionUncertain}<p>Outcome unconfirmed. Review saved state before another attempt.</p>
+		{#if actionUncertain}
+			<p>Outcome unconfirmed. Review saved state before another attempt.</p>
 			<button
 				disabled={actionBusy || core.loading || memberships.loading}
-				onclick={reconcileActions}>Refresh saved state before retry</button
-			>{/if}
+				onclick={reconcileActions}
+			>
+				Refresh saved state before retry
+			</button>
+		{/if}
 		<nav class="profile-tabs" aria-label="Member profile sections">
-			{#each tabs as tab (tab)}<button
+			{#each tabs as tab (tab)}
+				<button
 					class={{ active: activeTab === tab }}
 					aria-pressed={activeTab === tab}
 					onclick={() => (activeTab = tab)}
-					>{tab === 'overview'
+				>
+					{tab === 'overview'
 						? 'Overview'
 						: tab === 'subscriptions'
 							? 'Subscriptions'
@@ -658,8 +669,9 @@
 									? 'Emails'
 									: tab === 'notes'
 										? 'Notes'
-										: 'Activity'}</button
-				>{/each}
+										: 'Activity'}
+				</button>
+			{/each}
 		</nav>
 		{#if activeTab === 'overview'}
 			<section class="panel" aria-label="Recorded member details">
@@ -685,11 +697,13 @@
 			</section>
 			<section class="panel" aria-label="Recorded member timeline">
 				<h3>Activity Timeline</h3>
-				{#if timeline.result && !timeline.loading && !timeline.error}{#if timeline.result.data.length === 0}<p
-						>
-							No recorded timeline rows on this page.
-						</p>{:else}<ol>
-							{#each timeline.result.data as event (event.id)}<li>
+				{#if timeline.result && !timeline.loading && !timeline.error}
+					{#if timeline.result.data.length === 0}
+						<p>No recorded timeline rows on this page.</p>
+					{:else}
+						<ol>
+							{#each timeline.result.data as event (event.id)}
+								<li>
 									<strong>{event.title}</strong>
 									<p>
 										{event.timestamp_basis === 'recorded UTC instant'
@@ -697,9 +711,13 @@
 											: recordedWallClock(event.date)}
 									</p>
 									<small>{event.type}</small>
-								</li>{/each}
-						</ol>{/if}
-					<p>{timeline.result.coverage}</p>{/if}<HistoryControls
+								</li>
+							{/each}
+						</ol>
+					{/if}
+					<p>{timeline.result.coverage}</p>
+				{/if}
+				<HistoryControls
 					label="timeline"
 					pagination={timeline.result?.pagination ?? null}
 					loading={timeline.loading}
@@ -709,7 +727,8 @@
 					onRefresh={() => void timeline.load(memberId)}
 				/>
 			</section>
-		{:else if activeTab === 'subscriptions'}<SubscriptionsTab
+		{:else if activeTab === 'subscriptions'}
+			<SubscriptionsTab
 				result={memberships.result}
 				loading={memberships.loading}
 				error={memberships.error}
@@ -725,7 +744,8 @@
 					actionError = '';
 				}}
 			/>
-		{:else if activeTab === 'orders'}<OrdersTab
+		{:else if activeTab === 'orders'}
+			<OrdersTab
 				result={orders.result}
 				loading={orders.loading}
 				error={orders.error}
@@ -739,7 +759,8 @@
 				}}
 				onExport={exportOrders}
 			/>
-		{:else if activeTab === 'emails'}<EmailsTab
+		{:else if activeTab === 'emails'}
+			<EmailsTab
 				result={emails.result}
 				loading={emails.loading}
 				error={emails.error}
@@ -749,7 +770,8 @@
 				onRefresh={() => void emails.load(memberId)}
 				onSendEmail={openEmail}
 			/>
-		{:else if activeTab === 'notes'}<NotesTab
+		{:else if activeTab === 'notes'}
+			<NotesTab
 				result={notes.result}
 				loading={notes.loading}
 				error={notes.error}
@@ -762,11 +784,13 @@
 					pendingNote = id;
 					modal = 'delete-note';
 				}}
-			/>{#if noteError}<p role="alert">{noteError}</p>{/if}{#if noteUncertain}<button
-					disabled={notes.loading || noteBusy}
-					onclick={refreshNotes}>Refresh notes before retry</button
-				>{/if}
-		{:else if activeTab === 'activity'}<section class="panel" aria-label="Recorded member activity">
+			/>{#if noteError}<p role="alert">{noteError}</p>{/if}{#if noteUncertain}
+				<button disabled={notes.loading || noteBusy} onclick={refreshNotes}>
+					Refresh notes before retry
+				</button>
+			{/if}
+		{:else if activeTab === 'activity'}
+			<section class="panel" aria-label="Recorded member activity">
 				<h3>Recorded Activity</h3>
 				<form
 					onsubmit={(event) => {
@@ -774,20 +798,27 @@
 						void activity.load(memberId, { page: 1, action: activityFilter.trim() || undefined });
 					}}
 				>
-					<label>Recorded action filter<input bind:value={activityFilter} maxlength="100" /></label
-					><button disabled={activity.loading}>Filter activity</button>
+					<label>
+						Recorded action filter<input bind:value={activityFilter} maxlength="100" />
+					</label><button disabled={activity.loading}>Filter activity</button>
 				</form>
-				{#if activity.result && !activity.loading && !activity.error}{#if activity.result.activity.length === 0}<p
-						>
-							No recorded activity rows on this page.
-						</p>{:else}<ol>
-							{#each activity.result.activity as event (event.id)}<li>
+				{#if activity.result && !activity.loading && !activity.error}
+					{#if activity.result.activity.length === 0}
+						<p>No recorded activity rows on this page.</p>
+					{:else}
+						<ol>
+							{#each activity.result.activity as event (event.id)}
+								<li>
 									<strong>{event.action}</strong>
 									<p>{event.description ?? 'Description not recorded'}</p>
 									<p>{recordedInstant(event.created_at)}</p>
-								</li>{/each}
-						</ol>{/if}
-					<p>{activity.result.timestamp_basis}</p>{/if}<HistoryControls
+								</li>
+							{/each}
+						</ol>
+					{/if}
+					<p>{activity.result.timestamp_basis}</p>
+				{/if}
+				<HistoryControls
 					label="activity"
 					pagination={activity.result?.pagination ?? null}
 					loading={activity.loading}
@@ -796,42 +827,46 @@
 					onPerPage={(per_page) => void activity.load(memberId, { page: 1, per_page })}
 					onRefresh={() => void activity.load(memberId)}
 				/>
-			</section>{/if}
+			</section>
+		{/if}
 	{/if}
 </section>
-{#if modal === 'note'}<MemberProfileDialog title="Add Note" busy={noteBusy} onClose={closeModal}
-		><form
+{#if modal === 'note'}
+	<MemberProfileDialog title="Add Note" busy={noteBusy} onClose={closeModal}>
+		<form
 			onsubmit={(event) => {
 				event.preventDefault();
 				void saveNote();
 			}}
 		>
-			<label
-				>Note<textarea
+			<label>
+				Note<textarea
 					bind:value={noteDraft}
 					rows="6"
 					maxlength="10000"
 					disabled={noteBusy || noteUncertain}
-					required></textarea></label
-			>{#if noteError}<p role="alert">{noteError}</p>{/if}{#if noteUncertain}<p>
-					The draft is retained. Review saved notes before submitting again.
-				</p>
-				<button type="button" disabled={noteBusy || notes.loading} onclick={refreshNotes}
-					>Refresh notes before retry</button
-				>{/if}
+					required
+				></textarea>
+			</label>
+			{#if noteError}<p role="alert">{noteError}</p>{/if}
+			{#if noteUncertain}
+				<p>The draft is retained. Review saved notes before submitting again.</p>
+				<button type="button" disabled={noteBusy || notes.loading} onclick={refreshNotes}>
+					Refresh notes before retry
+				</button>
+			{/if}
 			<footer>
 				<button type="button" disabled={noteBusy} onclick={closeModal}>Cancel</button><button
 					disabled={noteBusy || noteUncertain || !noteDraft.trim()}
-					>{noteBusy ? 'Saving…' : 'Save Note'}</button
 				>
+					{noteBusy ? 'Saving…' : 'Save Note'}
+				</button>
 			</footer>
-		</form></MemberProfileDialog
-	>
-{:else if modal === 'delete-note'}<MemberProfileDialog
-		title="Delete Note"
-		busy={noteBusy}
-		onClose={closeModal}
-		><p>
+		</form>
+	</MemberProfileDialog>
+{:else if modal === 'delete-note'}
+	<MemberProfileDialog title="Delete Note" busy={noteBusy} onClose={closeModal}>
+		<p>
 			Delete saved note #{pendingNote}? This removes the recorded note and preserves the audit
 			history.
 		</p>
@@ -839,205 +874,241 @@
 		<footer>
 			<button disabled={noteBusy} onclick={closeModal}>Cancel</button><button
 				disabled={noteBusy || noteUncertain}
-				onclick={() => deleteNote(pendingNote)}>Delete Note</button
+				onclick={() => deleteNote(pendingNote)}
 			>
+				Delete Note
+			</button>
 		</footer>
-		{#if noteUncertain}<button disabled={noteBusy || notes.loading} onclick={refreshNotes}
-				>Refresh notes before retry</button
-			>{/if}</MemberProfileDialog
-	>
-{:else if modal === 'tags'}<MemberProfileDialog
-		title="Manage Tags"
-		busy={tagsBusy}
-		onClose={closeModal}
-		><form
+		{#if noteUncertain}
+			<button disabled={noteBusy || notes.loading} onclick={refreshNotes}>
+				Refresh notes before retry
+			</button>
+		{/if}
+	</MemberProfileDialog>
+{:else if modal === 'tags'}
+	<MemberProfileDialog title="Manage Tags" busy={tagsBusy} onClose={closeModal}>
+		<form
 			onsubmit={(event) => {
 				event.preventDefault();
 				void loadTags();
 			}}
 		>
 			<label>Search saved tags<input bind:value={tagSearch} maxlength="255" /></label><button
-				disabled={tagsLoading || tagsBusy}>Search tags</button
+				disabled={tagsLoading || tagsBusy}
 			>
+				Search tags
+			</button>
 		</form>
-		{#if tagsLoading}<p role="status">Loading saved tags…</p>{:else if tagsError}<p role="alert">
+		{#if tagsLoading}
+			<p role="status">Loading saved tags…</p>
+		{:else if tagsError}
+			<p role="alert">
 				{tagsError}
 			</p>
-			<button onclick={() => loadTags()}>Retry tags</button>{:else if tagResult}<div
-				class="tag-options"
-			>
-				{#each tagResult.tags as tag (tag.id)}{@const assigned =
-						core.result?.member.tag_records.some((t) => t.id === tag.id) ?? false}<button
+			<button onclick={() => loadTags()}>Retry tags</button>
+		{:else if tagResult}
+			<div class="tag-options">
+				{#each tagResult.tags as tag (tag.id)}
+					{const assigned = $derived(
+						core.result?.member.tag_records.some((t) => t.id === tag.id) ?? false
+					)}
+					<button
 						aria-pressed={assigned}
 						disabled={tagsBusy || tagsUncertain}
 						onclick={() => changeTag(tag, assigned)}
-						>{assigned ? 'Remove' : 'Assign'} {tag.name}</button
-					>{/each}
+					>
+						{assigned ? 'Remove' : 'Assign'} {tag.name}
+					</button>
+				{/each}
 			</div>
 			<nav aria-label="Saved tag pages">
 				<button
 					disabled={tagsBusy || tagResult.current_page <= 1}
-					onclick={() => loadTags((tagResult?.current_page ?? 1) - 1)}>Previous tags</button
-				><span
-					>Page {tagResult.current_page} of {Math.max(1, tagResult.total_pages)} · {tagResult.total} saved
-					tags</span
-				><button
-					disabled={tagsBusy || tagResult.current_page >= tagResult.total_pages}
-					onclick={() => loadTags((tagResult?.current_page ?? 1) + 1)}>Next tags</button
+					onclick={() => loadTags((tagResult?.current_page ?? 1) - 1)}
 				>
-			</nav>{/if}
+					Previous tags
+				</button><span>
+					Page {tagResult.current_page} of {Math.max(1, tagResult.total_pages)} ·
+					{tagResult.total} saved tags
+				</span><button
+					disabled={tagsBusy || tagResult.current_page >= tagResult.total_pages}
+					onclick={() => loadTags((tagResult?.current_page ?? 1) + 1)}
+				>
+					Next tags
+				</button>
+			</nav>
+		{/if}
 		<form
 			onsubmit={(event) => {
 				event.preventDefault();
 				void createTag();
 			}}
 		>
-			<label
-				>New saved tag<input
+			<label>
+				New saved tag<input
 					bind:value={newTag}
 					maxlength="255"
 					disabled={tagsBusy || tagsUncertain}
-				/></label
-			><button disabled={!newTag.trim() || tagsBusy || tagsUncertain}>Create and assign tag</button>
+				/>
+			</label><button disabled={!newTag.trim() || tagsBusy || tagsUncertain}>
+				Create and assign tag
+			</button>
 		</form>
-		{#if tagsUncertain}<button onclick={reconcileTags}>Refresh saved tags before retry</button
-			>{/if}</MemberProfileDialog
-	>
-{:else if modal === 'grant'}<MemberProfileDialog
-		title="Grant Membership"
-		busy={actionBusy}
-		onClose={closeModal}
-		><form
+		{#if tagsUncertain}<button onclick={reconcileTags}>Refresh saved tags before retry</button>{/if}
+	</MemberProfileDialog>
+{:else if modal === 'grant'}
+	<MemberProfileDialog title="Grant Membership" busy={actionBusy} onClose={closeModal}>
+		<form
 			onsubmit={(event) => {
 				event.preventDefault();
 				void loadPlans();
 			}}
 		>
 			<label>Search membership plans<input bind:value={planSearch} /></label><button
-				disabled={plansLoading}>Search plans</button
+				disabled={plansLoading}
 			>
+				Search plans
+			</button>
 		</form>
-		{#if plansLoading}<p role="status">Loading plans…</p>{/if}{#if plansError}<p role="alert">
+		{#if plansLoading}<p role="status">Loading plans…</p>{/if}
+		{#if plansError}
+			<p role="alert">
 				{plansError}
 			</p>
-			<button onclick={() => loadPlans()}>Retry plans</button>{/if}{#if planResult}<label
-				>Membership plan<select bind:value={selectedPlan} disabled={actionBusy}
-					><option value="">Choose plan</option
-					>{#if planResult.selected && !planResult.services.some((p) => String(p.id) === String(planResult?.selected?.id))}<option
-							value={planResult.selected.id}>{planResult.selected.name}</option
-						>{/if}{#each planResult.services as plan (plan.id)}<option value={plan.id}
-							>{plan.name}</option
-						>{/each}</select
-				></label
-			>
+			<button onclick={() => loadPlans()}>Retry plans</button>
+		{/if}{#if planResult}
+			<label>
+				Membership plan<select bind:value={selectedPlan} disabled={actionBusy}>
+					<option value="">Choose plan</option>
+					{#if
+						planResult.selected &&
+						!planResult.services.some((p) => String(p.id) === String(planResult?.selected?.id))
+					}
+						<option value={planResult.selected.id}>{planResult.selected.name}</option>
+					{/if}
+					{#each planResult.services as plan (plan.id)}
+						<option value={plan.id}>{plan.name}</option>
+					{/each}
+				</select>
+			</label>
 			<nav aria-label="Membership plan pages">
 				<button
 					disabled={actionBusy || planResult.pagination.current_page <= 1}
 					onclick={() => loadPlans((planResult?.pagination.current_page ?? 1) - 1)}
-					>Previous plans</button
-				><span>Page {planResult.pagination.current_page} of {planResult.pagination.last_page}</span
-				><button
-					disabled={actionBusy ||
-						planResult.pagination.current_page >= planResult.pagination.last_page}
-					onclick={() => loadPlans((planResult?.pagination.current_page ?? 1) + 1)}
-					>Next plans</button
 				>
-			</nav>{/if}<label
-			>Expiration date (operational UTC, optional)<input
+					Previous plans
+				</button><span>
+					Page {planResult.pagination.current_page} of {planResult.pagination.last_page}
+				</span><button
+					disabled={
+						actionBusy || planResult.pagination.current_page >= planResult.pagination.last_page
+					}
+					onclick={() => loadPlans((planResult?.pagination.current_page ?? 1) + 1)}
+				>
+					Next plans
+				</button>
+			</nav>
+		{/if}<label>
+			Expiration date (operational UTC, optional)<input
 				type="date"
 				bind:value={grantExpiry}
 				disabled={actionBusy}
-			/></label
-		>
+			/>
+		</label>
 		<p>Leave empty for no recorded expiry. This grants access; it does not establish payment.</p>
 		{#if actionError}<p role="alert">{actionError}</p>{/if}
 		<footer>
 			<button disabled={actionBusy} onclick={closeModal}>Cancel</button><button
 				disabled={actionBusy || actionUncertain || !selectedPlan}
-				onclick={grant}>Grant Membership</button
+				onclick={grant}
 			>
-		</footer></MemberProfileDialog
-	>
-{:else if modal === 'revoke'}<MemberProfileDialog
-		title="Revoke Membership"
-		busy={actionBusy}
-		onClose={closeModal}
-		><p>
-			Remove membership #{pendingMembership} from this member? Existing order records remain separate.
+				Grant Membership
+			</button>
+		</footer>
+	</MemberProfileDialog>
+{:else if modal === 'revoke'}
+	<MemberProfileDialog title="Revoke Membership" busy={actionBusy} onClose={closeModal}>
+		<p>
+			Remove membership #{pendingMembership} from this member? Existing order records remain
+			separate.
 		</p>
 		{#if actionError}<p role="alert">{actionError}</p>{/if}
 		<footer>
 			<button disabled={actionBusy} onclick={closeModal}>Cancel</button><button
 				disabled={actionBusy || actionUncertain}
-				onclick={revoke}>Revoke Membership</button
+				onclick={revoke}
 			>
-		</footer></MemberProfileDialog
-	>
-{:else if modal === 'ban' || modal === 'suspend' || modal === 'unban'}<MemberProfileDialog
-		title={modal === 'ban'
-			? 'Ban Member'
-			: modal === 'suspend'
-				? 'Suspend Member'
-				: 'Reactivate Member'}
+				Revoke Membership
+			</button>
+		</footer>
+	</MemberProfileDialog>
+{:else if modal === 'ban' || modal === 'suspend' || modal === 'unban'}
+	<MemberProfileDialog
+		title={
+			modal === 'ban' ? 'Ban Member' : modal === 'suspend' ? 'Suspend Member' : 'Reactivate Member'
+		}
 		busy={actionBusy}
 		onClose={closeModal}
-		><p>
+	>
+		<p>
 			Change the recorded account restriction. Membership history is a separate source of facts.
 		</p>
-		{#if modal !== 'unban'}<label
-				>Reason<textarea bind:value={reason} disabled={actionBusy}></textarea></label
-			><label
-				>Duration in days (optional)<input
+		{#if modal !== 'unban'}
+			<label>Reason<textarea bind:value={reason} disabled={actionBusy}></textarea></label><label>
+				Duration in days (optional)<input
 					type="number"
 					min="1"
 					max="3650"
 					bind:value={duration}
 					disabled={actionBusy}
-				/></label
-			>{/if}{#if actionError}<p role="alert">{actionError}</p>{/if}
+				/>
+			</label>
+		{/if}
+		{#if actionError}<p role="alert">{actionError}</p>{/if}
 		<footer>
 			<button disabled={actionBusy} onclick={closeModal}>Cancel</button><button
 				disabled={actionBusy || actionUncertain}
-				onclick={moderate}>Confirm account change</button
+				onclick={moderate}
 			>
-		</footer></MemberProfileDialog
-	>
-{:else if modal === 'email'}<MemberProfileDialog
-		title="Send Member Email"
-		busy={actionBusy}
-		onClose={closeModal}
-		><p>To: {core.result?.member.email}</p>
+				Confirm account change
+			</button>
+		</footer>
+	</MemberProfileDialog>
+{:else if modal === 'email'}
+	<MemberProfileDialog title="Send Member Email" busy={actionBusy} onClose={closeModal}>
+		<p>To: {core.result?.member.email}</p>
 		<form
 			onsubmit={(event) => {
 				event.preventDefault();
 				void sendEmail();
 			}}
 		>
-			<label
-				>Subject<input
-					bind:value={emailSubject}
-					disabled={actionBusy || actionUncertain}
-					required
-				/></label
-			><label
-				>Message<textarea
+			<label>
+				Subject<input bind:value={emailSubject} disabled={actionBusy || actionUncertain} required />
+			</label><label>
+				Message<textarea
 					bind:value={emailBody}
 					rows="8"
 					disabled={actionBusy || actionUncertain}
-					required></textarea></label
-			>{#if actionError}<p role="alert">{actionError}</p>{/if}
+					required
+				></textarea>
+			</label>
+			{#if actionError}<p role="alert">{actionError}</p>{/if}
 			<footer>
 				<button type="button" disabled={actionBusy} onclick={closeModal}>Cancel</button><button
 					disabled={actionBusy || actionUncertain || !emailSubject.trim() || !emailBody.trim()}
-					>Send Email</button
 				>
+					Send Email
+				</button>
 			</footer>
-		</form></MemberProfileDialog
-	>
-{:else if modal === 'order' && selectedOrder}<MemberProfileDialog
+		</form>
+	</MemberProfileDialog>
+{:else if modal === 'order' && selectedOrder}
+	<MemberProfileDialog
 		title={`Recorded Order ${selectedOrder.order_number ?? selectedOrder.id}`}
 		onClose={closeModal}
-		><dl>
+	>
+		<dl>
 			<dt>Order identity</dt>
 			<dd>{selectedOrder.id}</dd>
 			<dt>Member identity</dt>
@@ -1056,8 +1127,9 @@
 			<dd>{recordedWallClock(selectedOrder.completed_at)}</dd>
 			<dt>Recorded refunded date</dt>
 			<dd>{recordedWallClock(selectedOrder.refunded_at)}</dd>
-		</dl></MemberProfileDialog
-	>{/if}
+		</dl>
+	</MemberProfileDialog>
+{/if}
 <ExtendMembershipModal
 	open={showExtend}
 	subscription={selectedMembership}
@@ -1072,7 +1144,8 @@
 	}}
 	onExtend={extend}
 />
-{#if showEdit && editSeed}<MemberFormModal
+{#if showEdit && editSeed}
+	<MemberFormModal
 		isOpen={showEdit}
 		mode="edit"
 		member={editSeed}
@@ -1082,7 +1155,8 @@
 			void loadProfile(false);
 			onRefresh?.();
 		}}
-	/>{/if}
+	/>
+{/if}
 
 <style>
 	.member-profile-view {

@@ -105,7 +105,9 @@
 			</div>
 			<div class="embed-input-wrapper">
 				<IconLink size={18} aria-hidden="true" />
-				<input name="embedUrl" id="embedblock-embedUrl"
+				<input
+					name="embedUrl"
+					id="embedblock-embedUrl"
 					type="url"
 					placeholder="Paste YouTube, Vimeo, or other embed URL..."
 					value={embedUrl}
@@ -118,7 +120,14 @@
 						src={processedUrl}
 						title="Embed preview"
 						frameborder="0"
-						allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+						allow="
+							accelerometer;
+							autoplay;
+							clipboard-write;
+							encrypted-media;
+							gyroscope;
+							picture-in-picture;
+						"
 						allowfullscreen
 					></iframe>
 				</div>
@@ -134,7 +143,14 @@
 				src={processedUrl}
 				title="Embedded content"
 				frameborder="0"
-				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+				allow="
+					accelerometer;
+					autoplay;
+					clipboard-write;
+					encrypted-media;
+					gyroscope;
+					picture-in-picture;
+				"
 				allowfullscreen
 			></iframe>
 		</div>

@@ -324,7 +324,7 @@
 				</thead>
 				<tbody>
 					{#each filteredCampaigns as campaign (campaign.id)}
-						{@const CampaignStatusIcon = getStatusIcon(campaign.status)}
+						{const CampaignStatusIcon = $derived(getStatusIcon(campaign.status))}
 						<tr>
 							<td>
 								<div class="campaign-cell">
@@ -345,14 +345,14 @@
 							</td>
 							<td>{formatNumber(campaign.recipients_count)}</td>
 							<td>
-								<span class="rate-value"
-									>{formatRate(campaign.sent_count, campaign.open_count)}</span
-								>
+								<span class="rate-value">
+									{formatRate(campaign.sent_count, campaign.open_count)}
+								</span>
 							</td>
 							<td>
-								<span class="rate-value"
-									>{formatRate(campaign.sent_count, campaign.click_count)}</span
-								>
+								<span class="rate-value">
+									{formatRate(campaign.sent_count, campaign.click_count)}
+								</span>
 							</td>
 							<td>
 								<span class="date-value">
@@ -394,12 +394,14 @@
 </div>
 
 <nav class="campaign-pagination" aria-label="Campaign pages">
-	<button disabled={isLoading || currentPage <= 1} onclick={() => changePage(currentPage - 1)}
-		>Previous</button
-	><span>Page {currentPage} of {totalPages} · {total} matching campaigns</span><button
+	<button disabled={isLoading || currentPage <= 1} onclick={() => changePage(currentPage - 1)}>
+		Previous
+	</button><span>Page {currentPage} of {totalPages} · {total} matching campaigns</span><button
 		disabled={isLoading || currentPage >= totalPages}
-		onclick={() => changePage(currentPage + 1)}>Next</button
-	><button onclick={applyFilters}>Search campaigns</button>
+		onclick={() => changePage(currentPage + 1)}
+	>
+		Next
+	</button><button onclick={applyFilters}>Search campaigns</button>
 </nav>
 
 <ConfirmationModal

@@ -44,9 +44,9 @@
 	{#if category === null && !showPrimaryOnly}
 		<!-- Show by category -->
 		{#each categories as cat (cat)}
-			{@const categoryKpis = filteredKpis.filter((k) => k.category === cat)}
+			{const categoryKpis = $derived(filteredKpis.filter((k) => k.category === cat))}
 			{#if categoryKpis.length > 0}
-				{@const categoryId = getCategoryId(cat)}
+				{const categoryId = $derived(getCategoryId(cat))}
 				<section class="kpi-grid__group" aria-labelledby={categoryId}>
 					<h3 id={categoryId} class="kpi-grid__heading">{cat}</h3>
 					<div class="kpi-grid__cards" data-columns={columns}>

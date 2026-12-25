@@ -305,7 +305,7 @@
 					<div class="row-content">
 						{#each subFields as subField (subField.name)}
 							{#if subField.name}
-								{@const subFieldName = subField.name}
+								{const subFieldName = $derived(subField.name)}
 								<div class="sub-field" style:width={`${subField.width ?? 100}%`}>
 									<label class="sub-field-label" for="{props.field.name}_{row.id}_{subField.name}">
 										{subField.label}
@@ -324,7 +324,8 @@
 													index,
 													subFieldName,
 													(e.currentTarget as HTMLInputElement).value
-												)}
+												)
+											}
 											placeholder={subField.placeholder ?? ''}
 											class="sub-field-input"
 										/>
@@ -337,10 +338,12 @@
 													index,
 													subFieldName,
 													(e.currentTarget as HTMLTextAreaElement).value
-												)}
+												)
+											}
 											placeholder={subField.placeholder ?? ''}
 											class="sub-field-textarea"
-											rows={3}></textarea>
+											rows={3}
+										></textarea>
 									{:else if subField.field_type === 'number'}
 										<input
 											type="number"
@@ -351,7 +354,8 @@
 													index,
 													subFieldName,
 													(e.currentTarget as HTMLInputElement).valueAsNumber
-												)}
+												)
+											}
 											placeholder={subField.placeholder ?? ''}
 											class="sub-field-input"
 										/>
@@ -365,7 +369,8 @@
 													index,
 													subFieldName,
 													(e.currentTarget as HTMLInputElement).value
-												)}
+												)
+											}
 											placeholder={subField.placeholder ?? ''}
 											class="sub-field-input"
 										/>
@@ -379,7 +384,8 @@
 														index,
 														subFieldName,
 														(e.currentTarget as HTMLInputElement).checked
-													)}
+													)
+												}
 											/>
 											<span>{subField.placeholder ?? 'Yes'}</span>
 										</label>
@@ -392,17 +398,31 @@
 													index,
 													subFieldName,
 													(e.currentTarget as HTMLSelectElement).value
-												)}
+												)
+											}
 											class="sub-field-select"
 										>
 											<option value="">Select...</option>
 											{#if Array.isArray(subField.options)}
-												{#each subField.options as opt (typeof opt === 'string' ? opt : opt && typeof opt === 'object' && !Array.isArray(opt) && typeof opt['value'] === 'string' ? opt['value'] : '')}
+												{#each
+													subField.options as opt (typeof opt === 'string'
+														? opt
+														: opt &&
+															  typeof opt === 'object' &&
+															  !Array.isArray(opt) &&
+															  typeof opt['value'] === 'string'
+															? opt['value']
+															: '')
+												}
 													{#if typeof opt === 'string'}
 														<option value={opt}>{opt}</option>
 													{:else if opt && typeof opt === 'object' && !Array.isArray(opt)}
-														{@const v = typeof opt['value'] === 'string' ? opt['value'] : ''}
-														{@const l = typeof opt['label'] === 'string' ? opt['label'] : v}
+														{const v = $derived(
+															typeof opt['value'] === 'string' ? opt['value'] : ''
+														)}
+														{const l = $derived(
+															typeof opt['label'] === 'string' ? opt['label'] : v
+														)}
 														<option value={v}>{l}</option>
 													{/if}
 												{/each}
@@ -418,7 +438,8 @@
 													index,
 													subFieldName,
 													(e.currentTarget as HTMLInputElement).value
-												)}
+												)
+											}
 											class="sub-field-input"
 										/>
 									{:else}
@@ -431,7 +452,8 @@
 													index,
 													subFieldName,
 													(e.currentTarget as HTMLInputElement).value
-												)}
+												)
+											}
 											placeholder={subField.placeholder ?? ''}
 											class="sub-field-input"
 										/>

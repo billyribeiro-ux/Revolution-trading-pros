@@ -198,9 +198,7 @@
 			{/if}
 		</label>
 		{#if showScore && answered}
-			<div class="quiz-field__score">
-				Score: <strong>{currentScore}</strong>
-			</div>
+			<div class="quiz-field__score">Score: <strong>{currentScore}</strong></div>
 		{/if}
 	</div>
 

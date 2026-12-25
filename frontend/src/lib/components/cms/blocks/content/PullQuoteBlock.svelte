@@ -369,7 +369,8 @@
 					</div>
 					<div class="custom-color">
 						<label for="custom-color-input">Custom:</label>
-						<input name="accentColor"
+						<input
+							name="accentColor"
 							type="color"
 							id="custom-color-input"
 							value={accentColor}

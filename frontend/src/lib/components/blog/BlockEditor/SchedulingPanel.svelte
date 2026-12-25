@@ -640,13 +640,22 @@
 								</div>
 								<div class="form-group">
 									<label for="schedule-time">Time</label>
-									<input type="time" id="schedule-time" name="schedule_time" bind:value={scheduleTime} />
+									<input
+										type="time"
+										id="schedule-time"
+										name="schedule_time"
+										bind:value={scheduleTime}
+									/>
 								</div>
 							</div>
 
 							<div class="form-group">
 								<label for="schedule-timezone">Timezone</label>
-								<select id="schedule-timezone" name="schedule_timezone" bind:value={scheduleTimezone}>
+								<select
+									id="schedule-timezone"
+									name="schedule_timezone"
+									bind:value={scheduleTimezone}
+								>
 									{#each commonTimezones as tz (tz)}
 										<option value={tz}>{tz.replace('_', ' ')}</option>
 									{/each}
@@ -660,7 +669,8 @@
 									name="schedule_notes"
 									bind:value={scheduleNotes}
 									placeholder="Add any notes about this schedule..."
-									rows="2"></textarea>
+									rows="2"
+								></textarea>
 							</div>
 
 							<button
@@ -690,9 +700,9 @@
 													{schedule.action}
 												</span>
 												<span class="schedule-time">{formatDateTime(schedule.scheduled_at)}</span>
-												<span class="schedule-relative"
-													>{formatRelativeTime(schedule.scheduled_at)}</span
-												>
+												<span class="schedule-relative">
+													{formatRelativeTime(schedule.scheduled_at)}
+												</span>
 											</div>
 											{#if schedule.notes}
 												<p class="schedule-notes">{schedule.notes}</p>
@@ -744,7 +754,8 @@
 										name="release_description"
 										bind:value={newReleaseDescription}
 										placeholder="Describe this release..."
-										rows="2"></textarea>
+										rows="2"
+									></textarea>
 								</div>
 								<button
 									class="btn-primary"
@@ -824,7 +835,7 @@
 									{#if day === null}
 										<div class="calendar-day empty"></div>
 									{:else}
-										{@const entries = getEntriesForDay(day)}
+										{const entries = $derived(getEntriesForDay(day))}
 										<div
 											class={[
 												'calendar-day',
@@ -1013,12 +1024,12 @@
 	}
 
 	.alert-error {
-		background: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
 		color: var(--error-emphasis, #f85149);
 	}
 
 	.alert-success {
-		background: var(--success-soft, rgba(63,185,80,0.15));
+		background: var(--success-soft, rgba(63, 185, 80, 0.15));
 		color: #047857;
 	}
 
@@ -1094,7 +1105,7 @@
 	}
 
 	.action-btn.active {
-		background: var(--info-soft, rgba(88,166,255,0.15));
+		background: var(--info-soft, rgba(88, 166, 255, 0.15));
 		border-color: var(--primary, var(--primary-500, #e6b800));
 		color: var(--primary, #3b82f6);
 	}
@@ -1251,8 +1262,8 @@
 	}
 
 	.btn-cancel:hover {
-		background: var(--error-soft, rgba(248,81,73,0.15));
-		border-color: var(--error-soft, rgba(248,81,73,0.15));
+		background: var(--error-soft, rgba(248, 81, 73, 0.15));
+		border-color: var(--error-soft, rgba(248, 81, 73, 0.15));
 		color: var(--error-emphasis, #f85149);
 	}
 
@@ -1437,7 +1448,7 @@
 	}
 
 	.calendar-day.today {
-		background: var(--info-soft, rgba(88,166,255,0.15));
+		background: var(--info-soft, rgba(88, 166, 255, 0.15));
 	}
 
 	.calendar-day.has-entries {
@@ -1598,12 +1609,12 @@
 
 	.action-badge--default,
 	.status-badge--pending {
-		background-color: var(--primary-soft, rgba(230,184,0,0.15));
+		background-color: var(--primary-soft, rgba(230, 184, 0, 0.15));
 		color: var(--info-emphasis, #58a6ff);
 	}
 
 	.status-badge--failed {
-		background-color: var(--error-soft, rgba(248,81,73,0.15));
+		background-color: var(--error-soft, rgba(248, 81, 73, 0.15));
 		color: var(--error-emphasis, #f85149);
 	}
 </style>

@@ -35,8 +35,9 @@
 				<input
 					aria-label="Select all visible subscribers"
 					type="checkbox"
-					checked={subscribers.length > 0 &&
-						subscribers.every((s) => selectedSubscribers.has(s.id))}
+					checked={
+						subscribers.length > 0 && subscribers.every((s) => selectedSubscribers.has(s.id))
+					}
 					onchange={ontoggleAll}
 				/>
 			</th>
@@ -78,9 +79,9 @@
 					<span class={['status-badge', getStatusColor(subscriber.status)]}>
 						{subscriber.status}
 					</span>
-					{#if subscriber.status === 'pending' && subscriber.confirmation}<small
-							>Confirmation: {subscriber.confirmation.status}</small
-						>{/if}
+					{#if subscriber.status === 'pending' && subscriber.confirmation}
+						<small>Confirmation: {subscriber.confirmation.status}</small>
+					{/if}
 				</td>
 				<td>
 					<div class="tags-list">
@@ -93,11 +94,14 @@
 					</div>
 				</td>
 				<td>
-					{#if subscriber.email_score === null}<span>Unavailable</span>{:else}
+					{#if subscriber.email_score === null}
+						<span>Unavailable</span>
+					{:else}
 						<div class="score-bar">
 							<div class="score-fill" style:width={`${subscriber.email_score}%`}></div>
 							<span>{subscriber.email_score}</span>
-						</div>{/if}
+						</div>
+					{/if}
 				</td>
 				<td>{formatDate(subscriber.subscribed_at)}</td>
 				<td>
@@ -118,9 +122,9 @@
 							<button
 								class="btn-icon small"
 								aria-label={`Request confirmation for ${subscriber.email}`}
-								title={subscriber.status === 'pending'
-									? 'Resend confirmation'
-									: 'Request confirmation'}
+								title={
+									subscriber.status === 'pending' ? 'Resend confirmation' : 'Request confirmation'
+								}
 								onclick={() => onaction({ type: 'resubscribe', id: subscriber.id })}
 							>
 								<IconCheck size={16} />

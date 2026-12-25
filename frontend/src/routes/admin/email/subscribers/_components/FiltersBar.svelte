@@ -54,16 +54,17 @@
 		</select>
 	</div>
 
-	<label
-		>Tags <input
+	<label>
+		Tags
+		<input
 			aria-label="Filter subscriber tags"
 			placeholder="All of these tags"
 			bind:value={tagFilter}
 			onkeydown={(e) => {
 				if (e.key === 'Enter') onsearch();
 			}}
-		/></label
-	>
+		/>
+	</label>
 	<button class="btn-icon" aria-label="Refresh subscribers" onclick={onrefresh}>
 		<IconRefresh size={18} />
 	</button>

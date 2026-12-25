@@ -110,9 +110,8 @@ The auth fan-out from commit `01c4eecfe` exacerbates the volume but is not the r
 `frontend/src/routes/admin/site-health/+page.svelte:119-121`:
 
 ```svelte
-const connectedCount = $derived(getConnectedCount());
-const overallHealth = $derived(getOverallHealth());
-const servicesWithErrors = $derived(getServicesWithErrors());
+const connectedCount = $derived(getConnectedCount()); const overallHealth =
+$derived(getOverallHealth()); const servicesWithErrors = $derived(getServicesWithErrors());
 ```
 
 Each helper reads `connectionsState.connections` (`connections.svelte.ts:469, 479, 486, 493`). Combined with the `$effect` at line 131 that writes the rune via `connections.load()`, this page has both the cascade-prone `$effect` AND three derived readers that re-compute on every write. It is the worst offender for fan-out volume.

@@ -1254,7 +1254,7 @@ async fn delayed_authority(state: &AppState, pool: &PgPool) {
         "Single-device logout cancels a delayed uncommitted admission"
     );
     let now = chrono::Utc::now().timestamp();
-    let expiring=jsonwebtoken::encode(&jsonwebtoken::Header::default(),&json!({"sub":id,"iat":now,"exp":now+3,"token_type":"access","tv":epoch(pool,id).await,"av":1,"mfa":false,"jti":Uuid::new_v4()}),&jsonwebtoken::EncodingKey::from_secret(state.config.jwt_secret.as_bytes())).unwrap();
+    let expiring=jsonwebtoken::encode(&jsonwebtoken::Header::default(),&json!({"sub":id,"iat":now,"exp":now+3,"token_type":"access","tv":epoch(pool,id).await,"av":1,"mfa":false,"jti":Uuid::new_v4()}),&jsonwebtoken::EncodingKey::from_secret(state.config.jwt_secret.as_bytes()).unwrap()).unwrap();
     let app = api.clone();
     let pending = tokio::spawn(async move {
         request(

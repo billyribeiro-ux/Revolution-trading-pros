@@ -11,6 +11,10 @@ rooms, alert services, indicators, courses, mentorship, and a headless CMS.
 
 ## Quick start (local development)
 
+**Existing volumes** — [Read the upgrade steps](docs/development/LOCAL_DEV.md#upgrading-existing-volumes)
+before starting Compose. PostgreSQL 18 data needs a migration to 19, and
+Meilisearch upgrades its data in place.
+
 ```bash
 # 1. Bring up the backend stack (Postgres, Redis, Rust API)
 docker compose up -d db redis api

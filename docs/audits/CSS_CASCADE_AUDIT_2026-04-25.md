@@ -101,8 +101,7 @@ This is where everything is wired up:
 
 ```svelte
 <!-- frontend/src/routes/admin/+layout.svelte:8-9 -->
-import '$lib/styles/main.css';
-import '$lib/styles/admin-responsive.css';
+import '$lib/styles/main.css'; import '$lib/styles/admin-responsive.css';
 ```
 
 But by the time this loads, `app.css` has **already** painted the body. Order is:

@@ -515,14 +515,14 @@
 	- Debounced auto-refresh on filter changes
 	- Full Svelte 5 $state/$derived reactivity
 -->
-<svelte:head><title>Automation Funnels - FluentCRM Pro</title></svelte:head>
+<svelte:head>
+	<title>Automation Funnels - FluentCRM Pro</title>
+</svelte:head>
 <!-- Handle escape key for modal -->
 
 <svelte:window onkeydown={hasActiveModal ? handleModalKeydown : undefined} />
 
 <div class="admin-crm-automations">
-	
-
 	<div class="admin-page-container">
 		<!-- Header -->
 		<header class="page-header">
@@ -550,8 +550,9 @@
 			<IconCheck size={18} />
 			<span>{successMessage}</span>
 
-			<button onclick={() => (successMessage = '')} aria-label="Dismiss"><IconX size={16} /></button
-			>
+			<button onclick={() => (successMessage = '')} aria-label="Dismiss">
+				<IconX size={16} />
+			</button>
 		</div>
 	{/if}
 
@@ -609,7 +610,8 @@
 	<div class="filters-bar">
 		<div class="search-box">
 			<IconSearch size={18} />
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				id="page-searchquery"
 				name="page-searchquery"
 				type="text"
@@ -624,7 +626,9 @@
 				</button>
 			{/if}
 		</div>
-		<select id="automations-selectedstatus" name="automations_selectedstatus"
+		<select
+			id="automations-selectedstatus"
+			name="automations_selectedstatus"
 			class="filter-select"
 			value={selectedStatus}
 			onchange={handleStatusChange}
@@ -634,7 +638,9 @@
 				<option value={option.value}>{option.label}</option>
 			{/each}
 		</select>
-		<select id="automations-selectedtrigger" name="automations_selectedtrigger"
+		<select
+			id="automations-selectedtrigger"
+			name="automations_selectedtrigger"
 			class="filter-select"
 			value={selectedTrigger}
 			onchange={handleTriggerChange}
@@ -678,7 +684,7 @@
 				</thead>
 				<tbody>
 					{#each filteredFunnels as funnel (funnel.id)}
-						{@const StatusIcon = getStatusIcon(funnel.status)}
+						{const StatusIcon = $derived(getStatusIcon(funnel.status))}
 						<tr class={{ 'action-in-progress': actionInProgress === funnel.id }}>
 							<td>
 								<div class="funnel-cell">
@@ -687,9 +693,7 @@
 									</div>
 									<div class="funnel-info">
 										<span class="funnel-title">{funnel.title}</span>
-										<span class="funnel-meta">
-											{funnel.actions?.length || 0} actions
-										</span>
+										<span class="funnel-meta">{funnel.actions?.length || 0} actions</span>
 									</div>
 								</div>
 							</td>
@@ -839,7 +843,8 @@
 							bind:value={importForm.jsonData}
 							disabled={importForm.isLoading}
 							rows="8"
-							class={{ error: importForm.error }}></textarea>
+							class={{ error: importForm.error }}
+						></textarea>
 						{#if importForm.error}
 							<span class="error-message">{importForm.error}</span>
 						{/if}
@@ -847,10 +852,10 @@
 
 					<div class="modal-info">
 						<IconAlertCircle size={16} />
-						<span
-							>The JSON should contain automation configuration including trigger type, conditions,
-							and actions.</span
-						>
+						<span>
+							The JSON should contain automation configuration including trigger type, conditions,
+							and actions.
+						</span>
 					</div>
 				{/if}
 			</div>
@@ -921,7 +926,8 @@ contact_789"
 							bind:value={addContactsForm.contactIds}
 							disabled={addContactsForm.isLoading}
 							rows="6"
-							class={{ error: addContactsForm.error }}></textarea>
+							class={{ error: addContactsForm.error }}
+						></textarea>
 						{#if addContactsForm.error}
 							<span class="error-message">{addContactsForm.error}</span>
 						{/if}
@@ -929,9 +935,9 @@ contact_789"
 
 					<div class="modal-info">
 						<IconAlertCircle size={16} />
-						<span
-							>Contacts will enter the automation and begin processing from the first action.</span
-						>
+						<span>
+							Contacts will enter the automation and begin processing from the first action.
+						</span>
 					</div>
 				{/if}
 			</div>
@@ -941,8 +947,10 @@ contact_789"
 					<button
 						class="btn-secondary"
 						onclick={closeAddContactsModal}
-						disabled={addContactsForm.isLoading}>Cancel</button
+						disabled={addContactsForm.isLoading}
 					>
+						Cancel
+					</button>
 
 					<button class="btn-primary" onclick={addContactsToFunnel} disabled={!canAddContacts}>
 						{#if addContactsForm.isLoading}
@@ -1058,7 +1066,6 @@ contact_789"
 		transition: all 0.2s;
 		text-decoration: none;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;

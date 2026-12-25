@@ -19,29 +19,35 @@
 		· {Math.floor(video.duration / 60)}m {video.duration % 60}s
 	</p>
 	<div class="player">
-		{#if video.playback_kind === 'video'}<video
+		{#if video.playback_kind === 'video'}
+			<video
 				controls
 				muted
 				preload="metadata"
 				poster={video.thumbnail_url}
 				width="1280"
 				height="720"
-				><source src={video.playback_url} />
+			>
+				<source src={video.playback_url} />
 				<p>
 					<a href={video.playback_url} rel="noopener noreferrer">Open {video.title} video</a>
-				</p></video
-			>{:else}<iframe
+				</p>
+			</video>
+		{:else}
+			<iframe
 				src={video.playback_url}
 				title={video.title}
 				allow="fullscreen; picture-in-picture"
 				allowfullscreen
 				width="1280"
 				height="720"
-			></iframe>{/if}
+			></iframe>
+		{/if}
 	</div>
 	<p class="description">{video.description}</p>
 	<details>
-		<summary>Video thumbnail</summary><img
+		<summary>Video thumbnail</summary>
+		<img
 			src={video.thumbnail_url}
 			alt="Thumbnail for {video.title}"
 			width="1280"

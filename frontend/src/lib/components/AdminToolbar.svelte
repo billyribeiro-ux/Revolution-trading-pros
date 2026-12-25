@@ -713,7 +713,7 @@
 							aria-labelledby="quick-menu-trigger"
 						>
 							{#each filteredQuickMenuItems as item (item.id)}
-								{@const Icon = item.icon}
+								{const Icon = $derived(item.icon)}
 								<button
 									class={['dropdown-item', { disabled: item.disabled }]}
 									onclick={() => !item.disabled && navigateTo(item.path)}

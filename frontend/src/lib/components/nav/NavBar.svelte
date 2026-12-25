@@ -698,9 +698,8 @@
 							]}
 							onclick={() => toggleDropdown(item.id)}
 							onkeydown={(e: KeyboardEvent) =>
-								item.submenu &&
-								activeDropdown === item.id &&
-								handleDropdownKeydown(e, item.submenu)}
+								item.submenu && activeDropdown === item.id && handleDropdownKeydown(e, item.submenu)
+							}
 							aria-expanded={activeDropdown === item.id}
 							aria-haspopup="menu"
 							aria-controls="dropdown-{item.id}"
@@ -769,7 +768,8 @@
 						]}
 						onclick={() => toggleDropdown('dashboard')}
 						onkeydown={(e: KeyboardEvent) =>
-							activeDropdown === 'dashboard' && handleDropdownKeydown(e, dashboardItems)}
+							activeDropdown === 'dashboard' && handleDropdownKeydown(e, dashboardItems)
+						}
 						aria-expanded={activeDropdown === 'dashboard'}
 						aria-haspopup="menu"
 						aria-controls="dropdown-dashboard"
@@ -1028,7 +1028,7 @@
 			{/if}
 
 			{#if isAuthenticated.current}
-				<button class="mobile-logout" onclick={handleLogout} type="button"> Logout </button>
+				<button class="mobile-logout" onclick={handleLogout} type="button">Logout</button>
 			{:else}
 				<a
 					href="/pricing"

@@ -163,8 +163,10 @@
 		Only confirmed newsletter subscribers are eligible. Contacts without confirmation and
 		unsubscribed contacts are excluded. The preview uses the saved audience.
 	</p>
-	{#if error}<p role="alert">{error}</p>
-		<button type="button" onclick={() => void loadPreview()}>Retry preview</button>{/if}
+	{#if error}
+		<p role="alert">{error}</p>
+		<button type="button" onclick={() => void loadPreview()}>Retry preview</button>
+	{/if}
 	{#if editable && access.can('PUT', '/campaigns/{id}')}
 		<form onsubmit={(event) => void save(event)}>
 			<label for="audience-source">Recipient source</label>
@@ -175,9 +177,8 @@
 					dirty = true;
 				}}
 			>
-				<option value={false}>CRM contacts</option><option value={true}
-					>Newsletter subscribers</option
-				>
+				<option value={false}>CRM contacts</option>
+				<option value={true}>Newsletter subscribers</option>
 			</select>
 			{#if newsletterMode}
 				<label for="newsletter-segment">Newsletter segment (all, confirmed, or tag)</label>
@@ -201,39 +202,43 @@
 						<input id="audience-list-search" bind:value={listSearch} /><button
 							type="button"
 							disabled={searching !== null}
-							onclick={() => void search('lists')}>Find lists</button
+							onclick={() => void search('lists')}
 						>
+							Find lists
+						</button>
 					</div>
 					<label for="audience-tag-search">Search tags</label>
 					<div class="search">
 						<input id="audience-tag-search" bind:value={tagSearch} /><button
 							type="button"
 							disabled={searching !== null}
-							onclick={() => void search('tags')}>Find tags</button
+							onclick={() => void search('tags')}
 						>
+							Find tags
+						</button>
 					</div>
 					<label for="audience-segment-search">Search dynamic segments</label>
 					<div class="search">
 						<input id="audience-segment-search" bind:value={segmentSearch} /><button
 							type="button"
 							disabled={searching !== null}
-							onclick={() => void search('segments')}>Find segments</button
+							onclick={() => void search('segments')}
 						>
+							Find segments
+						</button>
 					</div>
-					{#if searchedKinds.lists && !lists.length}<p>
-							No matching lists.
-						</p>{/if}{#if searchedKinds.tags && !tags.length}<p>
-							No matching tags.
-						</p>{/if}{#if searchedKinds.segments && !segments.length}<p>
-							No matching active segments.
-						</p>{/if}
-					<small
-						>Each search returns up to 25 matches. Refine the name to find another record.</small
-					>{#if searching}<p role="status">Searching {searching}…</p>{/if}{#if searchError}<p
-							role="alert"
-						>
+					{#if searchedKinds.lists && !lists.length}<p>No matching lists.</p>{/if}
+					{#if searchedKinds.tags && !tags.length}<p>No matching tags.</p>{/if}
+					{#if searchedKinds.segments && !segments.length}<p>No matching active segments.</p>{/if}
+					<small>
+						Each search returns up to 25 matches. Refine the name to find another record.
+					</small>
+					{#if searching}<p role="status">Searching {searching}…</p>{/if}
+					{#if searchError}
+						<p role="alert">
 							{searchError}
-						</p>{/if}
+						</p>
+					{/if}
 				</fieldset>
 				<h3>Include matching contacts</h3>
 				<p>
@@ -251,13 +256,15 @@
 								dirty = true;
 							}}
 							required={!row.tag}
-							><option value="">Any list</option
-							>{#if row.list && !lists.some((item) => String(item.id) === row.list)}<option
-									value={row.list}>List #{row.list} (selected)</option
-								>{/if}{#each lists as list (list.id)}<option value={String(list.id)}
-									>{list.title}</option
-								>{/each}</select
 						>
+							<option value="">Any list</option>
+							{#if row.list && !lists.some((item) => String(item.id) === row.list)}
+								<option value={row.list}>List #{row.list} (selected)</option>
+							{/if}
+							{#each lists as list (list.id)}
+								<option value={String(list.id)}>{list.title}</option>
+							{/each}
+						</select>
 						<label for={`include-tag-${row.key}`}>Tag</label><select
 							id={`include-tag-${row.key}`}
 							bind:value={row.tag}
@@ -265,17 +272,19 @@
 								dirty = true;
 							}}
 							required={!row.list}
-							><option value="">Any tag</option
-							>{#if row.tag && !tags.some((item) => String(item.id) === row.tag)}<option
-									value={row.tag}>Tag #{row.tag} (selected)</option
-								>{/if}{#each tags as tag (tag.id)}<option value={String(tag.id)}>{tag.title}</option
-								>{/each}</select
 						>
-						<button type="button" onclick={() => remove(row.key, false)}
-							>Remove include group {index + 1}</button
-						>
+							<option value="">Any tag</option>
+							{#if row.tag && !tags.some((item) => String(item.id) === row.tag)}
+								<option value={row.tag}>Tag #{row.tag} (selected)</option>
+							{/if}
+							{#each tags as tag (tag.id)}<option value={String(tag.id)}>{tag.title}</option>{/each}
+						</select>
+						<button type="button" onclick={() => remove(row.key, false)}>
+							Remove include group {index + 1}
+						</button>
 					</fieldset>
-				{/each}<button type="button" onclick={() => add(false)}>Add include group</button>
+				{/each}
+				<button type="button" onclick={() => add(false)}>Add include group</button>
 				<h3>Exclude matching contacts</h3>
 				<p>Any matching exclusion takes priority over inclusion.</p>
 				{#each excludes as row, index (row.key)}
@@ -288,13 +297,15 @@
 								dirty = true;
 							}}
 							required={!row.tag}
-							><option value="">Any list</option
-							>{#if row.list && !lists.some((item) => String(item.id) === row.list)}<option
-									value={row.list}>List #{row.list} (selected)</option
-								>{/if}{#each lists as list (list.id)}<option value={String(list.id)}
-									>{list.title}</option
-								>{/each}</select
 						>
+							<option value="">Any list</option>
+							{#if row.list && !lists.some((item) => String(item.id) === row.list)}
+								<option value={row.list}>List #{row.list} (selected)</option>
+							{/if}
+							{#each lists as list (list.id)}
+								<option value={String(list.id)}>{list.title}</option>
+							{/each}
+						</select>
 						<label for={`exclude-tag-${row.key}`}>Tag</label><select
 							id={`exclude-tag-${row.key}`}
 							bind:value={row.tag}
@@ -302,81 +313,109 @@
 								dirty = true;
 							}}
 							required={!row.list}
-							><option value="">Any tag</option
-							>{#if row.tag && !tags.some((item) => String(item.id) === row.tag)}<option
-									value={row.tag}>Tag #{row.tag} (selected)</option
-								>{/if}{#each tags as tag (tag.id)}<option value={String(tag.id)}>{tag.title}</option
-								>{/each}</select
 						>
-						<button type="button" onclick={() => remove(row.key, true)}
-							>Remove exclude group {index + 1}</button
-						>
+							<option value="">Any tag</option>
+							{#if row.tag && !tags.some((item) => String(item.id) === row.tag)}
+								<option value={row.tag}>Tag #{row.tag} (selected)</option>
+							{/if}
+							{#each tags as tag (tag.id)}<option value={String(tag.id)}>{tag.title}</option>{/each}
+						</select>
+						<button type="button" onclick={() => remove(row.key, true)}>
+							Remove exclude group {index + 1}
+						</button>
 					</fieldset>
-				{/each}<button type="button" onclick={() => add(true)}>Add exclude group</button>
+				{/each}
+				<button type="button" onclick={() => add(true)}>Add exclude group</button>
 				<label for="audience-segment">Also match a dynamic segment</label><select
 					id="audience-segment"
 					bind:value={segmentId}
 					onchange={() => {
 						dirty = true;
 					}}
-					><option value="">No additional segment</option
-					>{#if segmentId && !segments.some((item) => String(item.id) === segmentId)}<option
-							value={segmentId}>Segment #{segmentId} (selected)</option
-						>{/if}{#each segments as segment (segment.id)}<option value={String(segment.id)}
-							>{segment.title}</option
-						>{/each}</select
 				>
-				{#if advanced?.length}<details>
+					<option value="">No additional segment</option>
+					{#if segmentId && !segments.some((item) => String(item.id) === segmentId)}
+						<option value={segmentId}>Segment #{segmentId} (selected)</option>
+					{/if}
+					{#each segments as segment (segment.id)}
+						<option value={String(segment.id)}>{segment.title}</option>
+					{/each}
+				</select>
+				{#if advanced?.length}
+					<details>
 						<summary>Additional saved rules ({advanced.length})</summary>
 						<ul>
-							{#each advanced as rule, index (index)}<li>
+							{#each advanced as rule, index (index)}
+								<li>
 									{rule.field}
 									{rule.operator}
 									{JSON.stringify(rule.value)}
-								</li>{/each}
+								</li>
+							{/each}
 						</ul>
 						<button
 							type="button"
 							onclick={() => {
 								advanced = [];
 								dirty = true;
-							}}>Clear additional rules</button
+							}}
 						>
-					</details>{/if}
+							Clear additional rules
+						</button>
+					</details>
+				{/if}
 				<p>
-					<a href="/admin/crm/segments/new">Create a dynamic segment</a> to combine additional contact
-					rules.
+					<a href="/admin/crm/segments/new">Create a dynamic segment</a> to combine additional
+					contact rules.
 				</p>
 				{#if dirty}<p role="status">Save the audience to update the recipient preview.</p>{/if}
 			{/if}
 			<button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save Audience'}</button>
-		</form>{/if}
-	{#if loading}<p role="status">
-			Loading recipient preview…
-		</p>{:else if preview && access.can('GET', '/campaigns/{id}/recipients')}
+		</form>
+	{/if}
+	{#if loading}
+		<p role="status">Loading recipient preview…</p>
+	{:else if preview && access.can('GET', '/campaigns/{id}/recipients')}
 		<p>
-			{preview.audience.eligible_recipients} eligible recipients from {preview.audience
-				.matching_contacts} matching {preview.audience.source === 'newsletter'
-				? 'newsletter subscribers'
-				: 'contacts'}. {preview.audience.excluded_without_confirmation} excluded without an active confirmation.
+			{preview.audience.eligible_recipients} eligible recipients from
+			{preview.audience.matching_contacts} matching
+			{preview.audience.source === 'newsletter' ? 'newsletter subscribers' : 'contacts'}.
+			{preview.audience.excluded_without_confirmation} excluded without an active confirmation.
 		</p>
-		{#if !preview.data.length}<p>No eligible recipients match the saved audience.</p>{:else}<table>
-				<thead><tr><th>Name</th><th>Email</th></tr></thead><tbody
-					>{#each preview.data as contact (contact.id)}<tr
-							><td>{contact.full_name}</td><td>{contact.email}</td></tr
-						>{/each}</tbody
-				>
-			</table>{/if}
+		{#if !preview.data.length}
+			<p>No eligible recipients match the saved audience.</p>
+		{:else}
+			<table>
+				<thead>
+					<tr>
+						<th>Name</th>
+						<th>Email</th>
+					</tr>
+				</thead>
+				<tbody>
+					{#each preview.data as contact (contact.id)}
+						<tr>
+							<td>{contact.full_name}</td>
+							<td>{contact.email}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		{/if}
 		<nav aria-label="Campaign recipient pages">
 			<button
 				type="button"
 				disabled={currentPage <= 1 || loading}
-				onclick={() => page(currentPage - 1)}>Previous</button
-			><span>Page {currentPage} of {preview.meta.total_pages}</span><button
+				onclick={() => page(currentPage - 1)}
+			>
+				Previous
+			</button><span>Page {currentPage} of {preview.meta.total_pages}</span><button
 				type="button"
 				disabled={currentPage >= preview.meta.total_pages || loading}
-				onclick={() => page(currentPage + 1)}>Next</button
+				onclick={() => page(currentPage + 1)}
 			>
+				Next
+			</button>
 		</nav>
 	{/if}
 </section>

@@ -198,10 +198,11 @@
 	<p></p>
 	<div class="dashboard-filters">
 		<div class="dashboard-filters__count">
-			Showing <span class="facetwp-counts"
-				>{(currentPage - 1) * itemsPerPage + 1}-{Math.min(currentPage * itemsPerPage, totalItems)} of
-				{totalItems}</span
-			>
+			Showing
+			<span class="facetwp-counts">
+				{(currentPage - 1) * itemsPerPage + 1}-{Math.min(currentPage * itemsPerPage, totalItems)} of
+				{totalItems}
+			</span>
 		</div>
 		<div class="dashboard-filters__search">
 			<input
@@ -290,8 +291,10 @@
 								{#if video.isVideo}
 									<a
 										class="btn btn-tiny btn-default"
-										href="/dashboard/{roomSlug}/video/{video.slug}">Watch Now</a
+										href="/dashboard/{roomSlug}/video/{video.slug}"
 									>
+										Watch Now
+									</a>
 								{:else}
 									<span class="btn btn-tiny btn-default">Video unavailable</span>
 								{/if}

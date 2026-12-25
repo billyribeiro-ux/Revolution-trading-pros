@@ -162,9 +162,8 @@
 									clip-rule="evenodd"
 								/>
 							</svg>
-							{selectedPlan.trial_period_days}-day free trial — then {formatPrice(
-								selectedPlan.price
-							)} per {selectedPlan.billing_cycle}
+							{selectedPlan.trial_period_days}-day free trial — then
+							{formatPrice(selectedPlan.price)} per {selectedPlan.billing_cycle}
 						</div>
 					{:else if selectedPlan.trial_days && selectedPlan.trial_days > 0}
 						<div class="trial-notice">
@@ -217,8 +216,8 @@
 					{#if selectedPlan.trial_period_days && selectedPlan.trial_period_days > 0}
 						<p class="trial-terms">
 							{#if selectedPlan.trial_requires_payment_method === false}
-								No credit card required. After {selectedPlan.trial_period_days} days, your subscription
-								will automatically cancel unless you add a payment method.
+								No credit card required. After {selectedPlan.trial_period_days} days, your
+								subscription will automatically cancel unless you add a payment method.
 							{:else}
 								Your {selectedPlan.trial_period_days}-day free trial starts today. You will not be
 								charged until the trial ends. Cancel anytime before then.

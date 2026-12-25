@@ -175,7 +175,12 @@
 		<!-- Content Type -->
 		<div class="edit-section">
 			<label class="section-toggle" for="bulk-update-content-type">
-				<input type="checkbox" id="bulk-update-content-type" name="bulk_update_content_type" bind:checked={updateContentType} />
+				<input
+					type="checkbox"
+					id="bulk-update-content-type"
+					name="bulk_update_content_type"
+					bind:checked={updateContentType}
+				/>
 				<span>Change Content Type</span>
 			</label>
 			{#if updateContentType}
@@ -191,7 +196,12 @@
 		<!-- Trader -->
 		<div class="edit-section">
 			<label class="section-toggle" for="bulk-update-trader">
-				<input type="checkbox" id="bulk-update-trader" name="bulk_update_trader" bind:checked={updateTrader} />
+				<input
+					type="checkbox"
+					id="bulk-update-trader"
+					name="bulk_update_trader"
+					bind:checked={updateTrader}
+				/>
 				<span>Change Trader</span>
 			</label>
 			{#if updateTrader}
@@ -207,17 +217,34 @@
 		<!-- Published -->
 		<div class="edit-section">
 			<label class="section-toggle" for="bulk-update-published">
-				<input type="checkbox" id="bulk-update-published" name="bulk_update_published" bind:checked={updatePublished} />
+				<input
+					type="checkbox"
+					id="bulk-update-published"
+					name="bulk_update_published"
+					bind:checked={updatePublished}
+				/>
 				<span>Change Published Status</span>
 			</label>
 			{#if updatePublished}
 				<div class="radio-group">
 					<label for="bulk-published-yes">
-						<input type="radio" id="bulk-published-yes" name="bulk_published" bind:group={isPublished} value={true} />
+						<input
+							type="radio"
+							id="bulk-published-yes"
+							name="bulk_published"
+							bind:group={isPublished}
+							value={true}
+						/>
 						Published
 					</label>
 					<label for="bulk-published-no">
-						<input type="radio" id="bulk-published-no" name="bulk_published" bind:group={isPublished} value={false} />
+						<input
+							type="radio"
+							id="bulk-published-no"
+							name="bulk_published"
+							bind:group={isPublished}
+							value={false}
+						/>
 						Unpublished
 					</label>
 				</div>
@@ -227,17 +254,34 @@
 		<!-- Featured -->
 		<div class="edit-section">
 			<label class="section-toggle" for="bulk-update-featured">
-				<input type="checkbox" id="bulk-update-featured" name="bulk_update_featured" bind:checked={updateFeatured} />
+				<input
+					type="checkbox"
+					id="bulk-update-featured"
+					name="bulk_update_featured"
+					bind:checked={updateFeatured}
+				/>
 				<span>Change Featured Status</span>
 			</label>
 			{#if updateFeatured}
 				<div class="radio-group">
 					<label for="bulk-featured-yes">
-						<input type="radio" id="bulk-featured-yes" name="bulk_featured" bind:group={isFeatured} value={true} />
+						<input
+							type="radio"
+							id="bulk-featured-yes"
+							name="bulk_featured"
+							bind:group={isFeatured}
+							value={true}
+						/>
 						Featured
 					</label>
 					<label for="bulk-featured-no">
-						<input type="radio" id="bulk-featured-no" name="bulk_featured" bind:group={isFeatured} value={false} />
+						<input
+							type="radio"
+							id="bulk-featured-no"
+							name="bulk_featured"
+							bind:group={isFeatured}
+							value={false}
+						/>
 						Not Featured
 					</label>
 				</div>
@@ -247,11 +291,20 @@
 		<!-- Difficulty -->
 		<div class="edit-section">
 			<label class="section-toggle" for="bulk-update-difficulty">
-				<input type="checkbox" id="bulk-update-difficulty" name="bulk_update_difficulty" bind:checked={updateDifficulty} />
+				<input
+					type="checkbox"
+					id="bulk-update-difficulty"
+					name="bulk_update_difficulty"
+					bind:checked={updateDifficulty}
+				/>
 				<span>Change Difficulty Level</span>
 			</label>
 			{#if updateDifficulty}
-				<select id="bulk-difficulty-level" name="bulk_difficulty_level" bind:value={difficultyLevel}>
+				<select
+					id="bulk-difficulty-level"
+					name="bulk_difficulty_level"
+					bind:value={difficultyLevel}
+				>
 					<option value="">Select difficulty...</option>
 					{#each difficulties as d (d.value)}
 						<option value={d.value}>{d.label}</option>

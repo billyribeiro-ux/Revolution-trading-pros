@@ -408,10 +408,13 @@
 						<div class="field">
 							<label>
 								Font Family
-								<select name="fontFamily" id="setting-fontFamily"
+								<select
+									name="fontFamily"
+									id="setting-fontFamily"
 									value={block.settings.fontFamily || 'inherit'}
 									onchange={(e: Event) =>
-										updateSetting('fontFamily', (e.currentTarget as HTMLInputElement).value)}
+										updateSetting('fontFamily', (e.currentTarget as HTMLInputElement).value)
+									}
 								>
 									{#each fontFamilies as font (font.value ?? font)}
 										<option value={font.value}>{font.label}</option>
@@ -425,7 +428,9 @@
 								<label>
 									Size
 									<div class="input-with-unit">
-										<input name="fontSize" id="setting-fontSize"
+										<input
+											name="fontSize"
+											id="setting-fontSize"
 											type="number"
 											min="8"
 											max="200"
@@ -434,7 +439,8 @@
 												updateSetting(
 													'fontSize',
 													`${(e.currentTarget as HTMLInputElement).value}px`
-												)}
+												)
+											}
 										/>
 										<span class="unit">px</span>
 									</div>
@@ -443,10 +449,13 @@
 							<div class="field">
 								<label>
 									Weight
-									<select name="fontWeight" id="setting-fontWeight"
+									<select
+										name="fontWeight"
+										id="setting-fontWeight"
 										value={block.settings.fontWeight || '400'}
 										onchange={(e: Event) =>
-											updateSetting('fontWeight', (e.currentTarget as HTMLInputElement).value)}
+											updateSetting('fontWeight', (e.currentTarget as HTMLInputElement).value)
+										}
 									>
 										{#each fontWeights as weight (weight.value ?? weight)}
 											<option value={weight.value}>{weight.label}</option>
@@ -460,14 +469,17 @@
 							<div class="field">
 								<label>
 									Line Height
-									<input name="lineHeight" id="setting-lineHeight"
+									<input
+										name="lineHeight"
+										id="setting-lineHeight"
 										type="number"
 										min="0.5"
 										max="3"
 										step="0.1"
 										value={parseFloat(block.settings.lineHeight || '1.6')}
 										onchange={(e: Event) =>
-											updateSetting('lineHeight', (e.currentTarget as HTMLInputElement).value)}
+											updateSetting('lineHeight', (e.currentTarget as HTMLInputElement).value)
+										}
 									/>
 								</label>
 							</div>
@@ -475,7 +487,9 @@
 								<label>
 									Letter Spacing
 									<div class="input-with-unit">
-										<input name="letterSpacing" id="setting-letterSpacing"
+										<input
+											name="letterSpacing"
+											id="setting-letterSpacing"
 											type="number"
 											min="-5"
 											max="20"
@@ -485,7 +499,8 @@
 												updateSetting(
 													'letterSpacing',
 													`${(e.currentTarget as HTMLInputElement).value}px`
-												)}
+												)
+											}
 										/>
 										<span class="unit">px</span>
 									</div>
@@ -566,11 +581,14 @@
 										onclick={() => (showColorPicker = showColorPicker === 'text' ? null : 'text')}
 										aria-label="Pick text color"
 									></button>
-									<input name="textColor" id="setting-textColor"
+									<input
+										name="textColor"
+										id="setting-textColor"
 										type="text"
 										value={block.settings.textColor || '#000000'}
 										onchange={(e: Event) =>
-											updateSetting('textColor', (e.currentTarget as HTMLInputElement).value)}
+											updateSetting('textColor', (e.currentTarget as HTMLInputElement).value)
+										}
 									/>
 								</div>
 							</label>
@@ -603,11 +621,14 @@
 										onclick={() => (showColorPicker = showColorPicker === 'bg' ? null : 'bg')}
 										aria-label="Pick background color"
 									></button>
-									<input name="backgroundColor" id="setting-backgroundColor"
+									<input
+										name="backgroundColor"
+										id="setting-backgroundColor"
 										type="text"
 										value={block.settings.backgroundColor || 'transparent'}
 										onchange={(e: Event) =>
-											updateSetting('backgroundColor', (e.currentTarget as HTMLInputElement).value)}
+											updateSetting('backgroundColor', (e.currentTarget as HTMLInputElement).value)
+										}
 									/>
 								</div>
 							</label>
@@ -632,15 +653,15 @@
 						<div class="field">
 							<label>
 								Background Gradient
-								<input name="backgroundGradient" id="setting-backgroundGradient"
+								<input
+									name="backgroundGradient"
+									id="setting-backgroundGradient"
 									type="text"
 									placeholder="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
 									value={block.settings.backgroundGradient || ''}
 									onchange={(e: Event) =>
-										updateSetting(
-											'backgroundGradient',
-											(e.currentTarget as HTMLInputElement).value
-										)}
+										updateSetting('backgroundGradient', (e.currentTarget as HTMLInputElement).value)
+									}
 								/>
 							</label>
 						</div>
@@ -660,7 +681,9 @@
 							<span class="field-label">Padding</span>
 							<div class="spacing-grid" role="group" aria-label="Padding values">
 								<div class="spacing-top">
-									<input name="padding_top" id="setting-padding_top"
+									<input
+										name="padding_top"
+										id="setting-padding_top"
 										type="number"
 										min="0"
 										aria-label="Padding top"
@@ -675,7 +698,9 @@
 									/>
 								</div>
 								<div class="spacing-left">
-									<input name="padding_left" id="setting-padding_left"
+									<input
+										name="padding_left"
+										id="setting-padding_left"
 										type="number"
 										min="0"
 										aria-label="Padding left"
@@ -693,7 +718,9 @@
 									<span class="spacing-label">px</span>
 								</div>
 								<div class="spacing-right">
-									<input name="padding_right" id="setting-padding_right"
+									<input
+										name="padding_right"
+										id="setting-padding_right"
 										type="number"
 										min="0"
 										aria-label="Padding right"
@@ -708,7 +735,9 @@
 									/>
 								</div>
 								<div class="spacing-bottom">
-									<input name="padding_bottom" id="setting-padding_bottom"
+									<input
+										name="padding_bottom"
+										id="setting-padding_bottom"
 										type="number"
 										min="0"
 										aria-label="Padding bottom"
@@ -729,7 +758,9 @@
 							<span class="field-label">Margin</span>
 							<div class="spacing-grid" role="group" aria-label="Margin values">
 								<div class="spacing-top">
-									<input name="margin_top" id="setting-margin_top"
+									<input
+										name="margin_top"
+										id="setting-margin_top"
 										type="number"
 										aria-label="Margin top"
 										value={parseInt(marginValues.top) || 0}
@@ -743,7 +774,9 @@
 									/>
 								</div>
 								<div class="spacing-left">
-									<input name="margin_left" id="setting-margin_left"
+									<input
+										name="margin_left"
+										id="setting-margin_left"
 										type="number"
 										aria-label="Margin left"
 										value={parseInt(marginValues.left) || 0}
@@ -760,7 +793,9 @@
 									<span class="spacing-label">px</span>
 								</div>
 								<div class="spacing-right">
-									<input name="margin_right" id="setting-margin_right"
+									<input
+										name="margin_right"
+										id="setting-margin_right"
 										type="number"
 										aria-label="Margin right"
 										value={parseInt(marginValues.right) || 0}
@@ -774,7 +809,9 @@
 									/>
 								</div>
 								<div class="spacing-bottom">
-									<input name="margin_bottom" id="setting-margin_bottom"
+									<input
+										name="margin_bottom"
+										id="setting-margin_bottom"
 										type="number"
 										aria-label="Margin bottom"
 										value={parseInt(marginValues.bottom) || 0}
@@ -805,10 +842,13 @@
 							<div class="field">
 								<label>
 									Style
-									<select name="borderStyle" id="setting-borderStyle"
+									<select
+										name="borderStyle"
+										id="setting-borderStyle"
 										value={block.settings.borderStyle || 'none'}
 										onchange={(e: Event) =>
-											updateSetting('borderStyle', (e.currentTarget as HTMLInputElement).value)}
+											updateSetting('borderStyle', (e.currentTarget as HTMLInputElement).value)
+										}
 									>
 										{#each borderStyles as style (style.value ?? style)}
 											<option value={style.value}>{style.label}</option>
@@ -820,7 +860,9 @@
 								<label>
 									Width
 									<div class="input-with-unit">
-										<input name="borderWidth" id="setting-borderWidth"
+										<input
+											name="borderWidth"
+											id="setting-borderWidth"
 											type="number"
 											min="0"
 											max="20"
@@ -829,7 +871,8 @@
 												updateSetting(
 													'borderWidth',
 													`${(e.currentTarget as HTMLInputElement).value}px`
-												)}
+												)
+											}
 										/>
 										<span class="unit">px</span>
 									</div>
@@ -846,14 +889,18 @@
 										class="color-swatch"
 										style:background-color={block.settings.borderColor || '#CCCCCC'}
 										onclick={() =>
-											(showColorPicker = showColorPicker === 'border' ? null : 'border')}
+											(showColorPicker = showColorPicker === 'border' ? null : 'border')
+										}
 										aria-label="Pick border color"
 									></button>
-									<input name="borderColor" id="setting-borderColor"
+									<input
+										name="borderColor"
+										id="setting-borderColor"
 										type="text"
 										value={block.settings.borderColor || '#CCCCCC'}
 										onchange={(e: Event) =>
-											updateSetting('borderColor', (e.currentTarget as HTMLInputElement).value)}
+											updateSetting('borderColor', (e.currentTarget as HTMLInputElement).value)
+										}
 									/>
 								</div>
 							</label>
@@ -879,7 +926,9 @@
 							<label>
 								Border Radius
 								<div class="input-with-unit">
-									<input name="borderRadius" id="setting-borderRadius"
+									<input
+										name="borderRadius"
+										id="setting-borderRadius"
 										type="number"
 										min="0"
 										max="100"
@@ -888,7 +937,8 @@
 											updateSetting(
 												'borderRadius',
 												`${(e.currentTarget as HTMLInputElement).value}px`
-											)}
+											)
+										}
 									/>
 									<span class="unit">px</span>
 								</div>
@@ -898,12 +948,15 @@
 						<div class="field">
 							<label>
 								Box Shadow
-								<input name="boxShadow" id="setting-boxShadow"
+								<input
+									name="boxShadow"
+									id="setting-boxShadow"
 									type="text"
 									placeholder="0 4px 6px rgba(0, 0, 0, 0.1)"
 									value={block.settings.boxShadow || ''}
 									onchange={(e: Event) =>
-										updateSetting('boxShadow', (e.currentTarget as HTMLInputElement).value)}
+										updateSetting('boxShadow', (e.currentTarget as HTMLInputElement).value)
+									}
 								/>
 							</label>
 						</div>
@@ -922,10 +975,13 @@
 						<div class="field">
 							<label>
 								Entrance Animation
-								<select name="animation" id="setting-animation"
+								<select
+									name="animation"
+									id="setting-animation"
 									value={block.settings.animation || 'none'}
 									onchange={(e: Event) =>
-										updateSetting('animation', (e.currentTarget as HTMLInputElement).value)}
+										updateSetting('animation', (e.currentTarget as HTMLInputElement).value)
+									}
 								>
 									{#each animations as anim (anim.value ?? anim)}
 										<option value={anim.value}>{anim.label}</option>
@@ -939,7 +995,9 @@
 								<label>
 									Duration
 									<div class="input-with-unit">
-										<input name="animationDuration" id="setting-animationDuration"
+										<input
+											name="animationDuration"
+											id="setting-animationDuration"
 											type="number"
 											min="0"
 											max="5"
@@ -949,7 +1007,8 @@
 												updateSetting(
 													'animationDuration',
 													`${(e.currentTarget as HTMLInputElement).value}s`
-												)}
+												)
+											}
 										/>
 										<span class="unit">s</span>
 									</div>
@@ -959,7 +1018,9 @@
 								<label>
 									Delay
 									<div class="input-with-unit">
-										<input name="animationDelay" id="setting-animationDelay"
+										<input
+											name="animationDelay"
+											id="setting-animationDelay"
 											type="number"
 											min="0"
 											max="5"
@@ -969,7 +1030,8 @@
 												updateSetting(
 													'animationDelay',
 													`${(e.currentTarget as HTMLInputElement).value}s`
-												)}
+												)
+											}
 										/>
 										<span class="unit">s</span>
 									</div>
@@ -993,16 +1055,16 @@
 								<label>
 									Rotate
 									<div class="input-with-unit">
-										<input name="rotate" id="setting-rotate"
+										<input
+											name="rotate"
+											id="setting-rotate"
 											type="number"
 											min="-360"
 											max="360"
 											value={parseInt(block.settings.rotate || '0')}
 											onchange={(e: Event) =>
-												updateSetting(
-													'rotate',
-													`${(e.currentTarget as HTMLInputElement).value}deg`
-												)}
+												updateSetting('rotate', `${(e.currentTarget as HTMLInputElement).value}deg`)
+											}
 										/>
 										<span class="unit">°</span>
 									</div>
@@ -1011,14 +1073,17 @@
 							<div class="field">
 								<label>
 									Scale
-									<input name="scale" id="setting-scale"
+									<input
+										name="scale"
+										id="setting-scale"
 										type="number"
 										min="0"
 										max="3"
 										step="0.1"
 										value={parseFloat(block.settings.scale || '1')}
 										onchange={(e: Event) =>
-											updateSetting('scale', (e.currentTarget as HTMLInputElement).value)}
+											updateSetting('scale', (e.currentTarget as HTMLInputElement).value)
+										}
 									/>
 								</label>
 							</div>
@@ -1029,14 +1094,17 @@
 								<label>
 									Translate X
 									<div class="input-with-unit">
-										<input name="translateX" id="setting-translateX"
+										<input
+											name="translateX"
+											id="setting-translateX"
 											type="number"
 											value={parseInt(block.settings.translateX || '0')}
 											onchange={(e: Event) =>
 												updateSetting(
 													'translateX',
 													`${(e.currentTarget as HTMLInputElement).value}px`
-												)}
+												)
+											}
 										/>
 										<span class="unit">px</span>
 									</div>
@@ -1046,14 +1114,17 @@
 								<label>
 									Translate Y
 									<div class="input-with-unit">
-										<input name="translateY" id="setting-translateY"
+										<input
+											name="translateY"
+											id="setting-translateY"
 											type="number"
 											value={parseInt(block.settings.translateY || '0')}
 											onchange={(e: Event) =>
 												updateSetting(
 													'translateY',
 													`${(e.currentTarget as HTMLInputElement).value}px`
-												)}
+												)
+											}
 										/>
 										<span class="unit">px</span>
 									</div>
@@ -1066,13 +1137,16 @@
 								<label>
 									Skew X
 									<div class="input-with-unit">
-										<input name="skewX" id="setting-skewX"
+										<input
+											name="skewX"
+											id="setting-skewX"
 											type="number"
 											min="-45"
 											max="45"
 											value={parseInt(block.settings.skewX || '0')}
 											onchange={(e: Event) =>
-												updateSetting('skewX', `${(e.currentTarget as HTMLInputElement).value}deg`)}
+												updateSetting('skewX', `${(e.currentTarget as HTMLInputElement).value}deg`)
+											}
 										/>
 										<span class="unit">°</span>
 									</div>
@@ -1082,13 +1156,16 @@
 								<label>
 									Skew Y
 									<div class="input-with-unit">
-										<input name="skewY" id="setting-skewY"
+										<input
+											name="skewY"
+											id="setting-skewY"
 											type="number"
 											min="-45"
 											max="45"
 											value={parseInt(block.settings.skewY || '0')}
 											onchange={(e: Event) =>
-												updateSetting('skewY', `${(e.currentTarget as HTMLInputElement).value}deg`)}
+												updateSetting('skewY', `${(e.currentTarget as HTMLInputElement).value}deg`)
+											}
 										/>
 										<span class="unit">°</span>
 									</div>
@@ -1111,7 +1188,9 @@
 							<label>
 								Opacity
 								<div class="slider-field">
-									<input name="opacity" id="setting-opacity"
+									<input
+										name="opacity"
+										id="setting-opacity"
 										type="range"
 										min="0"
 										max="1"
@@ -1121,7 +1200,8 @@
 											updateSetting(
 												'opacity',
 												parseFloat((e.currentTarget as HTMLInputElement).value)
-											)}
+											)
+										}
 									/>
 									<span class="value">{Math.round((block.settings.opacity || 1) * 100)}%</span>
 								</div>
@@ -1131,10 +1211,13 @@
 						<div class="field">
 							<label>
 								Blend Mode
-								<select name="blendMode" id="setting-blendMode"
+								<select
+									name="blendMode"
+									id="setting-blendMode"
 									value={block.settings.blendMode || 'normal'}
 									onchange={(e: Event) =>
-										updateSetting('blendMode', (e.currentTarget as HTMLInputElement).value)}
+										updateSetting('blendMode', (e.currentTarget as HTMLInputElement).value)
+									}
 								>
 									{#each blendModes as mode (mode)}
 										<option value={mode}>{mode}</option>
@@ -1148,7 +1231,9 @@
 							<div class="filter-controls">
 								<div class="filter-item">
 									<span>Blur</span>
-									<input name="filterBlur" id="setting-filterBlur"
+									<input
+										name="filterBlur"
+										id="setting-filterBlur"
 										type="range"
 										min="0"
 										max="20"
@@ -1157,13 +1242,16 @@
 											updateSetting(
 												'filterBlur',
 												`${(e.currentTarget as HTMLInputElement).value}px`
-											)}
+											)
+										}
 									/>
 									<span class="value">{block.settings.filterBlur || '0px'}</span>
 								</div>
 								<div class="filter-item">
 									<span>Brightness</span>
-									<input name="filterBrightness" id="setting-filterBrightness"
+									<input
+										name="filterBrightness"
+										id="setting-filterBrightness"
 										type="range"
 										min="0"
 										max="200"
@@ -1172,13 +1260,16 @@
 											updateSetting(
 												'filterBrightness',
 												`${(e.currentTarget as HTMLInputElement).value}%`
-											)}
+											)
+										}
 									/>
 									<span class="value">{block.settings.filterBrightness || '100%'}</span>
 								</div>
 								<div class="filter-item">
 									<span>Contrast</span>
-									<input name="filterContrast" id="setting-filterContrast"
+									<input
+										name="filterContrast"
+										id="setting-filterContrast"
 										type="range"
 										min="0"
 										max="200"
@@ -1187,13 +1278,16 @@
 											updateSetting(
 												'filterContrast',
 												`${(e.currentTarget as HTMLInputElement).value}%`
-											)}
+											)
+										}
 									/>
 									<span class="value">{block.settings.filterContrast || '100%'}</span>
 								</div>
 								<div class="filter-item">
 									<span>Grayscale</span>
-									<input name="filterGrayscale" id="setting-filterGrayscale"
+									<input
+										name="filterGrayscale"
+										id="setting-filterGrayscale"
 										type="range"
 										min="0"
 										max="100"
@@ -1202,13 +1296,16 @@
 											updateSetting(
 												'filterGrayscale',
 												`${(e.currentTarget as HTMLInputElement).value}%`
-											)}
+											)
+										}
 									/>
 									<span class="value">{block.settings.filterGrayscale || '0%'}</span>
 								</div>
 								<div class="filter-item">
 									<span>Saturate</span>
-									<input name="filterSaturate" id="setting-filterSaturate"
+									<input
+										name="filterSaturate"
+										id="setting-filterSaturate"
 										type="range"
 										min="0"
 										max="200"
@@ -1217,7 +1314,8 @@
 											updateSetting(
 												'filterSaturate',
 												`${(e.currentTarget as HTMLInputElement).value}%`
-											)}
+											)
+										}
 									/>
 									<span class="value">{block.settings.filterSaturate || '100%'}</span>
 								</div>
@@ -1238,12 +1336,15 @@
 						<div class="field">
 							<label>
 								CSS Class
-								<input name="customClass" id="setting-customClass"
+								<input
+									name="customClass"
+									id="setting-customClass"
 									type="text"
 									placeholder="my-custom-class another-class"
 									value={block.settings.customClass || ''}
 									onchange={(e: Event) =>
-										updateSetting('customClass', (e.currentTarget as HTMLInputElement).value)}
+										updateSetting('customClass', (e.currentTarget as HTMLInputElement).value)
+									}
 								/>
 							</label>
 						</div>
@@ -1251,12 +1352,15 @@
 						<div class="field">
 							<label>
 								CSS ID
-								<input name="customId" id="setting-customId"
+								<input
+									name="customId"
+									id="setting-customId"
 									type="text"
 									placeholder="my-element-id"
 									value={block.settings.customId || ''}
 									onchange={(e: Event) =>
-										updateSetting('customId', (e.currentTarget as HTMLInputElement).value)}
+										updateSetting('customId', (e.currentTarget as HTMLInputElement).value)
+									}
 								/>
 							</label>
 						</div>
@@ -1264,14 +1368,17 @@
 						<div class="field">
 							<label>
 								Custom CSS
-								<textarea name="customCSS" id="setting-customCSS"
+								<textarea
+									name="customCSS"
+									id="setting-customCSS"
 									rows="6"
 									placeholder=".selector &#123;
   property: value;
 &#125;"
 									value={block.settings.customCSS || ''}
 									onchange={(e: Event) =>
-										updateSetting('customCSS', (e.currentTarget as HTMLInputElement).value)}
+										updateSetting('customCSS', (e.currentTarget as HTMLInputElement).value)
+									}
 								></textarea>
 							</label>
 						</div>
@@ -1294,10 +1401,13 @@
 						<div class="field">
 							<label>
 								Option Source
-								<select name="optionSource" id="setting-optionSource"
+								<select
+									name="optionSource"
+									id="setting-optionSource"
 									value={block.settings.optionSource || 'static'}
 									onchange={(e: Event) =>
-										updateSetting('optionSource', (e.currentTarget as HTMLSelectElement).value)}
+										updateSetting('optionSource', (e.currentTarget as HTMLSelectElement).value)
+									}
 								>
 									<option value="static">Static Options</option>
 									<option value="datasource">From Datasource</option>
@@ -1312,7 +1422,9 @@
 									{#if loadingDatasources}
 										<span class="loading-indicator">Loading...</span>
 									{/if}
-									<select name="datasourceSlug" id="setting-datasourceSlug"
+									<select
+										name="datasourceSlug"
+										id="setting-datasourceSlug"
 										value={block.settings.datasourceSlug || ''}
 										onchange={async (e: Event) => {
 											const slug = (e.currentTarget as HTMLSelectElement).value;
@@ -1324,9 +1436,7 @@
 									>
 										<option value="">-- Select a datasource --</option>
 										{#each datasources as ds (ds.id ?? ds)}
-											<option value={ds.slug}>
-												{ds.name} ({ds.entry_count} entries)
-											</option>
+											<option value={ds.slug}>{ds.name} ({ds.entry_count} entries)</option>
 										{/each}
 									</select>
 								</label>
@@ -1339,10 +1449,13 @@
 										<span class="loading-indicator">Loading entries...</span>
 									{:else if datasourceEntries[block.settings.datasourceSlug]?.length > 0}
 										<div class="preview-entries">
-											{#each datasourceEntries[block.settings.datasourceSlug].slice(0, 5) as entry (entry.value ?? entry)}
-												<span class="preview-entry">
-													{entry.name} <code>({entry.value})</code>
-												</span>
+											{#each
+												datasourceEntries[block.settings.datasourceSlug].slice(
+													0,
+													5
+												) as entry (entry.value ?? entry)
+											}
+												<span class="preview-entry">{entry.name} <code>({entry.value})</code></span>
 											{/each}
 											{#if datasourceEntries[block.settings.datasourceSlug].length > 5}
 												<span class="preview-more">
@@ -1358,7 +1471,9 @@
 								<div class="field">
 									<label>
 										Dimension (for translations)
-										<input name="datasourceDimension" id="setting-datasourceDimension"
+										<input
+											name="datasourceDimension"
+											id="setting-datasourceDimension"
 											type="text"
 											placeholder="default"
 											value={block.settings.datasourceDimension || 'default'}
@@ -1366,7 +1481,8 @@
 												updateSetting(
 													'datasourceDimension',
 													(e.currentTarget as HTMLInputElement).value
-												)}
+												)
+											}
 										/>
 									</label>
 									<p class="help-text">Use 'en', 'de', 'fr', etc. for localized options</p>
@@ -1374,14 +1490,17 @@
 
 								<div class="field">
 									<label class="checkbox-label-inline">
-										<input name="datasourceIncludeEmpty" id="setting-datasourceIncludeEmpty"
+										<input
+											name="datasourceIncludeEmpty"
+											id="setting-datasourceIncludeEmpty"
 											type="checkbox"
 											checked={block.settings.datasourceIncludeEmpty !== false}
 											onchange={(e: Event) =>
 												updateSetting(
 													'datasourceIncludeEmpty',
 													(e.currentTarget as HTMLInputElement).checked
-												)}
+												)
+											}
 										/>
 										<span>Include empty "Select..." option</span>
 									</label>
@@ -1393,15 +1512,16 @@
 							<div class="field">
 								<label>
 									Static Options (one per line)
-									<textarea name="staticOptions" id="setting-staticOptions"
+									<textarea
+										name="staticOptions"
+										id="setting-staticOptions"
 										rows="4"
 										placeholder="Option 1|value1&#10;Option 2|value2&#10;Option 3|value3"
 										value={block.settings.staticOptions || ''}
 										onchange={(e: Event) =>
-											updateSetting(
-												'staticOptions',
-												(e.currentTarget as HTMLTextAreaElement).value
-											)}></textarea>
+											updateSetting('staticOptions', (e.currentTarget as HTMLTextAreaElement).value)
+										}
+									></textarea>
 								</label>
 								<p class="help-text">Format: Label|value (one per line)</p>
 							</div>
@@ -1420,31 +1540,40 @@
 					<div class="section-content">
 						<div class="visibility-options">
 							<label class="checkbox-label">
-								<input name="hideOnDesktop" id="setting-hideOnDesktop"
+								<input
+									name="hideOnDesktop"
+									id="setting-hideOnDesktop"
 									type="checkbox"
 									checked={block.settings.hideOnDesktop !== true}
 									onchange={(e: Event) =>
-										updateSetting('hideOnDesktop', !(e.currentTarget as HTMLInputElement).checked)}
+										updateSetting('hideOnDesktop', !(e.currentTarget as HTMLInputElement).checked)
+									}
 								/>
 								<span class="device-icon">🖥️</span>
 								<span>Show on Desktop</span>
 							</label>
 							<label class="checkbox-label">
-								<input name="hideOnTablet" id="setting-hideOnTablet"
+								<input
+									name="hideOnTablet"
+									id="setting-hideOnTablet"
 									type="checkbox"
 									checked={block.settings.hideOnTablet !== true}
 									onchange={(e: Event) =>
-										updateSetting('hideOnTablet', !(e.currentTarget as HTMLInputElement).checked)}
+										updateSetting('hideOnTablet', !(e.currentTarget as HTMLInputElement).checked)
+									}
 								/>
 								<span class="device-icon">📱</span>
 								<span>Show on Tablet</span>
 							</label>
 							<label class="checkbox-label">
-								<input name="hideOnMobile" id="setting-hideOnMobile"
+								<input
+									name="hideOnMobile"
+									id="setting-hideOnMobile"
 									type="checkbox"
 									checked={block.settings.hideOnMobile !== true}
 									onchange={(e: Event) =>
-										updateSetting('hideOnMobile', !(e.currentTarget as HTMLInputElement).checked)}
+										updateSetting('hideOnMobile', !(e.currentTarget as HTMLInputElement).checked)
+									}
 								/>
 								<span class="device-icon">📲</span>
 								<span>Show on Mobile</span>
@@ -1472,27 +1601,30 @@
 								<div class="field">
 									<label>
 										Font Size
-										<input name="tabletFontSize" id="setting-tabletFontSize"
+										<input
+											name="tabletFontSize"
+											id="setting-tabletFontSize"
 											type="text"
 											placeholder="e.g., 14px"
 											value={block.settings.tabletFontSize || ''}
 											onchange={(e: Event) =>
-												updateSetting(
-													'tabletFontSize',
-													(e.currentTarget as HTMLInputElement).value
-												)}
+												updateSetting('tabletFontSize', (e.currentTarget as HTMLInputElement).value)
+											}
 										/>
 									</label>
 								</div>
 								<div class="field">
 									<label>
 										Padding
-										<input name="tabletPadding" id="setting-tabletPadding"
+										<input
+											name="tabletPadding"
+											id="setting-tabletPadding"
 											type="text"
 											placeholder="e.g., 10px 15px"
 											value={block.settings.tabletPadding || ''}
 											onchange={(e: Event) =>
-												updateSetting('tabletPadding', (e.currentTarget as HTMLInputElement).value)}
+												updateSetting('tabletPadding', (e.currentTarget as HTMLInputElement).value)
+											}
 										/>
 									</label>
 								</div>
@@ -1505,27 +1637,30 @@
 								<div class="field">
 									<label>
 										Font Size
-										<input name="mobileFontSize" id="setting-mobileFontSize"
+										<input
+											name="mobileFontSize"
+											id="setting-mobileFontSize"
 											type="text"
 											placeholder="e.g., 12px"
 											value={block.settings.mobileFontSize || ''}
 											onchange={(e: Event) =>
-												updateSetting(
-													'mobileFontSize',
-													(e.currentTarget as HTMLInputElement).value
-												)}
+												updateSetting('mobileFontSize', (e.currentTarget as HTMLInputElement).value)
+											}
 										/>
 									</label>
 								</div>
 								<div class="field">
 									<label>
 										Padding
-										<input name="mobilePadding" id="setting-mobilePadding"
+										<input
+											name="mobilePadding"
+											id="setting-mobilePadding"
 											type="text"
 											placeholder="e.g., 8px 10px"
 											value={block.settings.mobilePadding || ''}
 											onchange={(e: Event) =>
-												updateSetting('mobilePadding', (e.currentTarget as HTMLInputElement).value)}
+												updateSetting('mobilePadding', (e.currentTarget as HTMLInputElement).value)
+											}
 										/>
 									</label>
 								</div>
@@ -1546,13 +1681,16 @@
 						<div class="field">
 							<label>
 								Z-Index
-								<input name="zIndex" id="setting-zIndex"
+								<input
+									name="zIndex"
+									id="setting-zIndex"
 									type="number"
 									min="-999"
 									max="9999"
 									value={block.settings.zIndex || 0}
 									onchange={(e: Event) =>
-										updateSetting('zIndex', parseInt((e.currentTarget as HTMLInputElement).value))}
+										updateSetting('zIndex', parseInt((e.currentTarget as HTMLInputElement).value))
+									}
 								/>
 							</label>
 						</div>
@@ -1560,10 +1698,13 @@
 						<div class="field">
 							<label>
 								Position
-								<select name="position" id="setting-position"
+								<select
+									name="position"
+									id="setting-position"
 									value={block.settings.position || 'static'}
 									onchange={(e: Event) =>
-										updateSetting('position', (e.currentTarget as HTMLInputElement).value)}
+										updateSetting('position', (e.currentTarget as HTMLInputElement).value)
+									}
 								>
 									<option value="static">Static</option>
 									<option value="relative">Relative</option>
@@ -1579,24 +1720,30 @@
 								<div class="field">
 									<label>
 										Top
-										<input name="positionTop" id="setting-positionTop"
+										<input
+											name="positionTop"
+											id="setting-positionTop"
 											type="text"
 											placeholder="auto"
 											value={block.settings.positionTop || ''}
 											onchange={(e: Event) =>
-												updateSetting('positionTop', (e.currentTarget as HTMLInputElement).value)}
+												updateSetting('positionTop', (e.currentTarget as HTMLInputElement).value)
+											}
 										/>
 									</label>
 								</div>
 								<div class="field">
 									<label>
 										Right
-										<input name="positionRight" id="setting-positionRight"
+										<input
+											name="positionRight"
+											id="setting-positionRight"
 											type="text"
 											placeholder="auto"
 											value={block.settings.positionRight || ''}
 											onchange={(e: Event) =>
-												updateSetting('positionRight', (e.currentTarget as HTMLInputElement).value)}
+												updateSetting('positionRight', (e.currentTarget as HTMLInputElement).value)
+											}
 										/>
 									</label>
 								</div>
@@ -1605,27 +1752,30 @@
 								<div class="field">
 									<label>
 										Bottom
-										<input name="positionBottom" id="setting-positionBottom"
+										<input
+											name="positionBottom"
+											id="setting-positionBottom"
 											type="text"
 											placeholder="auto"
 											value={block.settings.positionBottom || ''}
 											onchange={(e: Event) =>
-												updateSetting(
-													'positionBottom',
-													(e.currentTarget as HTMLInputElement).value
-												)}
+												updateSetting('positionBottom', (e.currentTarget as HTMLInputElement).value)
+											}
 										/>
 									</label>
 								</div>
 								<div class="field">
 									<label>
 										Left
-										<input name="positionLeft" id="setting-positionLeft"
+										<input
+											name="positionLeft"
+											id="setting-positionLeft"
 											type="text"
 											placeholder="auto"
 											value={block.settings.positionLeft || ''}
 											onchange={(e: Event) =>
-												updateSetting('positionLeft', (e.currentTarget as HTMLInputElement).value)}
+												updateSetting('positionLeft', (e.currentTarget as HTMLInputElement).value)
+											}
 										/>
 									</label>
 								</div>

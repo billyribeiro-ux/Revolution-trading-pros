@@ -102,15 +102,15 @@
 	<div class="analytics-header">
 		<h2>Workflow Analytics</h2>
 		<div class="time-range-selector">
-			<button class={{ active: timeRange === '7d' }} onclick={() => selectTimeRange('7d')}
-				>7 Days</button
-			>
-			<button class={{ active: timeRange === '30d' }} onclick={() => selectTimeRange('30d')}
-				>30 Days</button
-			>
-			<button class={{ active: timeRange === '90d' }} onclick={() => selectTimeRange('90d')}
-				>90 Days</button
-			>
+			<button class={{ active: timeRange === '7d' }} onclick={() => selectTimeRange('7d')}>
+				7 Days
+			</button>
+			<button class={{ active: timeRange === '30d' }} onclick={() => selectTimeRange('30d')}>
+				30 Days
+			</button>
+			<button class={{ active: timeRange === '90d' }} onclick={() => selectTimeRange('90d')}>
+				90 Days
+			</button>
 		</div>
 	</div>
 
@@ -120,7 +120,9 @@
 			<p>Loading analytics...</p>
 		</div>
 	{:else if analytics}
-		{const successPercent = (analytics.successful_runs / Math.max(analytics.total_runs, 1)) * 100}
+		{const successPercent = $derived(
+			(analytics.successful_runs / Math.max(analytics.total_runs, 1)) * 100
+		)}
 		<div class="metrics-grid">
 			<div class="metric-card">
 				<div class="metric-icon" style="background: #dbeafe; color: #1e40af;">
@@ -168,8 +170,8 @@
 				<h3>Execution Trend</h3>
 				<div class="line-chart">
 					{#each analytics.runs_by_day as day (day.date)}
-						{const maxCount = Math.max(1, ...analytics.runs_by_day.map((d) => d.count))}
-						{const height = (day.count / maxCount) * 100}
+						{const maxCount = $derived(Math.max(1, ...analytics.runs_by_day.map((d) => d.count)))}
+						{const height = $derived((day.count / maxCount) * 100)}
 						<div class="chart-bar" style:height={`${height}%`} title="{day.date}: {day.count} runs">
 							<span class="bar-value">{day.count}</span>
 						</div>
@@ -185,7 +187,9 @@
 				<h3>Top Failure Reasons</h3>
 				<div class="failure-list">
 					{#each analytics.failure_reasons as failure (failure.reason)}
-						{const percentage = (failure.count / Math.max(analytics.failed_runs, 1)) * 100}
+						{const percentage = $derived(
+							(failure.count / Math.max(analytics.failed_runs, 1)) * 100
+						)}
 						<div class="failure-item">
 							<div class="failure-info">
 								<span class="failure-reason">{failure.reason}</span>

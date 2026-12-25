@@ -54,8 +54,8 @@
 		{#if !engagementOverTime.length}<p>No recorded opens or clicks in the first 48 hours.</p>{/if}
 		<div class="bar-chart">
 			{#each engagementOverTime as item, i (item.hour)}
-				{const value = activeChartView === 'opens' ? item.opens : item.clicks}
-				{const height = (value / maxEngagement) * 100}
+				{const value = $derived(activeChartView === 'opens' ? item.opens : item.clicks)}
+				{const height = $derived((value / maxEngagement) * 100)}
 				<div class="bar-wrapper" title={`${formatHour(item.hour)}: ${value} ${activeChartView}`}>
 					<div class={['bar', activeChartView]} style:height={`${height}%`}></div>
 					{#if i % 4 === 0}

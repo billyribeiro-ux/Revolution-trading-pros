@@ -135,7 +135,7 @@ pub async fn proof(api: &Router, pool: &PgPool) {
     // already past its extractor and waiting for the protected actor lock.
     let now = chrono::Utc::now().timestamp();
     let expiry = now + 4;
-    let expiring = jsonwebtoken::encode(&jsonwebtoken::Header::default(), &json!({"sub":id,"iat":now,"exp":expiry,"token_type":"access","tv":2,"av":1,"jti":Uuid::new_v4()}), &jsonwebtoken::EncodingKey::from_secret(std::env::var("JWT_SECRET").unwrap().as_bytes())).unwrap();
+    let expiring = jsonwebtoken::encode(&jsonwebtoken::Header::default(), &json!({"sub":id,"iat":now,"exp":expiry,"token_type":"access","tv":2,"av":1,"jti":Uuid::new_v4()}), &jsonwebtoken::EncodingKey::from_secret(std::env::var("JWT_SECRET").unwrap().as_bytes()).unwrap()).unwrap();
     let held = hold(pool, id).await;
     let delayed = pending(api, &expiring);
     blocked(pool, 1).await;

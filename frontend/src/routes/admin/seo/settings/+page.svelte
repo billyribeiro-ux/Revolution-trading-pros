@@ -126,27 +126,32 @@
 							</label>
 
 							{#if field.type === 'text' || field.type === 'url'}
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id={field.key}
 									type={field.type}
 									value={String(getSetting(group.key, field.key))}
 									oninput={(e: Event) =>
-										setSetting(group.key, field.key, (e.currentTarget as HTMLInputElement).value)}
+										setSetting(group.key, field.key, (e.currentTarget as HTMLInputElement).value)
+									}
 								/>
 							{:else if field.type === 'textarea'}
 								<textarea
 									id={field.key}
 									value={String(getSetting(group.key, field.key))}
 									oninput={(e: Event) =>
-										setSetting(group.key, field.key, (e.currentTarget as HTMLInputElement).value)}
-									rows="3"></textarea>
+										setSetting(group.key, field.key, (e.currentTarget as HTMLInputElement).value)
+									}
+									rows="3"
+								></textarea>
 							{:else if field.type === 'checkbox'}
 								<input
 									id={field.key}
 									type="checkbox"
 									checked={Boolean(getSetting(group.key, field.key, false))}
 									onchange={(e: Event) =>
-										setSetting(group.key, field.key, (e.currentTarget as HTMLInputElement).checked)}
+										setSetting(group.key, field.key, (e.currentTarget as HTMLInputElement).checked)
+									}
 								/>
 							{/if}
 						</div>

@@ -52,20 +52,30 @@
 <section class="list-editor">
 	<a href="/admin/crm/lists">← Contact Lists</a>
 	<h1>{id ? 'Edit Contact List' : 'New Contact List'}</h1>
-	{#if error}<p role="alert">{error}</p>
-		{#if id}<button onclick={() => void load()}>Retry loading</button>{/if}{/if}
-	{#if loading}<p role="status">Loading list…</p>{:else}
+	{#if error}
+		<p role="alert">{error}</p>
+		{#if id}<button onclick={() => void load()}>Retry loading</button>{/if}
+	{/if}
+	{#if loading}
+		<p role="status">Loading list…</p>
+	{:else}
 		<form onsubmit={(event) => void save(event)}>
 			<label for="list-title">List title</label>
 			<input id="list-title" bind:value={title} required maxlength={255} autocomplete="off" />
 			<label for="list-description">Description</label>
-			<textarea id="list-description" bind:value={description} rows={5} maxlength={50000}
+			<textarea
+				id="list-description"
+				bind:value={description}
+				rows={5}
+				maxlength={50000}
 			></textarea>
 			<label><input type="checkbox" bind:checked={isPublic} /> Public list</label>
 			<div class="actions">
 				<button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save List'}</button><a
-					href="/admin/crm/lists">Cancel</a
+					href="/admin/crm/lists"
 				>
+					Cancel
+				</a>
 			</div>
 		</form>
 	{/if}

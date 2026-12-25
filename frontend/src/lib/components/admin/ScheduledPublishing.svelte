@@ -218,9 +218,7 @@
 	</div>
 
 	{#if resourceTitle}
-		<div class="resource-info">
-			Scheduling for: <strong>{resourceTitle}</strong>
-		</div>
+		<div class="resource-info">Scheduling for: <strong>{resourceTitle}</strong></div>
 	{/if}
 
 	{#if error}
@@ -309,7 +307,12 @@
 
 				<div class="form-group checkbox">
 					<label for="notify-on-publish">
-						<input type="checkbox" id="notify-on-publish" name="notify_on_publish" bind:checked={notifyOnPublish} />
+						<input
+							type="checkbox"
+							id="notify-on-publish"
+							name="notify_on_publish"
+							bind:checked={notifyOnPublish}
+						/>
 						Send notification when published
 					</label>
 				</div>

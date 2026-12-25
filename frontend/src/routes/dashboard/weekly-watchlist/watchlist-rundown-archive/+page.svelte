@@ -140,20 +140,22 @@
 	<div class="text-center">
 		<div class="pagination">
 			<span aria-current="page" class="page-numbers current">{currentPage}</span>
-			<a class="page-numbers" href="/dashboard/weekly-watchlist/watchlist-rundown-archive?page=2"
-				>2</a
-			>
+			<a class="page-numbers" href="/dashboard/weekly-watchlist/watchlist-rundown-archive?page=2">
+				2
+			</a>
 			<span class="page-numbers dots">&hellip;</span>
-			<a class="page-numbers" href="/dashboard/weekly-watchlist/watchlist-rundown-archive?page=28"
-				>28</a
-			>
-			<a class="page-numbers" href="/dashboard/weekly-watchlist/watchlist-rundown-archive?page=29"
-				>{totalPages}</a
-			>
+			<a class="page-numbers" href="/dashboard/weekly-watchlist/watchlist-rundown-archive?page=28">
+				28
+			</a>
+			<a class="page-numbers" href="/dashboard/weekly-watchlist/watchlist-rundown-archive?page=29">
+				{totalPages}
+			</a>
 			<a
 				class="next page-numbers"
-				href="/dashboard/weekly-watchlist/watchlist-rundown-archive?page=2">&raquo;</a
+				href="/dashboard/weekly-watchlist/watchlist-rundown-archive?page=2"
 			>
+				&raquo;
+			</a>
 		</div>
 	</div>
 </div>

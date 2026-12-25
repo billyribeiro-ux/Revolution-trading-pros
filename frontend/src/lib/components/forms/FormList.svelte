@@ -298,9 +298,7 @@
 					Previous
 				</button>
 
-				<span class="page-info">
-					Page {currentPage} of {totalPages}
-				</span>
+				<span class="page-info">Page {currentPage} of {totalPages}</span>
 
 				<button
 					class="btn-page"

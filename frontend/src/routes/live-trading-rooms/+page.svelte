@@ -290,9 +290,9 @@
 				<div class="ticker__item">
 					<span class="ticker__sym">{item.sym}</span>
 					<span class="ticker__price">{item.price}</span>
-					<span class={['ticker__change', item.up ? 'ticker__change--up' : 'ticker__change--down']}
-						>{item.change}</span
-					>
+					<span class={['ticker__change', item.up ? 'ticker__change--up' : 'ticker__change--down']}>
+						{item.change}
+					</span>
 				</div>
 			{/each}
 		</div>
@@ -438,7 +438,12 @@
 									stroke="currentColor"
 									stroke-width="1.5"
 								>
-									<circle cx="12" cy="12" r="10" stroke-dasharray="4 4" class="svg-spin-track"
+									<circle
+										cx="12"
+										cy="12"
+										r="10"
+										stroke-dasharray="4 4"
+										class="svg-spin-track"
 									></circle>
 
 									<path d="M12 2v20M2 12h20" class="svg-muted"></path>
@@ -486,10 +491,18 @@
 								>
 									<circle cx="12" cy="5" r="2" class="svg-fill-target"></circle>
 
-									<circle cx="5" cy="19" r="2" class="svg-fill-target svg-fill-delay-short"
+									<circle
+										cx="5"
+										cy="19"
+										r="2"
+										class="svg-fill-target svg-fill-delay-short"
 									></circle>
 
-									<circle cx="19" cy="19" r="2" class="svg-fill-target svg-fill-delay-long"
+									<circle
+										cx="19"
+										cy="19"
+										r="2"
+										class="svg-fill-target svg-fill-delay-long"
 									></circle>
 
 									<path d="M12 7l-7 12M12 7l7 12M5 19h14" class="svg-soft"></path>
@@ -512,8 +525,8 @@
 					The market is waiting. Your desk is ready.
 				</p>
 				<div class="cta__actions">
-					<a href="#rooms-section" class="cta__btn cta__btn--primary"> Choose Your Room </a>
-					<a href="/about" class="cta__btn cta__btn--ghost"> Talk to an Advisor </a>
+					<a href="#rooms-section" class="cta__btn cta__btn--primary">Choose Your Room</a>
+					<a href="/about" class="cta__btn cta__btn--ghost">Talk to an Advisor</a>
 				</div>
 			</div>
 		</section>

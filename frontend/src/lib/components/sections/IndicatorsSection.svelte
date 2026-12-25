@@ -453,9 +453,7 @@
 					Technical Edge
 				</div>
 
-				<h2 class="section-title">
-					Indicator <span>Suite.</span>
-				</h2>
+				<h2 class="section-title">Indicator <span>Suite.</span></h2>
 
 				<p class="section-copy">
 					We don't offer retail indicators. We provide institutional-grade analysis tools. Verified
@@ -525,7 +523,7 @@
 					}}
 				>
 					{#each indicators as indicator, i (indicator.id)}
-						{@const IconComponent = indicator.icon}
+						{const IconComponent = $derived(indicator.icon)}
 						<a
 							href={indicator.href}
 							class={['indicator-card', activeIndicator === i && 'indicator-card-active']}

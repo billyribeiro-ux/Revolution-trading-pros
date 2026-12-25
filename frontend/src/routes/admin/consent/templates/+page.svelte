@@ -231,7 +231,8 @@
 		<div class="search-box">
 			<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: search -->
 			<IconSearch size={18} aria-hidden="true" />
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				type="text"
 				id="search-templates"
 				name="search"
@@ -308,7 +309,7 @@
 	{#if $isPreviewMode}
 		<div class="preview-controls">
 			<span>Preview Mode Active</span>
-			<button class="btn btn-secondary btn-sm" onclick={exitPreviewMode}> Cancel </button>
+			<button class="btn btn-secondary btn-sm" onclick={exitPreviewMode}>Cancel</button>
 			<button class="btn btn-primary btn-sm" onclick={handleApplyPreview}>
 				Apply This Template
 			</button>
@@ -337,14 +338,18 @@
 			>
 				<h3>Import Configuration</h3>
 				<p>Paste your exported JSON configuration:</p>
-				<textarea id="templates-importjson" name="templates_importjson"
+				<textarea
+					id="templates-importjson"
+					name="templates_importjson"
 					class="import-textarea"
 					bind:value={importJson}
 					placeholder={importPlaceholder}
-					rows="10"></textarea>
+					rows="10"
+				></textarea>
 				<div class="modal-actions">
-					<button class="btn btn-secondary" onclick={() => (showImportModal = false)}>Cancel</button
-					>
+					<button class="btn btn-secondary" onclick={() => (showImportModal = false)}>
+						Cancel
+					</button>
 
 					<button class="btn btn-primary" onclick={confirmImport}>Import</button>
 				</div>
@@ -365,9 +370,9 @@
 <ConfirmationModal
 	isOpen={showDeleteModal}
 	title="Delete Template"
-	message={pendingDeleteTemplate
-		? `Are you sure you want to delete "${pendingDeleteTemplate.name}"?`
-		: ''}
+	message={
+		pendingDeleteTemplate ? `Are you sure you want to delete "${pendingDeleteTemplate.name}"?` : ''
+	}
 	confirmText="Delete"
 	variant="danger"
 	onConfirm={confirmDeleteTemplate}
@@ -619,7 +624,7 @@
 		border-radius: 10px;
 		font-size: 0.875rem;
 		font-weight: 500;
-		
+
 		animation: slideIn 0.3s ease;
 		z-index: 100001;
 	}

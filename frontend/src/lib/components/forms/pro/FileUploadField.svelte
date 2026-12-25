@@ -236,9 +236,7 @@
 				<p class="dropzone-text">
 					<span class="dropzone-link">Click to upload</span> or drag and drop
 				</p>
-				<p class="dropzone-hint">
-					{acceptedTypes.join(', ')} up to {formatFileSize(maxFileSize)}
-				</p>
+				<p class="dropzone-hint">{acceptedTypes.join(', ')} up to {formatFileSize(maxFileSize)}</p>
 			</div>
 		</div>
 	{/if}
@@ -257,7 +255,7 @@
 							loading="lazy"
 						/>
 					{:else}
-						{@const FileIcon = getFileIcon(file.type)}
+						{const FileIcon = $derived(getFileIcon(file.type))}
 						<span class="file-icon"><FileIcon size={24} aria-hidden="true" /></span>
 					{/if}
 

@@ -23,7 +23,14 @@
 	// ═══════════════════════════════════════════════════════════════════════════
 
 	type PropInputType =
-		'text' | 'number' | 'boolean' | 'select' | 'array' | 'object' | 'function' | 'snippet';
+		| 'text'
+		| 'number'
+		| 'boolean'
+		| 'select'
+		| 'array'
+		| 'object'
+		| 'function'
+		| 'snippet';
 
 	function detectInputType(prop: PropDefinition): PropInputType {
 		const type = prop.type.toLowerCase().trim();
@@ -156,7 +163,7 @@
 <div class="props-editor">
 	<header class="editor-header">
 		<h3 class="editor-title">Props</h3>
-		<button class="copy-btn" onclick={copyPropsAsJSON} title="Copy as JSON"> 📋 </button>
+		<button class="copy-btn" onclick={copyPropsAsJSON} title="Copy as JSON">📋</button>
 	</header>
 
 	{#if props.length === 0}
@@ -164,8 +171,8 @@
 	{:else}
 		<div class="props-list">
 			{#each props as prop (prop.name)}
-				{@const inputType = detectInputType(prop)}
-				{@const currentValue = values[prop.name] ?? getDefaultValue(prop, inputType)}
+				{const inputType = $derived(detectInputType(prop))}
+				{const currentValue = $derived(values[prop.name] ?? getDefaultValue(prop, inputType))}
 
 				<div class="prop-field">
 					<div class="prop-label">
@@ -197,7 +204,7 @@
 								class="input input--number"
 							/>
 						{:else if inputType === 'select'}
-							{@const options = parseUnionOptions(prop.type)}
+							{const options = $derived(parseUnionOptions(prop.type))}
 							<select
 								value={currentValue}
 								onchange={(e) => handleSelectChange(prop, e)}

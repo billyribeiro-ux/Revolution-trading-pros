@@ -181,9 +181,9 @@
 				<button class="btn-secondary" onclick={() => (searchQuery = '')}>Clear Search</button>
 			{:else}
 				<p>No templates found. Create one to get started.</p>
-				<button class="btn-primary" onclick={() => goto('/admin/email/templates/new')}
-					>Create Template</button
-				>
+				<button class="btn-primary" onclick={() => goto('/admin/email/templates/new')}>
+					Create Template
+				</button>
 			{/if}
 		</div>
 	{:else}
@@ -243,14 +243,16 @@
 	{/if}
 	{#if !error && total > 0}
 		<nav aria-label="Email template pages">
-			<button disabled={loading || pageNumber <= 1} onclick={() => void changePage(pageNumber - 1)}
-				>Previous templates</button
-			>
+			<button disabled={loading || pageNumber <= 1} onclick={() => void changePage(pageNumber - 1)}>
+				Previous templates
+			</button>
 			<span>Page {pageNumber} of {pageCount}</span>
 			<button
 				disabled={loading || pageNumber >= pageCount}
-				onclick={() => void changePage(pageNumber + 1)}>Next templates</button
+				onclick={() => void changePage(pageNumber + 1)}
 			>
+				Next templates
+			</button>
 		</nav>
 	{/if}
 </div>

@@ -488,8 +488,9 @@
 					</div>
 					<div class="card-title">
 						<span class="card-type">TRIGGER</span>
-						<span class="card-name">{triggerTypes[funnel.trigger_type] || funnel.trigger_type}</span
-						>
+						<span class="card-name">
+							{triggerTypes[funnel.trigger_type] || funnel.trigger_type}
+						</span>
 					</div>
 				</div>
 				{#if funnel.trigger_settings && Object.keys(funnel.trigger_settings).length > 0}
@@ -508,7 +509,7 @@
 
 			<!-- Action Cards -->
 			{#each actions as action, index (action.id)}
-				{@const ActionIcon = getActionIcon(action.action_type)}
+				{const ActionIcon = $derived(getActionIcon(action.action_type))}
 				<div class={['workflow-card', 'action-card', getActionColor(action.action_type)]}>
 					<div class="card-drag">
 						<IconGripVertical size={16} />
@@ -518,9 +519,9 @@
 							<ActionIcon size={24} />
 						</div>
 						<div class="card-title">
-							<span class="card-type"
-								>{actionTypesMap[action.action_type] || action.action_type}</span
-							>
+							<span class="card-type">
+								{actionTypesMap[action.action_type] || action.action_type}
+							</span>
 							<span class="card-name">{action.title || `Step ${index + 1}`}</span>
 						</div>
 						<div class="card-actions">
@@ -549,9 +550,7 @@
 							{/each}
 						</div>
 					{/if}
-					<div class="card-stats">
-						Executed {action.execution_count.toLocaleString()} times
-					</div>
+					<div class="card-stats">Executed {action.execution_count.toLocaleString()} times</div>
 				</div>
 
 				<!-- Connector after each action -->
@@ -602,7 +601,7 @@
 					<p class="modal-description">Choose what this action should do:</p>
 					<div class="action-type-grid">
 						{#each actionTypeOptions as actionType (actionType.value)}
-							{@const TypeIcon = actionType.icon}
+							{const TypeIcon = $derived(actionType.icon)}
 							<button
 								class="action-type-card"
 								onclick={() => (actionForm.action_type = actionType.value as ActionType)}
@@ -618,7 +617,7 @@
 						{/each}
 					</div>
 				{:else}
-					{@const SelectedIcon = getActionIcon(actionForm.action_type)}
+					{const SelectedIcon = $derived(getActionIcon(actionForm.action_type))}
 					<!-- Action Configuration -->
 					<div class="action-config">
 						<div class="selected-action-header">
@@ -640,7 +639,8 @@
 
 						<div class="form-group">
 							<label for="action-title">Action Title (optional)</label>
-							<input autocomplete="off"
+							<input
+								autocomplete="off"
 								id="action-title"
 								name="action-title"
 								type="text"
@@ -653,14 +653,19 @@
 						<div class="form-group">
 							<label for="action-delay">Delay Before This Action</label>
 							<div class="delay-inputs">
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="action-delay"
 									name="action-delay"
 									type="number"
 									min="0"
 									bind:value={actionForm.delay_seconds}
 								/>
-								<select id="edit-actionform-delay-unit" name="edit_actionform_delay_unit" bind:value={actionForm.delay_unit}>
+								<select
+									id="edit-actionform-delay-unit"
+									name="edit_actionform_delay_unit"
+									bind:value={actionForm.delay_unit}
+								>
 									<option value="minutes">Minutes</option>
 									<option value="hours">Hours</option>
 									<option value="days">Days</option>
@@ -680,7 +685,10 @@
 									{/each}
 								</select>
 							</div>
-						{:else if actionForm.action_type === 'add_to_list' || actionForm.action_type === 'remove_from_list'}
+						{:else if
+							actionForm.action_type === 'add_to_list' ||
+							actionForm.action_type === 'remove_from_list'
+						}
 							<div class="form-group">
 								<label for="list-select">Select List</label>
 								<select id="list-select" bind:value={actionForm.settings.list_id}>
@@ -703,7 +711,8 @@
 						{:else if actionForm.action_type === 'send_email'}
 							<div class="form-group">
 								<label for="email-subject">Email Subject</label>
-								<input autocomplete="email"
+								<input
+									autocomplete="email"
 									id="email-subject"
 									name="email-subject"
 									type="text"
@@ -717,12 +726,14 @@
 									id="email-body"
 									rows="6"
 									placeholder="Enter email content..."
-									bind:value={actionForm.settings.body}></textarea>
+									bind:value={actionForm.settings.body}
+								></textarea>
 							</div>
 						{:else if actionForm.action_type === 'http_request'}
 							<div class="form-group">
 								<label for="webhook-url">Webhook URL</label>
-								<input autocomplete="off"
+								<input
+									autocomplete="off"
 									id="webhook-url"
 									name="webhook-url"
 									type="url"
@@ -907,7 +918,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;

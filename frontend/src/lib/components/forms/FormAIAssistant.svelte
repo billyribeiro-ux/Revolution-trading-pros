@@ -243,7 +243,8 @@
 					bind:value={prompt}
 					placeholder="E.g., Create a customer feedback form with rating, comments, and contact info"
 					class="prompt-input"
-					rows="3"></textarea>
+					rows="3"
+				></textarea>
 
 				<div class="example-prompts">
 					<span class="examples-label">Try:</span>

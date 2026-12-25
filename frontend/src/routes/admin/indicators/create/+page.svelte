@@ -662,10 +662,10 @@
 				<!-- Basic Information Card -->
 				<section class="form-card">
 					<h2 class="card-title">
-						<span class="title-icon"
-							><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: file-description (basic info title) -->
-							><IconFileDescription size={18} aria-hidden="true" /></span
-						>
+						<span class="title-icon">
+							<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: file-description (basic info title) -->
+							><IconFileDescription size={18} aria-hidden="true" />
+						</span>
 						Basic Information
 					</h2>
 
@@ -730,7 +730,8 @@
 							id="short_description"
 							bind:value={indicator.short_description}
 							placeholder="Brief summary for listings and cards..."
-							rows="2"></textarea>
+							rows="2"
+						></textarea>
 					</div>
 
 					<div class="form-group">
@@ -739,7 +740,8 @@
 							id="description"
 							bind:value={indicator.description}
 							placeholder="Detailed description with features, benefits, and usage..."
-							rows="6"></textarea>
+							rows="6"
+						></textarea>
 					</div>
 
 					<!-- Tags -->
@@ -797,10 +799,10 @@
 				{#if platformFiles.length > 0}
 					<section class="form-card">
 						<h2 class="card-title">
-							<span class="title-icon"
-								><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: box (platform files title) -->
-								><IconBox size={18} aria-hidden="true" /></span
-							>
+							<span class="title-icon">
+								<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: box (platform files title) -->
+								><IconBox size={18} aria-hidden="true" />
+							</span>
 							Platform Files
 						</h2>
 						<p class="card-description">
@@ -809,7 +811,7 @@
 
 						<div class="platform-files-list">
 							{#each platformFiles as pf, index (pf.platform_id)}
-								{@const platform = getPlatformById(pf.platform_id)}
+								{const platform = $derived(getPlatformById(pf.platform_id))}
 								{#if platform}
 									<div class="platform-file-item">
 										<div class="platform-file-header">
@@ -839,10 +841,10 @@
 												<span>Uploading...</span>
 											{:else if pf.file}
 												<div class="file-info">
-													<span class="file-icon"
-														><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: file (file attached icon) -->
-														><IconFile size={16} aria-hidden="true" /></span
-													>
+													<span class="file-icon">
+														<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: file (file attached icon) -->
+														><IconFile size={16} aria-hidden="true" />
+													</span>
 													<div class="file-details">
 														<span class="file-name">{pf.file.name}</span>
 														<span class="file-size">{formatFileSize(pf.file.size)}</span>
@@ -854,15 +856,17 @@
 															platformFiles = platformFiles.map((f, i) =>
 																i === index ? { ...f, file: null } : f
 															);
-														}}>×</button
+														}}
 													>
+														×
+													</button>
 												</div>
 											{:else}
 												<div class="drop-content">
-													<span class="drop-icon"
-														><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: upload (drop zone upload) -->
-														><IconUpload size={24} aria-hidden="true" /></span
-													>
+													<span class="drop-icon">
+														<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: upload (drop zone upload) -->
+														><IconUpload size={24} aria-hidden="true" />
+													</span>
 													<span class="drop-text">Drop file here or click to browse</span>
 												</div>
 											{/if}
@@ -900,10 +904,10 @@
 				<!-- Documentation Card -->
 				<section class="form-card">
 					<h2 class="card-title">
-						<span class="title-icon"
-							><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: book (documentation title) -->
-							><IconBook size={18} aria-hidden="true" /></span
-						>
+						<span class="title-icon">
+							<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: book (documentation title) -->
+							><IconBook size={18} aria-hidden="true" />
+						</span>
 						Documentation
 					</h2>
 					<p class="card-description">
@@ -928,8 +932,10 @@
 										<button
 											type="button"
 											class="doc-remove"
-											onclick={() => removeDocumentation(index)}>×</button
+											onclick={() => removeDocumentation(index)}
 										>
+											×
+										</button>
 									</div>
 
 									<input
@@ -996,10 +1002,10 @@
 				<!-- Pricing Card -->
 				<section class="form-card">
 					<h2 class="card-title">
-						<span class="title-icon"
-							><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: currency-dollar (pricing title) -->
-							><IconCurrencyDollar size={18} aria-hidden="true" /></span
-						>
+						<span class="title-icon">
+							<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: currency-dollar (pricing title) -->
+							><IconCurrencyDollar size={18} aria-hidden="true" />
+						</span>
 						Pricing
 					</h2>
 
@@ -1038,10 +1044,10 @@
 				{#if indicator.platforms.includes('tradingview')}
 					<section class="form-card">
 						<h2 class="card-title">
-							<span class="title-icon"
-								><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: activity (tradingview title) -->
-								><IconActivity size={18} aria-hidden="true" /></span
-							>
+							<span class="title-icon">
+								<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: activity (tradingview title) -->
+								><IconActivity size={18} aria-hidden="true" />
+							</span>
 							TradingView Access
 						</h2>
 
@@ -1072,10 +1078,10 @@
 				<!-- Publishing Options -->
 				<section class="form-card">
 					<h2 class="card-title">
-						<span class="title-icon"
-							><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: info-circle (publishing title) -->
-							><IconInfoCircle size={18} aria-hidden="true" /></span
-						>
+						<span class="title-icon">
+							<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: info-circle (publishing title) -->
+							><IconInfoCircle size={18} aria-hidden="true" />
+						</span>
 						Publishing
 					</h2>
 
@@ -1107,7 +1113,8 @@
 							id="version_notes"
 							bind:value={indicator.version_notes}
 							placeholder="What's new in this version..."
-							rows="3"></textarea>
+							rows="3"
+						></textarea>
 					</div>
 				</section>
 			</div>
@@ -1117,10 +1124,10 @@
 				<!-- Thumbnail Upload -->
 				<section class="form-card sticky">
 					<h2 class="card-title">
-						<span class="title-icon"
-							><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: photo (thumbnail title) -->
-							><IconPhoto size={18} aria-hidden="true" /></span
-						>
+						<span class="title-icon">
+							<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: photo (thumbnail title) -->
+							><IconPhoto size={18} aria-hidden="true" />
+						</span>
 						Thumbnail
 					</h2>
 
@@ -1154,14 +1161,16 @@
 							<button
 								type="button"
 								class="thumbnail-remove"
-								onclick={() => (indicator.thumbnail_url = '')}>×</button
+								onclick={() => (indicator.thumbnail_url = '')}
 							>
+								×
+							</button>
 						{:else}
 							<div class="drop-placeholder">
-								<span class="drop-icon-large"
-									><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: upload (thumbnail drop zone) -->
-									><IconUpload size={32} aria-hidden="true" /></span
-								>
+								<span class="drop-icon-large">
+									<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: upload (thumbnail drop zone) -->
+									><IconUpload size={32} aria-hidden="true" />
+								</span>
 								<span class="drop-title">Drop image here</span>
 								<span class="drop-subtitle">or click to browse</span>
 							</div>
@@ -1186,10 +1195,10 @@
 				<!-- Live Preview Card -->
 				<section class="form-card sticky-preview">
 					<h2 class="card-title">
-						<span class="title-icon"
-							><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: eye (live preview title) -->
-							><IconEye size={18} aria-hidden="true" /></span
-						>
+						<span class="title-icon">
+							<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: eye (live preview title) -->
+							><IconEye size={18} aria-hidden="true" />
+						</span>
 						Live Preview
 					</h2>
 
@@ -1210,10 +1219,10 @@
 								</div>
 							{/if}
 							{#if indicator.is_featured}
-								<span class="featured-badge"
-									><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: star (featured badge) -->
-									><IconStar size={12} aria-hidden="true" /> Featured</span
-								>
+								<span class="featured-badge">
+									<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: star (featured badge) -->
+									><IconStar size={12} aria-hidden="true" /> Featured
+								</span>
 							{/if}
 						</div>
 						<div class="preview-content">
@@ -1229,7 +1238,7 @@
 									<span class="meta-tag">{indicator.category}</span>
 								{/if}
 								{#each indicator.platforms.slice(0, 3) as pid (pid)}
-									{@const p = getPlatformById(pid)}
+									{const p = $derived(getPlatformById(pid))}
 									{#if p}
 										<span class="meta-platform">{p.icon}</span>
 									{/if}
@@ -1253,20 +1262,20 @@
 		<!-- Error / Success Messages -->
 		{#if formError}
 			<div class="form-message error">
-				<span class="message-icon"
-					><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: alert-triangle (form error) -->
-					><IconAlertTriangle size={18} aria-hidden="true" /></span
-				>
+				<span class="message-icon">
+					<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: alert-triangle (form error) -->
+					><IconAlertTriangle size={18} aria-hidden="true" />
+				</span>
 				{formError}
 			</div>
 		{/if}
 
 		{#if successMessage}
 			<div class="form-message success">
-				<span class="message-icon"
-					><!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: circle-check (form success) -->
-					><IconCircleCheck size={18} aria-hidden="true" /></span
-				>
+				<span class="message-icon">
+					<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: circle-check (form success) -->
+					><IconCircleCheck size={18} aria-hidden="true" />
+				</span>
 				{successMessage}
 			</div>
 		{/if}

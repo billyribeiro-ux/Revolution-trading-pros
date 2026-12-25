@@ -202,8 +202,10 @@
 				<a
 					href="https://www.cboe.com/tradable_products/sp_500/"
 					target="_blank"
-					rel="noopener noreferrer">Cboe S&amp;P 500 Index Specifications</a
+					rel="noopener noreferrer"
 				>
+					Cboe S&amp;P 500 Index Specifications
+				</a>
 			</p>
 		</div>
 	</section>
@@ -233,13 +235,14 @@
 						<strong>Pro Tip:</strong> Investors aiming for exposure to large-cap stocks (such as
 						Apple or Microsoft) might find it beneficial to invest in ETFs like
 						<span class="ticker">VOO</span>
-						or <span class="ticker">IVV</span> rather than picking individual stocks for their portfolio.
+						or <span class="ticker">IVV</span> rather than picking individual stocks for their
+						portfolio.
 					</p>
 					<p class="sp500-feature__text">
 						To closely monitor market trends, <span class="ticker">$SPY</span> and
-						<span class="ticker">$ES</span> (S&P 500 futures) are commonly used instruments. Having a
-						chart of either SPY or SPY futures is crucial when trading stocks, as the majority of stocks
-						tend to move in tandem with the broader market.
+						<span class="ticker">$ES</span> (S&P 500 futures) are commonly used instruments. Having
+						a chart of either SPY or SPY futures is crucial when trading stocks, as the majority of
+						stocks tend to move in tandem with the broader market.
 					</p>
 					<div class="sp500-feature__etfs">
 						<span class="sp500-feature__etfs-label">Popular S&P 500 ETFs:</span>
@@ -248,20 +251,26 @@
 								href="https://www.tradingview.com/symbols/AMEX-SPY/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="etf-chip">SPY</a
+								class="etf-chip"
 							>
+								SPY
+							</a>
 							<a
 								href="https://www.tradingview.com/symbols/AMEX-VOO/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="etf-chip">VOO</a
+								class="etf-chip"
 							>
+								VOO
+							</a>
 							<a
 								href="https://www.tradingview.com/symbols/AMEX-IVV/"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="etf-chip">IVV</a
+								class="etf-chip"
 							>
+								IVV
+							</a>
 						</div>
 					</div>
 				</div>

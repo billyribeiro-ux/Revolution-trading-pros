@@ -32,12 +32,12 @@
 >
 	<!-- The branch swap mounts a fresh icon, so its intro plays on every toggle. -->
 	{#if theme === 'dark'}
-		<span class="flex items-center justify-center" in:spinIn
-			><IconSun size={16} aria-hidden="true" /></span
-		>
+		<span class="flex items-center justify-center" in:spinIn>
+			<IconSun size={16} aria-hidden="true" />
+		</span>
 	{:else}
-		<span class="flex items-center justify-center" in:spinIn
-			><IconMoon size={16} aria-hidden="true" /></span
-		>
+		<span class="flex items-center justify-center" in:spinIn>
+			<IconMoon size={16} aria-hidden="true" />
+		</span>
 	{/if}
 </button>

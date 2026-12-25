@@ -137,23 +137,26 @@
 						<GreeksHeatmap />
 					{:else if calc.activeTab === 'surface'}
 						<!-- Three.js is only fetched the first time the 3D surface is opened. -->
-						{#await import('./charts/Surface3D.svelte')}
-							<div
-								class="flex min-h-80 items-center justify-center rounded-xl border text-xs"
-								style="border-color: var(--calc-border); color: var(--calc-text-muted);"
-							>
-								Loading 3D surface...
-							</div>
-						{:then { default: Surface3D }}
+						<svelte:boundary>
+							{#snippet pending()}
+								<div
+									class="flex min-h-80 items-center justify-center rounded-xl border text-xs"
+									style="border-color: var(--calc-border); color: var(--calc-text-muted);"
+								>
+									Loading 3D surface...
+								</div>
+							{/snippet}
+							{#snippet failed()}
+								<div
+									class="rounded-xl border p-6 text-center text-xs"
+									style="border-color: var(--calc-border); color: var(--calc-text-muted);"
+								>
+									3D surface failed to load.
+								</div>
+							{/snippet}
+							{const { default: Surface3D } = $derived(await import('./charts/Surface3D.svelte'))}
 							<Surface3D />
-						{:catch}
-							<div
-								class="rounded-xl border p-6 text-center text-xs"
-								style="border-color: var(--calc-border); color: var(--calc-text-muted);"
-							>
-								3D surface failed to load.
-							</div>
-						{/await}
+						</svelte:boundary>
 					{:else if calc.activeTab === 'montecarlo'}
 						<MonteCarloPaths />
 					{:else if calc.activeTab === 'volsmile'}

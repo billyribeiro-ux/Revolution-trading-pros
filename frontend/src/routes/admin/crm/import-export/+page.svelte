@@ -193,26 +193,32 @@
 			<h1>Import / Export</h1>
 			<p>Upload and validate CRM data or download a recorded export snapshot.</p>
 		</div>
-		<button type="button" onclick={() => loadJobs()} disabled={isLoading || busy}
-			>Refresh jobs</button
-		>
+		<button type="button" onclick={() => loadJobs()} disabled={isLoading || busy}>
+			Refresh jobs
+		</button>
 	</div>
 	<div class="tabs">
 		<button
 			class={{ active: activeTab === 'import' }}
 			type="button"
-			onclick={() => (activeTab = 'import')}><IconUpload size={18} />Import</button
-		><button
+			onclick={() => (activeTab = 'import')}
+		>
+			<IconUpload size={18} />Import
+		</button><button
 			class={{ active: activeTab === 'export' }}
 			type="button"
-			onclick={() => (activeTab = 'export')}><IconDownload size={18} />Export</button
+			onclick={() => (activeTab = 'export')}
 		>
+			<IconDownload size={18} />Export
+		</button>
 	</div>
-	{#if error}<div role="alert">
-			{error}<button type="button" onclick={() => loadJobs()} disabled={isLoading || busy}
-				>Retry history</button
-			>
-		</div>{/if}
+	{#if error}
+		<div role="alert">
+			{error}<button type="button" onclick={() => loadJobs()} disabled={isLoading || busy}>
+				Retry history
+			</button>
+		</div>
+	{/if}
 	{#if notice}<p role="status">{notice}</p>{/if}
 	<p class="scope">
 		Contact transfers are implemented. Tags, lists, sequences, campaigns, automations and templates
@@ -222,135 +228,200 @@
 		<section>
 			<h2>Import Data</h2>
 			<div class="type-grid">
-				{#each importTypes as item (item.type)}{#if access.page(`/admin/crm/import-export/import/${item.type}`)}<a
-							class="type-card"
-							href={`/admin/crm/import-export/import/${item.type}`}
-							><item.icon size={24} /><span
-								><strong>{item.name}</strong><small>{item.description}</small></span
-							></a
-						>{/if}{/each}
+				{#each importTypes as item (item.type)}
+					{#if access.page(`/admin/crm/import-export/import/${item.type}`)}
+						<a class="type-card" href={`/admin/crm/import-export/import/${item.type}`}>
+							<item.icon size={24} /><span>
+								<strong>{item.name}</strong><small>{item.description}</small>
+							</span>
+						</a>
+					{/if}
+				{/each}
 			</div>
 		</section>
 		<section>
 			<h2>Recent Imports</h2>
-			{#if access.can('GET', '/imports')}{#if isLoading}<p>
-						Loading import history…
-					</p>{:else if importTotal === 0}<p>No saved imports.</p>{/if}
+			{#if access.can('GET', '/imports')}
+				{#if isLoading}
+					<p>Loading import history…</p>
+				{:else if importTotal === 0}
+					<p>No saved imports.</p>
+				{/if}
 				<div class="jobs-table">
 					<table>
-						<thead
-							><tr
-								><th>Type / file</th><th>Status</th><th>Recorded results</th><th>Created</th><th
-									>Action</th
-								></tr
-							></thead
-						><tbody
-							>{#each importJobs as job (job.id)}<tr data-import-id={job.id}
-									><td>{job.type}<br /><strong>{job.file_name}</strong></td><td>{job.status}</td><td
-										>{job.processed_rows} / {job.total_rows} rows · {job.created_count} created · {job.updated_count}
-										updated · {job.skipped_count} skipped · {job.error_count} errors</td
-									><td>{at(job.created_at)}</td><td
-										><a href={`/admin/crm/import-export/new?job=${encodeURIComponent(job.id)}`}
-											>{job.status === 'pending' ? 'Review and apply' : 'View import'}</a
-										></td
-									></tr
-								>{/each}</tbody
-						>
+						<thead>
+							<tr>
+								<th>Type / file</th>
+								<th>Status</th>
+								<th>Recorded results</th>
+								<th>Created</th>
+								<th>Action</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each importJobs as job (job.id)}
+								<tr data-import-id={job.id}>
+									<td>{job.type}<br /><strong>{job.file_name}</strong></td>
+									<td>{job.status}</td>
+									<td>
+										{job.processed_rows} / {job.total_rows} rows · {job.created_count} created ·
+										{job.updated_count} updated · {job.skipped_count} skipped ·
+										{job.error_count} errors
+									</td>
+									<td>{at(job.created_at)}</td>
+									<td>
+										<a href={`/admin/crm/import-export/new?job=${encodeURIComponent(job.id)}`}>
+											{job.status === 'pending' ? 'Review and apply' : 'View import'}
+										</a>
+									</td>
+								</tr>
+							{/each}
+						</tbody>
 					</table>
 				</div>
 				<nav aria-label="Import history pagination">
 					<button
 						type="button"
 						onclick={() => changePage('import', -1)}
-						disabled={busy || isLoading || importPage <= 1}>Previous imports</button
-					><span>Page{importPage} of{importPages} · {importTotal ?? '—'} imports</span><button
+						disabled={busy || isLoading || importPage <= 1}
+					>
+						Previous imports
+					</button><span>
+						Page{importPage} of{importPages} · {importTotal ?? '—'} imports
+					</span><button
 						type="button"
 						onclick={() => changePage('import', 1)}
-						disabled={busy || isLoading || importPage >= importPages}>Next imports</button
+						disabled={busy || isLoading || importPage >= importPages}
 					>
-				</nav>{:else}<p>Your role does not include import history.</p>{/if}
+						Next imports
+					</button>
+				</nav>
+			{:else}
+				<p>Your role does not include import history.</p>
+			{/if}
 		</section>
 	{:else}
 		<section>
 			<h2>Export Data</h2>
 			<div class="export-controls">
-				<label
-					>File format<select bind:value={format} disabled={busy}
-						><option value="csv">CSV</option><option value="json">JSON</option></select
-					></label
-				><label>Contact search<input bind:value={search} maxlength="500" disabled={busy} /></label
-				><label
-					>Contact status<select bind:value={status} disabled={busy}
-						><option value="">All statuses</option
-						>{#each ['lead', 'prospect', 'customer', 'churned', 'unqualified', 'new', 'contacted', 'qualified', 'proposal', 'negotiation', 'won', 'lost'] as value (value)}<option
-								{value}>{value}</option
-							>{/each}</select
-					></label
-				>
+				<label>
+					File format<select bind:value={format} disabled={busy}>
+						<option value="csv">CSV</option>
+						<option value="json">JSON</option>
+					</select>
+				</label><label>
+					Contact search<input bind:value={search} maxlength="500" disabled={busy} />
+				</label><label>
+					Contact status<select bind:value={status} disabled={busy}>
+						<option value="">All statuses</option>
+						{#each
+							[
+								'lead',
+								'prospect',
+								'customer',
+								'churned',
+								'unqualified',
+								'new',
+								'contacted',
+								'qualified',
+								'proposal',
+								'negotiation',
+								'won',
+								'lost'
+							] as value (value)
+						}
+							<option {value}>{value}</option>
+						{/each}
+					</select>
+				</label>
 			</div>
 			<fieldset disabled={busy}>
-				<legend>Contact fields</legend>{#each contactExportFields as field (field)}<label
-						class="checkbox"
-						><input type="checkbox" value={field} bind:group={fields} />{field.replaceAll(
-							'_',
-							' '
-						)}</label
-					>{/each}
+				<legend>Contact fields</legend>
+				{#each contactExportFields as field (field)}
+					<label class="checkbox">
+						<input type="checkbox" value={field} bind:group={fields} />{field.replaceAll('_', ' ')}
+					</label>
+				{/each}
 			</fieldset>
 			<p>
 				Exports contain at most1000matching contacts and8MiB. Narrow the search when the selection
 				exceeds either limit.
 			</p>
 			<div class="type-grid">
-				{#each importTypes as item (item.type)}<button
+				{#each importTypes as item (item.type)}
+					<button
 						class="type-card"
 						type="button"
 						onclick={() => startExport(item.type)}
 						disabled={busy || !access.can('POST', '/exports')}
-						><item.icon size={24} /><span
-							><strong>{item.name}</strong><small>Export {item.name.toLowerCase()}</small></span
-						></button
-					>{/each}
+					>
+						<item.icon size={24} /><span>
+							<strong>{item.name}</strong><small>Export {item.name.toLowerCase()}</small>
+						</span>
+					</button>
+				{/each}
 			</div>
 		</section>
 		<section>
 			<h2>Recent Exports</h2>
-			{#if access.can('GET', '/exports')}{#if isLoading}<p>
-						Loading export history…
-					</p>{:else if exportTotal === 0}<p>No recorded exports.</p>{/if}
+			{#if access.can('GET', '/exports')}
+				{#if isLoading}
+					<p>Loading export history…</p>
+				{:else if exportTotal === 0}
+					<p>No recorded exports.</p>
+				{/if}
 				<div class="jobs-table">
 					<table>
-						<thead
-							><tr
-								><th>Type / format</th><th>Records</th><th>Status</th><th>Created</th><th>Action</th
-								></tr
-							></thead
-						><tbody
-							>{#each exportJobs as job (job.id)}<tr data-export-id={job.id}
-									><td>{job.type} / {job.file_type.toUpperCase()}</td><td>{job.total_records}</td
-									><td>{job.status}</td><td>{at(job.created_at)}</td><td
-										><button
+						<thead>
+							<tr>
+								<th>Type / format</th>
+								<th>Records</th>
+								<th>Status</th>
+								<th>Created</th>
+								<th>Action</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each exportJobs as job (job.id)}
+								<tr data-export-id={job.id}>
+									<td>{job.type} / {job.file_type.toUpperCase()}</td>
+									<td>{job.total_records}</td>
+									<td>{job.status}</td>
+									<td>{at(job.created_at)}</td>
+									<td>
+										<button
 											type="button"
 											onclick={() => downloadExport(job)}
 											disabled={busy || !access.can('GET', '/exports/{id}/download')}
-											>Download {job.file_type.toUpperCase()}</button
-										></td
-									></tr
-								>{/each}</tbody
-						>
+										>
+											Download {job.file_type.toUpperCase()}
+										</button>
+									</td>
+								</tr>
+							{/each}
+						</tbody>
 					</table>
 				</div>
 				<nav aria-label="Export history pagination">
 					<button
 						type="button"
 						onclick={() => changePage('export', -1)}
-						disabled={busy || isLoading || exportPage <= 1}>Previous exports</button
-					><span>Page{exportPage} of{exportPages} · {exportTotal ?? '—'} exports</span><button
+						disabled={busy || isLoading || exportPage <= 1}
+					>
+						Previous exports
+					</button><span>
+						Page{exportPage} of{exportPages} · {exportTotal ?? '—'} exports
+					</span><button
 						type="button"
 						onclick={() => changePage('export', 1)}
-						disabled={busy || isLoading || exportPage >= exportPages}>Next exports</button
+						disabled={busy || isLoading || exportPage >= exportPages}
 					>
-				</nav>{:else}<p>Your role does not include export history.</p>{/if}
+						Next exports
+					</button>
+				</nav>
+			{:else}
+				<p>Your role does not include export history.</p>
+			{/if}
 		</section>
 	{/if}
 </div>

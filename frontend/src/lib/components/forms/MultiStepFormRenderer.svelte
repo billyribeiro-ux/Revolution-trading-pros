@@ -531,9 +531,7 @@
 					<div class="progress-bar">
 						<div class="progress-fill" style:width={progressWidth}></div>
 					</div>
-					<div class="progress-text">
-						Step {currentStep + 1} of {steps.length}
-					</div>
+					<div class="progress-text">Step {currentStep + 1} of {steps.length}</div>
 				</div>
 			{/if}
 

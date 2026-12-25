@@ -39,14 +39,13 @@
 
 		<!-- Stats Row -->
 		<div class="row-stats">
-			<span
-				>Avg Win: <strong class="profit">{formatPercent(performance.avgWinPercent)}</strong></span
-			>
-			<span
-				>Avg Loss: <strong class="loss"
-					>{formatPercent(-Math.abs(performance.avgLossPercent))}</strong
-				></span
-			>
+			<span>
+				Avg Win: <strong class="profit">{formatPercent(performance.avgWinPercent)}</strong>
+			</span>
+			<span>
+				Avg Loss:
+				<strong class="loss">{formatPercent(-Math.abs(performance.avgLossPercent))}</strong>
+			</span>
 			<span>R/R: <strong>{formatRiskReward(riskReward)}</strong></span>
 		</div>
 

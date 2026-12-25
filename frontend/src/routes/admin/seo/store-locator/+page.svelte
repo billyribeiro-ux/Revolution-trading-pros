@@ -386,7 +386,14 @@
 			<div class="form-grid">
 				<div class="form-group full-width">
 					<label for="name">Location Name *</label>
-					<input autocomplete="off" type="text" id="name" name="name" bind:value={formData.name} required />
+					<input
+						autocomplete="off"
+						type="text"
+						id="name"
+						name="name"
+						bind:value={formData.name}
+						required
+					/>
 				</div>
 
 				<div class="form-group">
@@ -411,7 +418,8 @@
 
 				<div class="form-group full-width">
 					<label for="streetAddress">Street Address *</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="text"
 						id="streetAddress"
 						name="streetAddress"
@@ -422,12 +430,26 @@
 
 				<div class="form-group">
 					<label for="city">City *</label>
-					<input type="text" id="city" name="city" autocomplete="address-level2" bind:value={formData.city} required />
+					<input
+						type="text"
+						id="city"
+						name="city"
+						autocomplete="address-level2"
+						bind:value={formData.city}
+						required
+					/>
 				</div>
 
 				<div class="form-group">
 					<label for="state">State/Province *</label>
-					<input type="text" id="state" name="state" autocomplete="address-level1" bind:value={formData.state} required />
+					<input
+						type="text"
+						id="state"
+						name="state"
+						autocomplete="address-level1"
+						bind:value={formData.state}
+						required
+					/>
 				</div>
 
 				<div class="form-group">
@@ -444,7 +466,13 @@
 
 				<div class="form-group">
 					<label for="country">Country</label>
-					<input type="text" id="country" name="country" autocomplete="country-name" bind:value={formData.country} />
+					<input
+						type="text"
+						id="country"
+						name="country"
+						autocomplete="country-name"
+						bind:value={formData.country}
+					/>
 				</div>
 
 				<div class="form-group full-width">
@@ -460,7 +488,8 @@
 
 				<div class="form-group full-width">
 					<label for="website">Website</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="url"
 						id="website"
 						name="website"

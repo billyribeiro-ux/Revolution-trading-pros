@@ -137,8 +137,10 @@
 				<footer class="card-footer">
 					<a
 						href="/dashboard/day-trading-room/meet-the-traders/{trader.slug}/trader-store"
-						class="btn btn-xs btn-default">Learn This Strategy</a
+						class="btn btn-xs btn-default"
 					>
+						Learn This Strategy
+					</a>
 				</footer>
 			</article>
 		{/each}

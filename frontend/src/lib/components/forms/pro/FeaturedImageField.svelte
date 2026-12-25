@@ -167,10 +167,8 @@
 		<div class={['image-preview', aspectRatioClass]}>
 			<img src={imageUrl} alt="Featured preview" width="640" height="360" loading="lazy" />
 			<div class="preview-overlay">
-				<button type="button" class="change-btn" onclick={openFilePicker} {disabled}>
-					Change
-				</button>
-				<button type="button" class="remove-btn" onclick={removeImage} {disabled}> Remove </button>
+				<button type="button" class="change-btn" onclick={openFilePicker} {disabled}>Change</button>
+				<button type="button" class="remove-btn" onclick={removeImage} {disabled}>Remove</button>
 			</div>
 		</div>
 	{:else}
@@ -195,9 +193,8 @@
 					<span class="dropzone-link">Click to upload</span> or drag and drop
 				</p>
 				<p class="dropzone-hint">
-					{acceptedTypes.map((t) => t.replace('image/', '')).join(', ')} up to {formatFileSize(
-						maxFileSize
-					)}
+					{acceptedTypes.map((t) => t.replace('image/', '')).join(', ')} up to
+					{formatFileSize(maxFileSize)}
 				</p>
 			{/if}
 		</div>

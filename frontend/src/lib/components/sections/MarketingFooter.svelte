@@ -124,7 +124,7 @@
 
 					<div class="social-links" aria-label="Social links">
 						{#each socialLinks as social (social.label)}
-							{@const IconComponent = social.icon}
+							{const IconComponent = $derived(social.icon)}
 							<a
 								href={social.href}
 								target="_blank"
@@ -169,9 +169,10 @@
 
 			<div class="risk-disclaimer">
 				<p>
-					<strong>Risk Disclaimer:</strong> Trading involves substantial risk of loss and is not suitable
-					for all investors. Past performance is not indicative of future results. The content provided
-					is for educational purposes only and should not be considered financial advice.
+					<strong>Risk Disclaimer:</strong> Trading involves substantial risk of loss and is not
+					suitable for all investors. Past performance is not indicative of future results. The
+					content provided is for educational purposes only and should not be considered financial
+					advice.
 				</p>
 			</div>
 

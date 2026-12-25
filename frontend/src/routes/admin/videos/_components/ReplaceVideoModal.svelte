@@ -44,9 +44,9 @@
 		>
 			<div class="modal-header">
 				<h2>Replace Video</h2>
-				<button class="modal-close" onclick={onClose} type="button" aria-label="Close"
-					>&times;</button
-				>
+				<button class="modal-close" onclick={onClose} type="button" aria-label="Close">
+					&times;
+				</button>
 			</div>
 			<div class="modal-body">
 				<div class="replace-info">
@@ -59,7 +59,8 @@
 
 				<div class="form-group">
 					<label for="new-video-url">New Video URL</label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="url"
 						id="new-video-url"
 						name="new-video-url"
@@ -211,7 +212,6 @@
 		cursor: pointer;
 		transition: all 0.2s;
 	}
-
 
 	.btn-primary:disabled {
 		opacity: 0.5;

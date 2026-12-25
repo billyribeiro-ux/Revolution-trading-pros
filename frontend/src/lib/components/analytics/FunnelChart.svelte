@@ -47,8 +47,8 @@
 
 	<div class="funnel-chart__steps">
 		{#each steps as step, index (step.step_number)}
-			{@const width = getStepWidth(step, index)}
-			{@const stepTone = stepTones[index % stepTones.length]}
+			{const width = $derived(getStepWidth(step, index))}
+			{const stepTone = $derived(stepTones[index % stepTones.length])}
 
 			<div class="funnel-chart__step">
 				<!-- Step Bar -->
@@ -98,8 +98,8 @@
 
 	<!-- Summary -->
 	{#if steps.length > 0}
-		{@const firstStep = steps[0]}
-		{@const lastStep = steps[steps.length - 1]}
+		{const firstStep = $derived(steps[0])}
+		{const lastStep = $derived(steps[steps.length - 1])}
 		<div class="funnel-chart__summary">
 			<div class="funnel-chart__summary-grid">
 				<div>

@@ -456,9 +456,7 @@
 										<td class="segment-name">{segment.segment}</td>
 										<td>{formatNumber(segment.count)}</td>
 										<td class="revenue">{formatCurrency(segment.revenue)}</td>
-										<td class={getChurnRateClass(segment.churnRate)}>
-											{segment.churnRate}%
-										</td>
+										<td class={getChurnRateClass(segment.churnRate)}>{segment.churnRate}%</td>
 									</tr>
 								{/each}
 							</tbody>
@@ -684,7 +682,6 @@
 		text-decoration: none;
 		transition: all 0.2s;
 	}
-
 
 	.btn-retry {
 		display: inline-flex;

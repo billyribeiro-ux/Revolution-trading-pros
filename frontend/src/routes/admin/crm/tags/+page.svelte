@@ -205,8 +205,6 @@
 </svelte:head>
 
 <div class="admin-crm-tags">
-	
-
 	<div class="admin-page-container">
 		<!-- Header -->
 		<header class="page-header">
@@ -250,7 +248,8 @@
 	<div class="filters-bar">
 		<div class="search-box">
 			<IconSearch size={18} />
-			<input autocomplete="off"
+			<input
+				autocomplete="off"
 				type="text"
 				id="search-tags"
 				name="search"
@@ -354,7 +353,8 @@
 				{/if}
 				<div class="form-group">
 					<label for="tag-title">Title <span class="required">*</span></label>
-					<input autocomplete="off"
+					<input
+						autocomplete="off"
 						type="text"
 						id="tag-title"
 						name="tag-title"
@@ -370,7 +370,8 @@
 						bind:value={formData.description}
 						placeholder="Optional description"
 						rows="3"
-						disabled={isSaving}></textarea>
+						disabled={isSaving}
+					></textarea>
 				</div>
 				<div class="form-group">
 					<span id="tag-color-label" class="group-label">Color</span>
@@ -501,7 +502,6 @@
 		transition: all 0.2s;
 		text-decoration: none;
 	}
-
 
 	.stats-grid {
 		display: grid;

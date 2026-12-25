@@ -159,9 +159,11 @@
 	aria-valuemin={chart?.data.at(0)?.underlyingPrice ?? 0}
 	aria-valuemax={chart?.data.at(-1)?.underlyingPrice ?? 0}
 	aria-valuenow={hovered?.point.underlyingPrice ?? calc.spotPrice}
-	aria-valuetext={hovered
-		? `Price $${hovered.point.underlyingPrice.toFixed(2)}, profit and loss ${hovered.point.profit >= 0 ? '+' : ''}$${hovered.point.profit.toFixed(2)}`
-		: description}
+	aria-valuetext={
+		hovered
+			? `Price $${hovered.point.underlyingPrice.toFixed(2)}, profit and loss ${hovered.point.profit >= 0 ? '+' : ''}$${hovered.point.profit.toFixed(2)}`
+			: description
+	}
 	onfocus={() => (hoverPrice ??= calc.spotPrice)}
 	onblur={() => (hoverPrice = null)}
 	onkeydown={handleKeydown}
@@ -217,8 +219,10 @@
 						text-anchor="middle"
 						fill="var(--calc-accent)"
 						font-size="10px"
-						font-family="var(--calc-font-mono)">K={calc.strikePrice.toFixed(0)}</text
+						font-family="var(--calc-font-mono)"
 					>
+						K={calc.strikePrice.toFixed(0)}
+					</text>
 				{/if}
 
 				<!-- Spot price line -->
@@ -260,8 +264,10 @@
 						text-anchor="middle"
 						fill="var(--calc-warning)"
 						font-size="10px"
-						font-family="var(--calc-font-mono)">BE ${be.toFixed(1)}</text
+						font-family="var(--calc-font-mono)"
 					>
+						BE ${be.toFixed(1)}
+					</text>
 				{/each}
 
 				<!-- Axes -->

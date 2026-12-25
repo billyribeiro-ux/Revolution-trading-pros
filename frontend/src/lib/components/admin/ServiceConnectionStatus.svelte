@@ -304,7 +304,9 @@
 						<ul class="features-list">
 							{#each config.features as featureItem, i (i)}
 								<li in:fly={{ x: -10, duration: 200, delay: 150 + i * 50 }}>
-									<span class="check-icon" style:color={config.color}><IconCheck size={14} aria-hidden="true" /></span>
+									<span class="check-icon" style:color={config.color}>
+										<IconCheck size={14} aria-hidden="true" />
+									</span>
 									{featureItem}
 								</li>
 							{/each}

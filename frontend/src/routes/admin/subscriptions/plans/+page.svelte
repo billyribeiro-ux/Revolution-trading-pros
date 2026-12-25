@@ -267,7 +267,8 @@
 	}
 
 	function formatPrice(price: number | null | undefined): string {
-		const safe = typeof price === 'number' && Number.isFinite(price) ? price : Number(price ?? 0) || 0;
+		const safe =
+			typeof price === 'number' && Number.isFinite(price) ? price : Number(price ?? 0) || 0;
 		return new Intl.NumberFormat('en-US', {
 			style: 'currency',
 			currency: 'USD'
@@ -347,9 +348,9 @@
 				<!-- FIX-2026-04-26: replaced raw SVG with Tabler icon. Old: circle-x error -->
 				<IconCircleXFilled size={20} aria-hidden="true" />
 				{error}
-				<button onclick={() => (error = '')} class="banner-close" aria-label="Dismiss error"
-					>×</button
-				>
+				<button onclick={() => (error = '')} class="banner-close" aria-label="Dismiss error">
+					×
+				</button>
 			</div>
 		{/if}
 
@@ -522,9 +523,10 @@
 			<h3>Setting Up Stripe Price IDs</h3>
 			<ol>
 				<li>
-					Go to <a href="https://dashboard.stripe.com/products" target="_blank" rel="noopener"
-						>Stripe Dashboard → Products</a
-					>
+					Go to
+					<a href="https://dashboard.stripe.com/products" target="_blank" rel="noopener">
+						Stripe Dashboard → Products
+					</a>
 				</li>
 				<li>Create a product for each trading room (e.g., "Explosive Swings")</li>
 				<li>Add prices: Monthly, Quarterly, Annual with matching amounts</li>
@@ -609,11 +611,10 @@
 						class="form-input stripe-price-input"
 					/>
 					<p class="form-hint">
-						Get this from <a
-							href="https://dashboard.stripe.com/products"
-							target="_blank"
-							rel="noopener">Stripe Dashboard</a
-						>
+						Get this from
+						<a href="https://dashboard.stripe.com/products" target="_blank" rel="noopener">
+							Stripe Dashboard
+						</a>
 					</p>
 				</div>
 
@@ -623,7 +624,8 @@
 						id="edit-description"
 						bind:value={editingPlan.description}
 						rows="3"
-						class="form-input"></textarea>
+						class="form-input"
+					></textarea>
 				</div>
 
 				<div class="form-group">
@@ -684,7 +686,7 @@
 			</div>
 
 			<div class="modal-footer">
-				<button class="btn-cancel" onclick={closeEditModal} disabled={saving}> Cancel </button>
+				<button class="btn-cancel" onclick={closeEditModal} disabled={saving}>Cancel</button>
 				<button class="btn-save" onclick={savePlan} disabled={saving}>
 					{#if saving}
 						Saving...
@@ -732,9 +734,7 @@
 								bind:value={priceAmount}
 								class="form-input"
 							/>
-							<p class="form-hint">
-								Stored as {Math.round(priceAmount * 100)} cents in Stripe.
-							</p>
+							<p class="form-hint">Stored as {Math.round(priceAmount * 100)} cents in Stripe.</p>
 						</div>
 
 						<div class="form-group">
